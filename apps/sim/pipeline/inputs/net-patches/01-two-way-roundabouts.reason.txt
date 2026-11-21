@@ -1,0 +1,1 @@
+OSM tags these three two-way rings (oneway=no) as junction=roundabout; netconvert then writes their <roundabout> elements in pointer order, so rebuilds differ (SUMO 1.28.0 bug) – drop the junction tag, keep two-way traffic.

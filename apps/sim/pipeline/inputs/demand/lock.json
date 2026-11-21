@@ -1,0 +1,59 @@
+{
+  "files": {
+    "microzones.geojson": {
+      "sha256": "5373eb57786321835ec225f6d4815f3753a0beb564a6c173478b6a5027d942e7",
+      "bytes": 252027,
+      "url": "https://services1.arcgis.com/AGrMjSBR7fxJYLfU/arcgis/rest/services/Agregace_hotovo_v2_gdb/FeatureServer/2/query?where=1%3D1&outFields=*&outSR=4326&orderByFields=OBJECTID&f=geojson",
+      "item": "https://www.arcgis.com/home/item.html?id=2e8b95151fd04363ad3df2a31062fc44",
+      "licence": "Public ArcGIS item of KGI UP (owner jakub.konicek1), listed by olomouc.digital as open data of the hackathon (data index entries 03/07); no licence text on the item",
+      "pinned": "2026-11-21T14:31:18Z"
+    },
+    "commuting-olomouc.csv": {
+      "sha256": "4e23cfaed6506798dcbb1213a8e05438a62bf7ab1801f294e1892a176e1c77d9",
+      "bytes": 306433,
+      "url": "https://csu.gov.cz/docs/107508/4dbdab3b-905c-deff-4cfa-e4828a6fa2de/dojizdka_obce.csv",
+      "dataset": "https://data.gov.cz/datová-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00025593%2F1fde1d5e15b699c2618af512e4826dc7",
+      "derivedFrom": {
+        "sha256": "cd20da4f39aade60c26c1d4c10e644a533705ba847d2d1d4bdcf08da3798e05c",
+        "bytes": 34683616
+      },
+      "note": "2589 of 275699 rows: op_obec_kod or doj_obec_kod = 500496",
+      "licence": "ČSÚ open data: not copyrighted, no database right, no personal data (NKOD)",
+      "pinned": "2026-11-21T14:31:30Z"
+    },
+    "municipalities.tsv": {
+      "sha256": "30df7844f7d2d5502ee29fd3b29e552b5adf6e62a11f7f0471742585437b14d0",
+      "bytes": 83079,
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:csv(::id,::lat,::lon,ref,name;true;\"\\t\")][timeout:180];area[\"ISO3166-1\"=\"CZ\"][admin_level=2]->.cz;rel(area.cz)[boundary=administrative][admin_level=8];out center;",
+      "derivedFrom": {
+        "sha256": "25efbb4af1d9980fc8e9a7e3cce510b142de4c832a5433f337d65171c1104fa2",
+        "bytes": 330947
+      },
+      "note": "2165 of 2168 commuting municipalities found by ref (CZ + LAU1 + municipality code); position = centre of the relation's bbox",
+      "licence": "© OpenStreetMap contributors, ODbL 1.0",
+      "pinned": "2026-11-21T14:32:39Z"
+    },
+    "routes.json": {
+      "sha256": "fc06c940ebcf5540b73cc2b11dd5ec7fc8f7aa1f1b9e917297d4931054a60654",
+      "bytes": 759209,
+      "url": "https://router.project-osrm.org/route/v1/driving/{lon},{lat};17.25105,49.59382?overview=full&geometries=geojson",
+      "note": "377 municipalities with >= 5 daily commuters to or from Olomouc; destination Horní náměstí",
+      "licence": "Route geometry © OpenStreetMap contributors (ODbL), routed by the public OSRM demo server",
+      "pinned": "2026-11-21T14:38:58Z"
+    },
+    "villages.json": {
+      "sha256": "0455325730659dfe912bef587d990234141bdb8b48e71c995540c75affb53cfb",
+      "bytes": 3834,
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120];rel[boundary=administrative][admin_level=8](49.51673,17.13440,49.67993,17.42379);foreach->.r(.r out tags;node(r.r:\"admin_centre\");out;);",
+      "derivedFrom": {
+        "sha256": "729c241b9ef495e110dde974c7c94e7e172eeda52eaa3a7126f2765515c5263f",
+        "bytes": 43810
+      },
+      "note": "49 municipalities with an admin_centre node",
+      "licence": "© OpenStreetMap contributors, ODbL 1.0",
+      "pinned": "2026-11-21T14:40:58Z"
+    }
+  }
+}

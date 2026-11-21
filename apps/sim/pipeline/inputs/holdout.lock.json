@@ -1,0 +1,35 @@
+{
+  "about": "Preregistration lock of the closure registry and held-out sensors. `python -m registry` fails while the recomputed sha256 differs from this one; `--refreeze` replaces it and appends the old hash to supersedes.",
+  "sha256": "448b054b35bb9b39ff2dbdc372b17e1c8cee30561882b97de67ad185b853cbba",
+  "frozenAt": "2026-11-21T13:57:16Z",
+  "registry": "pipeline/inputs/events-registry.json",
+  "rules": {
+    "selection": "NDIC records of type Closure or Roadworks whose point lies inside the Olomouc municipal boundary (OSM relation 437057), with valid_to not before valid_from, without incident wording (/nehod|havarovan|porouchan|s poruchou|pro poruchu|defekt|požár|vozidlo v protisměru|nadměrn/i) and at least 23 h long. Exact duplicates (same description, valid_from, valid_to, lon, lat, any of the two types) keep the smallest id. Dates are Europe/Prague calendar dates of valid_from and valid_to.",
+    "dates": "from/to = Europe/Prague dates of the earliest valid_from and the latest valid_to of the event's listed NDIC records. Never taken from sensor data.",
+    "position": "lon/lat = mean of the distinct points of the listed NDIC records (6 decimals).",
+    "sensors": "Sensors within radiusM (default 1000 m, overrides carry radiusReason) of any listed record point whose archived coverage overlaps from-to. Positions: EnCLOD profile point; Telraam segment vertex mean; Invipo controller position for each vehicle detector (layout name DV* or DS*; layouts are not georeferenced; disabled controllers skipped). Coverage: EnCLOD first to last row (feed frozen since May 2026); Telraam from its first data and Invipo from 2026-04-01, both live and open-ended. ŘSD census sections are annual averages and never attached. Ids: enclod:<PROFIL_ID>, telraam:<segment_id>, invipo:<item id>:<detectorId>. A held-out sensor is never attached to a development event.",
+    "heldOut": "heldOutSensors = the sensors of every heldout event plus every vehicle detector of the holdout corridor.",
+    "corridor": "Eligible: active Invipo controllers with vehicle detectors and records on each of the 7 days of the first archived week (interval starts only; no counts read). Seed: the eligible controller farthest from its nearest record point of any development or heldout event (ties: smallest id). Corridor: the seed and every eligible controller within 1000 m of it. Not eligible: a controller within 1000 m of a record point of any registry event (role other than excluded) that is active on more than 30 days of the archived Invipo window 2026-04-01…2026-11-20 (days = union of its records' Europe/Prague validity dates). Fixed by this rule, not by data quality.",
+    "sealed": "Events with role sealed or prospective carry sensor ids only. No sensor values or statistics are read or stored for them.",
+    "roles": {
+      "development": "behaviour parameters may be tuned on it",
+      "heldout": "scored once by a frozen model; its sensors stay out of every fit",
+      "sealed": "not opened until the forecast is frozen",
+      "prospective": "ongoing or future; the forecast is frozen before the data exist",
+      "confounder": "other works disturbing a baseline or an event window",
+      "null-check": "expected effect below the minimum detectable change",
+      "excluded": "not scored (no usable sensor window or a different regime)"
+    },
+    "hash": "sha256 of UTF-8 JSON {events: public fields, heldOutSensors, rules} with sorted keys and no whitespace."
+  },
+  "supersedes": [
+    {
+      "sha256": "3505362ae5fb1f82bb4ad89df3f068c88676d74092bfa55f2e9c91299eabca5a",
+      "frozenAt": "2026-11-21T13:42:05Z"
+    },
+    {
+      "sha256": "8e3aba73f05b1dcd80a22f665b40cd620540562272fc080dcecb1a6c4c38e849",
+      "frozenAt": "2026-11-21T13:56:21Z"
+    }
+  ]
+}

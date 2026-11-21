@@ -1,0 +1,397 @@
+{
+  "files": {
+    "olomouc-boundary.json": {
+      "sha256": "8a43a44fccc4b9afac629523fafea45d2ba5cdf552dc70ddb7b89b9dfb7d428f",
+      "bytes": 141335,
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "retrieved": "2026-11-21T13:14:14Z",
+      "osmBase": "2026-11-21T13:12:37Z",
+      "query": "[out:json][timeout:120];\nrel(437057);\nout geom;"
+    },
+    "olomouc-roads.osm.xml.gz": {
+      "sha256": "46ed25605e390221fc69f6553025ec751b774a81781ab8aaa167094a8688f1c2",
+      "bytes": 1128288,
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "retrieved": "2026-11-21T13:18:25Z",
+      "osmBase": "2026-11-21T13:16:48Z",
+      "query": "[out:xml][timeout:600];\n(\n  way[highway~\"^(motorway|trunk|primary|secondary|tertiary)(_link)?$|^(unclassified|residential|living_street)$\"](49.51673,17.13440,49.67993,17.42379);\n  way[railway=tram](49.51673,17.13440,49.67993,17.42379);\n)->.w;\nrel(bw.w)[type=restriction]->.r;\n(.w; .w >; .r; node(r.r););\nout body;"
+    }
+  },
+  "area": {
+    "relation": 437057,
+    "name": "Olomouc",
+    "marginM": 2000,
+    "bbox": "49.51673,17.13440,49.67993,17.42379",
+    "marginReason": "The municipality's bounding box grown by 2 km on every side, so every point within 2 km of the city is included. That is the smallest round margin that contains the first junction outside the city on every motorway-to-tertiary road leaving it (farthest: 1.95 km on the D46), so external gateways sit on real junctions and short detours through neighbouring villages stay possible.",
+    "licence": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  "invipoControllers": {
+    "source": "data/work/archive/invipo_controllers.parquet",
+    "items": [
+      {
+        "id": "5e5629f26a8e73000128cd91",
+        "name": "119 Kosmonautů x výjezd BEA, Olomouc",
+        "status": "Active",
+        "lon": 17.267457,
+        "lat": 49.590072
+      },
+      {
+        "id": "5e5629f26a8e73000128cd93",
+        "name": "121 Jižní spojka x výjezd Šantovka, Olomouc",
+        "status": "Active",
+        "lon": 17.259116,
+        "lat": 49.586381
+      },
+      {
+        "id": "5e5629f36a8e73000128cd95",
+        "name": "103 Aksamitova x tř. Svobody, Olomouc",
+        "status": "Active",
+        "lon": 17.253993,
+        "lat": 49.589213
+      },
+      {
+        "id": "5e5629f36a8e73000128cd97",
+        "name": "104 Polská x 17. listopadu (tržnice), Olomouc",
+        "status": "Active",
+        "lon": 17.255954,
+        "lat": 49.58864
+      },
+      {
+        "id": "5e5629f36a8e73000128cd99",
+        "name": "105 Kosmonautů x Wittgensteinova (Envelopa), Olomouc",
+        "status": "Active",
+        "lon": 17.260717,
+        "lat": 49.589389
+      },
+      {
+        "id": "5e5629f36a8e73000128cd9b",
+        "name": "101 Palackého x Legionářská (nám. Nár.), Olomouc",
+        "status": "Active",
+        "lon": 17.24729,
+        "lat": 49.59564
+      },
+      {
+        "id": "5e5629f36a8e73000128cd9d",
+        "name": "111 Velkomoravská x Rooseveltova (Mountfield), Olomouc",
+        "status": "Active",
+        "lon": 17.25682,
+        "lat": 49.581072
+      },
+      {
+        "id": "5e5629f36a8e73000128cd9f",
+        "name": "120 Velkomoravská x Jižní spojka, Olomouc",
+        "status": "Active",
+        "lon": 17.261352,
+        "lat": 49.581874
+      },
+      {
+        "id": "5e5629f36a8e73000128cda1",
+        "name": "122 Velkomoravská x Schweitzerova (Zenit), Olomouc",
+        "status": "Active",
+        "lon": 17.24913,
+        "lat": 49.581416
+      },
+      {
+        "id": "5e5629f36a8e73000128cda3",
+        "name": "102 Havlíčkova x třída Svobody (Drápal)",
+        "status": "Active",
+        "lon": 17.2497,
+        "lat": 49.591915
+      },
+      {
+        "id": "5e5629f36a8e73000128cda5",
+        "name": "125 Lipenská x Pavelkova (Olma), Olomouc",
+        "status": "Active",
+        "lon": 17.300069,
+        "lat": 49.589704
+      },
+      {
+        "id": "5e5629f36a8e73000128cda7",
+        "name": "126 Brunclíkova x Přerovská x Hamerská, Olomouc",
+        "status": "Active",
+        "lon": 17.296082,
+        "lat": 49.576588
+      },
+      {
+        "id": "5e5629f36a8e73000128cda9",
+        "name": "127 Myší díra, Olomouc",
+        "status": "Active",
+        "lon": 17.276947,
+        "lat": 49.595852
+      },
+      {
+        "id": "5e5629f36a8e73000128cdab",
+        "name": "201 Dobrovského - přechod (Han. pluku), Olomouc",
+        "status": "Active",
+        "lon": 17.256568,
+        "lat": 49.598174
+      },
+      {
+        "id": "5e5629f36a8e73000128cdad",
+        "name": "203 Chválkovická - přechod (Čadová), Olomouc",
+        "status": "Active",
+        "lon": 17.281552,
+        "lat": 49.6064
+      },
+      {
+        "id": "5e5629f36a8e73000128cdaf",
+        "name": "206 Přerovská - přechod (Pekárny), Olomouc",
+        "status": "Active",
+        "lon": 17.293226,
+        "lat": 49.582268
+      },
+      {
+        "id": "5e5629f36a8e73000128cdb1",
+        "name": "210 Divišova - přechod Bystrovanská, Olomouc",
+        "status": "Active",
+        "lon": 17.279183,
+        "lat": 49.596269
+      },
+      {
+        "id": "5e5629f36a8e73000128cdb3",
+        "name": "114 Tovární x Rolsberská (Hodolany), Olomouc",
+        "status": "Active",
+        "lon": 17.287874,
+        "lat": 49.589617
+      },
+      {
+        "id": "5e5629f36a8e73000128cdb5",
+        "name": "124 Rolsberská x výjezd Hornbach, Olomouc",
+        "status": "Active",
+        "lon": 17.28961,
+        "lat": 49.58743
+      },
+      {
+        "id": "5e5629f36a8e73000128cdb7",
+        "name": "128 Pavlovická x Roháče z Dubé (Pila), Olomouc",
+        "status": "Active",
+        "lon": 17.27912,
+        "lat": 49.603567
+      },
+      {
+        "id": "5e5629f36a8e73000128cdb9",
+        "name": "129 Železniční x Chválkovická , Olomouc",
+        "status": "Active",
+        "lon": 17.283645,
+        "lat": 49.608806
+      },
+      {
+        "id": "5e5629f36a8e73000128cdbb",
+        "name": "137 Foerstrova x Na Vozovce, Olomouc",
+        "status": "Active",
+        "lon": 17.234789,
+        "lat": 49.591846
+      },
+      {
+        "id": "5e5629f36a8e73000128cdbf",
+        "name": "208 Hodolanská - přechod Purkyňova (u lékárny), Olomouc",
+        "status": "Active",
+        "lon": 17.285374,
+        "lat": 49.592405
+      },
+      {
+        "id": "5e5629f36a8e73000128cdc1",
+        "name": "209 Hodolanská - přechod Farského (u kostela), Olomouc",
+        "status": "Active",
+        "lon": 17.283745,
+        "lat": 49.593654
+      },
+      {
+        "id": "5e5629f36a8e73000128cdc3",
+        "name": "C113_ELTODO_Hranicni_Cajkovskeho",
+        "status": "Disabled",
+        "lon": 17.233221,
+        "lat": 49.576835
+      },
+      {
+        "id": "5e5629f36a8e73000128cdc5",
+        "name": "C109_ELTODO_Erenburgova_Na_Trati",
+        "status": "Active",
+        "lon": 17.236907,
+        "lat": 49.601939
+      },
+      {
+        "id": "5e5629f36a8e73000128cdc7",
+        "name": "C112_ELTODO_Brnenská_Hranicni",
+        "status": "Disabled",
+        "lon": 17.237317,
+        "lat": 49.575938
+      },
+      {
+        "id": "5e5629f46a8e73000128cdcf",
+        "name": "106 Vejdovského x tř. Kosmonautů (PČR)",
+        "status": "Active",
+        "lon": 17.269996,
+        "lat": 49.590524
+      },
+      {
+        "id": "5e5629f46a8e73000128cdd1",
+        "name": "C107_ELTODO_Kosmonautu_Halkova",
+        "status": "Active",
+        "lon": 17.273899,
+        "lat": 49.591466
+      },
+      {
+        "id": "5e5629f46a8e73000128cdd3",
+        "name": "C117_ELTODO_Kosmo_Jeremenkova",
+        "status": "Active",
+        "lon": 17.276356,
+        "lat": 49.592099
+      },
+      {
+        "id": "5e5629f46a8e73000128cdd5",
+        "name": "C118_ELTODO_Jeremenkova_Masarykova",
+        "status": "Active",
+        "lon": 17.276726,
+        "lat": 49.59293
+      },
+      {
+        "id": "5e5629f46a8e73000128cdd7",
+        "name": "K204_ELTODO_Masarykova_Zeyerova_prechod",
+        "status": "Active",
+        "lon": 17.273042,
+        "lat": 49.59389
+      },
+      {
+        "id": "5e5629f46a8e73000128cdd9",
+        "name": "108 Masarykova x Husova (Žižkáč), Olomouc",
+        "status": "Active",
+        "lon": 17.265929,
+        "lat": 49.595869
+      },
+      {
+        "id": "5e5629f46a8e73000128cddb",
+        "name": "130 Komenského x Husova (Bristol), Olomouc",
+        "status": "Active",
+        "lon": 17.267093,
+        "lat": 49.597509
+      },
+      {
+        "id": "5ee31ea011861f00011bb04b",
+        "name": "110 Pasteurova x Nábřeží (Gorazd), Olomouc",
+        "status": "Active",
+        "lon": 17.268143,
+        "lat": 49.597757
+      },
+      {
+        "id": "61ae1e71d10cb10001838021",
+        "name": "135 Pražská x tř. Míru, Olomouc",
+        "status": "Active",
+        "lon": 17.231942,
+        "lat": 49.596561
+      },
+      {
+        "id": "61ae1f27d10cb100018381ff",
+        "name": "136 Foerstrova x tř. Svornosti (balkon), Olomouc",
+        "status": "Active",
+        "lon": 17.23265,
+        "lat": 49.593884
+      },
+      {
+        "id": "61ae1fdfd10cb100018383eb",
+        "name": "138 Albertova x Štítného, Olomouc",
+        "status": "Active",
+        "lon": 17.239817,
+        "lat": 49.588153
+      },
+      {
+        "id": "62628c831015560001c5ad13",
+        "name": "116 Neředínská x tř. Míru, Olomouc",
+        "status": "Active",
+        "lon": 17.224029,
+        "lat": 49.596063
+      },
+      {
+        "id": "62628c831015560001c5ad15",
+        "name": "131 Rooseveltova x Trnkova + přechod, Olomouc",
+        "status": "Active",
+        "lon": 17.257515,
+        "lat": 49.579081
+      },
+      {
+        "id": "638069449784bf0001080726",
+        "name": "132 Rooseveltova x Zikova + přechod, Olomouc",
+        "status": "Active",
+        "lon": 17.258024,
+        "lat": 49.577615
+      },
+      {
+        "id": "638069be9784bf00010808e6",
+        "name": "133 Schweitzerova x Zikova (HZS), Olomouc",
+        "status": "Active",
+        "lon": 17.248418,
+        "lat": 49.576775
+      },
+      {
+        "id": "638069fb9784bf00010809bd",
+        "name": "202 Zikova - přechod Werichova, Olomouc",
+        "status": "Active",
+        "lon": 17.254155,
+        "lat": 49.577425
+      },
+      {
+        "id": "653fc67e46e47c0001125fe8",
+        "name": "K212_YUNEX_Masarykova_Dukelska_prechod",
+        "status": "Disabled",
+        "lon": 17.269457,
+        "lat": 49.594882
+      },
+      {
+        "id": "669122617b5f4f0001d9a79f",
+        "name": "211 Slavonínská - přechod Topolová, Olomouc",
+        "status": "Active",
+        "lon": 17.245361,
+        "lat": 49.569791
+      },
+      {
+        "id": "67d4370bbd781a0001ac68ba",
+        "name": "C112_Brnenská_Hranicni",
+        "status": "Active",
+        "lon": 17.237317,
+        "lat": 49.575938
+      },
+      {
+        "id": "67d4370bbd781a0001ac68be",
+        "name": "C113_Hranicni_Cajkovskeho",
+        "status": "Active",
+        "lon": 17.233221,
+        "lat": 49.576835
+      },
+      {
+        "id": "67d4370bbd781a0001ac68c2",
+        "name": "K212_Masarykova_Dukelska_prechod",
+        "status": "Active",
+        "lon": 17.269457,
+        "lat": 49.594882
+      },
+      {
+        "id": "67d4370bbd781a0001ac68c6",
+        "name": "C115 Hraniční - I. P. Pavlova",
+        "status": "Active",
+        "lon": 17.229825,
+        "lat": 49.578345
+      },
+      {
+        "id": "67d4370bbd781a0001ac68ca",
+        "name": "207 Hodolanská - přechod Jiráskova (u školy)",
+        "status": "Active",
+        "lon": 17.286062,
+        "lat": 49.591588
+      },
+      {
+        "id": "6aa2fcb2ad623a0001e20262",
+        "name": "Pražská x výjezd Green City",
+        "status": "Active",
+        "lon": 17.226191,
+        "lat": 49.601288
+      },
+      {
+        "id": "6aa30166ad623a0001e2fe1b",
+        "name": "Pražská x Erenburgova",
+        "status": "Active",
+        "lon": 17.231137,
+        "lat": 49.598947
+      }
+    ]
+  }
+}

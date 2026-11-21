@@ -1,0 +1,10 @@
+<!-- Two-way street W-C-E through the signalised junction C with arms to N and S; one-way street A->B 390 m north. -->
+<nodes>
+    <node id="W" x="17.2500" y="49.5900"/>
+    <node id="C" x="17.2530" y="49.5900" type="traffic_light"/>
+    <node id="E" x="17.2560" y="49.5900"/>
+    <node id="N" x="17.2530" y="49.5915"/>
+    <node id="S" x="17.2530" y="49.5885"/>
+    <node id="A" x="17.2500" y="49.5935"/>
+    <node id="B" x="17.2560" y="49.5935"/>
+</nodes>

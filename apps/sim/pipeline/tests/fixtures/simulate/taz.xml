@@ -1,0 +1,4 @@
+<tazs>
+    <taz id="west" edges="a"/>
+    <taz id="east" edges="c"/>
+</tazs>

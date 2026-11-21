@@ -7,3 +7,10 @@ route-optimizer.bak-*/
 # Design review exports (re-exportable from pen.dev)
 design-assets/before/
 design-assets/after/
+
+# MVP monorepo: large regenerable simulation artefacts (shared by all worktrees via symlink to the main checkout)
+apps/sim/data/
+apps/sim/pipeline/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,5914 @@
+{
+ "title": "Silniční síť Olomouce pro SUMO 1.28 – audit",
+ "command": "uv run --directory pipeline python -m network --offline",
+ "sumo": "1.28.0",
+ "area": {
+  "relation": 437057,
+  "name": "Olomouc",
+  "marginM": 2000,
+  "bbox": "49.51673,17.13440,49.67993,17.42379",
+  "marginReason": "The municipality's bounding box grown by 2 km on every side, so every point within 2 km of the city is included. That is the smallest round margin that contains the first junction outside the city on every motorway-to-tertiary road leaving it (farthest: 1.95 km on the D46), so external gateways sit on real junctions and short detours through neighbouring villages stay possible.",
+  "licence": "© OpenStreetMap contributors, ODbL 1.0"
+ },
+ "inputs": {
+  "olomouc-boundary.json": {
+   "sha256": "8a43a44fccc4b9afac629523fafea45d2ba5cdf552dc70ddb7b89b9dfb7d428f",
+   "bytes": 141335,
+   "osmBase": "2026-11-21T13:12:37Z",
+   "endpoint": "https://overpass-api.de/api/interpreter",
+   "retrieved": "2026-11-21T13:14:14Z"
+  },
+  "olomouc-roads.osm.xml.gz": {
+   "sha256": "46ed25605e390221fc69f6553025ec751b774a81781ab8aaa167094a8688f1c2",
+   "bytes": 1128288,
+   "osmBase": "2026-11-21T13:16:48Z",
+   "endpoint": "https://overpass-api.de/api/interpreter",
+   "retrieved": "2026-11-21T13:18:25Z"
+  }
+ },
+ "netconvert": {
+  "options": [
+   "--geometry.remove",
+   "--ramps.guess",
+   "--junctions.join",
+   "--tls.guess-signals",
+   "--tls.discard-simple",
+   "--tls.join",
+   "--tls.default-type",
+   "actuated",
+   "--tls.guess-signals.slack",
+   "1",
+   "--osm.turn-lanes",
+   "--osm.lane-access",
+   "--edges.join-tram-dist",
+   "1.6",
+   "--remove-edges.isolated",
+   "--output.street-names",
+   "--output.original-names",
+   "--aggregate-warnings",
+   "-1"
+  ],
+  "typemaps": [
+   "osmNetconvert.typ.xml",
+   "osmNetconvertUrbanDe.typ.xml"
+  ],
+  "patches": {
+   "01-two-way-roundabouts": "OSM tags these three two-way rings (oneway=no) as junction=roundabout; netconvert then writes their <roundabout> elements in pointer order, so rebuilds differ (SUMO 1.28.0 bug) – drop the junction tag, keep two-way traffic."
+  },
+  "controllerSignals": [
+   "1027092964",
+   "2611627301",
+   "2611627302",
+   "4713300080",
+   "4713300081",
+   "4713300085",
+   "5114993739",
+   "9550767407",
+   "9550767411",
+   "9550767431",
+   "9550767442",
+   "13031454504",
+   "13031454518",
+   "13031454622",
+   "13031454625",
+   "13081736612",
+   "13081736616",
+   "13346687113",
+   "13547439416",
+   "13547439417",
+   "14104799660",
+   "14104799661",
+   "14104821619",
+   "14104821620"
+  ]
+ },
+ "netSha256": "577170e66b8ad08d01858a60fccaa23594abb80486d60e81bed077688f5644a5",
+ "counts": {
+  "edges": 13177,
+  "passengerEdges": 12605,
+  "tramOnlyEdges": 409,
+  "inCityPassengerEdges": 6399,
+  "junctions": 6077,
+  "signalisedJunctions": 74,
+  "tlsPrograms": 53
+ },
+ "component": {
+  "root": "1307735604",
+  "size": 12448,
+  "inCity": 6338,
+  "outsideImportBugs": 0
+ },
+ "controllers": [
+  {
+   "id": "5e5629f26a8e73000128cd91",
+   "name": "119 Kosmonautů x výjezd BEA, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "2934502612",
+    "2934502613",
+    "2934502616",
+    "2934502617"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f26a8e73000128cd93",
+   "name": "121 Jižní spojka x výjezd Šantovka, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1377032749",
+    "2504341359",
+    "2504341361"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd95",
+   "name": "103 Aksamitova x tř. Svobody, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13017119521",
+    "13017119524",
+    "13387460538",
+    "3351927143",
+    "3351927144",
+    "3351927147",
+    "3351927149",
+    "3351927154",
+    "3351927158",
+    "4355080453",
+    "4355080467",
+    "6110519390"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd97",
+   "name": "104 Polská x 17. listopadu (tržnice), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1038158432",
+    "13017146211",
+    "13017146214",
+    "3351927102",
+    "3351927104",
+    "3351927114",
+    "3351927129",
+    "670892231"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd99",
+   "name": "105 Kosmonautů x Wittgensteinova (Envelopa), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13015751331",
+    "13015751334",
+    "13015751335",
+    "13015751336",
+    "13068550929",
+    "13068551016",
+    "13068551017",
+    "13068551019",
+    "32323487",
+    "3351927152",
+    "8474680752",
+    "8474680756",
+    "8474704129"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd9b",
+   "name": "101 Palackého x Legionářská (nám. Nár.), Olomouc",
+   "status": "Active",
+   "osmSignals": [],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd9d",
+   "name": "111 Velkomoravská x Rooseveltova (Mountfield), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1775025004",
+    "2611627372",
+    "2611627374",
+    "2611627380",
+    "2611627381",
+    "2611627384",
+    "2611627386",
+    "2611627388",
+    "2611627392",
+    "2611627399",
+    "2611627400",
+    "2611627410",
+    "2611627412",
+    "271280013",
+    "271280015",
+    "271280016",
+    "4352187557",
+    "4352187575",
+    "4352187580",
+    "4352187581",
+    "4352187584"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cd9f",
+   "name": "120 Velkomoravská x Jižní spojka, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13050045255",
+    "13050065201",
+    "2524191362",
+    "4352441065"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cda1",
+   "name": "122 Velkomoravská x Schweitzerova (Zenit), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13051823594",
+    "13051827659",
+    "13051827661",
+    "13051827662",
+    "13051827664",
+    "13051827666",
+    "13051827668",
+    "13051827669",
+    "13051827670",
+    "13580617451",
+    "13580617457",
+    "2416558215",
+    "2416558220",
+    "25528263",
+    "25528264",
+    "2611627405",
+    "2611627413",
+    "2611627416",
+    "2611627421",
+    "2611627427",
+    "2611627429",
+    "2611627433",
+    "2611627437",
+    "2611627440",
+    "2611627442",
+    "2611627444",
+    "419820460"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cda3",
+   "name": "102 Havlíčkova x třída Svobody (Drápal)",
+   "status": "Active",
+   "osmSignals": [
+    "2611150355",
+    "2611150358",
+    "2611150359",
+    "2611150362",
+    "2611150367",
+    "2611150370",
+    "2611150390",
+    "69263436"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cda5",
+   "name": "125 Lipenská x Pavelkova (Olma), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "11031986775",
+    "11031986777",
+    "13397678904",
+    "13397678905",
+    "13397678906"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cda7",
+   "name": "126 Brunclíkova x Přerovská x Hamerská, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "252641938",
+    "252641943",
+    "2611491600",
+    "2611491604",
+    "2611491617",
+    "3083411627",
+    "3083414234",
+    "3083414235",
+    "3083414236",
+    "3083414237",
+    "3083414238",
+    "3083414242",
+    "3083414243",
+    "3083414246"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cda9",
+   "name": "127 Myší díra, Olomouc",
+   "status": "Active",
+   "osmSignals": [],
+   "tls": false
+  },
+  {
+   "id": "5e5629f36a8e73000128cdab",
+   "name": "201 Dobrovského - přechod (Han. pluku), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1027092964"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdad",
+   "name": "203 Chválkovická - přechod (Čadová), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "4713300085"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdaf",
+   "name": "206 Přerovská - přechod (Pekárny), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "4713300081"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdb1",
+   "name": "210 Divišova - přechod Bystrovanská, Olomouc",
+   "status": "Active",
+   "osmSignals": [],
+   "tls": false
+  },
+  {
+   "id": "5e5629f36a8e73000128cdb3",
+   "name": "114 Tovární x Rolsberská (Hodolany), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "12210025250",
+    "13266805582",
+    "13266805584",
+    "13266805587",
+    "156415831",
+    "1942640407",
+    "1942640409",
+    "332290669",
+    "3600454082",
+    "3600454083",
+    "3600454084",
+    "3600454085",
+    "3600454086",
+    "9550075826",
+    "9550076248",
+    "9944844999"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdb5",
+   "name": "124 Rolsberská x výjezd Hornbach, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13436255538",
+    "13946395145",
+    "13946395146",
+    "9550076080",
+    "9550076081"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdb7",
+   "name": "128 Pavlovická x Roháče z Dubé (Pila), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13378533085",
+    "13378533086",
+    "13378533087",
+    "13378533088",
+    "9550767789",
+    "9550767792",
+    "9550767795"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdb9",
+   "name": "129 Železniční x Chválkovická , Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13379277748",
+    "13379277749",
+    "13379277750",
+    "13379277751",
+    "2168621286",
+    "2168621289",
+    "9961751487"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdbb",
+   "name": "137 Foerstrova x Na Vozovce, Olomouc",
+   "status": "Active",
+   "osmSignals": [],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdbf",
+   "name": "208 Hodolanská - přechod Purkyňova (u lékárny), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "9550767407",
+    "9550767411"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdc1",
+   "name": "209 Hodolanská - přechod Farského (u kostela), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "9550767431",
+    "9550767442"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdc3",
+   "name": "C113_ELTODO_Hranicni_Cajkovskeho",
+   "status": "Disabled",
+   "osmSignals": [
+    "1378423925",
+    "28840850",
+    "3097666762"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdc5",
+   "name": "C109_ELTODO_Erenburgova_Na_Trati",
+   "status": "Active",
+   "osmSignals": [
+    "13094682596",
+    "4143533096",
+    "9561483494"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f36a8e73000128cdc7",
+   "name": "C112_ELTODO_Brnenská_Hranicni",
+   "status": "Disabled",
+   "osmSignals": [
+    "2611627301",
+    "2611627302"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdcf",
+   "name": "106 Vejdovského x tř. Kosmonautů (PČR)",
+   "status": "Active",
+   "osmSignals": [
+    "12716424439",
+    "12716424440",
+    "13436273372",
+    "13583317898",
+    "13583338935",
+    "13583338936",
+    "13583338957",
+    "13583338961",
+    "2934502628",
+    "2934502630",
+    "671244007",
+    "671244011",
+    "671244020"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdd1",
+   "name": "C107_ELTODO_Kosmonautu_Halkova",
+   "status": "Active",
+   "osmSignals": [
+    "2934502634",
+    "2934502635",
+    "2934502636",
+    "2934502637",
+    "671244099",
+    "671244101",
+    "671244111",
+    "671244113",
+    "671244117",
+    "671244119"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdd3",
+   "name": "C117_ELTODO_Kosmo_Jeremenkova",
+   "status": "Active",
+   "osmSignals": [
+    "10586212723",
+    "1914349864",
+    "2213447423",
+    "2213447424",
+    "25810289",
+    "60449356",
+    "671244220",
+    "8069277557",
+    "8069277559"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdd5",
+   "name": "C118_ELTODO_Jeremenkova_Masarykova",
+   "status": "Active",
+   "osmSignals": [
+    "441614595",
+    "441614599",
+    "8069277563",
+    "8069277564",
+    "8069277567",
+    "8069277568",
+    "8069277578",
+    "8069285386"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdd7",
+   "name": "K204_ELTODO_Masarykova_Zeyerova_prechod",
+   "status": "Active",
+   "osmSignals": [
+    "13031454504",
+    "13031454518"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cdd9",
+   "name": "108 Masarykova x Husova (Žižkáč), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13031454541",
+    "13031454548",
+    "13031454626",
+    "13031454647",
+    "13031454660",
+    "13056857469",
+    "13056857470",
+    "13056857471",
+    "2025540462",
+    "577291380"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5e5629f46a8e73000128cddb",
+   "name": "130 Komenského x Husova (Bristol), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13328332029",
+    "13505896880",
+    "8536819691",
+    "8536836231",
+    "8536836361",
+    "8536836369",
+    "8536836375",
+    "8536836376",
+    "8536836472",
+    "8536836474",
+    "8536836477",
+    "8536836478"
+   ],
+   "tls": true
+  },
+  {
+   "id": "5ee31ea011861f00011bb04b",
+   "name": "110 Pasteurova x Nábřeží (Gorazd), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "8536819701",
+    "8536836130",
+    "8536836134",
+    "8536836135",
+    "8536836140",
+    "8536836258",
+    "8536836259",
+    "8536836276",
+    "8536836278",
+    "8536836356"
+   ],
+   "tls": true
+  },
+  {
+   "id": "61ae1e71d10cb10001838021",
+   "name": "135 Pražská x tř. Míru, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1008747970",
+    "1214976100",
+    "12269881587",
+    "12269891109",
+    "12269891154",
+    "12578525902",
+    "12578525903",
+    "12578525909",
+    "12578525910",
+    "12578525914",
+    "12578525917",
+    "12578525918",
+    "1738048333",
+    "8456843911",
+    "986353435",
+    "986353438",
+    "986353447",
+    "986353448",
+    "986353450"
+   ],
+   "tls": true
+  },
+  {
+   "id": "61ae1f27d10cb100018381ff",
+   "name": "136 Foerstrova x tř. Svornosti (balkon), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "8461160876",
+    "8461160877",
+    "8461160878",
+    "8461160882",
+    "8461160884",
+    "8461160885",
+    "986353436",
+    "986353439",
+    "986353442",
+    "986353443"
+   ],
+   "tls": true
+  },
+  {
+   "id": "61ae1fdfd10cb100018383eb",
+   "name": "138 Albertova x Štítného, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "1031792263",
+    "1031792302",
+    "1031792504",
+    "12441919473",
+    "13056883784",
+    "13056915130",
+    "13056915155",
+    "13056915156",
+    "13056915178",
+    "13056915186",
+    "13056952259",
+    "1738048272",
+    "1738048281",
+    "1738048286",
+    "2611627498",
+    "2611627503",
+    "8461160868",
+    "8461160975"
+   ],
+   "tls": true
+  },
+  {
+   "id": "62628c831015560001c5ad13",
+   "name": "116 Neředínská x tř. Míru, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "12512479402",
+    "12512479403",
+    "12512502310",
+    "13030093706",
+    "13030093707",
+    "13030093752",
+    "13030093753",
+    "13030093756",
+    "13254285961",
+    "5087290890",
+    "5087294401"
+   ],
+   "tls": true
+  },
+  {
+   "id": "62628c831015560001c5ad15",
+   "name": "131 Rooseveltova x Trnkova + přechod, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13328224070",
+    "33757557",
+    "4982191267",
+    "4982194346",
+    "9816730877"
+   ],
+   "tls": true
+  },
+  {
+   "id": "638069449784bf0001080726",
+   "name": "132 Rooseveltova x Zikova + přechod, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "12951239664",
+    "12951239676",
+    "13013776035",
+    "13013821470",
+    "13013821476",
+    "13013821477",
+    "13013821483",
+    "13013821484",
+    "13013821486",
+    "13013821487",
+    "13716840331"
+   ],
+   "tls": true
+  },
+  {
+   "id": "638069be9784bf00010808e6",
+   "name": "133 Schweitzerova x Zikova (HZS), Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "10691954011",
+    "10691954034",
+    "10691954035",
+    "10691954037",
+    "10765588647",
+    "10765588660",
+    "10765588664",
+    "13081610619",
+    "13081610620",
+    "13081610621",
+    "13081636855",
+    "13081694057",
+    "13081694086",
+    "13081694088",
+    "13081714007",
+    "2214610262",
+    "25755762",
+    "2972946914",
+    "696375567"
+   ],
+   "tls": true
+  },
+  {
+   "id": "638069fb9784bf00010809bd",
+   "name": "202 Zikova - přechod Werichova, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "13081736612",
+    "13081736616",
+    "13346687113"
+   ],
+   "tls": true
+  },
+  {
+   "id": "653fc67e46e47c0001125fe8",
+   "name": "K212_YUNEX_Masarykova_Dukelska_prechod",
+   "status": "Disabled",
+   "osmSignals": [
+    "13031454622",
+    "13031454625",
+    "13547439416",
+    "13547439417"
+   ],
+   "tls": true
+  },
+  {
+   "id": "669122617b5f4f0001d9a79f",
+   "name": "211 Slavonínská - přechod Topolová, Olomouc",
+   "status": "Active",
+   "osmSignals": [
+    "14104799660",
+    "14104799661",
+    "5114993739"
+   ],
+   "tls": true
+  },
+  {
+   "id": "67d4370bbd781a0001ac68ba",
+   "name": "C112_Brnenská_Hranicni",
+   "status": "Active",
+   "osmSignals": [
+    "2611627301",
+    "2611627302"
+   ],
+   "tls": true
+  },
+  {
+   "id": "67d4370bbd781a0001ac68be",
+   "name": "C113_Hranicni_Cajkovskeho",
+   "status": "Active",
+   "osmSignals": [
+    "1378423925",
+    "28840850",
+    "3097666762"
+   ],
+   "tls": true
+  },
+  {
+   "id": "67d4370bbd781a0001ac68c2",
+   "name": "K212_Masarykova_Dukelska_prechod",
+   "status": "Active",
+   "osmSignals": [
+    "13031454622",
+    "13031454625",
+    "13547439416",
+    "13547439417"
+   ],
+   "tls": true
+  },
+  {
+   "id": "67d4370bbd781a0001ac68c6",
+   "name": "C115 Hraniční - I. P. Pavlova",
+   "status": "Active",
+   "osmSignals": [
+    "13154172770",
+    "13154172773",
+    "13154172774",
+    "3091548042",
+    "5080806702",
+    "5080863999"
+   ],
+   "tls": true
+  },
+  {
+   "id": "67d4370bbd781a0001ac68ca",
+   "name": "207 Hodolanská - přechod Jiráskova (u školy)",
+   "status": "Active",
+   "osmSignals": [
+    "14104821619",
+    "14104821620",
+    "4713300080"
+   ],
+   "tls": true
+  },
+  {
+   "id": "6aa2fcb2ad623a0001e20262",
+   "name": "Pražská x výjezd Green City",
+   "status": "Active",
+   "osmSignals": [],
+   "tls": false
+  },
+  {
+   "id": "6aa30166ad623a0001e2fe1b",
+   "name": "Pražská x Erenburgova",
+   "status": "Active",
+   "osmSignals": [
+    "11409521903",
+    "14286920144",
+    "14286920145",
+    "14286920146",
+    "150544803",
+    "8461160817"
+   ],
+   "tls": true
+  }
+ ],
+ "access": {
+  "barredWays": 96,
+  "inNetwork": 94,
+  "applied": 94,
+  "serviceOnlyWays": 88
+ },
+ "smoke": {
+  "seed": 42,
+  "end": 3600,
+  "period": 3.0,
+  "minDistanceM": 1000,
+  "capS": 7200,
+  "trips": 1200,
+  "inserted": 1200,
+  "arrived": 1200,
+  "teleports": {
+   "total": 0,
+   "jam": 0,
+   "yield": 0,
+   "wrongLane": 0
+  },
+  "collisions": 0,
+  "runtimeS": 15.3
+ },
+ "checks": [
+  {
+   "id": "rebuild_identical",
+   "label": "Nové sestavení ze zafixovaných vstupů dává shodnou síť (SHA-256 bez hlavičky)",
+   "value": "577170e66b8ad08d01858a60fccaa23594abb80486d60e81bed077688f5644a5",
+   "target": "577170e66b8ad08d01858a60fccaa23594abb80486d60e81bed077688f5644a5",
+   "pass": true
+  },
+  {
+   "id": "main_component_share",
+   "label": "Podíl úseků ve městě v největší silně souvislé síti pro osobní auta",
+   "value": 0.9905,
+   "target": "≥ 0.99",
+   "pass": true
+  },
+  {
+   "id": "controllers_tls",
+   "label": "Řadiče Invipo se světelnými signály v OSM do 30 m mají v síti SSZ do 30 m",
+   "value": "47/47",
+   "target": "47/47",
+   "pass": true
+  },
+  {
+   "id": "access_applied",
+   "label": "OSM omezení vjezdu promítnutá do sítě (cesty se zákazem pro osobní auta; dalších 88 jen pro dopravní obsluhu je vedeno zvlášť)",
+   "value": "94/94",
+   "target": "94/94",
+   "pass": true
+  },
+  {
+   "id": "smoke_teleports",
+   "label": "Teleporty v hodinovém mikro testu s nízkou poptávkou",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "id": "smoke_arrived",
+   "label": "Všechna vozidla mikro testu dojela do cíle",
+   "value": 1200,
+   "target": 1200,
+   "pass": true
+  }
+ ],
+ "problemTypes": [
+  {
+   "type": "unjoined_cluster",
+   "label": "Nespojený shluk uzlů křižovatky",
+   "count": 105
+  },
+  {
+   "type": "turn_signs",
+   "label": "Nepoužité směrové šipky jízdních pruhů",
+   "count": 68
+  },
+  {
+   "type": "ignored_restriction",
+   "label": "Ignorovaný zákaz odbočení",
+   "count": 99
+  },
+  {
+   "type": "tls_cycle",
+   "label": "Odhadnutá světelná signalizace s příliš dlouhým cyklem",
+   "count": 5
+  },
+  {
+   "type": "major_dead_end",
+   "label": "Slepý konec hlavní silnice ve městě",
+   "count": 0
+  },
+  {
+   "type": "outside_main_component",
+   "label": "Úseky ve městě mimo hlavní souvislou síť",
+   "count": 13
+  },
+  {
+   "type": "access_not_applied",
+   "label": "Zákaz vjezdu z OSM nepromítnutý do sítě",
+   "count": 0
+  },
+  {
+   "type": "service_only",
+   "label": "Jen dopravní obsluha (průjezd zatím povolen)",
+   "count": 88
+  }
+ ],
+ "problems": [
+  {
+   "id": "unjoined_cluster-1",
+   "type": "unjoined_cluster",
+   "lon": 17.287234,
+   "lat": 49.588209,
+   "message": "Not joining junctions 1015795791,1015795830 (long edge).",
+   "edges": [
+    "-90101584",
+    "-90101736",
+    "-90101737",
+    "240353347",
+    "90101584",
+    "90101585",
+    "90101736",
+    "90101737"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-2",
+   "type": "unjoined_cluster",
+   "lon": 17.293189,
+   "lat": 49.568737,
+   "message": "Not joining junctions 1016674242,13784454298,29922491 (after reduction).",
+   "edges": [
+    "-1507432093",
+    "-366435687",
+    "-4702974#0",
+    "-4702974#1",
+    "-609349716",
+    "-87433682#0",
+    "1507432093",
+    "366435687",
+    "4702974#0",
+    "4702974#1",
+    "471779175",
+    "87433682#0"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-3",
+   "type": "unjoined_cluster",
+   "lon": 17.214137,
+   "lat": 49.556673,
+   "message": "Not joining junctions 13191519759,26949427 (parallel incoming -64987316#0,1435199714).",
+   "edges": [
+    "-1435199714",
+    "-30614901#1",
+    "-30614901#2",
+    "-64987316#0",
+    "-661905205#1",
+    "30614901#1",
+    "30614901#2",
+    "64987316#0",
+    "661905205#1",
+    "67885075"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-4",
+   "type": "unjoined_cluster",
+   "lon": 17.268993,
+   "lat": 49.576329,
+   "message": "Not joining junctions 1034003519,8506196225 (parallel incoming 89141047,89141051).",
+   "edges": [
+    "-47198278#1",
+    "-47198278#2",
+    "-47198278#3",
+    "-89141047",
+    "-89141051",
+    "47198278#1",
+    "47198278#2",
+    "47198278#3",
+    "89141047",
+    "89141051"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-5",
+   "type": "unjoined_cluster",
+   "lon": 17.226321,
+   "lat": 49.58654,
+   "message": "Not joining junctions 1039406001,1039406008 (parallel incoming 89692783,89692789).",
+   "edges": [
+    "-78504641#0",
+    "-78504641#1",
+    "-78504641#2",
+    "-89692783",
+    "-89692789",
+    "78504641#0",
+    "78504641#1",
+    "78504641#2",
+    "89692783",
+    "89692789"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-6",
+   "type": "unjoined_cluster",
+   "lon": 17.282737,
+   "lat": 49.600424,
+   "message": "Not joining junctions 10578767327,30580662 (only 1 exit node).",
+   "edges": [
+    "-1418909597",
+    "-30027134#0",
+    "1418909597",
+    "180597619",
+    "24359620#2",
+    "24359621",
+    "30027134#0"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-7",
+   "type": "unjoined_cluster",
+   "lon": 17.343811,
+   "lat": 49.521799,
+   "message": "Not joining junctions 1063927715,59970082 (parallel incoming 131304660#0,91579190).",
+   "edges": [
+    "-131304660#0",
+    "-131304660#1",
+    "-91579190",
+    "-91579192#0",
+    "-91579192#1",
+    "131304660#0",
+    "131304660#1",
+    "91579190",
+    "91579192#0",
+    "91579192#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-8",
+   "type": "unjoined_cluster",
+   "lon": 17.287112,
+   "lat": 49.59031,
+   "message": "Not joining junctions 10692736557,9549718556 (only 1 exit node).",
+   "edges": [
+    "-4310331",
+    "1375168483#1",
+    "1375168483#2",
+    "15679024#7",
+    "15679024#8#0",
+    "253142882#0",
+    "4310331",
+    "4310335#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-9",
+   "type": "unjoined_cluster",
+   "lon": 17.348249,
+   "lat": 49.593695,
+   "message": "Not joining junctions 10770726067,10770726068 (parallel incoming -1158162394#1,720354651#0).",
+   "edges": [
+    "-1158162391",
+    "-1158162394#0",
+    "-1158162394#1",
+    "-250729321",
+    "-720354651#0",
+    "-720354651#1",
+    "1158162391",
+    "1158162394#0",
+    "1158162394#1",
+    "720354651#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-10",
+   "type": "unjoined_cluster",
+   "lon": 17.290591,
+   "lat": 49.587874,
+   "message": "Not joining junctions 1089294417,1089294454 (parallel incoming -1531910563,1531910561).",
+   "edges": [
+    "-1531910561",
+    "-1531910563",
+    "-28782204#0",
+    "-28782204#1",
+    "-28782204#2",
+    "1531910561",
+    "1531910563",
+    "28782204#0",
+    "28782204#1",
+    "28782204#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-11",
+   "type": "unjoined_cluster",
+   "lon": 17.291035,
+   "lat": 49.588025,
+   "message": "Not joining junctions 1089294536,1089294557 (parallel incoming -1531916031,1531916030).",
+   "edges": [
+    "-1418103315",
+    "-1531916030",
+    "-1531916031",
+    "-28782203#0",
+    "-28782203#1",
+    "1531916030",
+    "1531916031",
+    "28782203#0",
+    "28782203#1",
+    "28782203#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-12",
+   "type": "unjoined_cluster",
+   "lon": 17.332645,
+   "lat": 49.630395,
+   "message": "Not joining junctions 1092096418,1092105455 (long edge).",
+   "edges": [
+    "-85196677#1",
+    "-85196677#2",
+    "-93944688",
+    "-93944718#0",
+    "-93944718#1",
+    "1531263598",
+    "85196677#1",
+    "85196677#2",
+    "93944688",
+    "93944718#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-13",
+   "type": "unjoined_cluster",
+   "lon": 17.325784,
+   "lat": 49.626574,
+   "message": "Not joining junctions 1092105937,1092108434,1092109845,1092115706 (not compact (maxEdge=93945399 length=5.81)).",
+   "edges": [
+    "-1446273515",
+    "-93944493#0",
+    "1446273189#0",
+    "1446273189#1",
+    "1446273189#2",
+    "1446273515",
+    "93944493#0",
+    "93944807#0",
+    "93944807#1",
+    "93945399"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-14",
+   "type": "unjoined_cluster",
+   "lon": 17.36267,
+   "lat": 49.635925,
+   "message": "Not joining junctions 1094088762,1094090045,14185204970,33335915 (parallel incoming 216508636#0,94122747).",
+   "edges": [
+    "-1559127041",
+    "-1559351662#0",
+    "-1560818637",
+    "-168347404",
+    "-216508636#0",
+    "-94122515",
+    "-94122747",
+    "1559127564",
+    "1559347391",
+    "1560818637",
+    "168347404",
+    "216508636#1",
+    "94122515",
+    "94122747"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-15",
+   "type": "unjoined_cluster",
+   "lon": 17.333283,
+   "lat": 49.552238,
+   "message": "Not joining junctions 11050632371,11050632372,2589969232,2589969237,8457852134,8457852144 (parallel incoming -1034522550#1,1380275684).",
+   "edges": [
+    "-1034522550#0",
+    "-1034522550#1",
+    "-1380275683",
+    "-173898980",
+    "-211239672",
+    "-253001327",
+    "-253001329",
+    "-303869937#2",
+    "1034522550#0",
+    "1034522550#1",
+    "1380275683",
+    "1380275684",
+    "173898980",
+    "211239672",
+    "253001327",
+    "253001329",
+    "303869937#2",
+    "910861271",
+    "910861272"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-16",
+   "type": "unjoined_cluster",
+   "lon": 17.251191,
+   "lat": 49.600016,
+   "message": "Not joining junctions 11210044785,26059273 (only 1 entry node).",
+   "edges": [
+    "-333114051#1",
+    "14463345",
+    "14463347",
+    "1460280726",
+    "242467251",
+    "333114051#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-17",
+   "type": "unjoined_cluster",
+   "lon": 17.361899,
+   "lat": 49.5927,
+   "message": "Not joining junctions 11385185919,11385185920 (parallel incoming -1513464396,-30705030).",
+   "edges": [
+    "-165304433",
+    "-30349627#1",
+    "-30349627#2",
+    "-30705030",
+    "-407873340",
+    "1513464396",
+    "30349627#1",
+    "30349627#2",
+    "30349627#3",
+    "30705030"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-18",
+   "type": "unjoined_cluster",
+   "lon": 17.325286,
+   "lat": 49.645629,
+   "message": "Not joining junctions 11750513129,1852309995,434651561 (after reduction).",
+   "edges": [
+    "-1264817440",
+    "-174556862#0",
+    "-174556862#1",
+    "-174556862#2",
+    "-174556865",
+    "-37299134#0",
+    "-37299134#1",
+    "1264817440",
+    "174556862#0",
+    "174556862#1",
+    "174556862#2",
+    "174556865",
+    "37299134#0",
+    "37299134#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-19",
+   "type": "unjoined_cluster",
+   "lon": 17.240555,
+   "lat": 49.595204,
+   "message": "Not joining junctions 11833381909,13029795972,13029835848,13029849911,13029849912,13061816374,13061816375,13061816376,14090277817,14090277818,14090277820,14090277821 (parallel incoming -1549158360,-1549158363).",
+   "edges": [
+    "-1417885837#0",
+    "-1417885837#1",
+    "-1430985943",
+    "-1431125357#0",
+    "-1431125357#1",
+    "-1549158361",
+    "-1549158364#0",
+    "-396045425",
+    "1417884215",
+    "1417885837#1",
+    "1417885837#2",
+    "1417901102",
+    "1417905094",
+    "1421358310",
+    "1430985943",
+    "1431125357#1",
+    "1431125357#2",
+    "1431125358",
+    "1431125359",
+    "1549158360",
+    "1549158363",
+    "1549158364#1",
+    "255426904#4",
+    "255426904#5",
+    "255426904#6",
+    "255426906#10",
+    "255426906#11",
+    "255426906#12"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-20",
+   "type": "unjoined_cluster",
+   "lon": 17.354608,
+   "lat": 49.661795,
+   "message": "Not joining junctions 11895805758,28840489 (long edge).",
+   "edges": [
+    "-1281838737",
+    "-199900408#5",
+    "-205087391#0",
+    "-5217083#0",
+    "-5217083#1",
+    "1281838737",
+    "199900408#5",
+    "205087391#0",
+    "5217083#0",
+    "5217083#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-21",
+   "type": "unjoined_cluster",
+   "lon": 17.256955,
+   "lat": 49.588668,
+   "message": "Not joining junctions 11901694201,11901694265,3351927108,3351927110 (not compact (maxEdge=1165025060#2 length=5.08)).",
+   "edges": [
+    "1165025060#0",
+    "1165025060#1",
+    "1165025060#2",
+    "1165025060#3",
+    "1165025060#4",
+    "1282538918#0",
+    "1282538918#1",
+    "1282538919#1",
+    "1282538919#2",
+    "1282538920#1",
+    "1282538920#2",
+    "1282538921#0",
+    "1282538921#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-22",
+   "type": "unjoined_cluster",
+   "lon": 17.223175,
+   "lat": 49.599609,
+   "message": "Not joining junctions 1205457569,13362006648,13362006649,13362006650,13362006655,13362006667,13362006676,32557457,3713535252,5221371082 (6 incoming edges).",
+   "edges": [
+    "-174701810#0",
+    "-4941515#0",
+    "-4941515#1",
+    "-4941515#2",
+    "-4941515#3",
+    "-4941515#4",
+    "-4941515#5",
+    "-4941516",
+    "1456952524",
+    "1456952525",
+    "1456952527",
+    "1456952528",
+    "1456952529",
+    "1456952530",
+    "1456952534",
+    "174701810#0",
+    "4941515#1",
+    "4941515#2",
+    "4941515#3",
+    "4941515#4",
+    "4941515#5",
+    "4941515#6",
+    "4941516",
+    "539603209"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-23",
+   "type": "unjoined_cluster",
+   "lon": 17.410344,
+   "lat": 49.647461,
+   "message": "Not joining junctions 12219012282,9648307770 (parallel incoming -1320419521,-995181491#3).",
+   "edges": [
+    "-1049896902#0",
+    "-1320419521",
+    "-995181491#2",
+    "-995181491#3",
+    "1049896902#0",
+    "1049896902#1",
+    "1320419521",
+    "216501393#1",
+    "995181491#2",
+    "995181491#3"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-24",
+   "type": "unjoined_cluster",
+   "lon": 17.40635,
+   "lat": 49.635266,
+   "message": "Not joining junctions 12219045669,12219045677 (parallel incoming -1320424437#1,-1320424439#1).",
+   "edges": [
+    "-1320424437#0",
+    "-1320424437#1",
+    "-1320424439#0",
+    "-1320424439#1",
+    "-1320424440",
+    "-214462970",
+    "1320424437#1",
+    "1320424439#0",
+    "1320424439#1",
+    "1320424440"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-25",
+   "type": "unjoined_cluster",
+   "lon": 17.258845,
+   "lat": 49.577962,
+   "message": "Not joining junctions 12266723622,5121390152 (parallel incoming -526694814#1,437429650#0).",
+   "edges": [
+    "-1325727050",
+    "-526694814#0",
+    "-526695107",
+    "1325727050",
+    "437429650#0",
+    "437429650#1",
+    "526694814#0",
+    "526694814#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-26",
+   "type": "unjoined_cluster",
+   "lon": 17.31815,
+   "lat": 49.651574,
+   "message": "Not joining junctions 12474419258,12474419259,1852271512,2150574351,25638885,25638886 (parallel incoming -272157690,4579314#4).",
+   "edges": [
+    "-129838481#0",
+    "-174556288",
+    "-205087374",
+    "-205087393",
+    "-205087394",
+    "-217833206#1",
+    "-222354274",
+    "-272157685",
+    "-4579314#4",
+    "129838481#0",
+    "1348577274",
+    "174556288",
+    "205087374",
+    "205087393",
+    "217833206#1",
+    "222354274",
+    "272157690",
+    "4579314#4"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-27",
+   "type": "unjoined_cluster",
+   "lon": 17.236504,
+   "lat": 49.581806,
+   "message": "Not joining junctions 12699310463,2494058924,5103939045,512283515 (long edge).",
+   "edges": [
+    "-41670635#0",
+    "-4789382",
+    "1371229215",
+    "1371229216",
+    "1371229217",
+    "1371229218",
+    "41670635#0",
+    "4789382"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-28",
+   "type": "unjoined_cluster",
+   "lon": 17.362615,
+   "lat": 49.620828,
+   "message": "Not joining junctions 1295300859,175470210,1854287844,1854287846 (parallel incoming -1279585123,665630597).",
+   "edges": [
+    "-114323893",
+    "-1279585123",
+    "-1279585124",
+    "-1558556982",
+    "-1559339558#2",
+    "-174762276",
+    "-174762277#1",
+    "-174762278",
+    "-665630597",
+    "114323893",
+    "1279585123",
+    "1279585124",
+    "1559339558#2",
+    "174762276",
+    "174762277#1",
+    "174762278",
+    "200635890",
+    "665630597"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-29",
+   "type": "unjoined_cluster",
+   "lon": 17.318151,
+   "lat": 49.647829,
+   "message": "Not joining junctions 13022333505,13022333507,1852287515,26773267 (parallel incoming -159004101#2,1547487931#0).",
+   "edges": [
+    "-1547487928",
+    "-1547487930#0",
+    "-1547487930#1",
+    "-1547487931#0",
+    "-1547487931#1",
+    "-1547487932",
+    "-159004101#0",
+    "-159004101#1",
+    "-159004101#2",
+    "1547487927#1",
+    "1547487928",
+    "1547487930#0",
+    "1547487930#1",
+    "1547487931#0",
+    "1547487931#1",
+    "159004101#1",
+    "159004101#2",
+    "174556496#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-30",
+   "type": "unjoined_cluster",
+   "lon": 17.327208,
+   "lat": 49.650893,
+   "message": "Not joining junctions 13022340985,1852309940 (parallel incoming -174557153,174557154).",
+   "edges": [
+    "-174556857#0",
+    "-174557153",
+    "-174557154",
+    "-233594508#1",
+    "-233594508#2",
+    "-233594508#3",
+    "174556857#0",
+    "174557153",
+    "174557154",
+    "233594508#1",
+    "233594508#2",
+    "233594508#3"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-31",
+   "type": "unjoined_cluster",
+   "lon": 17.303433,
+   "lat": 49.567887,
+   "message": "Not joining junctions 13033867632,13033867633,27378661,4187767097 (after reduction).",
+   "edges": [
+    "-1418322012#0",
+    "-1418322012#1",
+    "-1418322014",
+    "-1418322015",
+    "1165568754",
+    "1418322012#0",
+    "1418322012#1",
+    "1418322013",
+    "1418322014",
+    "1418322015",
+    "19174417"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-32",
+   "type": "unjoined_cluster",
+   "lon": 17.249118,
+   "lat": 49.581178,
+   "message": "Not joining junctions 13051823594,13051827666,13580617451,13580617457,25498961,25527085,25528264,2611627375,2611627405 (slip lane).",
+   "edges": [
+    "-1547532227",
+    "1344831503",
+    "1497726427",
+    "1547532227",
+    "255475937",
+    "4258744#0",
+    "4261240#0",
+    "992441925#0"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-33",
+   "type": "unjoined_cluster",
+   "lon": 17.325506,
+   "lat": 49.670518,
+   "message": "Not joining junctions 1306980080,1306981422 (parallel incoming 115762111#1,37295242#5).",
+   "edges": [
+    "-115762094#0",
+    "-115762094#1",
+    "-115762111#1",
+    "-37295242#5",
+    "-37295242#6",
+    "115762094#0",
+    "115762094#1",
+    "115762111#1",
+    "37295242#5",
+    "37295242#6"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-34",
+   "type": "unjoined_cluster",
+   "lon": 17.249996,
+   "lat": 49.577016,
+   "message": "Not joining junctions 13081736624,13081736672 (only 1 entry node).",
+   "edges": [
+    "1325727035",
+    "1423296239#1",
+    "1448008594#1",
+    "1448008594#2",
+    "914335331#8"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-35",
+   "type": "unjoined_cluster",
+   "lon": 17.246507,
+   "lat": 49.594558,
+   "message": "Not joining junctions 503608934,503608940 (only 1 entry node).",
+   "edges": [
+    "1424998769",
+    "1424998773",
+    "23344046",
+    "41215693",
+    "83530227"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-36",
+   "type": "unjoined_cluster",
+   "lon": 17.246943,
+   "lat": 49.576599,
+   "message": "Not joining junctions 13154165813,898675882 (parallel incoming -5082477,76167735).",
+   "edges": [
+    "-1423291149",
+    "-37668395#0",
+    "-37668395#1",
+    "-5082477",
+    "-76167735",
+    "1423291149",
+    "37668395#0",
+    "37668395#1",
+    "5082477",
+    "76167735"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-37",
+   "type": "unjoined_cluster",
+   "lon": 17.271532,
+   "lat": 49.596575,
+   "message": "Not joining junctions 1855127869,577291437 (only 1 entry node).",
+   "edges": [
+    "1442690271",
+    "1442690272",
+    "180638325#0",
+    "180638325#1",
+    "180638325#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-38",
+   "type": "unjoined_cluster",
+   "lon": 17.254156,
+   "lat": 49.576462,
+   "message": "Not joining junctions 13285686789,898632284 (parallel incoming -1448017398,-24964744#3).",
+   "edges": [
+    "-1448017398",
+    "-24964744#2",
+    "-24964744#3",
+    "-76167322#0",
+    "-76167322#1",
+    "1448017398",
+    "24964744#2",
+    "24964744#3",
+    "76167322#0",
+    "76167322#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-39",
+   "type": "unjoined_cluster",
+   "lon": 17.377021,
+   "lat": 49.547285,
+   "message": "Not joining junctions 13415701584,26965476 (parallel incoming -160054991#0,496723545#1).",
+   "edges": [
+    "-131304657#1",
+    "-160054991#0",
+    "-160054994#1",
+    "-160054994#2",
+    "-496723545#1",
+    "-496723545#2",
+    "131304657#1",
+    "160054991#0",
+    "160054994#1",
+    "160054994#2",
+    "496723545#1",
+    "496723545#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-40",
+   "type": "unjoined_cluster",
+   "lon": 17.253943,
+   "lat": 49.585419,
+   "message": "Not joining junctions 25498953,26290571 (parallel outgoing -1358398109,27087451).",
+   "edges": [
+    "-1358398109",
+    "-1420160779",
+    "-4325122#2",
+    "1358398110#1",
+    "1375341085",
+    "1420160779",
+    "27087451",
+    "4258741#1",
+    "4325122#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-41",
+   "type": "unjoined_cluster",
+   "lon": 17.231074,
+   "lat": 49.578164,
+   "message": "Not joining junctions 13774018746,13774018747,702126037 (slip lane).",
+   "edges": [
+    "-1036296791#0",
+    "-1036296791#1",
+    "-1505611458",
+    "1036296791#0",
+    "1036296791#1",
+    "1505611458",
+    "79520462"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-42",
+   "type": "unjoined_cluster",
+   "lon": 17.237356,
+   "lat": 49.576279,
+   "message": "Not joining junctions 1378423876,2611627301 (parallel outgoing 183566631#0,82403945#1).",
+   "edges": [
+    "183566631#0",
+    "82403945#0",
+    "82403945#1",
+    "968224987"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-43",
+   "type": "unjoined_cluster",
+   "lon": 17.323773,
+   "lat": 49.647547,
+   "message": "Not joining junctions 14075056877,1745923052,7656367073 (after reduction).",
+   "edges": [
+    "-129838482#0",
+    "-129838482#1",
+    "-1547495406",
+    "-1547495407",
+    "-162764978#0",
+    "-162764978#1",
+    "129838482#0",
+    "129838482#1",
+    "1547495406",
+    "1547495408",
+    "162764978#0",
+    "162764978#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-44",
+   "type": "unjoined_cluster",
+   "lon": 17.291557,
+   "lat": 49.62153,
+   "message": "Not joining junctions 13851602895,2760774727,8521315234 (long edge).",
+   "edges": [
+    "-1582192423",
+    "1517370635",
+    "1517370636",
+    "268938330"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-45",
+   "type": "unjoined_cluster",
+   "lon": 17.371066,
+   "lat": 49.599505,
+   "message": "Not joining junctions 2569651288,2569651290,2569651293,2569651296 (parallel incoming -250533233#3,250533233#1).",
+   "edges": [
+    "-1529710077",
+    "-1529710078",
+    "-250533233#0",
+    "-250533233#1",
+    "-250533233#2",
+    "-38215260",
+    "1529710078",
+    "1529710089",
+    "250533233#1",
+    "250533233#2",
+    "250533233#3",
+    "38215260"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-46",
+   "type": "unjoined_cluster",
+   "lon": 17.280215,
+   "lat": 49.635685,
+   "message": "Not joining junctions 1852234577,273996540 (long edge).",
+   "edges": [
+    "-1530369825#0",
+    "-1530369825#1",
+    "-1530375531",
+    "-1530375532#0",
+    "-174552942",
+    "1530369825#0",
+    "1530369825#1",
+    "1530375532#1",
+    "174552942",
+    "25142456#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-47",
+   "type": "unjoined_cluster",
+   "lon": 17.324057,
+   "lat": 49.647012,
+   "message": "Not joining junctions 14075028124,14075028127,14075056820,1852309904,1852309906 (after reduction).",
+   "edges": [
+    "-1547490394",
+    "-1547490395#0",
+    "-1547490395#1",
+    "-1547490396",
+    "-174556858",
+    "1264817431#0",
+    "1264817431#1",
+    "1547490394",
+    "1547490395#1",
+    "1547490397",
+    "1547490399#1",
+    "1547495402"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-48",
+   "type": "unjoined_cluster",
+   "lon": 17.298438,
+   "lat": 49.578109,
+   "message": "Not joining junctions 14076939784,60439500,737426754,738212291 (6 incoming edges).",
+   "edges": [
+    "-1186242897",
+    "-1547711424",
+    "-1547711425",
+    "-326874546",
+    "-497621021",
+    "-59466149#0",
+    "-59466149#1",
+    "-59527921",
+    "-59527923",
+    "1186242897",
+    "1547711424",
+    "1547711425",
+    "326874546",
+    "497621021",
+    "59466149#0",
+    "59466149#1",
+    "59527921",
+    "59527923"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-49",
+   "type": "unjoined_cluster",
+   "lon": 17.281751,
+   "lat": 49.593736,
+   "message": "Not joining junctions 156373692,902510693,902512645 (parallel incoming -24943807#3,412326509#1).",
+   "edges": [
+    "-24943807#2",
+    "-24943807#3",
+    "-24943807#4",
+    "-412326509#1",
+    "-412326511",
+    "-76564756#0",
+    "-76564756#1",
+    "24943807#2",
+    "24943807#3",
+    "24943807#4",
+    "412326509#1",
+    "412326511",
+    "76564756#0",
+    "76564756#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-50",
+   "type": "unjoined_cluster",
+   "lon": 17.193821,
+   "lat": 49.536299,
+   "message": "Not joining junctions 1709164652,7086961164 (parallel incoming -221645866,-332248768#4).",
+   "edges": [
+    "-158774493#0",
+    "-158774493#1",
+    "-221645866",
+    "-332248768#3",
+    "-332248768#4",
+    "158774493#0",
+    "158774493#1",
+    "221645866",
+    "332248768#3",
+    "332248768#4"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-51",
+   "type": "unjoined_cluster",
+   "lon": 17.312583,
+   "lat": 49.538625,
+   "message": "Not joining junctions 1714110067,1714110069,1714110073 (parallel incoming 159308808,159308816#1).",
+   "edges": [
+    "-159308804",
+    "-159308808",
+    "-159308810#1",
+    "-159308810#2",
+    "-159308810#3",
+    "-159308816#1",
+    "-996604555",
+    "159308804",
+    "159308808",
+    "159308810#1",
+    "159308810#2",
+    "159308810#3",
+    "159308810#4",
+    "159308816#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-52",
+   "type": "unjoined_cluster",
+   "lon": 17.313059,
+   "lat": 49.539101,
+   "message": "Not joining junctions 1714110084,1714110097 (parallel incoming -159308804,-159308810#1).",
+   "edges": [
+    "-159308804",
+    "-159308810#0",
+    "-159308810#1",
+    "-159308816#0",
+    "-159308816#1",
+    "159308804",
+    "159308810#0",
+    "159308810#1",
+    "159308816#0",
+    "159308816#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-53",
+   "type": "unjoined_cluster",
+   "lon": 17.420493,
+   "lat": 49.518533,
+   "message": "Not joining junctions 1719670939,1719671002 (parallel incoming -159891257,-159891271#0).",
+   "edges": [
+    "-159891257",
+    "-159891271#0",
+    "-29385985#0",
+    "-29385985#1",
+    "-29385985#2",
+    "159891257",
+    "159891271#0",
+    "29385985#0",
+    "29385985#1",
+    "29385985#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-54",
+   "type": "unjoined_cluster",
+   "lon": 17.383608,
+   "lat": 49.527486,
+   "message": "Not joining junctions 1719711293,1719711296,1719711298,1719711299 (after reduction).",
+   "edges": [
+    "-131304656#0",
+    "-131304656#1",
+    "-131304656#2",
+    "-159901336",
+    "-159901337",
+    "-159901351#0",
+    "-159901351#1",
+    "-159901351#2",
+    "131304656#0",
+    "131304656#1",
+    "131304656#2",
+    "159901336",
+    "159901337",
+    "159901351#0",
+    "159901351#1",
+    "159901351#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-55",
+   "type": "unjoined_cluster",
+   "lon": 17.265981,
+   "lat": 49.593292,
+   "message": "Not joining junctions 181315061,2047171940,2047171944 (parallel outgoing -194201073#0,1375341147#1).",
+   "edges": [
+    "-194201073#0",
+    "-194201073#1",
+    "-194201076",
+    "1375341147#1",
+    "1375341147#2",
+    "17505581",
+    "194201073#0",
+    "194201073#1",
+    "194201076"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-56",
+   "type": "unjoined_cluster",
+   "lon": 17.217126,
+   "lat": 49.643618,
+   "message": "Not joining junctions 183976086,3149721458 (parallel incoming -309637380,219274890).",
+   "edges": [
+    "-17752511",
+    "-219274889#0",
+    "-219274889#1",
+    "-219274890",
+    "-309637380",
+    "17752511",
+    "17752517",
+    "219274889#0",
+    "219274889#1",
+    "309637380"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-57",
+   "type": "unjoined_cluster",
+   "lon": 17.320897,
+   "lat": 49.640325,
+   "message": "Not joining junctions 1851727636,1851727651,1851727662 (parallel incoming 174499037#1,251194227).",
+   "edges": [
+    "-1264817418#0",
+    "-1264817418#1",
+    "-174499037#0",
+    "-174499037#1",
+    "-174499037#2",
+    "-251194227",
+    "1264817418#1",
+    "1264817420#1",
+    "174499037#0",
+    "174499037#1",
+    "174499037#2",
+    "251194227"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-58",
+   "type": "unjoined_cluster",
+   "lon": 17.358792,
+   "lat": 49.657784,
+   "message": "Not joining junctions 1852327003,2509931680 (parallel incoming -243607727#1,174559423#0).",
+   "edges": [
+    "-174559423#0",
+    "-174559423#1",
+    "-243607726",
+    "-243607727#0",
+    "-243607727#1",
+    "1186240319",
+    "174559423#1",
+    "243607726",
+    "243607727#0",
+    "243607727#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-59",
+   "type": "unjoined_cluster",
+   "lon": 17.382581,
+   "lat": 49.675502,
+   "message": "Not joining junctions 1852327810,1852327812 (parallel incoming -216020637#0,-243653163#1).",
+   "edges": [
+    "-174560088",
+    "-174560090",
+    "-216020637#0",
+    "-219959006",
+    "-243653163#0",
+    "-243653163#1",
+    "174560088",
+    "174560090",
+    "216020637#0",
+    "219959006",
+    "243653163#0",
+    "243653163#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-60",
+   "type": "unjoined_cluster",
+   "lon": 17.295214,
+   "lat": 49.622092,
+   "message": "Not joining junctions 1908450017,273996620 (parallel incoming -1415196223,-1458881487).",
+   "edges": [
+    "-1415196223",
+    "-1458878691",
+    "-1582189708",
+    "-32913672#4",
+    "-32913672#5",
+    "-782041902",
+    "1415196223",
+    "1458878691",
+    "1458881487",
+    "32913672#4",
+    "32913672#5",
+    "782041902"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-61",
+   "type": "unjoined_cluster",
+   "lon": 17.328309,
+   "lat": 49.612519,
+   "message": "Not joining junctions 1938115302,920053834 (parallel outgoing 183439288,5548228#3).",
+   "edges": [
+    "-183439288",
+    "-5548228#2",
+    "-5548228#3",
+    "-78390699#0",
+    "-78390699#1",
+    "183439288",
+    "5548228#2",
+    "5548228#3",
+    "78390699#0",
+    "78390699#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-62",
+   "type": "unjoined_cluster",
+   "lon": 17.268473,
+   "lat": 49.597494,
+   "message": "Not joining junctions 194353106,8327185844 (only 1 entry node).",
+   "edges": [
+    "1041220343#0",
+    "1442690275",
+    "1468004897",
+    "45396993",
+    "919166457#0"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-63",
+   "type": "unjoined_cluster",
+   "lon": 17.180947,
+   "lat": 49.570593,
+   "message": "Not joining junctions 2126854612,689298458 (parallel incoming -322001189,948656074).",
+   "edges": [
+    "-1443567111#0",
+    "-322001189",
+    "-54739427#1",
+    "-54739427#2",
+    "322001189",
+    "54739427#1",
+    "54739427#2",
+    "948656072",
+    "948656073",
+    "948656074"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-64",
+   "type": "unjoined_cluster",
+   "lon": 17.172733,
+   "lat": 49.533383,
+   "message": "Not joining junctions 2132785065,36428245,7728920053,8780969275,8780969284 (slip lane).",
+   "edges": [
+    "-1323816039",
+    "-203276951",
+    "-203276952",
+    "-67885050",
+    "-8018529",
+    "1323816037",
+    "1323816038#0",
+    "1323816038#1",
+    "1323816039",
+    "1323816040",
+    "1323816041",
+    "203276952",
+    "35877865#4",
+    "67885050",
+    "948667100",
+    "948667101"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-65",
+   "type": "unjoined_cluster",
+   "lon": 17.323893,
+   "lat": 49.593286,
+   "message": "Not joining junctions 2171785884,2171785891 (parallel incoming -207058952#1,110890262#0).",
+   "edges": [
+    "-110890262#0",
+    "-110890262#1",
+    "-207058952#0",
+    "-207058952#1",
+    "-207058953",
+    "110890262#0",
+    "110890262#1",
+    "207058952#0",
+    "207058952#1",
+    "207058953"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-66",
+   "type": "unjoined_cluster",
+   "lon": 17.289792,
+   "lat": 49.662331,
+   "message": "Not joining junctions 21743923,344681743 (parallel incoming -31000318,31000625#1).",
+   "edges": [
+    "-31000318",
+    "-31000625#1",
+    "-58721140#0",
+    "-58723477",
+    "-58723481#0",
+    "-58723482",
+    "31000318",
+    "31000625#1",
+    "58721140#0",
+    "58723477",
+    "58723481#0",
+    "58723482"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-67",
+   "type": "unjoined_cluster",
+   "lon": 17.292307,
+   "lat": 49.662698,
+   "message": "Not joining junctions 21743925,344681741 (parallel incoming -31000625#0,31000318).",
+   "edges": [
+    "-205087362",
+    "-303948508",
+    "-31000318",
+    "-31000625#0",
+    "-31000630#0",
+    "-952734330",
+    "205087362",
+    "303948508",
+    "31000318",
+    "31000625#0",
+    "31000630#0",
+    "952734330"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-68",
+   "type": "unjoined_cluster",
+   "lon": 17.33583,
+   "lat": 49.550522,
+   "message": "Not joining junctions 2212561728,2212562766 (parallel incoming 211235660,211236146).",
+   "edges": [
+    "-211235660",
+    "-211236146",
+    "-211258402#1",
+    "-211258402#2",
+    "-211258402#3",
+    "211258402#1",
+    "211258402#2",
+    "211258402#3"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-69",
+   "type": "unjoined_cluster",
+   "lon": 17.364698,
+   "lat": 49.601484,
+   "message": "Not joining junctions 2398210755,5170940708 (parallel incoming -250723760#7,-532907247).",
+   "edges": [
+    "-231431392#0",
+    "-231431392#1",
+    "-250723760#6",
+    "-250723760#7",
+    "-532907247",
+    "231431392#0",
+    "231431392#1",
+    "250723760#6",
+    "250723760#7",
+    "532907247"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-70",
+   "type": "unjoined_cluster",
+   "lon": 17.245956,
+   "lat": 49.568595,
+   "message": "Not joining junctions 254142949,254142993 (parallel incoming -1426029298,-23467767).",
+   "edges": [
+    "-1426029298",
+    "-23467766#0",
+    "-23467766#1",
+    "-23467766#2",
+    "-23467767",
+    "-23467771",
+    "1426029298",
+    "23467766#0",
+    "23467766#1",
+    "23467766#2",
+    "23467767",
+    "23467771"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-71",
+   "type": "unjoined_cluster",
+   "lon": 17.318697,
+   "lat": 49.668848,
+   "message": "Not joining junctions 25638087,9115314183 (parallel incoming -37295242#1,-986036228).",
+   "edges": [
+    "-308920137#0",
+    "-308920137#1",
+    "-37295242#0",
+    "-37295242#1",
+    "-986036228",
+    "308920137#0",
+    "308920137#1",
+    "37295242#0",
+    "37295242#1",
+    "986036228"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-72",
+   "type": "unjoined_cluster",
+   "lon": 17.399337,
+   "lat": 49.601634,
+   "message": "Not joining junctions 2569544780,2569548089 (parallel incoming -250522405#2,250519979).",
+   "edges": [
+    "-159540040#0",
+    "-159540040#1",
+    "-250519979",
+    "-250522405#1",
+    "-250522405#2",
+    "159540040#0",
+    "159540040#1",
+    "250519979",
+    "250522405#1",
+    "250522405#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-73",
+   "type": "unjoined_cluster",
+   "lon": 17.224444,
+   "lat": 49.672573,
+   "message": "Not joining junctions 257392900,257392903 (parallel incoming -110276939,-23756334).",
+   "edges": [
+    "-110276939",
+    "-23756331#6",
+    "-23756331#7",
+    "-23756331#8",
+    "-23756334",
+    "110276939",
+    "23756331#6",
+    "23756331#7",
+    "23756331#8",
+    "23756334"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-74",
+   "type": "unjoined_cluster",
+   "lon": 17.226812,
+   "lat": 49.671419,
+   "message": "Not joining junctions 257392907,336085239 (parallel incoming -28080507#0,23756334).",
+   "edges": [
+    "-23756334",
+    "-28080507#0",
+    "-28080688#3",
+    "-28080688#4",
+    "-28080688#5",
+    "23756334",
+    "28080507#0",
+    "28080688#3",
+    "28080688#4",
+    "28080688#5"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-75",
+   "type": "unjoined_cluster",
+   "lon": 17.276884,
+   "lat": 49.588552,
+   "message": "Not joining junctions 25756445,8652054314 (long edge).",
+   "edges": [
+    "-10791604",
+    "-4278045",
+    "-51102000",
+    "10791597",
+    "10791604",
+    "4278043",
+    "4278045",
+    "51102000"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-76",
+   "type": "unjoined_cluster",
+   "lon": 17.206343,
+   "lat": 49.637313,
+   "message": "Not joining junctions 25782489,307503524,9450654175,9450654180 (parallel incoming -1024938445,1116361183).",
+   "edges": [
+    "-1024938445",
+    "-1024938446",
+    "-1116361183",
+    "-1116361184",
+    "-1116361186",
+    "-28004900",
+    "-4649916#0",
+    "-4649916#1",
+    "-6138038",
+    "1024938445",
+    "1024938446",
+    "1116361183",
+    "1116361184",
+    "1116361186",
+    "28004900",
+    "4280612",
+    "4649916#0",
+    "4649916#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-77",
+   "type": "unjoined_cluster",
+   "lon": 17.210462,
+   "lat": 49.639747,
+   "message": "Not joining junctions 25782563,8547004430 (parallel incoming -28003263,-28004764).",
+   "edges": [
+    "-205768142#0",
+    "-205768142#1",
+    "-28003263",
+    "-28004764",
+    "-6138038",
+    "205768142#0",
+    "205768142#1",
+    "28003263",
+    "28004764",
+    "4280612"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-78",
+   "type": "unjoined_cluster",
+   "lon": 17.253453,
+   "lat": 49.604298,
+   "message": "Not joining junctions 457013371,575225893 (parallel incoming -255892591#1,-45288255).",
+   "edges": [
+    "-255892591#0",
+    "-255892591#1",
+    "-38581805#0",
+    "-38581805#1",
+    "-45288255",
+    "255892591#0",
+    "255892591#1",
+    "38581805#0",
+    "38581805#1",
+    "45288255"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-79",
+   "type": "unjoined_cluster",
+   "lon": 17.230639,
+   "lat": 49.576185,
+   "message": "Not joining junctions 268988276,268988277 (parallel incoming -1432641772,-220188123#1).",
+   "edges": [
+    "-1432641768",
+    "-1432641774",
+    "-220188123#0",
+    "-220188123#1",
+    "-24751311",
+    "1432641772",
+    "1432641775",
+    "220188123#0",
+    "220188123#1",
+    "24751311"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-80",
+   "type": "unjoined_cluster",
+   "lon": 17.264375,
+   "lat": 49.553398,
+   "message": "Not joining junctions 26949486,26949487,9419541943,9419541992,9419542013 (slip lane).",
+   "edges": [
+    "-1358382942",
+    "-1358382944",
+    "-176505391",
+    "-4406110",
+    "1021308610",
+    "1021308611",
+    "1358382942",
+    "1358382943",
+    "1358382944",
+    "176505391",
+    "23332131#0",
+    "23332131#1",
+    "40805095",
+    "4406110"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-81",
+   "type": "unjoined_cluster",
+   "lon": 17.314177,
+   "lat": 49.589487,
+   "message": "Not joining junctions 290080772,2930832409 (parallel incoming 221644860,289526261).",
+   "edges": [
+    "-1547445348",
+    "-471779180",
+    "1547445348",
+    "221644860",
+    "289526260",
+    "289526261",
+    "471779180"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-82",
+   "type": "unjoined_cluster",
+   "lon": 17.252427,
+   "lat": 49.605234,
+   "message": "Not joining junctions 29554356,59965968 (parallel outgoing 38581801,4650153#3).",
+   "edges": [
+    "-4650153#2",
+    "-4650153#3",
+    "-8017584#0",
+    "-8017584#1",
+    "38581801",
+    "4650153#2",
+    "4650153#3",
+    "8017584#0",
+    "8017584#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-83",
+   "type": "unjoined_cluster",
+   "lon": 17.259092,
+   "lat": 49.577525,
+   "message": "Not joining junctions 297201332,297201335,5121390154,5121397478 (parallel incoming -1325727051,526695107).",
+   "edges": [
+    "-1325727051",
+    "-1325727052",
+    "-25978639#0",
+    "-25978639#1",
+    "-27088448#0",
+    "-27088448#1",
+    "-526695107",
+    "-526695973",
+    "1325727051",
+    "1325727052",
+    "25978639#0",
+    "25978639#1",
+    "27088448#0",
+    "27088448#1",
+    "27088448#2",
+    "526694814#1",
+    "526695972",
+    "526695973"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-84",
+   "type": "unjoined_cluster",
+   "lon": 17.274536,
+   "lat": 49.588812,
+   "message": "Not joining junctions 315219260,650606827 (parallel outgoing 28679244,51017978).",
+   "edges": [
+    "-103046631#0",
+    "-103046631#1",
+    "-181000110",
+    "103046631#0",
+    "103046631#1",
+    "181000110",
+    "28679244",
+    "51017978"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-85",
+   "type": "unjoined_cluster",
+   "lon": 17.336667,
+   "lat": 49.553603,
+   "message": "Not joining junctions 323217151,323217195,9932143994,9932143995 (after reduction).",
+   "edges": [
+    "-1083828816",
+    "-1460267237",
+    "-29385988",
+    "-303869937#1",
+    "-303869937#2",
+    "1083828816",
+    "1083828818",
+    "29385988",
+    "303869937#1",
+    "303869937#2"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-86",
+   "type": "unjoined_cluster",
+   "lon": 17.148277,
+   "lat": 49.558099,
+   "message": "Not joining junctions 3287552346,3287552354,3287552568,561336433 (parallel incoming -53059717#0,321988500).",
+   "edges": [
+    "-321988493",
+    "-321988494",
+    "-321988500",
+    "-44198087",
+    "-44198089#0",
+    "-44198089#1",
+    "-44198089#2",
+    "-44198089#3",
+    "-53059717#0",
+    "321988493",
+    "321988494",
+    "321988500",
+    "44198087",
+    "44198089#0",
+    "44198089#1",
+    "44198089#2",
+    "44198089#3",
+    "53059717#0"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-87",
+   "type": "unjoined_cluster",
+   "lon": 17.148854,
+   "lat": 49.558311,
+   "message": "Not joining junctions 3287552356,3287552570,3287552581,561336431 (parallel incoming -321988500,53059717#0).",
+   "edges": [
+    "-321988493",
+    "-321988494",
+    "-321988500",
+    "-44198088#0",
+    "-44198088#1",
+    "-44198088#2",
+    "-44198088#3",
+    "-53059717#0",
+    "-53059717#1",
+    "321988493",
+    "321988494",
+    "321988500",
+    "44198088#0",
+    "44198088#1",
+    "44198088#2",
+    "44198088#3",
+    "53059717#0",
+    "53059717#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-88",
+   "type": "unjoined_cluster",
+   "lon": 17.328782,
+   "lat": 49.617026,
+   "message": "Not joining junctions 33338049,920053649,920053698 (after reduction).",
+   "edges": [
+    "-103246281#1",
+    "-103246281#2",
+    "-78390700#0",
+    "-78390725#0",
+    "-78390725#1",
+    "-78390725#2",
+    "-78390726",
+    "103246281#1",
+    "103246281#2",
+    "78390700#0",
+    "78390725#0",
+    "78390725#1",
+    "78390725#2",
+    "78390726"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-89",
+   "type": "unjoined_cluster",
+   "lon": 17.264968,
+   "lat": 49.60371,
+   "message": "Not joining junctions 33342466,33342469 (parallel incoming -1375341143,5010350#0).",
+   "edges": [
+    "-337146277",
+    "-4544732#1",
+    "-5010350#0",
+    "-5010350#1",
+    "-8017542",
+    "1375341143",
+    "4544732#1",
+    "5010350#0",
+    "5010350#1",
+    "8017542"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-90",
+   "type": "unjoined_cluster",
+   "lon": 17.324483,
+   "lat": 49.674233,
+   "message": "Not joining junctions 3342129561,3342129562 (parallel incoming -115762147#1,-115762184#1).",
+   "edges": [
+    "-115762147#0",
+    "-115762147#1",
+    "-115762167",
+    "-115762184#0",
+    "-327428543",
+    "115762147#0",
+    "115762147#1",
+    "115762184#0",
+    "115762184#1",
+    "327428543"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-91",
+   "type": "unjoined_cluster",
+   "lon": 17.255503,
+   "lat": 49.571335,
+   "message": "Not joining junctions 359051879,359051892 (parallel incoming -1432789169,-32011953#1).",
+   "edges": [
+    "-1432853432",
+    "-176410911#0",
+    "-176410911#1",
+    "-32011953#0",
+    "-32011958",
+    "1432789169",
+    "176410911#0",
+    "176410911#1",
+    "32011953#0",
+    "32011953#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-92",
+   "type": "unjoined_cluster",
+   "lon": 17.273848,
+   "lat": 49.594845,
+   "message": "Not joining junctions 359063370,359063372 (only 1 entry node).",
+   "edges": [
+    "-413332444",
+    "32012622",
+    "32012624",
+    "32012879",
+    "413332444",
+    "504714562"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-93",
+   "type": "unjoined_cluster",
+   "lon": 17.17631,
+   "lat": 49.533222,
+   "message": "Not joining junctions 36428247,8780969368,8780969379,8780969385,8780969434 (slip lane).",
+   "edges": [
+    "-1323816036",
+    "-8018527#0",
+    "-8018527#1",
+    "-8018527#2",
+    "1323816036",
+    "8018520#0-AddedOffRampEdge",
+    "8018520#1",
+    "8018527#0",
+    "8018527#1",
+    "8018527#2",
+    "948667103#0",
+    "948667103#1",
+    "948667105",
+    "948667106"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-94",
+   "type": "unjoined_cluster",
+   "lon": 17.403443,
+   "lat": 49.629061,
+   "message": "Not joining junctions 40911966,553341958,553341959,6335277934,6335277935 (after reduction).",
+   "edges": [
+    "-125504419#0",
+    "-125504419#1",
+    "-43721567#0",
+    "-43721567#1",
+    "-43721569",
+    "-676519414",
+    "-676519441",
+    "-676519444",
+    "125504419#1",
+    "43721567#0",
+    "43721567#1",
+    "43721569",
+    "676519423#1",
+    "676519439"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-95",
+   "type": "unjoined_cluster",
+   "lon": 17.244749,
+   "lat": 49.576264,
+   "message": "Not joining junctions 50628960,898675853 (parallel incoming -76167735,5082477).",
+   "edges": [
+    "-103011048#0",
+    "-103011048#1",
+    "-123539087",
+    "-5082477",
+    "-76167735",
+    "103011048#0",
+    "103011048#1",
+    "123539087",
+    "5082477",
+    "76167735"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-96",
+   "type": "unjoined_cluster",
+   "lon": 17.259615,
+   "lat": 49.595866,
+   "message": "Not joining junctions 50735243,671208564 (only 1 exit node).",
+   "edges": [
+    "1546606456",
+    "6168245",
+    "6168254",
+    "6168287",
+    "6168290"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-97",
+   "type": "unjoined_cluster",
+   "lon": 17.179514,
+   "lat": 49.642378,
+   "message": "Not joining junctions 5157491040,5157491081,5158595143,5158595147,5158595149,5258014197 (parallel incoming -543927009,531408614#1).",
+   "edges": [
+    "-4954818#0",
+    "-4954818#1",
+    "-4954818#2",
+    "-4954818#3",
+    "-531408614#0",
+    "-531408614#1",
+    "-531408615",
+    "-543927009",
+    "4954818#0",
+    "4954818#1",
+    "4954818#2",
+    "4954818#3",
+    "531408614#1",
+    "543927009"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-98",
+   "type": "unjoined_cluster",
+   "lon": 17.137099,
+   "lat": 49.558191,
+   "message": "Not joining junctions 561336348,561336352 (parallel incoming -200068569#0,-236869645#0).",
+   "edges": [
+    "-200068569#0",
+    "-236869601",
+    "-236869645#0",
+    "-44198080#0",
+    "-44198080#1",
+    "200068569#0",
+    "236869601",
+    "236869645#0",
+    "44198080#0",
+    "44198080#1"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-99",
+   "type": "unjoined_cluster",
+   "lon": 17.223903,
+   "lat": 49.597697,
+   "message": "Not joining junctions 59968089,620388705 (parallel incoming -104472693,488656634).",
+   "edges": [
+    "-104472693",
+    "-18777280#0",
+    "-488656634",
+    "-678464040",
+    "-8018151",
+    "104472693",
+    "18777280#0",
+    "488656634",
+    "678464040",
+    "8018151"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-100",
+   "type": "unjoined_cluster",
+   "lon": 17.267372,
+   "lat": 49.575733,
+   "message": "Not joining junctions 601480454,9813887797 (parallel incoming -1069155723,-47198135).",
+   "edges": [
+    "-1430189383",
+    "-47198134#2",
+    "-47198134#3",
+    "-47198135",
+    "-47198136",
+    "1069155723",
+    "47198134#2",
+    "47198134#3",
+    "47198135",
+    "47198136"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-101",
+   "type": "unjoined_cluster",
+   "lon": 17.231851,
+   "lat": 49.599254,
+   "message": "Not joining junctions 620017242,8461158014 (only 1 entry node).",
+   "edges": [
+    "-1331401712",
+    "1166034407",
+    "1331401711",
+    "1331401712",
+    "48864588",
+    "911229686"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-102",
+   "type": "unjoined_cluster",
+   "lon": 17.174952,
+   "lat": 49.57266,
+   "message": "Not joining junctions 689298498,689298532 (parallel incoming -54739437#6,54739437#4).",
+   "edges": [
+    "-259746594",
+    "-54739437#4",
+    "-54739437#5",
+    "-54739437#6",
+    "202743254",
+    "259746594",
+    "259746595",
+    "54739437#4",
+    "54739437#5",
+    "54739437#6"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-103",
+   "type": "unjoined_cluster",
+   "lon": 17.263553,
+   "lat": 49.551097,
+   "message": "Not joining junctions 6925528764,9419541912,9419541918,9419541923,9419541934 (slip lane).",
+   "edges": [
+    "-1358382944",
+    "-1358382945",
+    "-1358382946",
+    "-9542669",
+    "1021308607",
+    "1021308608",
+    "12883810#0",
+    "12883810#1-AddedOnRampEdge",
+    "1358382944",
+    "1358382945",
+    "1358382946",
+    "4406109#0-AddedOffRampEdge",
+    "4406109#1",
+    "9542669"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-104",
+   "type": "unjoined_cluster",
+   "lon": 17.274317,
+   "lat": 49.589681,
+   "message": "Not joining junctions 8474680759,848739796,96013525 (after reduction).",
+   "edges": [
+    "28679244",
+    "46156389",
+    "51017978",
+    "71159625",
+    "71322582",
+    "71322583"
+   ]
+  },
+  {
+   "id": "unjoined_cluster-105",
+   "type": "unjoined_cluster",
+   "lon": 17.180116,
+   "lat": 49.587089,
+   "message": "Not joining junctions 921127545,921127613 (parallel outgoing 78488864#0,79000307#1).",
+   "edges": [
+    "-78488872#0",
+    "-78488872#1",
+    "-79000307#0",
+    "-79000307#1",
+    "32938371",
+    "78488864#0",
+    "78488872#0",
+    "78488872#1",
+    "79000307#1"
+   ]
+  },
+  {
+   "id": "turn_signs-1",
+   "type": "turn_signs",
+   "lon": 17.257148,
+   "lat": 49.580154,
+   "message": "Cannot apply turn sign information for edge '-1344780860' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "-1344780860"
+   ]
+  },
+  {
+   "id": "turn_signs-2",
+   "type": "turn_signs",
+   "lon": 17.2689,
+   "lat": 49.597942,
+   "message": "Cannot apply turn sign information for edge '-1471871362' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "-1471871362"
+   ]
+  },
+  {
+   "id": "turn_signs-3",
+   "type": "turn_signs",
+   "lon": 17.290567,
+   "lat": 49.585543,
+   "message": "Cannot apply turn sign information for edge '-1471893501' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "-1471893501"
+   ]
+  },
+  {
+   "id": "turn_signs-4",
+   "type": "turn_signs",
+   "lon": 17.255557,
+   "lat": 49.587721,
+   "message": "Cannot apply turn sign information for edge '-1546216663' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "-1546216663"
+   ]
+  },
+  {
+   "id": "turn_signs-5",
+   "type": "turn_signs",
+   "lon": 17.288217,
+   "lat": 49.589227,
+   "message": "Cannot apply turn sign information for edge '1036596966' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1036596966"
+   ]
+  },
+  {
+   "id": "turn_signs-6",
+   "type": "turn_signs",
+   "lon": 17.292097,
+   "lat": 49.590027,
+   "message": "Cannot apply turn sign information for edge '1040657786' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657786"
+   ]
+  },
+  {
+   "id": "turn_signs-7",
+   "type": "turn_signs",
+   "lon": 17.297776,
+   "lat": 49.58976,
+   "message": "Cannot apply turn sign information for edge '1040657790' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657790"
+   ]
+  },
+  {
+   "id": "turn_signs-8",
+   "type": "turn_signs",
+   "lon": 17.301339,
+   "lat": 49.589688,
+   "message": "Cannot apply turn sign information for edge '1040657797' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1040657797"
+   ]
+  },
+  {
+   "id": "turn_signs-9",
+   "type": "turn_signs",
+   "lon": 17.313244,
+   "lat": 49.589008,
+   "message": "Cannot apply turn sign information for edge '1040657800' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657800"
+   ]
+  },
+  {
+   "id": "turn_signs-10",
+   "type": "turn_signs",
+   "lon": 17.315095,
+   "lat": 49.589033,
+   "message": "Cannot apply turn sign information for edge '1040657806' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1040657806"
+   ]
+  },
+  {
+   "id": "turn_signs-11",
+   "type": "turn_signs",
+   "lon": 17.316194,
+   "lat": 49.588878,
+   "message": "Cannot apply turn sign information for edge '1040657808' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657808"
+   ]
+  },
+  {
+   "id": "turn_signs-12",
+   "type": "turn_signs",
+   "lon": 17.334522,
+   "lat": 49.588046,
+   "message": "Cannot apply turn sign information for edge '1040657814' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657814"
+   ]
+  },
+  {
+   "id": "turn_signs-13",
+   "type": "turn_signs",
+   "lon": 17.329381,
+   "lat": 49.588263,
+   "message": "Cannot apply turn sign information for edge '1040657816' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657816"
+   ]
+  },
+  {
+   "id": "turn_signs-14",
+   "type": "turn_signs",
+   "lon": 17.333828,
+   "lat": 49.588079,
+   "message": "Cannot apply turn sign information for edge '1040657827' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657827"
+   ]
+  },
+  {
+   "id": "turn_signs-15",
+   "type": "turn_signs",
+   "lon": 17.376512,
+   "lat": 49.586444,
+   "message": "Cannot apply turn sign information for edge '1040657841' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1040657841"
+   ]
+  },
+  {
+   "id": "turn_signs-16",
+   "type": "turn_signs",
+   "lon": 17.286036,
+   "lat": 49.588836,
+   "message": "Cannot apply turn sign information for edge '1299882374' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1299882374"
+   ]
+  },
+  {
+   "id": "turn_signs-17",
+   "type": "turn_signs",
+   "lon": 17.28721,
+   "lat": 49.589298,
+   "message": "Cannot apply turn sign information for edge '1354093894' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1354093894"
+   ]
+  },
+  {
+   "id": "turn_signs-18",
+   "type": "turn_signs",
+   "lon": 17.288414,
+   "lat": 49.587341,
+   "message": "Cannot apply turn sign information for edge '1358388086' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1358388086"
+   ]
+  },
+  {
+   "id": "turn_signs-19",
+   "type": "turn_signs",
+   "lon": 17.232152,
+   "lat": 49.596,
+   "message": "Cannot apply turn sign information for edge '1358998185' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1358998185"
+   ]
+  },
+  {
+   "id": "turn_signs-20",
+   "type": "turn_signs",
+   "lon": 17.26285,
+   "lat": 49.559539,
+   "message": "Cannot apply turn sign information for edge '1360202325' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1360202325"
+   ]
+  },
+  {
+   "id": "turn_signs-21",
+   "type": "turn_signs",
+   "lon": 17.262049,
+   "lat": 49.560641,
+   "message": "Cannot apply turn sign information for edge '1360202328' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1360202328"
+   ]
+  },
+  {
+   "id": "turn_signs-22",
+   "type": "turn_signs",
+   "lon": 17.255926,
+   "lat": 49.580952,
+   "message": "Cannot apply turn sign information for edge '1360293191' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1360293191"
+   ]
+  },
+  {
+   "id": "turn_signs-23",
+   "type": "turn_signs",
+   "lon": 17.260586,
+   "lat": 49.589595,
+   "message": "Cannot apply turn sign information for edge '1375341146' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1375341146"
+   ]
+  },
+  {
+   "id": "turn_signs-24",
+   "type": "turn_signs",
+   "lon": 17.227028,
+   "lat": 49.572056,
+   "message": "Cannot apply turn sign information for edge '140227086' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "140227086"
+   ]
+  },
+  {
+   "id": "turn_signs-25",
+   "type": "turn_signs",
+   "lon": 17.247834,
+   "lat": 49.595643,
+   "message": "Cannot apply turn sign information for edge '1417870060' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1417870060"
+   ]
+  },
+  {
+   "id": "turn_signs-26",
+   "type": "turn_signs",
+   "lon": 17.249139,
+   "lat": 49.581571,
+   "message": "Cannot apply turn sign information for edge '1420171490' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1420171490"
+   ]
+  },
+  {
+   "id": "turn_signs-27",
+   "type": "turn_signs",
+   "lon": 17.26095,
+   "lat": 49.58949,
+   "message": "Cannot apply turn sign information for edge '1422016600' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1422016600"
+   ]
+  },
+  {
+   "id": "turn_signs-28",
+   "type": "turn_signs",
+   "lon": 17.248002,
+   "lat": 49.576665,
+   "message": "Cannot apply turn sign information for edge '1431035786' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1431035786"
+   ]
+  },
+  {
+   "id": "turn_signs-29",
+   "type": "turn_signs",
+   "lon": 17.203292,
+   "lat": 49.564469,
+   "message": "Cannot apply turn sign information for edge '1443565975' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1443565975"
+   ]
+  },
+  {
+   "id": "turn_signs-30",
+   "type": "turn_signs",
+   "lon": 17.289945,
+   "lat": 49.590182,
+   "message": "Cannot apply turn sign information for edge '1455727809' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1455727809"
+   ]
+  },
+  {
+   "id": "turn_signs-31",
+   "type": "turn_signs",
+   "lon": 17.243131,
+   "lat": 49.596058,
+   "message": "Cannot apply turn sign information for edge '1468008255' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1468008255"
+   ]
+  },
+  {
+   "id": "turn_signs-32",
+   "type": "turn_signs",
+   "lon": 17.285499,
+   "lat": 49.588677,
+   "message": "Cannot apply turn sign information for edge '1468035053' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "1468035053"
+   ]
+  },
+  {
+   "id": "turn_signs-33",
+   "type": "turn_signs",
+   "lon": 17.286696,
+   "lat": 49.589236,
+   "message": "Cannot apply turn sign information for edge '1468035055' because there are 2 signed connections with directions 'r' but target edge '412326508' has only 1 suitable lanes",
+   "edges": [
+    "1468035055"
+   ]
+  },
+  {
+   "id": "turn_signs-34",
+   "type": "turn_signs",
+   "lon": 17.266419,
+   "lat": 49.597428,
+   "message": "Cannot apply turn sign information for edge '1471871360' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1471871360"
+   ]
+  },
+  {
+   "id": "turn_signs-35",
+   "type": "turn_signs",
+   "lon": 17.267031,
+   "lat": 49.597155,
+   "message": "Cannot apply turn sign information for edge '1471871361' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "1471871361"
+   ]
+  },
+  {
+   "id": "turn_signs-36",
+   "type": "turn_signs",
+   "lon": 17.312891,
+   "lat": 49.589049,
+   "message": "Cannot apply turn sign information for edge '1502982629' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1502982629"
+   ]
+  },
+  {
+   "id": "turn_signs-37",
+   "type": "turn_signs",
+   "lon": 17.249708,
+   "lat": 49.581377,
+   "message": "Cannot apply turn sign information for edge '1547532225' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1547532225"
+   ]
+  },
+  {
+   "id": "turn_signs-38",
+   "type": "turn_signs",
+   "lon": 17.24936,
+   "lat": 49.581895,
+   "message": "Cannot apply turn sign information for edge '1547532226' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "1547532226"
+   ]
+  },
+  {
+   "id": "turn_signs-39",
+   "type": "turn_signs",
+   "lon": 17.220568,
+   "lat": 49.603848,
+   "message": "Cannot apply turn sign information for edge '18776351' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "18776351"
+   ]
+  },
+  {
+   "id": "turn_signs-40",
+   "type": "turn_signs",
+   "lon": 17.335252,
+   "lat": 49.588105,
+   "message": "Cannot apply turn sign information for edge '221522074' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "221522074"
+   ]
+  },
+  {
+   "id": "turn_signs-41",
+   "type": "turn_signs",
+   "lon": 17.216623,
+   "lat": 49.60537,
+   "message": "Cannot apply turn sign information for edge '230149473' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "230149473"
+   ]
+  },
+  {
+   "id": "turn_signs-42",
+   "type": "turn_signs",
+   "lon": 17.248937,
+   "lat": 49.591439,
+   "message": "Cannot apply turn sign information for edge '255426865' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "255426865"
+   ]
+  },
+  {
+   "id": "turn_signs-43",
+   "type": "turn_signs",
+   "lon": 17.247315,
+   "lat": 49.595147,
+   "message": "Cannot apply turn sign information for edge '255426869' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "255426869"
+   ]
+  },
+  {
+   "id": "turn_signs-44",
+   "type": "turn_signs",
+   "lon": 17.249216,
+   "lat": 49.581721,
+   "message": "Cannot apply turn sign information for edge '255475935' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "255475935"
+   ]
+  },
+  {
+   "id": "turn_signs-45",
+   "type": "turn_signs",
+   "lon": 17.249059,
+   "lat": 49.581058,
+   "message": "Cannot apply turn sign information for edge '255475937' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "255475937"
+   ]
+  },
+  {
+   "id": "turn_signs-46",
+   "type": "turn_signs",
+   "lon": 17.233263,
+   "lat": 49.592961,
+   "message": "Cannot apply turn sign information for edge '270588814' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "270588814"
+   ]
+  },
+  {
+   "id": "turn_signs-47",
+   "type": "turn_signs",
+   "lon": 17.232221,
+   "lat": 49.593815,
+   "message": "Cannot apply turn sign information for edge '288887878' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "288887878"
+   ]
+  },
+  {
+   "id": "turn_signs-48",
+   "type": "turn_signs",
+   "lon": 17.214434,
+   "lat": 49.570462,
+   "message": "Cannot apply turn sign information for edge '40804181#1' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "40804181#1"
+   ]
+  },
+  {
+   "id": "turn_signs-49",
+   "type": "turn_signs",
+   "lon": 17.214536,
+   "lat": 49.569752,
+   "message": "Cannot apply turn sign information for edge '40804185' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "40804185"
+   ]
+  },
+  {
+   "id": "turn_signs-50",
+   "type": "turn_signs",
+   "lon": 17.297882,
+   "lat": 49.574354,
+   "message": "Cannot apply turn sign information for edge '442179990#1' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "442179990#1"
+   ]
+  },
+  {
+   "id": "turn_signs-51",
+   "type": "turn_signs",
+   "lon": 17.318716,
+   "lat": 49.555413,
+   "message": "Cannot apply turn sign information for edge '442180762' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "442180762"
+   ]
+  },
+  {
+   "id": "turn_signs-52",
+   "type": "turn_signs",
+   "lon": 17.313805,
+   "lat": 49.589106,
+   "message": "Cannot apply turn sign information for edge '471779182' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "471779182"
+   ]
+  },
+  {
+   "id": "turn_signs-53",
+   "type": "turn_signs",
+   "lon": 17.301051,
+   "lat": 49.570438,
+   "message": "Cannot apply turn sign information for edge '499795748' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "499795748"
+   ]
+  },
+  {
+   "id": "turn_signs-54",
+   "type": "turn_signs",
+   "lon": 17.287571,
+   "lat": 49.589921,
+   "message": "Cannot apply turn sign information for edge '5173665' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "5173665"
+   ]
+  },
+  {
+   "id": "turn_signs-55",
+   "type": "turn_signs",
+   "lon": 17.21441,
+   "lat": 49.568247,
+   "message": "Cannot apply turn sign information for edge '540415676' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "540415676"
+   ]
+  },
+  {
+   "id": "turn_signs-56",
+   "type": "turn_signs",
+   "lon": 17.288406,
+   "lat": 49.589888,
+   "message": "Cannot apply turn sign information for edge '5548220' because there are 3 signed directions but only 2 targets",
+   "edges": [
+    "5548220"
+   ]
+  },
+  {
+   "id": "turn_signs-57",
+   "type": "turn_signs",
+   "lon": 17.276773,
+   "lat": 49.592822,
+   "message": "Cannot apply turn sign information for edge '62182648#0' because the target edge '1353143592#1' has no suitable lanes",
+   "edges": [
+    "62182648#0"
+   ]
+  },
+  {
+   "id": "turn_signs-58",
+   "type": "turn_signs",
+   "lon": 17.276662,
+   "lat": 49.593013,
+   "message": "Cannot apply turn sign information for edge '62182649#0' because the target edge '1353143592#1' has no suitable lanes",
+   "edges": [
+    "62182649#0"
+   ]
+  },
+  {
+   "id": "turn_signs-59",
+   "type": "turn_signs",
+   "lon": 17.331564,
+   "lat": 49.588253,
+   "message": "Cannot apply turn sign information for edge '84039346' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "84039346"
+   ]
+  },
+  {
+   "id": "turn_signs-60",
+   "type": "turn_signs",
+   "lon": 17.276557,
+   "lat": 49.592887,
+   "message": "Cannot apply turn sign information for edge '865703758#0' because the target edge '1353143592#1' has no suitable lanes",
+   "edges": [
+    "865703758#0"
+   ]
+  },
+  {
+   "id": "turn_signs-61",
+   "type": "turn_signs",
+   "lon": 17.267206,
+   "lat": 49.597547,
+   "message": "Cannot apply turn sign information for edge '919166440#0' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "919166440#0"
+   ]
+  },
+  {
+   "id": "turn_signs-62",
+   "type": "turn_signs",
+   "lon": 17.220128,
+   "lat": 49.603996,
+   "message": "Cannot apply turn sign information for edge '936219060' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "936219060"
+   ]
+  },
+  {
+   "id": "turn_signs-63",
+   "type": "turn_signs",
+   "lon": 17.237683,
+   "lat": 49.576784,
+   "message": "Cannot apply turn sign information for edge '968224988' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "968224988"
+   ]
+  },
+  {
+   "id": "turn_signs-64",
+   "type": "turn_signs",
+   "lon": 17.235918,
+   "lat": 49.574817,
+   "message": "Cannot apply turn sign information for edge '968224991' because there are 2 signed directions but only 1 targets",
+   "edges": [
+    "968224991"
+   ]
+  },
+  {
+   "id": "turn_signs-65",
+   "type": "turn_signs",
+   "lon": 17.202708,
+   "lat": 49.563162,
+   "message": "Cannot apply turn sign information for edge '968229499' because there are 2 signed directions and 3 targets (after target pruning)",
+   "edges": [
+    "968229499"
+   ]
+  },
+  {
+   "id": "turn_signs-66",
+   "type": "turn_signs",
+   "lon": 17.20182,
+   "lat": 49.563822,
+   "message": "Cannot apply turn sign information for edge '968229501' because there are 2 signed directions and 3 targets (after target pruning)",
+   "edges": [
+    "968229501"
+   ]
+  },
+  {
+   "id": "turn_signs-67",
+   "type": "turn_signs",
+   "lon": 17.230617,
+   "lat": 49.572046,
+   "message": "Cannot apply turn sign information for edge '9715842' because there are 2 signed directions and 3 targets (after target pruning)",
+   "edges": [
+    "9715842"
+   ]
+  },
+  {
+   "id": "turn_signs-68",
+   "type": "turn_signs",
+   "lon": 17.25948,
+   "lat": 49.571658,
+   "message": "Cannot apply turn sign information for edge '996675607' because there are 3 signed directions but only 1 targets",
+   "edges": [
+    "996675607"
+   ]
+  },
+  {
+   "id": "ignored_restriction-1",
+   "type": "ignored_restriction",
+   "lon": 17.240776,
+   "lat": 49.588354,
+   "message": "Ignoring restriction relation '6096875' with unknown to-way.",
+   "edges": [
+    "-407061479#0",
+    "1420819277",
+    "1427560878",
+    "407061479#0"
+   ]
+  },
+  {
+   "id": "ignored_restriction-2",
+   "type": "ignored_restriction",
+   "lon": 17.241302,
+   "lat": 49.595061,
+   "message": "Ignoring restriction relation '9303051' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-3",
+   "type": "ignored_restriction",
+   "lon": 17.239864,
+   "lat": 49.588181,
+   "message": "Ignoring restriction relation '12372594' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-4",
+   "type": "ignored_restriction",
+   "lon": 17.267084,
+   "lat": 49.59747,
+   "message": "Ignoring restriction relation '14411207'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-5",
+   "type": "ignored_restriction",
+   "lon": 17.267012,
+   "lat": 49.597497,
+   "message": "Ignoring restriction relation '14411208'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-6",
+   "type": "ignored_restriction",
+   "lon": 17.267064,
+   "lat": 49.597541,
+   "message": "Ignoring restriction relation '14411209'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-7",
+   "type": "ignored_restriction",
+   "lon": 17.267136,
+   "lat": 49.597514,
+   "message": "Ignoring restriction relation '14411210'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-8",
+   "type": "ignored_restriction",
+   "lon": 17.285867,
+   "lat": 49.587815,
+   "message": "Ignoring restriction relation '17399944' with unknown from-way.",
+   "edges": [
+    "-1258728002",
+    "-87351540",
+    "1258728001",
+    "87351540"
+   ]
+  },
+  {
+   "id": "ignored_restriction-9",
+   "type": "ignored_restriction",
+   "lon": 17.286007,
+   "lat": 49.587864,
+   "message": "Ignoring restriction relation '17399945' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-10",
+   "type": "ignored_restriction",
+   "lon": 17.286155,
+   "lat": 49.587914,
+   "message": "Ignoring restriction relation '17399946' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-11",
+   "type": "ignored_restriction",
+   "lon": 17.230971,
+   "lat": 49.5966,
+   "message": "Ignoring restriction relation '18182004' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-12",
+   "type": "ignored_restriction",
+   "lon": 17.230971,
+   "lat": 49.5966,
+   "message": "Ignoring restriction relation '18182004' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-13",
+   "type": "ignored_restriction",
+   "lon": 17.287827,
+   "lat": 49.589677,
+   "message": "Ignoring restriction relation '18213452'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-14",
+   "type": "ignored_restriction",
+   "lon": 17.287869,
+   "lat": 49.589657,
+   "message": "Ignoring restriction relation '18213454'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-15",
+   "type": "ignored_restriction",
+   "lon": 17.287869,
+   "lat": 49.589657,
+   "message": "Ignoring restriction relation '18213455'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-16",
+   "type": "ignored_restriction",
+   "lon": 17.287861,
+   "lat": 49.589583,
+   "message": "Ignoring restriction relation '18213456'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-17",
+   "type": "ignored_restriction",
+   "lon": 17.287908,
+   "lat": 49.5896,
+   "message": "Ignoring restriction relation '18213457'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-18",
+   "type": "ignored_restriction",
+   "lon": 17.287904,
+   "lat": 49.589562,
+   "message": "Ignoring restriction relation '18213458'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-19",
+   "type": "ignored_restriction",
+   "lon": 17.287861,
+   "lat": 49.589583,
+   "message": "Ignoring restriction relation '18213459'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-20",
+   "type": "ignored_restriction",
+   "lon": 17.289047,
+   "lat": 49.588115,
+   "message": "Ignoring restriction relation '18213460'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-21",
+   "type": "ignored_restriction",
+   "lon": 17.289047,
+   "lat": 49.588115,
+   "message": "Ignoring restriction relation '18213461'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-22",
+   "type": "ignored_restriction",
+   "lon": 17.313163,
+   "lat": 49.58902,
+   "message": "Ignoring restriction relation '18213463'. (direction of restriction relation could not be determined)",
+   "edges": [
+    "1040657793",
+    "1040657800",
+    "1040657801",
+    "1328442668",
+    "1502982629",
+    "289523632",
+    "289523641"
+   ]
+  },
+  {
+   "id": "ignored_restriction-23",
+   "type": "ignored_restriction",
+   "lon": 17.313052,
+   "lat": 49.588895,
+   "message": "Ignoring restriction relation '18213464'. (direction of restriction relation could not be determined)",
+   "edges": [
+    "-538762324",
+    "1040657800",
+    "1299882373",
+    "1375346826",
+    "1502982629",
+    "289523632",
+    "289523640",
+    "289523641"
+   ]
+  },
+  {
+   "id": "ignored_restriction-24",
+   "type": "ignored_restriction",
+   "lon": 17.313001,
+   "lat": 49.58873,
+   "message": "Ignoring restriction relation '18213465'. (direction of restriction relation could not be determined)",
+   "edges": [
+    "-538762324",
+    "1299882373",
+    "1375346826",
+    "289523632",
+    "289523640",
+    "289523641"
+   ]
+  },
+  {
+   "id": "ignored_restriction-25",
+   "type": "ignored_restriction",
+   "lon": 17.313787,
+   "lat": 49.58912,
+   "message": "Ignoring restriction relation '18213468'. (direction of restriction relation could not be determined)",
+   "edges": [
+    "1040657794",
+    "1040657803",
+    "1328442666",
+    "289526261",
+    "471779182"
+   ]
+  },
+  {
+   "id": "ignored_restriction-26",
+   "type": "ignored_restriction",
+   "lon": 17.238329,
+   "lat": 49.603192,
+   "message": "Ignoring restriction relation '18571441' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-27",
+   "type": "ignored_restriction",
+   "lon": 17.238753,
+   "lat": 49.603599,
+   "message": "Ignoring restriction relation '18571442' with unknown from-way.",
+   "edges": [
+    "-1352314216",
+    "1352314216",
+    "4645695"
+   ]
+  },
+  {
+   "id": "ignored_restriction-28",
+   "type": "ignored_restriction",
+   "lon": 17.216414,
+   "lat": 49.595406,
+   "message": "Ignoring restriction relation '18571990' with unknown from-way.",
+   "edges": [
+    "1352351021",
+    "1417908703"
+   ]
+  },
+  {
+   "id": "ignored_restriction-29",
+   "type": "ignored_restriction",
+   "lon": 17.217479,
+   "lat": 49.595377,
+   "message": "Ignoring restriction relation '18571991' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-30",
+   "type": "ignored_restriction",
+   "lon": 17.259063,
+   "lat": 49.586325,
+   "message": "Ignoring restriction relation '18594088' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-31",
+   "type": "ignored_restriction",
+   "lon": 17.291051,
+   "lat": 49.585444,
+   "message": "Ignoring restriction relation '18675244' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-32",
+   "type": "ignored_restriction",
+   "lon": 17.289584,
+   "lat": 49.587502,
+   "message": "Ignoring restriction relation '18675260' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-33",
+   "type": "ignored_restriction",
+   "lon": 17.289584,
+   "lat": 49.587502,
+   "message": "Ignoring restriction relation '18675261' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-34",
+   "type": "ignored_restriction",
+   "lon": 17.278056,
+   "lat": 49.602701,
+   "message": "Ignoring restriction relation '18675325'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-35",
+   "type": "ignored_restriction",
+   "lon": 17.267461,
+   "lat": 49.58998,
+   "message": "Ignoring restriction relation '18675366' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-36",
+   "type": "ignored_restriction",
+   "lon": 17.267422,
+   "lat": 49.590135,
+   "message": "Ignoring restriction relation '18675367' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-37",
+   "type": "ignored_restriction",
+   "lon": 17.294657,
+   "lat": 49.621348,
+   "message": "Ignoring restriction relation '19358856' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-38",
+   "type": "ignored_restriction",
+   "lon": 17.294657,
+   "lat": 49.621348,
+   "message": "Ignoring restriction relation '19358858' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-39",
+   "type": "ignored_restriction",
+   "lon": 17.26092,
+   "lat": 49.589226,
+   "message": "Ignoring restriction relation '19456325' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-40",
+   "type": "ignored_restriction",
+   "lon": 17.26092,
+   "lat": 49.589226,
+   "message": "Ignoring restriction relation '19456325' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-41",
+   "type": "ignored_restriction",
+   "lon": 17.26092,
+   "lat": 49.589226,
+   "message": "Ignoring restriction relation '19456325' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-42",
+   "type": "ignored_restriction",
+   "lon": 17.259533,
+   "lat": 49.589232,
+   "message": "Ignoring restriction relation '19456326' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-43",
+   "type": "ignored_restriction",
+   "lon": 17.259533,
+   "lat": 49.589232,
+   "message": "Ignoring restriction relation '19456326' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-44",
+   "type": "ignored_restriction",
+   "lon": 17.259533,
+   "lat": 49.589232,
+   "message": "Ignoring restriction relation '19456326' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-45",
+   "type": "ignored_restriction",
+   "lon": 17.26062,
+   "lat": 49.589456,
+   "message": "Ignoring restriction relation '19456328' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-46",
+   "type": "ignored_restriction",
+   "lon": 17.26062,
+   "lat": 49.589456,
+   "message": "Ignoring restriction relation '19456328' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-47",
+   "type": "ignored_restriction",
+   "lon": 17.26062,
+   "lat": 49.589456,
+   "message": "Ignoring restriction relation '19456328' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-48",
+   "type": "ignored_restriction",
+   "lon": 17.22899,
+   "lat": 49.606909,
+   "message": "Ignoring restriction relation '19520925' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-49",
+   "type": "ignored_restriction",
+   "lon": 17.22899,
+   "lat": 49.606909,
+   "message": "Ignoring restriction relation '19520928' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-50",
+   "type": "ignored_restriction",
+   "lon": 17.22899,
+   "lat": 49.606909,
+   "message": "Ignoring restriction relation '19520930' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-51",
+   "type": "ignored_restriction",
+   "lon": 17.22899,
+   "lat": 49.606909,
+   "message": "Ignoring restriction relation '19520932' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-52",
+   "type": "ignored_restriction",
+   "lon": 17.228845,
+   "lat": 49.606927,
+   "message": "Ignoring restriction relation '19520935' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-53",
+   "type": "ignored_restriction",
+   "lon": 17.228845,
+   "lat": 49.606927,
+   "message": "Ignoring restriction relation '19520937' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-54",
+   "type": "ignored_restriction",
+   "lon": 17.214466,
+   "lat": 49.606546,
+   "message": "Ignoring restriction relation '19520938' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-55",
+   "type": "ignored_restriction",
+   "lon": 17.248425,
+   "lat": 49.576792,
+   "message": "Ignoring restriction relation '19620198'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-56",
+   "type": "ignored_restriction",
+   "lon": 17.24847,
+   "lat": 49.576731,
+   "message": "Ignoring restriction relation '19620199'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-57",
+   "type": "ignored_restriction",
+   "lon": 17.248414,
+   "lat": 49.576678,
+   "message": "Ignoring restriction relation '19620200'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-58",
+   "type": "ignored_restriction",
+   "lon": 17.248374,
+   "lat": 49.576733,
+   "message": "Ignoring restriction relation '19620201'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-59",
+   "type": "ignored_restriction",
+   "lon": 17.226519,
+   "lat": 49.584503,
+   "message": "Ignoring restriction relation '19625728'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-60",
+   "type": "ignored_restriction",
+   "lon": 17.226267,
+   "lat": 49.584879,
+   "message": "Ignoring restriction relation '19625730' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-61",
+   "type": "ignored_restriction",
+   "lon": 17.224116,
+   "lat": 49.583998,
+   "message": "Ignoring restriction relation '19625731' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-62",
+   "type": "ignored_restriction",
+   "lon": 17.226395,
+   "lat": 49.580821,
+   "message": "Ignoring restriction relation '19830198' with unknown to-way.",
+   "edges": [
+    "-180638861",
+    "-243031066",
+    "1353969496",
+    "1353969498",
+    "180638861",
+    "243031066",
+    "86850352"
+   ]
+  },
+  {
+   "id": "ignored_restriction-63",
+   "type": "ignored_restriction",
+   "lon": 17.240408,
+   "lat": 49.585888,
+   "message": "Ignoring restriction relation '19901021' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-64",
+   "type": "ignored_restriction",
+   "lon": 17.225911,
+   "lat": 49.60073,
+   "message": "Ignoring restriction relation '19934708' with unknown to-way.",
+   "edges": [
+    "-174701810#1",
+    "174701810#1",
+    "92035666"
+   ]
+  },
+  {
+   "id": "ignored_restriction-65",
+   "type": "ignored_restriction",
+   "lon": 17.275144,
+   "lat": 49.591857,
+   "message": "Ignoring restriction relation '19943324' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-66",
+   "type": "ignored_restriction",
+   "lon": 17.302049,
+   "lat": 49.570536,
+   "message": "Ignoring restriction relation '19991349' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-67",
+   "type": "ignored_restriction",
+   "lon": 17.242171,
+   "lat": 49.585155,
+   "message": "Ignoring restriction relation '20005505' with unknown from-way.",
+   "edges": [
+    "1418051997",
+    "6168280"
+   ]
+  },
+  {
+   "id": "ignored_restriction-68",
+   "type": "ignored_restriction",
+   "lon": 17.295473,
+   "lat": 49.576466,
+   "message": "Ignoring restriction relation '20054622' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-69",
+   "type": "ignored_restriction",
+   "lon": 17.268122,
+   "lat": 49.59774,
+   "message": "Ignoring restriction relation '20145501'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-70",
+   "type": "ignored_restriction",
+   "lon": 17.268122,
+   "lat": 49.59774,
+   "message": "Ignoring restriction relation '20145503'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-71",
+   "type": "ignored_restriction",
+   "lon": 17.268122,
+   "lat": 49.59774,
+   "message": "Ignoring restriction relation '20145504'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-72",
+   "type": "ignored_restriction",
+   "lon": 17.290936,
+   "lat": 49.585656,
+   "message": "Ignoring restriction relation '20145720'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-73",
+   "type": "ignored_restriction",
+   "lon": 17.290936,
+   "lat": 49.585656,
+   "message": "Ignoring restriction relation '20145721'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-74",
+   "type": "ignored_restriction",
+   "lon": 17.249207,
+   "lat": 49.581414,
+   "message": "Ignoring restriction relation '20424028'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-75",
+   "type": "ignored_restriction",
+   "lon": 17.249169,
+   "lat": 49.581484,
+   "message": "Ignoring restriction relation '20424029'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-76",
+   "type": "ignored_restriction",
+   "lon": 17.249113,
+   "lat": 49.581372,
+   "message": "Ignoring restriction relation '20424030'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-77",
+   "type": "ignored_restriction",
+   "lon": 17.249075,
+   "lat": 49.581442,
+   "message": "Ignoring restriction relation '20424031'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-78",
+   "type": "ignored_restriction",
+   "lon": 17.257995,
+   "lat": 49.577558,
+   "message": "Ignoring restriction relation '20424101'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-79",
+   "type": "ignored_restriction",
+   "lon": 17.258053,
+   "lat": 49.577594,
+   "message": "Ignoring restriction relation '20424102'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-80",
+   "type": "ignored_restriction",
+   "lon": 17.258002,
+   "lat": 49.577641,
+   "message": "Ignoring restriction relation '20424103'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-81",
+   "type": "ignored_restriction",
+   "lon": 17.257944,
+   "lat": 49.577605,
+   "message": "Ignoring restriction relation '20424104'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-82",
+   "type": "ignored_restriction",
+   "lon": 17.257585,
+   "lat": 49.577613,
+   "message": "Ignoring restriction relation '20424105' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-83",
+   "type": "ignored_restriction",
+   "lon": 17.256099,
+   "lat": 49.577536,
+   "message": "Ignoring restriction relation '20424106' with unknown via.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-84",
+   "type": "ignored_restriction",
+   "lon": 17.224156,
+   "lat": 49.595503,
+   "message": "Ignoring restriction relation '20601904' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-85",
+   "type": "ignored_restriction",
+   "lon": 17.255665,
+   "lat": 49.587895,
+   "message": "Ignoring restriction relation '21168657' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-86",
+   "type": "ignored_restriction",
+   "lon": 17.255557,
+   "lat": 49.587721,
+   "message": "Ignoring restriction relation '21168658' with unknown to-way.",
+   "edges": [
+    "-1546216663",
+    "-1546216665",
+    "1546216663",
+    "1546216664"
+   ]
+  },
+  {
+   "id": "ignored_restriction-87",
+   "type": "ignored_restriction",
+   "lon": 17.255721,
+   "lat": 49.588001,
+   "message": "Ignoring restriction relation '21168659' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-88",
+   "type": "ignored_restriction",
+   "lon": 17.253983,
+   "lat": 49.589204,
+   "message": "Ignoring restriction relation '21168665'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-89",
+   "type": "ignored_restriction",
+   "lon": 17.253983,
+   "lat": 49.589204,
+   "message": "Ignoring restriction relation '21168666'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-90",
+   "type": "ignored_restriction",
+   "lon": 17.249617,
+   "lat": 49.591977,
+   "message": "Ignoring restriction relation '21251541'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-91",
+   "type": "ignored_restriction",
+   "lon": 17.24962,
+   "lat": 49.591877,
+   "message": "Ignoring restriction relation '21251542'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-92",
+   "type": "ignored_restriction",
+   "lon": 17.249734,
+   "lat": 49.591873,
+   "message": "Ignoring restriction relation '21251544'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-93",
+   "type": "ignored_restriction",
+   "lon": 17.225272,
+   "lat": 49.596232,
+   "message": "Ignoring restriction relation '21251786'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-94",
+   "type": "ignored_restriction",
+   "lon": 17.225272,
+   "lat": 49.596232,
+   "message": "Ignoring restriction relation '21251787'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-95",
+   "type": "ignored_restriction",
+   "lon": 17.224029,
+   "lat": 49.596082,
+   "message": "Ignoring restriction relation '21251788'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-96",
+   "type": "ignored_restriction",
+   "lon": 17.224029,
+   "lat": 49.596082,
+   "message": "Ignoring restriction relation '21251789'. (direction of restriction relation could not be determined)",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-97",
+   "type": "ignored_restriction",
+   "lon": 17.275365,
+   "lat": 49.596747,
+   "message": "Ignoring restriction relation '22133422' with unknown to-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-98",
+   "type": "ignored_restriction",
+   "lon": 17.275365,
+   "lat": 49.596747,
+   "message": "Ignoring restriction relation '22133424' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "ignored_restriction-99",
+   "type": "ignored_restriction",
+   "lon": 17.276021,
+   "lat": 49.595334,
+   "message": "Ignoring restriction relation '22133760' with unknown from-way.",
+   "edges": []
+  },
+  {
+   "id": "tls_cycle-1",
+   "type": "tls_cycle",
+   "lon": 17.239778,
+   "lat": 49.588038,
+   "message": "The traffic light 'joinedS_13056915150_5103241474_5103241478_cluster_13056915175_13056915176_13056915177_8461160916' has a high cycle time of 272.00.",
+   "edges": [
+    "1375168490#1",
+    "1418641513#0",
+    "1420819276#0",
+    "1420819282#0",
+    "1420821757#0",
+    "17504312#0",
+    "407062421#0",
+    "4650159#0",
+    "4650161#0",
+    "911471322"
+   ]
+  },
+  {
+   "id": "tls_cycle-2",
+   "type": "tls_cycle",
+   "lon": 17.249151,
+   "lat": 49.58143,
+   "message": "The traffic light 'joinedS_25527083_25527085_2611627449_9417486221_#1more' has a high cycle time of 272.00.",
+   "edges": [
+    "1344831494#0",
+    "1344831503",
+    "1344831504",
+    "1420174317#0",
+    "1420174319",
+    "1547532223#0",
+    "255475936#0",
+    "4258743#0",
+    "4258744#0",
+    "4261240#0",
+    "4261241#0",
+    "992441925#0"
+   ]
+  },
+  {
+   "id": "tls_cycle-3",
+   "type": "tls_cycle",
+   "lon": 17.287796,
+   "lat": 49.589709,
+   "message": "The traffic light 'joinedS_332290673_9250482300_9581662999_cluster_25181769_40888850_9549718343_9550075824' has a high cycle time of 272.00.",
+   "edges": [
+    "1036596969",
+    "1036680274#0",
+    "1274816128#0",
+    "1375168479#0",
+    "1375168482#0",
+    "1418104277",
+    "15679031#0",
+    "28782199#0",
+    "30154662#0",
+    "996675578#0"
+   ]
+  },
+  {
+   "id": "tls_cycle-4",
+   "type": "tls_cycle",
+   "lon": 17.232058,
+   "lat": 49.59655,
+   "message": "The traffic light 'joinedS_1008663549_1008946509_650732858_cluster_1214976100_12269881594_12269881595_12578525907_#5more' has a high cycle time of 343.00.",
+   "edges": [
+    "1358998184#0",
+    "1358998186#0",
+    "1358998194#0",
+    "1358998196#0",
+    "239200141#0",
+    "255426904#10",
+    "255426906#4",
+    "304754652#0",
+    "51035374#0",
+    "51035375",
+    "86715523#0",
+    "86728587#0",
+    "86741597#0"
+   ]
+  },
+  {
+   "id": "tls_cycle-5",
+   "type": "tls_cycle",
+   "lon": 17.247308,
+   "lat": 49.595667,
+   "message": "The traffic light 'GS_cluster_12949251517_13029712165_13029712196_13029776433_#25more' has a high cycle time of 309.00.",
+   "edges": [
+    "1375341098#2",
+    "1375341099#0",
+    "1375341106#1",
+    "1417870030",
+    "1417923836#0",
+    "1431049894",
+    "1431049897",
+    "255426902#0",
+    "255426905#0",
+    "255426908#0",
+    "255426911#0",
+    "255426911#3",
+    "255426912#0",
+    "255426917#0",
+    "255426917#2",
+    "255426918#0",
+    "255426919#3",
+    "326426704#0",
+    "778875329#2",
+    "778875330#1",
+    "778875330#5"
+   ]
+  },
+  {
+   "id": "outside_main_component-1",
+   "type": "outside_main_component",
+   "lon": 17.248641,
+   "lat": 49.587138,
+   "message": "Odříznuto zákazem vjezdu – vjezd i výjezd jen přes úseky s bicycle=yes, vehicle=no. Úseků: 12 (U botanické zahrady).",
+   "edges": [
+    "-1169425723",
+    "-1457583500#1",
+    "-233272728#0",
+    "-233272728#1",
+    "-630675044#0",
+    "-630675044#2",
+    "1457583500#1",
+    "233272728#0",
+    "233272728#1",
+    "242897380",
+    "630675044#0",
+    "630675044#2"
+   ]
+  },
+  {
+   "id": "outside_main_component-2",
+   "type": "outside_main_component",
+   "lon": 17.286007,
+   "lat": 49.587864,
+   "message": "Odříznuto zákazem vjezdu – vjezd i výjezd jen přes úseky s bus=yes, vehicle=permit; vehicle=permit. Úseků: 2 (bez jména).",
+   "edges": [
+    "-1258728002",
+    "1258728001"
+   ]
+  },
+  {
+   "id": "outside_main_component-3",
+   "type": "outside_main_component",
+   "lon": 17.253506,
+   "lat": 49.588602,
+   "message": "Odříznuto zákazem vjezdu – vjezd jen přes úseky s access=permissive, bus=yes, motorcar=no. Úseků: 4 (Aksamitova, Vídeňská).",
+   "edges": [
+    "-1375341079",
+    "179949563",
+    "23344212",
+    "6168237"
+   ]
+  },
+  {
+   "id": "outside_main_component-4",
+   "type": "outside_main_component",
+   "lon": 17.246408,
+   "lat": 49.598799,
+   "message": "Odříznuto zákazem vjezdu – vjezd i výjezd jen přes úseky s motor_vehicle=no. Úseků: 2 (Legionářská).",
+   "edges": [
+    "-1488828722",
+    "1488828722"
+   ]
+  },
+  {
+   "id": "outside_main_component-5",
+   "type": "outside_main_component",
+   "lon": 17.275536,
+   "lat": 49.592718,
+   "message": "Omezený vjezd v OSM (motor_vehicle=delivery), vjezd i výjezd jen po neimportovaných komunikacích. Úseků: 12 (Březinova).",
+   "edges": [
+    "-1508164349",
+    "-210447772",
+    "-384433963#0",
+    "-384433963#1",
+    "-384433963#2",
+    "-384433963#3",
+    "1508164349",
+    "210447772",
+    "384433963#0",
+    "384433963#1",
+    "384433963#2",
+    "384433963#3"
+   ]
+  },
+  {
+   "id": "outside_main_component-6",
+   "type": "outside_main_component",
+   "lon": 17.259627,
+   "lat": 49.600685,
+   "message": "Chybí vjezd pro auta: navazují jen neimportované komunikace (service, pěší, chodníky). Úseků: 4 (Krameriova, Černochova).",
+   "edges": [
+    "-8017586",
+    "1569831347",
+    "1569831349",
+    "8017586"
+   ]
+  },
+  {
+   "id": "outside_main_component-7",
+   "type": "outside_main_component",
+   "lon": 17.260952,
+   "lat": 49.603652,
+   "message": "Odříznuto zákazem vjezdu – vjezd i výjezd jen přes úseky s access=private. Úseků: 4 (Demlova).",
+   "edges": [
+    "-850453390#0",
+    "-850453390#1",
+    "850453390#0",
+    "850453390#1"
+   ]
+  },
+  {
+   "id": "outside_main_component-8",
+   "type": "outside_main_component",
+   "lon": 17.197811,
+   "lat": 49.602628,
+   "message": "Okraj výřezu – výjezd vede za hranici staženého území (vnější brána). Úseků: 2 (bez jména).",
+   "edges": [
+    "1256562780",
+    "783877635"
+   ]
+  },
+  {
+   "id": "outside_main_component-9",
+   "type": "outside_main_component",
+   "lon": 17.195873,
+   "lat": 49.602312,
+   "message": "Okraj výřezu – vjezd vede za hranici staženého území (vnější brána). Úseků: 2 (bez jména).",
+   "edges": [
+    "1256562781",
+    "783877626"
+   ]
+  },
+  {
+   "id": "outside_main_component-10",
+   "type": "outside_main_component",
+   "lon": 17.258104,
+   "lat": 49.596036,
+   "message": "Odříznuto zákazem vjezdu – výjezd jen přes úseky s vehicle=no. Úseků: 13 (Akademická, Biskupské nám., Křížkovského, Mariánská, Wurmova, nám. Republiky).",
+   "edges": [
+    "1371028462",
+    "1418919595#0",
+    "1418919596#0",
+    "1546606456",
+    "52955578",
+    "6168245",
+    "6168251",
+    "6168252",
+    "6168254",
+    "6168261",
+    "6168264",
+    "6168287",
+    "6168290"
+   ]
+  },
+  {
+   "id": "outside_main_component-11",
+   "type": "outside_main_component",
+   "lon": 17.219899,
+   "lat": 49.600592,
+   "message": "Chybí vjezd pro auta: navazují jen neimportované komunikace (service, pěší, chodníky). Úseků: 2 (bez jména).",
+   "edges": [
+    "1456949747",
+    "1456949748"
+   ]
+  },
+  {
+   "id": "outside_main_component-12",
+   "type": "outside_main_component",
+   "lon": 17.258892,
+   "lat": 49.577997,
+   "message": "Chybí výjezd pro auta: navazují jen neimportované komunikace (service, pěší, chodníky). Úseků: 1 (Rooseveltova).",
+   "edges": [
+    "437429650#1"
+   ]
+  },
+  {
+   "id": "outside_main_component-13",
+   "type": "outside_main_component",
+   "lon": 17.232926,
+   "lat": 49.577819,
+   "message": "Chybí výjezd pro auta: navazují jen neimportované komunikace (service, pěší, chodníky). Úseků: 1 (Hraniční).",
+   "edges": [
+    "55923750#0"
+   ]
+  },
+  {
+   "id": "service_only-1",
+   "type": "service_only",
+   "lon": 17.346983,
+   "lat": 49.628051,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-199900364",
+    "5658125"
+   ]
+  },
+  {
+   "id": "service_only-2",
+   "type": "service_only",
+   "lon": 17.347228,
+   "lat": 49.631918,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-5658128#0",
+    "-5658128#1",
+    "-5658128#2",
+    "5658128#0",
+    "5658128#1",
+    "5658128#2"
+   ]
+  },
+  {
+   "id": "service_only-3",
+   "type": "service_only",
+   "lon": 17.344696,
+   "lat": 49.629299,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-5658146",
+    "5658146"
+   ]
+  },
+  {
+   "id": "service_only-4",
+   "type": "service_only",
+   "lon": 17.343585,
+   "lat": 49.633068,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-200908176",
+    "5658162"
+   ]
+  },
+  {
+   "id": "service_only-5",
+   "type": "service_only",
+   "lon": 17.241657,
+   "lat": 49.598624,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-6168166",
+    "6168166"
+   ]
+  },
+  {
+   "id": "service_only-6",
+   "type": "service_only",
+   "lon": 17.254193,
+   "lat": 49.596101,
+   "message": "Jen dopravní obsluha (motorcar=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1456673309",
+    "6168242#1"
+   ]
+  },
+  {
+   "id": "service_only-7",
+   "type": "service_only",
+   "lon": 17.262121,
+   "lat": 49.596984,
+   "message": "Jen dopravní obsluha (bicycle=destination, motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "6168253#0"
+   ]
+  },
+  {
+   "id": "service_only-8",
+   "type": "service_only",
+   "lon": 17.329686,
+   "lat": 49.629402,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1531263604",
+    "11837446"
+   ]
+  },
+  {
+   "id": "service_only-9",
+   "type": "service_only",
+   "lon": 17.244644,
+   "lat": 49.557834,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-12700862",
+    "12700862"
+   ]
+  },
+  {
+   "id": "service_only-10",
+   "type": "service_only",
+   "lon": 17.225451,
+   "lat": 49.671976,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-23756334",
+    "23756334"
+   ]
+  },
+  {
+   "id": "service_only-11",
+   "type": "service_only",
+   "lon": 17.232483,
+   "lat": 49.571234,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-24469439#0",
+    "-24469439#1",
+    "24469439#0",
+    "24469439#1"
+   ]
+  },
+  {
+   "id": "service_only-12",
+   "type": "service_only",
+   "lon": 17.235168,
+   "lat": 49.607875,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-28006226",
+    "28006226"
+   ]
+  },
+  {
+   "id": "service_only-13",
+   "type": "service_only",
+   "lon": 17.222907,
+   "lat": 49.672316,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-28080514",
+    "625572395#1"
+   ]
+  },
+  {
+   "id": "service_only-14",
+   "type": "service_only",
+   "lon": 17.225038,
+   "lat": 49.671624,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-30450517",
+    "30450517"
+   ]
+  },
+  {
+   "id": "service_only-15",
+   "type": "service_only",
+   "lon": 17.276311,
+   "lat": 49.601901,
+   "message": "Jen dopravní obsluha (bicycle=destination, motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "33283545#1",
+    "33283545#2",
+    "33283545#3"
+   ]
+  },
+  {
+   "id": "service_only-16",
+   "type": "service_only",
+   "lon": 17.339384,
+   "lat": 49.630751,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-42367843",
+    "42367843"
+   ]
+  },
+  {
+   "id": "service_only-17",
+   "type": "service_only",
+   "lon": 17.342583,
+   "lat": 49.630444,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=destination, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "42367845"
+   ]
+  },
+  {
+   "id": "service_only-18",
+   "type": "service_only",
+   "lon": 17.23214,
+   "lat": 49.580339,
+   "message": "Jen dopravní obsluha (vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-451305317",
+    "44377396"
+   ]
+  },
+  {
+   "id": "service_only-19",
+   "type": "service_only",
+   "lon": 17.274372,
+   "lat": 49.589036,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "51017978"
+   ]
+  },
+  {
+   "id": "service_only-20",
+   "type": "service_only",
+   "lon": 17.341035,
+   "lat": 49.631159,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-54169064",
+    "54169064"
+   ]
+  },
+  {
+   "id": "service_only-21",
+   "type": "service_only",
+   "lon": 17.34026,
+   "lat": 49.630851,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-54169065",
+    "54169065"
+   ]
+  },
+  {
+   "id": "service_only-22",
+   "type": "service_only",
+   "lon": 17.346392,
+   "lat": 49.629708,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-54169071",
+    "54169071"
+   ]
+  },
+  {
+   "id": "service_only-23",
+   "type": "service_only",
+   "lon": 17.231066,
+   "lat": 49.584155,
+   "message": "Jen dopravní obsluha (bicycle=private, motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-55930989#0",
+    "-55930989#1",
+    "55930989#0",
+    "55930989#1"
+   ]
+  },
+  {
+   "id": "service_only-24",
+   "type": "service_only",
+   "lon": 17.22368,
+   "lat": 49.578482,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-86850351",
+    "86850351"
+   ]
+  },
+  {
+   "id": "service_only-25",
+   "type": "service_only",
+   "lon": 17.333474,
+   "lat": 49.630794,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-93944718#0",
+    "-93944718#1",
+    "-93944718#2",
+    "1531263598",
+    "93944718#1",
+    "93944718#2"
+   ]
+  },
+  {
+   "id": "service_only-26",
+   "type": "service_only",
+   "lon": 17.329461,
+   "lat": 49.629861,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1531263603",
+    "93945238"
+   ]
+  },
+  {
+   "id": "service_only-27",
+   "type": "service_only",
+   "lon": 17.258798,
+   "lat": 49.573139,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-103058583",
+    "103058583"
+   ]
+  },
+  {
+   "id": "service_only-28",
+   "type": "service_only",
+   "lon": 17.289492,
+   "lat": 49.59397,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-103199362#0",
+    "-103199362#1",
+    "-103199362#2",
+    "103199362#0",
+    "103199362#1",
+    "103199362#2"
+   ]
+  },
+  {
+   "id": "service_only-29",
+   "type": "service_only",
+   "lon": 17.225847,
+   "lat": 49.670921,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-110276941",
+    "110276941"
+   ]
+  },
+  {
+   "id": "service_only-30",
+   "type": "service_only",
+   "lon": 17.309882,
+   "lat": 49.537125,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1484673961",
+    "159306804"
+   ]
+  },
+  {
+   "id": "service_only-31",
+   "type": "service_only",
+   "lon": 17.310801,
+   "lat": 49.537866,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1484673962",
+    "159306967"
+   ]
+  },
+  {
+   "id": "service_only-32",
+   "type": "service_only",
+   "lon": 17.283521,
+   "lat": 49.588755,
+   "message": "Jen dopravní obsluha (bicycle=yes, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1529986981#0",
+    "162582571"
+   ]
+  },
+  {
+   "id": "service_only-33",
+   "type": "service_only",
+   "lon": 17.324852,
+   "lat": 49.6472,
+   "message": "Jen dopravní obsluha (bicycle=destination, motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1509936103#0",
+    "-174556861#0",
+    "1547496322",
+    "174556861#1"
+   ]
+  },
+  {
+   "id": "service_only-34",
+   "type": "service_only",
+   "lon": 17.254709,
+   "lat": 49.596402,
+   "message": "Jen dopravní obsluha (motorcar=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-179438634#0",
+    "179438634#0"
+   ]
+  },
+  {
+   "id": "service_only-35",
+   "type": "service_only",
+   "lon": 17.340053,
+   "lat": 49.626674,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-183368716",
+    "183368716"
+   ]
+  },
+  {
+   "id": "service_only-36",
+   "type": "service_only",
+   "lon": 17.342998,
+   "lat": 49.628298,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-183373378#0",
+    "-183373378#1",
+    "-183373378#2",
+    "183373378#0",
+    "183373378#1",
+    "183373378#2"
+   ]
+  },
+  {
+   "id": "service_only-37",
+   "type": "service_only",
+   "lon": 17.342637,
+   "lat": 49.628834,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-183373379",
+    "183373379"
+   ]
+  },
+  {
+   "id": "service_only-38",
+   "type": "service_only",
+   "lon": 17.342425,
+   "lat": 49.628346,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-183373380#0",
+    "-183373380#1",
+    "183373380#0",
+    "183373380#1"
+   ]
+  },
+  {
+   "id": "service_only-39",
+   "type": "service_only",
+   "lon": 17.284493,
+   "lat": 49.58894,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-183832554",
+    "1529986977"
+   ]
+  },
+  {
+   "id": "service_only-40",
+   "type": "service_only",
+   "lon": 17.341199,
+   "lat": 49.629192,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1531425511",
+    "42366711"
+   ]
+  },
+  {
+   "id": "service_only-41",
+   "type": "service_only",
+   "lon": 17.345329,
+   "lat": 49.628208,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1559145745",
+    "199900361"
+   ]
+  },
+  {
+   "id": "service_only-42",
+   "type": "service_only",
+   "lon": 17.346983,
+   "lat": 49.628051,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-199900364",
+    "5658125"
+   ]
+  },
+  {
+   "id": "service_only-43",
+   "type": "service_only",
+   "lon": 17.343585,
+   "lat": 49.633068,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-200908176",
+    "5658162"
+   ]
+  },
+  {
+   "id": "service_only-44",
+   "type": "service_only",
+   "lon": 17.335684,
+   "lat": 49.619106,
+   "message": "Jen dopravní obsluha (access=yes, bicycle=yes, motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-205087350",
+    "205087350"
+   ]
+  },
+  {
+   "id": "service_only-45",
+   "type": "service_only",
+   "lon": 17.339754,
+   "lat": 49.629489,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-665630605",
+    "205087353"
+   ]
+  },
+  {
+   "id": "service_only-46",
+   "type": "service_only",
+   "lon": 17.343128,
+   "lat": 49.631768,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=delivery, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-205087354",
+    "205087354"
+   ]
+  },
+  {
+   "id": "service_only-47",
+   "type": "service_only",
+   "lon": 17.341582,
+   "lat": 49.630241,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-205087355",
+    "205087355"
+   ]
+  },
+  {
+   "id": "service_only-48",
+   "type": "service_only",
+   "lon": 17.341389,
+   "lat": 49.629055,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-205087357",
+    "205087357"
+   ]
+  },
+  {
+   "id": "service_only-49",
+   "type": "service_only",
+   "lon": 17.339559,
+   "lat": 49.62975,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-266847693",
+    "266847693"
+   ]
+  },
+  {
+   "id": "service_only-50",
+   "type": "service_only",
+   "lon": 17.267326,
+   "lat": 49.595845,
+   "message": "Jen dopravní obsluha (access=destination, bicycle=yes); model zatím pouští i průjezd",
+   "edges": [
+    "1418063835",
+    "289336242"
+   ]
+  },
+  {
+   "id": "service_only-51",
+   "type": "service_only",
+   "lon": 17.33966,
+   "lat": 49.63001,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-304736200",
+    "304736200"
+   ]
+  },
+  {
+   "id": "service_only-52",
+   "type": "service_only",
+   "lon": 17.274133,
+   "lat": 49.592233,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-384433963#0",
+    "-384433963#1",
+    "-384433963#2",
+    "-384433963#3",
+    "384433963#0",
+    "384433963#1",
+    "384433963#2",
+    "384433963#3"
+   ]
+  },
+  {
+   "id": "service_only-53",
+   "type": "service_only",
+   "lon": 17.232765,
+   "lat": 49.585449,
+   "message": "Jen dopravní obsluha (bicycle=private, motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-401273072",
+    "401273072"
+   ]
+  },
+  {
+   "id": "service_only-54",
+   "type": "service_only",
+   "lon": 17.362858,
+   "lat": 49.63631,
+   "message": "Jen dopravní obsluha (access=destination, psv=official); model zatím pouští i průjezd",
+   "edges": [
+    "-424769094",
+    "424769094"
+   ]
+  },
+  {
+   "id": "service_only-55",
+   "type": "service_only",
+   "lon": 17.23214,
+   "lat": 49.580339,
+   "message": "Jen dopravní obsluha (vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-451305317",
+    "44377396"
+   ]
+  },
+  {
+   "id": "service_only-56",
+   "type": "service_only",
+   "lon": 17.340452,
+   "lat": 49.629771,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-586401458",
+    "1531425510"
+   ]
+  },
+  {
+   "id": "service_only-57",
+   "type": "service_only",
+   "lon": 17.340641,
+   "lat": 49.629834,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-665126790",
+    "665126790"
+   ]
+  },
+  {
+   "id": "service_only-58",
+   "type": "service_only",
+   "lon": 17.345818,
+   "lat": 49.62887,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-665630603",
+    "665630603"
+   ]
+  },
+  {
+   "id": "service_only-59",
+   "type": "service_only",
+   "lon": 17.339754,
+   "lat": 49.629489,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-665630605",
+    "205087353"
+   ]
+  },
+  {
+   "id": "service_only-60",
+   "type": "service_only",
+   "lon": 17.285767,
+   "lat": 49.587679,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-669428212",
+    "669428212"
+   ]
+  },
+  {
+   "id": "service_only-61",
+   "type": "service_only",
+   "lon": 17.340878,
+   "lat": 49.631364,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-713643015",
+    "713643015"
+   ]
+  },
+  {
+   "id": "service_only-62",
+   "type": "service_only",
+   "lon": 17.288568,
+   "lat": 49.613697,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1458874043",
+    "749789845"
+   ]
+  },
+  {
+   "id": "service_only-63",
+   "type": "service_only",
+   "lon": 17.256797,
+   "lat": 49.585878,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "812819892"
+   ]
+  },
+  {
+   "id": "service_only-64",
+   "type": "service_only",
+   "lon": 17.345339,
+   "lat": 49.631322,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=destination, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-844988447",
+    "844988447"
+   ]
+  },
+  {
+   "id": "service_only-65",
+   "type": "service_only",
+   "lon": 17.344409,
+   "lat": 49.631035,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=destination, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-844988448",
+    "844988448"
+   ]
+  },
+  {
+   "id": "service_only-66",
+   "type": "service_only",
+   "lon": 17.267486,
+   "lat": 49.59137,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1456458905",
+    "909953865"
+   ]
+  },
+  {
+   "id": "service_only-67",
+   "type": "service_only",
+   "lon": 17.290243,
+   "lat": 49.592652,
+   "message": "Jen dopravní obsluha (motor_vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1256012956",
+    "1375346823"
+   ]
+  },
+  {
+   "id": "service_only-68",
+   "type": "service_only",
+   "lon": 17.285867,
+   "lat": 49.587401,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "1258332204"
+   ]
+  },
+  {
+   "id": "service_only-69",
+   "type": "service_only",
+   "lon": 17.286007,
+   "lat": 49.587864,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-1258728002",
+    "1258728001"
+   ]
+  },
+  {
+   "id": "service_only-70",
+   "type": "service_only",
+   "lon": 17.286007,
+   "lat": 49.587864,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-1258728002",
+    "1258728001"
+   ]
+  },
+  {
+   "id": "service_only-71",
+   "type": "service_only",
+   "lon": 17.286007,
+   "lat": 49.587864,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-1258728002",
+    "1258728001"
+   ]
+  },
+  {
+   "id": "service_only-72",
+   "type": "service_only",
+   "lon": 17.286632,
+   "lat": 49.586609,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-1258744308",
+    "1258744308"
+   ]
+  },
+  {
+   "id": "service_only-73",
+   "type": "service_only",
+   "lon": 17.286029,
+   "lat": 49.587383,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "1258744309"
+   ]
+  },
+  {
+   "id": "service_only-74",
+   "type": "service_only",
+   "lon": 17.285891,
+   "lat": 49.587536,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "-1258744310",
+    "1258744310"
+   ]
+  },
+  {
+   "id": "service_only-75",
+   "type": "service_only",
+   "lon": 17.267326,
+   "lat": 49.595845,
+   "message": "Jen dopravní obsluha (access=destination, bicycle=yes); model zatím pouští i průjezd",
+   "edges": [
+    "1418063835",
+    "289336242"
+   ]
+  },
+  {
+   "id": "service_only-76",
+   "type": "service_only",
+   "lon": 17.267486,
+   "lat": 49.59137,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1456458905",
+    "909953865"
+   ]
+  },
+  {
+   "id": "service_only-77",
+   "type": "service_only",
+   "lon": 17.267486,
+   "lat": 49.59137,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1456458905",
+    "909953865"
+   ]
+  },
+  {
+   "id": "service_only-78",
+   "type": "service_only",
+   "lon": 17.254193,
+   "lat": 49.596101,
+   "message": "Jen dopravní obsluha (motor_vehicle=private;delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1456673309",
+    "6168242#1"
+   ]
+  },
+  {
+   "id": "service_only-79",
+   "type": "service_only",
+   "lon": 17.288231,
+   "lat": 49.587466,
+   "message": "Jen dopravní obsluha (bus=yes, vehicle=delivery;private); model zatím pouští i průjezd",
+   "edges": [
+    "1471930935"
+   ]
+  },
+  {
+   "id": "service_only-80",
+   "type": "service_only",
+   "lon": 17.311536,
+   "lat": 49.537439,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1484673960",
+    "1484673959"
+   ]
+  },
+  {
+   "id": "service_only-81",
+   "type": "service_only",
+   "lon": 17.310801,
+   "lat": 49.537866,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1484673962",
+    "159306967"
+   ]
+  },
+  {
+   "id": "service_only-82",
+   "type": "service_only",
+   "lon": 17.275536,
+   "lat": 49.592718,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1508164349",
+    "1508164349"
+   ]
+  },
+  {
+   "id": "service_only-83",
+   "type": "service_only",
+   "lon": 17.283521,
+   "lat": 49.588755,
+   "message": "Jen dopravní obsluha (bicycle=yes, motor_vehicle=delivery, vehicle=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1529986981#0",
+    "162582571"
+   ]
+  },
+  {
+   "id": "service_only-84",
+   "type": "service_only",
+   "lon": 17.334678,
+   "lat": 49.630503,
+   "message": "Jen dopravní obsluha (motor_vehicle=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1531263595#0",
+    "1531263594"
+   ]
+  },
+  {
+   "id": "service_only-85",
+   "type": "service_only",
+   "lon": 17.340452,
+   "lat": 49.629771,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-586401458",
+    "1531425510"
+   ]
+  },
+  {
+   "id": "service_only-86",
+   "type": "service_only",
+   "lon": 17.341199,
+   "lat": 49.629192,
+   "message": "Jen dopravní obsluha (access=delivery); model zatím pouští i průjezd",
+   "edges": [
+    "-1531425511",
+    "42366711"
+   ]
+  },
+  {
+   "id": "service_only-87",
+   "type": "service_only",
+   "lon": 17.345329,
+   "lat": 49.628208,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1559145745",
+    "199900361"
+   ]
+  },
+  {
+   "id": "service_only-88",
+   "type": "service_only",
+   "lon": 17.341964,
+   "lat": 49.628114,
+   "message": "Jen dopravní obsluha (access=destination); model zatím pouští i průjezd",
+   "edges": [
+    "-1559984777",
+    "1559984777"
+   ]
+  }
+ ]
+}
