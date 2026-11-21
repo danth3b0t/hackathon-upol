@@ -13,6 +13,29 @@ FIRST, LAST = date(2026, 1, 12), date(2026, 1, 30)
 MIN_DAYS = 10
 
 
+def enclod_hours(parquet, ids, days):
+    """{(profile id, local hour): (complete days, median, min, max)} of VJEZD + |VYJEZD| over the given local dates."""
+    with duckdb.connect() as con:
+        con.execute("SET TimeZone='Europe/Prague'")
+        rows = con.execute("""
+            WITH complete AS (
+                SELECT PROFIL_ID, CAST(CAS AS DATE) AS local_day, hour(CAS) AS h,
+                       sum(VJEZD + abs(VYJEZD)) AS n
+                FROM read_parquet(?)
+                WHERE PROFIL_ID IN (SELECT unnest(?::VARCHAR[]))
+                  AND CAST(CAS AS DATE) IN (SELECT unnest(?::DATE[]))
+                GROUP BY ALL
+                HAVING count(*) = 4 AND count(VJEZD + abs(VYJEZD)) = 4
+                   AND count(DISTINCT minute(CAS)) FILTER (
+                       WHERE minute(CAS) % 15 = 0 AND date_trunc('minute', CAS) = CAS
+                   ) = 4
+            )
+            SELECT PROFIL_ID, h, count(*), median(n), min(n), max(n)
+            FROM complete GROUP BY ALL
+        """, [str(parquet), list(ids), list(days)]).fetchall()
+    return {(pid, h): (n, med, lo, hi) for pid, h, n, med, lo, hi in rows}
+
+
 def build(base, sensors, events, lock, parquet):
     signature = digest({"events": events["events"], "heldOutSensors": events["heldOutSensors"], "rules": lock["rules"]})
     if signature != lock["sha256"] or signature != events["lock"]["sha256"]:
@@ -24,26 +47,9 @@ def build(base, sensors, events, lock, parquet):
     sites = [s for s in sensors if s["source"] == "enclod" and s["status"] == "matched"
              and s["id"] not in held and len(set(s["edges"])) == len(s["edges"]) == 2]
     ids = [s["id"].removeprefix("enclod:") for s in sites]
-    with duckdb.connect() as con:
-        con.execute("SET TimeZone='Europe/Prague'")
-        rows = con.execute("""
-            WITH complete AS (
-                SELECT PROFIL_ID, CAST(CAS AS DATE) AS local_day, hour(CAS) AS h,
-                       sum(VJEZD + abs(VYJEZD)) AS n
-                FROM read_parquet(?)
-                WHERE PROFIL_ID IN (SELECT unnest(?::VARCHAR[]))
-                  AND CAST(CAS AS DATE) BETWEEN ? AND ?
-                  AND isodow(CAS) BETWEEN 1 AND 5
-                GROUP BY ALL
-                HAVING count(*) = 4 AND count(VJEZD + abs(VYJEZD)) = 4
-                   AND count(DISTINCT minute(CAS)) FILTER (
-                       WHERE minute(CAS) % 15 = 0 AND date_trunc('minute', CAS) = CAS
-                   ) = 4
-            )
-            SELECT PROFIL_ID, h, count(*), median(n), min(n), max(n)
-            FROM complete GROUP BY ALL
-        """, [str(parquet), ids, FIRST, LAST]).fetchall()
-    obs = {(pid, h): (n, med, lo, hi) for pid, h, n, med, lo, hi in rows}
+    weekdays = [FIRST + timedelta(days=i) for i in range((LAST - FIRST).days + 1)
+                if (FIRST + timedelta(days=i)).weekday() < 5]
+    obs = enclod_hours(parquet, ids, weekdays)
     edge = {eid: row for eid, row in zip(base["edges"], base["flow"], strict=True)}
     out = []
     for s in sorted(sites, key=lambda s: s["name"]):
@@ -54,8 +60,7 @@ def build(base, sensors, events, lock, parquet):
             hours.append({"model": sum(f[h] for f in pair), "days": days,
                           "observed": {"median": med, "min": lo, "max": hi} if days >= MIN_DAYS else None})
         out.append({**{k: s[k] for k in ("id", "name", "lon", "lat", "edges")}, "hours": hours})
-    weekdays = sum((FIRST + timedelta(days=i)).weekday() < 5 for i in range((LAST-FIRST).days + 1))
-    return {"from": FIRST.isoformat(), "to": LAST.isoformat(), "weekdays": weekdays, "minDays": MIN_DAYS,
+    return {"from": FIRST.isoformat(), "to": LAST.isoformat(), "weekdays": len(weekdays), "minDays": MIN_DAYS,
             "runId": base["meta"]["runId"], "netSha256": base["meta"]["netSha256"], "holdoutSha256": signature,
             "sites": out}
 
