@@ -3,3 +3,6 @@ modernization-research/downloads/
 route-optimizer.bak-*/
 *.zip
 .DS_Store
+
+# closure-authority build cache
+closure-authority/.cache/

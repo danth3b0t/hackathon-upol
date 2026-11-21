@@ -1,0 +1,96 @@
+year,event,causer,co_causers,road,permit_authority,permit_basis,sources
+2023,"I/35 ramps Tovární–Jeremenkova, detour via Kosmonautů",ŘSD (state),,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28146 https://www.olomouc.eu/aktualni-informace/aktuality/28159 https://www.olomouc.eu/aktualni-informace/aktuality/28184
+2023,D35 bridges 147 and 148a,ŘSD (state),,D35,Ministerstvo dopravy,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28077
+2023,I/35 Pražská–Foerstrova–Albertova full closure (city demolished Pražská footbridge in the same closure),ŘSD (state),City of Olomouc,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28519 https://www.olomouc.eu/aktualni-informace/aktuality/28599 https://www.olomouc.eu/aktualni-informace/aktuality/28658 https://www.olomouc.eu/aktualni-informace/aktuality/28641
+2023,D35 central barrier replacement,ŘSD (state),,D35,Ministerstvo dopravy,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28646
+2023,Roads and roundabout at the main station / Krajský úřad (coordinated with ŘSD and Veolia works),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28214
+2023,Okružní stage 3,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28253
+2023,J. Glazarové,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28271
+2023,Jeremenkova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28350
+2023,Kyselovská,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28382
+2023,tř. Svornosti,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28118 https://www.olomouc.eu/aktualni-informace/aktuality/28394
+2023,Legionářská,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28396
+2023,Tomkova – new crossing,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28428
+2023,Na Vozovce / Dobnerova / Kmochova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28569
+2023,Dlouhá stage 1,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28491 https://www.olomouc.eu/aktualni-informace/aktuality/28630
+2023,Profesora Fuky,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28653
+2023,Velkomoravská – median railing replacement (investor not named ⚠),City of Olomouc,,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28403
+2023,"Zikova – weekend roadworks, trams and buses stopped",Not stated,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28456
+2023,Pasteurova – Veolia steam pipe,Heat (Veolia),,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28053
+2023,"Šlechtitelů – hot-water pipe, then road resurfacing",Heat (Veolia),City of Olomouc,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28415
+2023,Holická level crossing → overpass (18 months),Správa železnic,,local ⚠,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28315 https://www.olomouc.eu/aktualni-informace/aktuality/29641
+2023,Dolní Novosadská level crossing,Správa železnic,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28474
+2023,"Čechovy sady – sewer connection, weekend tram closure",Water / sewer,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28293
+2023,"Truck–train collision at Bělidla, trams to Pavlovičky stopped 3 weeks",Accident / flood,,–,Emergency – no prior permit,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28625 https://www.olomouc.eu/aktualni-informace/aktuality/28628 https://www.olomouc.eu/aktualni-informace/aktuality/28669
+2023,Sokolská – tram switch failure,DPMO,,local,Emergency – no prior permit,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28755
+2023,"Christmas tree transport, Wellnerova",Event organiser,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28670
+2024,D35 western bypass Křelov–Slavonín construction (Globus junction),ŘSD (state),,D35,Ministerstvo dopravy,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28922 https://www.olomouc.eu/aktualni-informace/aktuality/30221
+2024,D35 viaduct at Nemilany,ŘSD (state),,D35,Ministerstvo dopravy,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29001
+2024,"Velkomoravská resurfacing, 2-week full closure (Aug)",ŘSD (state),,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29308 https://www.olomouc.eu/aktualni-informace/aktuality/29336 https://www.olomouc.eu/aktualni-informace/aktuality/29355
+2024,Hodolany junction and Divišova crossing resurfacing,ŘSD (state),,I/46 ⚠,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29308
+2024,"I/46 Pavlovická–Chválkovická–Šternberská, one direction closed (city did own repairs in the same closure)",ŘSD (state),City of Olomouc,I/46,Krajský úřad (KÚOK) + Magistrát (odbor stavební),explicit,https://www.olomouc.eu/aktualni-informace/aktuality/29354 https://www.olomouc.eu/aktualni-informace/aktuality/29378 https://www.olomouc.eu/aktualni-informace/aktuality/29444
+2024,"Pražská – new footbridge, weekend full closures",City of Olomouc,,I/35 ⚠,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29026 https://www.olomouc.eu/aktualni-informace/aktuality/29226
+2024,Schweitzerova + junction with Velkomoravská + lighting,City of Olomouc,ŘSD (state),local + I/35,Krajský úřad (KÚOK) + Magistrát (odbor stavební),explicit,https://www.olomouc.eu/aktualni-informace/aktuality/29170
+2024,"Pionýrská underpass – temporary crossing on Velkomoravská, KÚOK ordered lane reduction",City of Olomouc,,I/35,Krajský úřad (KÚOK),explicit,https://www.olomouc.eu/aktualni-informace/aktuality/29229 https://www.olomouc.eu/aktualni-informace/aktuality/29263 https://www.olomouc.eu/aktualni-informace/aktuality/29266 https://www.olomouc.eu/aktualni-informace/aktuality/29524
+2024,Okružní last stage,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29215
+2024,Dlouhá stage 2,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29107 https://www.olomouc.eu/aktualni-informace/aktuality/29220
+2024,Pavelkova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/28990
+2024,"tř. Svobody repaving, one direction closed 5 weeks",City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29128
+2024,J. Glazarové and Gen. Píky short closures,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29150
+2024,Čajkovského and Pionýrská,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29253
+2024,Hraniční – coordinated signals incl. vodojem junction,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29302 https://www.olomouc.eu/aktualni-informace/aktuality/29364 https://www.olomouc.eu/aktualni-informace/aktuality/29613 https://www.olomouc.eu/aktualni-informace/aktuality/29643
+2024,Vejdovského × Tovární junction,City of Olomouc,,local ⚠,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29332
+2024,Václava III.,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29375
+2024,Šantova – sewer + street (blue-green pilot),Water / sewer,City of Olomouc,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29127
+2024,Pasteurova – sewer repair (city-owned network),Water / sewer,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29638 https://www.olomouc.eu/aktualni-informace/aktuality/29848
+2024,Tram track Palackého–Neředín,DPMO,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29002
+2024,Tram track modernisation to Nová Ulice (7 months),DPMO,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29801
+2024,Half marathon,Event organiser,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29208
+2024,"September flood – U Rybářských stavů, Chomoutov",Accident / flood,,local,Emergency – no prior permit,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29416 https://www.olomouc.eu/aktualni-informace/aktuality/29420 https://www.olomouc.eu/aktualni-informace/aktuality/29422
+2025,"Velkomoravská bridge joint failure – lane closed, 30 km/h",ŘSD (state),,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29766
+2025,"Velkomoravská bridge joint repair, 1+1 lanes, detour Holická–Wittgensteinova–Kosmonautů",ŘSD (state),,I/35,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30498
+2025,Palackého/Litovelská/Krapkova/Svornosti tram + rail crossing (joint tender),Správa železnic,SSOK (kraj); DPMO,II/III ⚠,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30152 https://www.olomouc.eu/aktualni-informace/aktuality/30179 https://www.olomouc.eu/aktualni-informace/aktuality/30279 https://www.olomouc.eu/aktualni-informace/aktuality/30364
+2025,"Six level crossings Olomouc–Blatec (Holická, Rybářská, Nové Sady …)",Správa železnic,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30152
+2025,Train derailment at Šantovka – trams stopped,Accident / flood,,–,Emergency – no prior permit,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29925 https://www.olomouc.eu/aktualni-informace/aktuality/29947
+2025,"Šantovka rail × tram crossing replacement, Švýcarské nábřeží closed (owner ⚠)",Správa železnic,DPMO,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30236
+2025,Nová Ulice – tram track switches,DPMO,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29890
+2025,Kosmonautů × Wittgensteinova × 17. listopadu – tracks and road,DPMO,,II/III ⚠,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30045
+2025,Rooseveltova (to the level crossing),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29868
+2025,Polská × Rooseveltova junction + gas pipeline renewal,City of Olomouc,Gas,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30038 https://www.olomouc.eu/aktualni-informace/aktuality/30189 https://www.olomouc.eu/aktualni-informace/aktuality/30364 https://www.olomouc.eu/aktualni-informace/aktuality/30475
+2025,Pionýrská and Železniční,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29912
+2025,tř. Svobody – road subsidence repair,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29898
+2025,Havlíčkova and Krapkova – new crossings,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29866
+2025,U Husova sboru,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30013
+2025,Schweitzerova (3 months),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30048 https://www.olomouc.eu/aktualni-informace/aktuality/30088 https://www.olomouc.eu/aktualni-informace/aktuality/30297
+2025,Na Letné (part),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30048
+2025,tř. Kosmonautů (city section),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30171 https://www.olomouc.eu/aktualni-informace/aktuality/30320
+2025,Erenburgova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30320 https://www.olomouc.eu/aktualni-informace/aktuality/30505
+2025,Malinovského and Náprstkova (Radíkov),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30339
+2025,Libušina and Pavelkova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30339 https://www.olomouc.eu/aktualni-informace/aktuality/30545
+2025,Lužická and Sienkiewiczova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30339
+2025,Před Lipami,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30207
+2025,Chválkovice – new crossing at Fort II on I/46,City of Olomouc,,I/46,Krajský úřad (KÚOK),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30141 https://www.olomouc.eu/aktualni-informace/aktuality/30228 https://www.olomouc.eu/aktualni-informace/aktuality/30438
+2025,Pasteurova – crossing with refuge island,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30409
+2025,Dolní Novosadská modernisation,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30282
+2025,Zolova (Slavonín–Nedvězí) – tree felling,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30455
+2025,Access road to Neředín collection yard,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29879
+2025,Na Trati – water main + sewer + road (city-owned network),Water / sewer,City of Olomouc,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/29718 https://www.olomouc.eu/aktualni-informace/aktuality/30178
+2025,Half marathon,Event organiser,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30127
+2025,Závod míru cycling race,Event organiser,,local / II/III,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30084
+2026,U Panelárny (Skanska),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30851 https://www.olomouc.eu/aktualni-informace/aktuality/30889 https://www.olomouc.eu/aktualni-informace/aktuality/31108
+2026,Aksamitova – old bus station (M–SILNICE),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30939 https://www.olomouc.eu/aktualni-informace/aktuality/31108
+2026,Kapucínská and Purkrabská,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30851 https://www.olomouc.eu/aktualni-informace/aktuality/30889
+2026,"Ostružnická pavements (TSMO) + fibre trench, city ducts added",City of Olomouc,Telecom,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30826 https://www.olomouc.eu/aktualni-informace/aktuality/30889 https://www.olomouc.eu/aktualni-informace/aktuality/31099
+2026,Stupkova,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30980 https://www.olomouc.eu/aktualni-informace/aktuality/31503
+2026,Kpt. Jaroše,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31019 https://www.olomouc.eu/aktualni-informace/aktuality/31467
+2026,Na Letné (next part),City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31167
+2026,nám. Národních hrdinů and Havlíčkova × tř. Svobody – signals,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31095 https://www.olomouc.eu/aktualni-informace/aktuality/31596
+2026,Pražská × Erenburgova – new signals (timed with a private investor's junction),City of Olomouc,Private developer,Pražská ⚠,Unclear,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31072 https://www.olomouc.eu/aktualni-informace/aktuality/31520
+2026,Libušina – car park and DPMO driver facility,City of Olomouc,DPMO,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31502
+2026,U Cihelny – new crossing,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31066 https://www.olomouc.eu/aktualni-informace/aktuality/31201
+2026,Svatý Kopeček – bus stop,City of Olomouc,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31433
+2026,tř. Svobody – emergency sewer repair by Moravská vodárenská,Water / sewer,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/30966
+2026,Hynaisova – DN 500 water main burst,Water / sewer,,local,Emergency – no prior permit,inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31076
+2026,Wolkerova level crossing,Správa železnic,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31698
+2026,Hlavní nádraží – tram switches and Fibichova loop,DPMO,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31423
+2026,Festival Olomouc (o)žije,Event organiser,,local,Magistrát (odbor stavební),inferred,https://www.olomouc.eu/aktualni-informace/aktuality/31069
