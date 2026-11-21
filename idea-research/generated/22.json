@@ -1,0 +1,82 @@
+[
+  {
+    "id": "22-01",
+    "title": "Campus Dock Siting Shortlist",
+    "user": "UP facilities planner",
+    "decision": "Choose candidate station sites and capacities around university workplaces.",
+    "mvp": "Score workplace-centred candidate locations by student/workplace demand proxy, walking catchment, and existing cycle-route access; export a ranked shortlist with assumptions.",
+    "entries": [13, 14, 17, 18],
+    "fields": "workplace/faculty and student counts, building coordinates and addresses, cycle-route geometry, bicycle-rack locations",
+    "limitation": "Workplace student counts are from 2022 and do not represent daily trips; no observed bike-share origin-destination demand or curb capacity is listed."
+  },
+  {
+    "id": "22-02",
+    "title": "Microzone Station Coverage Gap Audit",
+    "user": "Olomouc shared-mobility service planner",
+    "decision": "Identify microzones where a docked station could improve access to population and destinations.",
+    "mvp": "Aggregate available population, services and cycleway indicators by microzone, compare them with a configurable station catchment around proposed sites, and produce an underserved-zone ranking.",
+    "entries": [3, 7, 17],
+    "fields": "microzone population and services indicators, cycleway lengths, candidate station points, catchment radius",
+    "limitation": "The catalogue does not provide bike-share station locations or trip demand; any proposed stations and catchment threshold are explicitly model inputs."
+  },
+  {
+    "id": "22-03",
+    "title": "Station Rebalancing Shift Planner",
+    "user": "Bike-share fleet operations dispatcher",
+    "decision": "Allocate a limited number of truck moves to stations predicted to run empty or full during a shift.",
+    "mvp": "Accept a small synthetic station inventory and clearly modelled hourly demand profiles; calculate deficit/surplus, recommend transfers and show which shortages remain under a vehicle/bike budget.",
+    "entries": [6, 8, 29, 30],
+    "fields": "traffic profile time bins and direction, public traffic history if available, synthetic station inventory and capacity, modeled pickup/dropoff rates, truck capacity and starting location",
+    "limitation": "Catalogue traffic counts are not bike-share rentals and Telraam sensor IDs/data access were not verified; demand profiles and inventory must be labeled as simulated rather than observed."
+  },
+  {
+    "id": "22-04",
+    "title": "Weather-Contingent Fleet Allocation",
+    "user": "Bike-share operations manager",
+    "decision": "Set station-level morning stock targets for forecast weather scenarios.",
+    "mvp": "Let the operator select a cold, wet, hot or baseline scenario, apply transparently specified demand multipliers to modeled station demand, and compare resulting target stock and shortfall.",
+    "entries": [4, 8],
+    "fields": "published meteorological measurements such as temperature, precipitation if present, wind and timestamp; scenario multipliers; modeled baseline demand; station capacity",
+    "limitation": "Weather data is public, but station-specific weather response and rental demand are not in the catalogue; multipliers must be user-set or illustrative, not claimed as fitted facts."
+  },
+  {
+    "id": "22-05",
+    "title": "Cycling Comfort-Constrained Station Siting",
+    "user": "City shared-mobility contract officer",
+    "decision": "Reject or advance proposed stations where access depends on routes residents report as uncomfortable.",
+    "mvp": "Overlay public cycling-perception lines/points with cycle routes and candidate stations; give each candidate a transparent nearby comfort/safety evidence summary for siting review.",
+    "entries": [12, 17, 27, 28],
+    "fields": "candidate station coordinates, cycle-route lines and implementation status where available, perceived cycling conditions and reported danger geometries",
+    "limitation": "Perception submissions are not a representative safety survey, and catalogue service field details were not verified; this is a screening aid, not a safety certification."
+  },
+  {
+    "id": "22-06",
+    "title": "Park-and-Ride Bike-share Feeder Siting",
+    "user": "Olomouc public-transport integration planner",
+    "decision": "Choose which verified public-transport nodes to pair with proposed bike-share docks.",
+    "mvp": "Build candidate feeder sites from published transport stops/routes where spatial data is accessible, rank by nearby modeled destinations and cycle-route connectivity, and output a short list for field validation.",
+    "entries": [9, 17, 22],
+    "fields": "open street/rail and cycle-route geometries, regional transport stops or lines where downloadable, candidate node coordinates, destination indicators",
+    "limitation": "Regional stop/line records are listed but their actual downloadable contents are not established here; timetables, transfer counts and observed bike-share journeys are absent."
+  },
+  {
+    "id": "22-07",
+    "title": "Seasonal Tourist Dock Capacity Plan",
+    "user": "Olomouc tourism mobility coordinator",
+    "decision": "Choose whether and where to deploy temporary extra dock capacity for a visitor season.",
+    "mvp": "Rank candidate sites near mapped tourist destinations using openly listed regional attraction visitation counts if obtainable, then demonstrate temporary capacity scenarios and a deployment checklist.",
+    "entries": [9, 17, 22],
+    "fields": "tourist-site coordinates and reported visitation period/count where published, cycle-route access, candidate station locations, temporary capacity scenario",
+    "limitation": "The regional attraction dataset is listed but accessible schema and time coverage are not confirmed; visitation is not evidence of cycling or station-level demand."
+  },
+  {
+    "id": "22-08",
+    "title": "Station Relocation Cost-Benefit Brief",
+    "user": "Municipal mobility procurement analyst",
+    "decision": "Decide which existing or proposed station locations merit relocation or investment review.",
+    "mvp": "Generate an auditable one-page comparison of candidate sites using modeled demand from population/workplace indicators, cycle access, and known rack alternatives, with editable weights and explicit evidence provenance.",
+    "entries": [3, 7, 14, 17, 18],
+    "fields": "microzone population/amenity indicators, UP workplace coordinates, cycle-route geometry, bicycle racks, candidate and current station locations, scoring weights",
+    "limitation": "No station utilization, installation cost, land ownership, or legal siting constraints are catalogued; output is a prioritization brief, not a purchase or relocation instruction."
+  }
+]

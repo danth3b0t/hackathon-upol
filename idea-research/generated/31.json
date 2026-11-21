@@ -1,0 +1,82 @@
+[
+  {
+    "id": "31-01",
+    "title": "Seasonal Commuter-Retention Ledger",
+    "user": "Olomouc Region transport-planning analyst",
+    "decision": "Identify which municipality-to-municipality commuter ties merit a targeted follow-up with local employers or municipalities.",
+    "mvp": "Load the four public seasonal OD matrices, rank ties by commuter counts and season-to-season change, and export an auditable shortlist with source period labels.",
+    "entries": [31],
+    "fields": "Origin municipality, destination municipality, movement category, aggregate count, and seasonal period, as available in public intermunicipal OD tables.",
+    "limitation": "Four 28-day snapshots from 2021–23 are not continuous annual trends; published categories and suppression rules may constrain comparisons."
+  },
+  {
+    "id": "31-02",
+    "title": "Cross-Border Commuter Exposure Brief",
+    "user": "A voluntary association of municipalities near Olomouc",
+    "decision": "Choose which neighboring municipalities should jointly raise commuter needs in a regional planning meeting.",
+    "mvp": "For a selected municipality set, summarize aggregate inbound and outbound commuting ties crossing its boundary in each of the four periods and generate a one-page briefing table.",
+    "entries": [31],
+    "fields": "Origin and destination municipality identifiers, commuter movement category/count, and period; municipality membership is an open administrative-boundary supplement, unverified in the catalogue.",
+    "limitation": "Counts describe aggregated modeled mobile-data mobility, not a census of every commuter, and boundary membership requires a supplementary open municipality register."
+  },
+  {
+    "id": "31-03",
+    "title": "Seasonal Service-Workforce Stress Note",
+    "user": "Regional health or education service-capacity coordinator",
+    "decision": "Flag municipalities with unusually seasonal inbound commuting exposure for discussion of staffing and service continuity.",
+    "mvp": "Compare each municipality's inbound commuter totals across the four periods, calculate share of its regional inbound total, and export flagged municipalities for manual review.",
+    "entries": [31],
+    "fields": "Destination municipality, origin municipality, movement category, aggregated commuter count, season/period; service-site locations would be optional open supplementary data, unverified.",
+    "limitation": "Commuter volume does not identify occupation, employer, or demand for any particular public service; this is a screening note, not a staffing forecast."
+  },
+  {
+    "id": "31-04",
+    "title": "Municipal Commuting Scenario Workbook",
+    "user": "Municipal clerk preparing a local development or transport-plan annex",
+    "decision": "Document how the municipality's aggregate commuting relationships differ between observed seasons before a planning review.",
+    "mvp": "Select one municipality and produce a reproducible workbook of its largest inbound/outbound OD ties, their shares, and seasonal deltas, with methods and provenance.",
+    "entries": [31],
+    "fields": "Origin and destination municipality, aggregate count, movement category, seasonal period; official municipality names/codes from an open register, supplementary and unverified.",
+    "limitation": "The snapshots cannot establish a causal effect of local policy or support extrapolation to unobserved months."
+  },
+  {
+    "id": "31-05",
+    "title": "Visitor-versus-Commuter Municipal Balance Sheet",
+    "user": "Regional tourism-office analyst",
+    "decision": "Separate municipalities whose observed mobility is more commuting-oriented from those with stronger visitor presence when prioritizing tourism data collection.",
+    "mvp": "Use only published municipal resident/travel-category aggregates to tabulate commuter and visitor indicators by season and export a shortlist for tourism-office follow-up.",
+    "entries": [31],
+    "fields": "Municipality, population/travel category, aggregate count, commuting frequency where published, second-home or visitor category, and period.",
+    "limitation": "Category definitions and mobile-network coverage affect counts; the data do not measure trip purpose beyond the provider's published categories or tourism spending."
+  },
+  {
+    "id": "31-06",
+    "title": "Hourly Presence Shift Memo",
+    "user": "Municipal emergency-planning officer",
+    "decision": "Determine which municipalities show the largest aggregate shift in hourly population presence between weekday and weekend patterns for preparedness review.",
+    "mvp": "Aggregate the public hourly-presence tables into municipality-level weekday/weekend profiles by period and produce a downloadable exception memo, without individual trajectories.",
+    "entries": [31],
+    "fields": "Municipality, hour of day, day of week, population category, aggregate presence count, and period.",
+    "limitation": "Hourly presence is an aggregate snapshot measure and cannot indicate individual travel, precise event attendance, or future incident demand."
+  },
+  {
+    "id": "31-07",
+    "title": "Seasonal OD Data Quality Audit",
+    "user": "Public-sector data steward maintaining a regional mobility evidence pack",
+    "decision": "Decide which seasonal municipality pairs are safe to compare and which should be marked incomparable or incomplete.",
+    "mvp": "Validate the four public OD extracts for municipality coverage, duplicate pairs, missing values, category consistency, and count availability; export an issue log and comparison-ready subset.",
+    "entries": [31],
+    "fields": "Origin/destination municipality identifiers, movement category, count, period, missing/null or suppression markers, and published table metadata.",
+    "limitation": "The catalogue describes available databases but does not guarantee identical schemas or suppression conventions across periods; users must retain the audit caveats."
+  },
+  {
+    "id": "31-08",
+    "title": "Municipal Commuting Dependency Agreement Pack",
+    "user": "Two or more municipal councils negotiating a shared regional evidence annex",
+    "decision": "Agree which intermunicipal commuting ties warrant a joint planning conversation and record the evidence basis for that agreement.",
+    "mvp": "Generate a meeting pack for a chosen municipality pair set: bilateral counts by season, direction, movement category, and a sign-off checklist for council discussion.",
+    "entries": [31],
+    "fields": "Origin municipality, destination municipality, movement category, aggregate commuter count, seasonal period; official municipality names/codes from an open register, supplementary and unverified.",
+    "limitation": "The product supports discussion and recordkeeping, not route selection or service design; it has no transit schedules, capacity, or individual travel data."
+  }
+]

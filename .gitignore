@@ -1,0 +1,5 @@
+# Downloaded datasets and local backups - not versioned
+modernization-research/downloads/
+route-optimizer.bak-*/
+*.zip
+.DS_Store

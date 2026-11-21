@@ -1,0 +1,22 @@
+[
+  {
+    "id": "35-02",
+    "title": "Amenity Category Removal Scenario Test",
+    "user": "Olomouc municipal neighborhood-planning officer",
+    "decision": "Choose which microzones merit a closer service-planning review after testing whether their amenity mix depends disproportionately on one business category under explicit removal scenarios.",
+    "mvp": "For each microzone, use the published counts by service/business category to recalculate the remaining category coverage after removing a selected category (for example, remove all businesses in that category, then remove the two largest categories). Report category counts before and after, identify zones whose remaining mix falls below a user-set minimum number of represented categories, and provide the scenario assumptions alongside the results. This is a robustness test of category mix, not general service coverage per resident.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier; counts of services and businesses by available category; scenario category-removal selections and threshold (user-defined).",
+    "limitation": "Entry 03 describes aggregate services and businesses across 61 microzones, and entry 07 describes amenity indicators, but neither documents exact category columns or taxonomy; verify schema and category comparability before running scenarios. Aggregate counts cannot establish capacity, quality, hours, affordability, or whether a business is currently operating. The removal scenarios are hypothetical stress tests, not predictions of closures."
+  },
+  {
+    "id": "35-08",
+    "title": "Open-Venue Field Price Sampling Protocol",
+    "user": "Olomouc food-access nonprofit coordinator",
+    "decision": "Design a transparent field-price sample stratified by open venue/business type to establish a dated affordability baseline for a defined basket, without claiming that current prices are available in open data.",
+    "mvp": "Use the open OSM shop extract to create a candidate venue list with mapped shop type, name and coordinates; classify candidate venues into declared business-type strata, select a documented sample per stratum, and provide a field sheet for recording the same basket items, prices, date/time and availability at each visited venue. Publish sample counts and observed-price summaries by stratum with missing/unvisited venues disclosed. Treat this as a collected snapshot, not a representative citywide price estimate or an existing open-price dataset.",
+    "entries": [9],
+    "fields": "OSM shop category/type, venue name and coordinates; field-recorded venue type and visit status; basket item, observed price, currency, unit/pack size, date/time, availability and source/collector; sampling stratum and selection status.",
+    "limitation": "The cited open OSM extract provides mapped shop information, not verified operating status or prices. Venue hours/open status and price observations must be checked and collected in the field; the sample is a dated baseline whose coverage and selection limits must be reported, not a claim that current prices are open or exhaustive."
+  }
+]

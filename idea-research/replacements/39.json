@@ -1,0 +1,12 @@
+[
+  {
+    "id": "39-02",
+    "title": "Regional Producer Directory Claim Reconciliation",
+    "user": "The Olomoucký kraj regional producer directory maintainer reviewing product records before a directory refresh",
+    "decision": "Which producer or product listings have an award-year inconsistency or apparent brand/rebrand mismatch that should be verified before publication?",
+    "mvp": "Compare producer/product names and award-year values across the two open regional award layers and the regional-brand certified-products record where available; flag exact or near-name matches with conflicting years or differing brand labels in a review queue. Include source record references and let the maintainer resolve each case manually. Explicitly avoid retailer or shop sourcing: the output is a directory-record verification queue, not a buyer shortlist, sales lead list, supplier recommendation, or retail availability search.",
+    "entries": [22],
+    "fields": "Entry 22 verifies the regional open-data records for 'oceněné produkty soutěže Regionální potravina Olomouckého kraje' (ArcGIS REST layer 2), 'oceněné produkty soutěže Výrobek Olomouckého kraje' (ArcGIS REST layer 2), and 'certifikované produkty pod regionálními značkami Olomouckého kraje'. Use producer/product name, award or certification label, and award year only when those attributes are actually present in the service schemas/record; retain source layer and record identifier for review. These attributes materially enable detecting candidate year/rebrand discrepancies; schema availability must be confirmed before implementation.",
+    "limitation": "The index verifies the dataset records and award-layer services, but not the certified-products schema, downloadable fields, completeness, or update cadence. A name or year mismatch is only a verification lead, not proof of an error or rebrand; do not infer current certification, production, ownership, retailer stock, or commercial availability."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "11-01",
+    "title": "Enrollment pressure by catchment",
+    "user": "Olomouc municipal education planner",
+    "decision": "Which primary-school catchments need capacity review before the next admissions cycle?",
+    "mvp": "Aggregate population by school-age bands in the 61 microzones, compare with nearby school locations, and produce a ranked catchment review list with map and caveats.",
+    "entries": [3, 7, 22],
+    "fields": "Microzone age-group population, zone geometry, school locations; supplementary open school catchment polygons and school capacity/enrollment totals would be needed (unverified).",
+    "limitation": "The listed microzone indicators do not establish exact catchment boundaries, resident eligibility, vacancies, or projected enrollment; treat as screening, not a capacity forecast."
+  },
+  {
+    "id": "11-02",
+    "title": "Primary-school availability audit",
+    "user": "Olomouc parent-information office",
+    "decision": "Which municipalities or neighborhoods appear to lack a nearby primary-school option and should receive an information or planning review?",
+    "mvp": "Combine primary-school location points with municipality/neighborhood boundaries and summarize nearest-school straight-line distance and counts of schools within configurable radii.",
+    "entries": [22],
+    "fields": "Basic-school point coordinates and attributes; supplementary open administrative boundaries needed (unverified).",
+    "limitation": "Regional listing describes school locations, not admissions eligibility, teaching language, school level availability by grade, or actual capacity; straight-line proximity is not a journey-time measure."
+  },
+  {
+    "id": "11-03",
+    "title": "School roll-change briefing",
+    "user": "Olomouc city council education committee analyst",
+    "decision": "Where should the committee request updated primary-school enrollment figures because local child-population trends may be shifting?",
+    "mvp": "Create municipality-level briefs combining CSO population and births over time with school location coverage; flag areas for follow-up data requests rather than estimating pupils per school.",
+    "entries": [22, 25],
+    "fields": "Municipality population, births and demographic change by year; basic-school locations; municipality identifiers for joins.",
+    "limitation": "Municipal demographic trends are not school catchment-age cohorts or enrollment counts, and the demographic workbook is regional/municipal, not neighborhood level."
+  },
+  {
+    "id": "11-04",
+    "title": "School-site equity screening",
+    "user": "Olomouc regional education department accessibility officer",
+    "decision": "Which school areas merit a closer equity assessment because children live in places with comparatively few nearby school sites?",
+    "mvp": "Overlay school points on microzone age-group counts and calculate a transparent proximity-based indicator, with a downloadable list of zones and assumptions.",
+    "entries": [3, 7, 22],
+    "fields": "Microzone age bands and geometry, basic-school locations, municipality boundaries (supplementary open boundary data, unverified).",
+    "limitation": "A site-count indicator cannot measure admissions access, disability access, school quality, capacity, or whether a zone's children attend schools outside the area."
+  },
+  {
+    "id": "11-05",
+    "title": "Admissions information coverage checker",
+    "user": "Olomouc municipal web-content coordinator",
+    "decision": "Which public primary-school listings need contact or web-information verification before families apply?",
+    "mvp": "Turn the open school catalogue into a structured directory map and checklist of present versus missing basic listing fields; let staff export entries to verify manually.",
+    "entries": [22],
+    "fields": "School name, address/location and published attributes in the basic-school catalogue; supplementary public school website/contact directory fields may be needed (unverified).",
+    "limitation": "The index verifies a public dataset/service but not its detailed schema or completeness; it does not provide admission dates, application rules, or live contact validity."
+  },
+  {
+    "id": "11-06",
+    "title": "New housing school-planning watchlist",
+    "user": "Olomouc municipal land-use planner",
+    "decision": "Which school-service areas should be flagged for coordination when housing development is proposed?",
+    "mvp": "Show brownfield parcels and historical building-land valuation areas alongside school sites and microzone child-population context; generate a parcel-area coordination checklist.",
+    "entries": [3, 20, 22],
+    "fields": "Brownfield polygons and areas, valuation map geography/time labels, school locations, microzone age-group counts; development pipeline or housing yield data supplementary and unverified.",
+    "limitation": "Brownfields and land valuations do not indicate approved housing, unit counts, build-out timing, or future pupil numbers; valuation map is historical through 2023."
+  },
+  {
+    "id": "11-07",
+    "title": "School provision comparison by municipality",
+    "user": "Olomouc Regional Authority education policy analyst",
+    "decision": "Which municipalities warrant a policy conversation about primary-school provision relative to their demographic scale?",
+    "mvp": "Produce a sortable municipality-level table of basic-school sites, total population and births trend, with per-capita comparisons and source links.",
+    "entries": [22, 25],
+    "fields": "Basic-school locations and municipality identifiers; population and births by municipality/year.",
+    "limitation": "Counts of sites per resident are not measures of capacity or quality; school locations may include different school types and the index does not verify service-area coverage or current enrollments."
+  },
+  {
+    "id": "11-08",
+    "title": "School-area demographic change atlas",
+    "user": "Olomouc municipal strategic planning unit",
+    "decision": "Which areas should be prioritized for a deeper primary-school demand study based on demographic change and school geography?",
+    "mvp": "Map municipality-level population and birth change from the CSO workbook, show primary-school sites, and provide an explicit drill-down request list for areas where finer age data is needed.",
+    "entries": [22, 25],
+    "fields": "Population, births, natural change, migration by municipality and year; basic-school coordinates and names.",
+    "limitation": "The available CSO tables are municipality-level and end in 2022; they cannot resolve neighborhood enrollment geography or predict upcoming first-grade cohorts."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "38-01",
+    "title": "CourtFinder: assess public court access gaps",
+    "user": "Olomouc municipal recreation planner deciding where residents lack nearby outdoor sports space",
+    "decision": "Which neighborhoods merit a site survey or new public court investment?",
+    "mvp": "Combine open OSM sports pitches and courts with walkable street-network catchments; rank microzones by population and count of reachable facilities, output a shortlist for field verification.",
+    "entries": [3, 9],
+    "fields": "Microzone population and geometry; OSM leisure=pitch, sport=* and amenity=*.",
+    "limitation": "OSM tagging and completeness vary; microzone indicator layers need inspection and the result is a screening tool, not a complete facility inventory."
+  },
+  {
+    "id": "38-02",
+    "title": "Cycle-to-Sport Safe Approach Audit",
+    "user": "City cycling-safety coordinator prioritizing routes to recreation facilities",
+    "decision": "Which approach corridors to sports venues deserve a safety review first?",
+    "mvp": "Let a planner select OSM-mapped recreation destinations, overlay city cycle-route lines and public cycling danger perception reports, then export route segments with nearby concern reports for a safety audit.",
+    "entries": [9, 12, 17, 27, 28],
+    "fields": "Cycle-route geometry and STAV_REAL where available; OSM sports venue locations; reported cycling concern geometries and attributes.",
+    "limitation": "Perception reports are self-selected rather than a crash record, and city service layer availability/attributes should be checked; route safety and completeness cannot be inferred from lines alone."
+  },
+  {
+    "id": "38-03",
+    "title": "Cool-Weather Activity Window",
+    "user": "Municipal outdoor fitness session organizer scheduling heat-sensitive group exercise",
+    "decision": "Which upcoming hours should be avoided or preferred for outdoor sessions?",
+    "mvp": "Show recent temperature and humidity from public Olomouc weather measurements alongside the organizer's selected session hours, flagging hot periods with a transparent threshold and keeping the venue/date schedule entered manually.",
+    "entries": [4, 8, 23],
+    "fields": "Timestamp, air temperature, relative humidity, sensor/location identifier if published; user-entered session date and hour.",
+    "limitation": "Catalogue describes weather variables but usable endpoint fields and forecast coverage are not verified; historical or latest readings are not a forecast or medical safety guarantee."
+  },
+  {
+    "id": "38-04",
+    "title": "Bike Parking at Recreation Destinations",
+    "user": "City active-mobility officer choosing where to add bicycle racks near sports destinations",
+    "decision": "Which recreation destinations have the strongest apparent mismatch between mapped cycle access and rack provision?",
+    "mvp": "Join mapped bike racks and cycle routes to OSM sports destinations, generate a ranked inspection list of venues with nearby route access but few mapped racks, and provide a verification checklist.",
+    "entries": [9, 17, 18],
+    "fields": "Bike-rack point locations; cycle-route geometry; OSM sport/leisure venue locations and types.",
+    "limitation": "Rack capacity, condition, ownership and current completeness are not established by the catalogue; proximity is a field-survey cue, not proof of unmet demand."
+  },
+  {
+    "id": "38-05",
+    "title": "Recreation Trip Traffic Conflict Brief",
+    "user": "Municipal traffic engineer reviewing a proposed community sports event's street impacts",
+    "decision": "Which nearby monitored road profiles should be included in a pre-event traffic-impact discussion?",
+    "mvp": "Given an organizer-entered venue and event time, identify nearby published traffic profiles and summarize their available historical hourly counts into a one-page baseline for engineer review.",
+    "entries": [6, 8, 23],
+    "fields": "Traffic profile geometry/identifier, timestamp, vehicle counts and direction/class where provided; user-entered venue and event time.",
+    "limitation": "Some listed traffic downloads are sample files and coverage around the venue is uncertain; historical counts cannot predict event-generated traffic or establish road capacity."
+  },
+  {
+    "id": "38-06",
+    "title": "Accessible Recreation Catchment Evidence",
+    "user": "Olomouc disability-access advocate preparing a public-space access review",
+    "decision": "Which mapped sports facilities should be prioritized for an on-the-ground step-free access audit?",
+    "mvp": "Locate OSM-tagged recreation facilities, compute pedestrian-network access from selected neighborhoods, and produce an audit queue with facility and route details for human verification.",
+    "entries": [3, 9],
+    "fields": "OSM facility access tags and footway/path network; microzone populations and geometry.",
+    "limitation": "Catalogue datasets do not establish step-free entrances, surface quality, accessible toilets or reliable access tags; output is an audit candidate list, not an accessibility rating."
+  },
+  {
+    "id": "38-07",
+    "title": "Sports Ground Heat-Exposure Survey Queue",
+    "user": "City public-health or recreation officer scheduling shade and surface-temperature inspections at outdoor sports grounds",
+    "decision": "Which sports grounds should be inspected first during hot weather?",
+    "mvp": "Intersect OSM-mapped sports pitches with available microzone surface-temperature and greenery indicators, rank candidate sites for a manual shade inspection, and export coordinates and rationale.",
+    "entries": [3, 9],
+    "fields": "Microzone surface-temperature and greenery indicators; microzone geometry; OSM pitch polygons/points and sport tags.",
+    "limitation": "Microzone averages do not measure conditions on a specific playing surface or provide real-time heat; mapped grounds and available indicator fields require validation."
+  },
+  {
+    "id": "38-08",
+    "title": "Recreation Access Equity Brief",
+    "user": "City council committee member assessing whether public sports opportunities are spatially uneven",
+    "decision": "Which microzones should receive a targeted recreation-access consultation or facility survey?",
+    "mvp": "Aggregate mapped public sports facilities by microzone, compare facility counts per resident and walking access, and produce a transparent ranked briefing with caveats for consultation planning.",
+    "entries": [3, 9],
+    "fields": "Microzone population and geometry; OSM leisure=sports_centre, pitch, swimming_pool, track and other sport facility tags.",
+    "limitation": "OSM does not reliably indicate public entry, fees, opening hours, booking rules or capacity; population-normalized counts are not measures of actual participation or need."
+  }
+]

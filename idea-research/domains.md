@@ -1,0 +1,54 @@
+# Luna domain briefs
+
+Each group ID corresponds to eight slots in the revised pool.
+
+- **01** · Nighttime heat: household sleep and cooling decisions; not public-space shade or building retrofit investment
+- **02** · Outdoor daytime heat: shade and rest placement in walking streets; not home/indoor heat
+- **03** · Freeze and thaw on paved surfaces: winter maintenance prioritization, not flooding
+- **04** · Short-range rainfall and surface-water disruption: stormwater preparedness, not river floods or frost
+- **05** · River flood preparedness: public routes to services and continuity, not rainfall ponding or tactical security
+- **06** · Urban tree and vegetation stewardship: establishment/survival and maintenance, not locating cooling amenities
+- **07** · Soil and garden moisture: community gardens and grounds irrigation; not tree stewardship
+- **08** · Wind and atmospheric exposure: outdoor events and everyday work planning; not thermal or rain products
+- **09** · Energy demand and retrofit prioritization: space conditioning, not sleep advice or actual meter inference
+- **10** · Weather network data QA: calibration, missingness, units and coverage audits, not urban forecasts
+- **11** · Primary school access and enrollment geography; not preschool, school journeys or after-school activities
+- **12** · Early childhood and preschool capacity/access decisions; not primary school or medical services
+- **13** · Secondary, tertiary and vocational education catchments and schedules; not elementary or preschool
+- **14** · University campus space and cross-campus timetable logistics; not campus vehicle counts alone
+- **15** · School journeys and drop-off conflicts: child mobility; not school seat allocations
+- **16** · Public library, post office and civic counter access; not emergency/medical, cultural events or elections
+- **17** · Primary care, pharmacy and routine care accessibility; not hospital gates or emergency response
+- **18** · Hospital visitor and staff arrival logistics using anonymised gate and accessibility data; no individual tracking
+- **19** · Social services and caregiver access for older adults; not healthcare appointment access
+- **20** · Universal accessibility for people using mobility aids: curb, slope, barrier and step-free access decisions; not general walking
+- **21** · Cycling network continuity and investment: protected infrastructure and network gaps, not bikeshare operations
+- **22** · Bikeshare station placement and rebalancing using justified observed or clearly modelled data, not general cycling infrastructure
+- **23** · Public bus/tram transfers, transfers reliability and service redesign; not rail interchanges or school trips
+- **24** · Rail and intercity interchange: first/last mile and train-to-city connections, not bus/tram network redesign
+- **25** · Vehicle traffic profile operations: directional counts and street management; not freight, parking or hospital
+- **26** · Parking occupancy and management: capacity, demand shifts and policy evaluation; not street traffic signal plans
+- **27** · Freight and deliveries: loading, time windows and street access; distinguish heavy vehicle proxies from deliveries
+- **28** · Everyday walking network utility: sidewalk continuity and walking detours; not perceived safety, school travel, or universal accessibility audits
+- **29** · Perceived safety and public realm comfort: anonymous aggregated resident feedback; not policing or site vulnerability
+- **30** · Street lighting maintenance and coverage equity; not general perceived safety projects
+- **31** · Regional commuting: aggregate municipal origin-destination and seasonal flows; not individual tracking or transit routing
+- **32** · Nighttime versus daytime population and service catchment planning; not commuters' routes or residential population forecasts
+- **33** · Long-run demography and public capacity stress tests: population changes, cohorts and settlement trends
+- **34** · Housing and land-use suitability or vacancy proxies; do not claim derived residential vacancy as fact
+- **35** · Neighborhood-scale economic/service diversity and everyday affordability proxies; not tourism or freight
+- **36** · Tourism destinations and visitor redistribution: heritage and footfall, not event scheduling or lodging speculation
+- **37** · Cultural and creative-sector infrastructure and venue partnerships; not tourism itineraries or weather operations
+- **38** · Sports, playgrounds and public recreation access/scheduling; not early education, parks maintenance or tourist itineraries
+- **39** · Regional retail producers and distribution access: regional brands and local markets; not general high-street vitality
+- **40** · Roadwork and utility coordination: avoid schedule conflicts and redundant works; no infrastructure weakness mapping
+- **41** · Winter maintenance on regional road networks: route continuity and dispatch decision support; not sensor-based sidewalk frost
+- **42** · Nature connectivity and regional landscape conservation: migration corridors/parks; not street trees, gardens, or human hiking routes
+- **43** · Public procurement and publishing-plan accountability: records, coverage, usability or spend transparency only when open fields support it
+- **44** · Participation and survey representativeness: where city feedback is missing; don't make a new perception map
+- **45** · Cadastral/microzone boundary harmonization and statistical comparability; not a generic geoportal
+- **46** · Mobility sensor benchmarking and placement: detection validity, hardware comparability and uncertainty; not traffic policy or general weather QA
+- **47** · Noise and local traffic nuisance: explicitly proxy unless verified acoustic measurements; not pollution or subjective fear
+- **48** · Traffic-related air quality exposure: explicitly proxy unless verified air monitor data; not noise and no clinical claims
+- **49** · Hackathon data discoverability, licensing and reproducibility: developer-facing tools not limited to weather and not boundary crosswalking
+- **50** · Civic geographic literacy and classroom data exercises using Olomouc open data; not education supply, outreach for specific civic policies, or generic maps

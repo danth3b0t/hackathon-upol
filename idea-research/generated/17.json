@@ -1,0 +1,82 @@
+[
+  {
+    "id": "17-01",
+    "title": "Find a GP accepting new patients",
+    "user": "An Olomouc resident choosing an adult general practitioner",
+    "decision": "Which nearby municipality or practice to contact first when looking for an accepting GP.",
+    "mvp": "Filter the regional GP accessibility records by municipality and rank options by distance from a user-entered origin; show source date and contact details only if present in the public source.",
+    "entries": [22],
+    "fields": "Municipality, GP accessibility indicator or location, origin municipality; optional route distance from openly downloadable road data.",
+    "limitation": "The catalogue confirms the dataset exists but does not expose its fields or whether it records capacity or acceptance of patients. Treat accessibility as an indicator, not current availability; actual practice contact details would need a supplementary open source, unverified."
+  },
+  {
+    "id": "17-02",
+    "title": "Choose a pharmacy-accessible town",
+    "user": "A caregiver arranging routine prescription collection for a relative living in a rural municipality",
+    "decision": "Which nearby town has the most accessible pharmacy service for a planned routine visit.",
+    "mvp": "Compare municipality-level pharmacy accessibility in a searchable list, with a simple nearest-town route estimate and explicit distinction between municipal access and a particular pharmacy's hours.",
+    "entries": [22, 9],
+    "fields": "Municipality, pharmacy accessibility measure or pharmacy locations, starting municipality; road network for estimated distance.",
+    "limitation": "The regional pharmacy dataset's downloadable schema and freshness are not verified. It cannot establish stock, opening hours, dispensing services or current staffing; these require a supplementary public directory, unverified."
+  },
+  {
+    "id": "17-03",
+    "title": "Plan routine child-doctor coverage",
+    "user": "A municipal social worker helping a family register a child with a paediatrician",
+    "decision": "Which localities have comparatively weak paediatric access and merit targeted outreach or a family referral to another locality.",
+    "mvp": "A municipality-level lookup and downloadable short list based on the regional child-doctor accessibility dataset; allow comparisons with public-transport stops and routes if the open layers are usable.",
+    "entries": [22],
+    "fields": "Municipality, child-doctor accessibility measure or location; optionally public transport stops and routes from regional open data.",
+    "limitation": "The child-doctor record's exact measures, period, and geographic granularity are not described. It cannot indicate whether a practice is taking patients or provide appointment wait times."
+  },
+  {
+    "id": "17-04",
+    "title": "Routine clinic visit without a car",
+    "user": "A primary-care patient in the region who relies on public transport",
+    "decision": "Whether a routine visit to a chosen primary-care locality is reachable using public transport, and which stop/route to investigate.",
+    "mvp": "Combine public transport stops and lines with adult-GP accessibility locations/areas, provide a basic locality-to-service route sketch, and let the user enter a departure municipality.",
+    "entries": [22],
+    "fields": "Transit stop locations, route geometry or identifiers, GP accessibility records, departure municipality; service timetable would be supplementary open data, unverified.",
+    "limitation": "The catalogue confirms stop and line datasets but not timetables or GP dataset schema. A geometry-based proximity sketch is not a journey planner and cannot promise service is running at a particular time."
+  },
+  {
+    "id": "17-05",
+    "title": "Dental-care access triage for routine planning",
+    "user": "A municipality clerk preparing a public-information sheet for residents seeking a routine dentist",
+    "decision": "Which municipalities warrant a signpost to dental services elsewhere, based on the regional accessibility dataset.",
+    "mvp": "Generate a municipality-by-municipality summary from the regional dental accessibility record and a plain-language directory of neighboring service localities, clearly labeled as geographic guidance rather than provider acceptance.",
+    "entries": [22],
+    "fields": "Municipality, dental accessibility indicator or location, neighboring municipality names; optional open road-network distance.",
+    "limitation": "The catalogue does not state the dental dataset's variables or update date. It does not provide verified patient intake, wait times, insurance acceptance, or dentist opening hours."
+  },
+  {
+    "id": "17-06",
+    "title": "Routine women's-health locality finder",
+    "user": "A regional community health worker supporting a resident seeking a routine gynaecology practice",
+    "decision": "Which locality to contact for routine gynaecology care, using public regional accessibility information rather than emergency services.",
+    "mvp": "Let the user select a municipality and display the closest localities indicated by the regional gynaecologist accessibility dataset; include a printable contact-search checklist.",
+    "entries": [22],
+    "fields": "Origin municipality, gynaecologist accessibility indicator or locations, candidate locality; provider contact and registration status only if openly published elsewhere (unverified).",
+    "limitation": "Only the dataset title is verified in the index; its fields, geographic precision and freshness are unknown. No claim about accepting new patients or appointment availability is possible."
+  },
+  {
+    "id": "17-07",
+    "title": "Primary-care service gap briefing",
+    "user": "An Olomouc Region public-health planner deciding where to investigate routine-care access gaps",
+    "decision": "Which municipalities merit follow-up by comparing open access indicators across adult GPs, paediatricians, dentists, gynaecologists and pharmacies.",
+    "mvp": "Create a compact municipality comparison matrix from the five named regional accessibility datasets, identify missing/low indicators for human review, and export a briefing table without inferring clinical need.",
+    "entries": [22],
+    "fields": "Municipality; category-specific accessibility indicator or service locations for adult GPs, child doctors, dentists, gynaecologists and pharmacies; source dates if available.",
+    "limitation": "The index verifies dataset titles but not schemas, common definitions, dates, or comparable scales. Missing data must not be interpreted as absence of service; population need and provider capacity are not established by these records."
+  },
+  {
+    "id": "17-08",
+    "title": "Microzone primary-care planning shortlist",
+    "user": "Olomouc city community-care coordinator allocating outreach time across neighborhoods",
+    "decision": "Which city microzones to investigate for routine primary-care accessibility, combining service counts and resident context without using individual records.",
+    "mvp": "Join publicly listed city microzone aggregate service/building/dwelling indicators with regional primary-care accessibility measures where geographic units can be matched; output a shortlist and explain unmatched units.",
+    "entries": [3, 7, 22],
+    "fields": "Microzone identifier, service and business counts, population/day-night population and dwellings if available, municipality-level primary-care accessibility indicators.",
+    "limitation": "Microzone indicators are described but individual layer fields and alignment with regional accessibility geographies are unverified. A coarse aggregate comparison cannot identify unmet individual need or establish current provider capacity."
+  }
+]

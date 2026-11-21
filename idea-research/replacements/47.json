@@ -1,0 +1,22 @@
+[
+  {
+    "id": "47-03",
+    "title": "Schoolfront nuisance observation rota",
+    "user": "Olomouc school-community liaison organizing a small team to document traffic-related nuisance at a school frontage",
+    "decision": "Plan when and where observers should record nuisance conditions at the schoolfront so observations cover the chosen day and time periods consistently.",
+    "mvp": "Let a coordinator enter a schoolfront location and available volunteer shifts; use published traffic-profile hour/day and 15-minute observations as contextual coverage cues, then produce a blinded observation schedule assigning time blocks and repeat slots. The planner does not choose restrictions, evaluate an intervention or expose profile counts as observed nuisance.",
+    "entries": [6],
+    "fields": "Traffic-profile time coverage (hour/day and 15-minute intervals) and profile locations from entry 06, used only as schedule context; schoolfront point, observation blocks, observer availability and rotation constraints entered by the coordinator. Nuisance ratings remain blinded field observations collected separately.",
+    "limitation": "Entry 06 contains traffic observations, not sound or nuisance measurements, and profiles do not establish conditions at a schoolfront. School location, observation logistics and actual nuisance ratings must be supplied/collected by the team; the schedule is not evidence of intervention effects or a recommendation for restrictions. This workflow is distinct from the existing school-street restriction/trial selection and intervention evaluation ideas."
+  },
+  {
+    "id": "47-05",
+    "title": "Sound-window comparability gate",
+    "user": "Olomouc field-research lead deciding whether two candidate nuisance-observation windows can be pooled for descriptive sound measurement",
+    "decision": "Decide whether two observed nuisance windows are sufficiently comparable in their contextual traffic coverage to pool measurements, or should remain separate and be reported as uncertain.",
+    "mvp": "For two user-selected windows, retrieve the available traffic-profile observations in entry 06 and show interval coverage, time-of-day/day-type alignment and vehicle-class availability side by side. Apply explicit user-set minimum coverage and alignment rules to return comparable, not comparable or insufficient evidence, with reasons; do not rank corridors or infer sound levels.",
+    "entries": [6],
+    "fields": "Entry 06 traffic-profile location, timestamp/hour, 15-minute interval where available, count, direction, vehicle class and speed band; field lead's selected windows, profile-to-site association, comparison tolerances and coverage threshold; independently collected sound observations remain separate inputs and are not inferred.",
+    "limitation": "Traffic observations provide contextual comparability checks only: they neither measure sound nor guarantee equivalent acoustic conditions, and the roughly 30 profiles do not cover every site. Class, direction and interval completeness must be checked in the selected files; missing or mismatched context yields an insufficient/not-comparable result, not an adjustment or corridor ranking. This avoids freight-corridor selection and prior-intervention evaluation."
+  }
+]

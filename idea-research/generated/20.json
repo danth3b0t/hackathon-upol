@@ -1,0 +1,82 @@
+[
+  {
+    "id": "20-01",
+    "title": "Wheelchair-safe campus arrival planner",
+    "user": "A wheelchair-using UP student deciding which university workplace entrance to approach before a lecture.",
+    "decision": "Which mapped campus-side approach and destination building should I try, given my ability to manage slopes and steps?",
+    "mvp": "Plot UP workplaces and OSM paths/roads; let a user set maximum slope and step tolerance, flag segments with explicit OSM access/surface/steps tags, and label unknown segments for user confirmation rather than claiming accessibility.",
+    "entries": [9, 14],
+    "fields": "Entry 14: workplace/building name, address, latitude, longitude, building code, workplace ID and web link. Entry 9: OSM path/road geometry and any present highway, incline, steps, surface and access tags.",
+    "limitation": "Neither catalogue dataset is a verified accessibility survey; entrance locations, thresholds, lifts and reliable slope/steps tagging require open supplementary mapping and on-site validation."
+  },
+  {
+    "id": "20-02",
+    "title": "Accessible crosswalk audit queue",
+    "user": "A municipal accessibility coordinator choosing which Olomouc pedestrian crossing to inspect first.",
+    "decision": "Which crossings need a field audit for curb ramps, crossing width, refuge/island or step-free continuity?",
+    "mvp": "Use open OSM crossings as a candidate inventory, let staff mark each candidate inspected/not inspected and record ramp present, curb height, tactile paving and passability; export a prioritized audit list where attributes are unknown.",
+    "entries": [9],
+    "fields": "OSM crossing node/geometry and tags such as highway=crossing, kerb, kerb:height, tactile_paving, crossing:island and wheelchair where present; audit form adds measured curb height and ramp condition.",
+    "limitation": "The catalogue contains no Olomouc crossing passport; OSM coverage and tags may be sparse or outdated, so this is an audit workflow, not a guarantee of safe crossing."
+  },
+  {
+    "id": "20-03",
+    "title": "Slope feasibility check for a chosen route",
+    "user": "A handcycle user checking whether a specific route between two Olomouc addresses stays within their climbing limit.",
+    "decision": "Is a proposed route's estimated sustained incline within my chosen maximum, or should I select an alternative?",
+    "mvp": "Route on OSM network and sample an openly available elevation model along it; show steep segments and compare against user-entered maximum grade and distance, with a warning where elevation resolution is insufficient.",
+    "entries": [9],
+    "fields": "OSM routable path/road geometry, highway and access tags; user start/end, maximum grade and preferred path types; elevation samples from supplementary open terrain data (unverified).",
+    "limitation": "Entry 9 provides no elevation or measured sidewalk gradients. Terrain models are not curb-ramp measurements and may miss short steep transitions; supplementary open DEM availability is unverified."
+  },
+  {
+    "id": "20-04",
+    "title": "Step-free service access inventory",
+    "user": "A city social-services navigator helping a power-chair user select a nearby public service to visit.",
+    "decision": "Which listed service locations can be shortlisted as step-free, and which need a phone check before travel?",
+    "mvp": "Load public-service facility locations from the regional catalogue where downloadable layers can be accessed; attach an openly editable accessibility checklist for entrance step, ramp, door width and accessible toilet, and return confirmed/unknown status rather than inferring access.",
+    "entries": [22],
+    "fields": "Regional records for healthcare, pharmacies, schools, post offices or public transport stops where actual service/layer data is available: name, location and category if supplied; checklist fields are user-collected.",
+    "limitation": "The index confirms many catalogue records but not every linked data distribution or its fields; facility locations do not describe entrances or step-free interiors, requiring field verification."
+  },
+  {
+    "id": "20-05",
+    "title": "Winter curb-and-ramp clearance reports",
+    "user": "A wheelchair user reporting a snow-blocked curb ramp to the responsible road-maintenance team.",
+    "decision": "Where is step-free passage currently blocked by snow or ice, and what location-specific report should be sent?",
+    "mvp": "Let users pin a blocked curb ramp or step-free link, choose snow/ice/plow pile and passable/not passable, and produce a geotagged public report; optionally overlay the regional winter road-maintenance plan to identify possible road responsibility.",
+    "entries": [9, 22],
+    "fields": "OSM location/path geometry and crossing/kerb tags when available; report location, obstruction type, timestamp and passability; entry 22 winter-maintenance plan geometry/route class if downloadable.",
+    "limitation": "The plan's downloadable file and fields are not verified in the index and may cover roads rather than sidewalks; live obstruction status and sidewalk ownership need user reports and municipal confirmation."
+  },
+  {
+    "id": "20-06",
+    "title": "Wheelchair loading-zone availability choice",
+    "user": "A driver transporting a wheelchair user who needs to choose a legal nearby drop-off/parking zone before arrival.",
+    "decision": "Which mapped parking zone is closest to the destination, and does it appear to offer a suitable legal stopping option?",
+    "mvp": "Map publicly accessible parking-zone polygons around a destination, let the user filter by distance and manually mark known accessible bays, then distinguish verified accessible bays from unverified zone parking; optionally show aggregate occupancy only as context.",
+    "entries": [5, 22],
+    "fields": "Entry 22: parking-zone geometry and any available zone identifier/restrictions. Entry 5: parking area, capacity and time-based occupancy where published. User additions: accessible bay location, dimensions and curb-free transfer side.",
+    "limitation": "No catalogue entry guarantees accessible parking-bay positions, curb cuts, legal loading or wheelchair transfer space; aggregate car-park occupancy is not bay-level availability, and zone layer fields need confirmation."
+  },
+  {
+    "id": "20-07",
+    "title": "Accessible detour notice for a blocked route",
+    "user": "A mobility-aid user deciding whether a reported construction or temporary barrier makes their usual route unusable.",
+    "decision": "Which alternative connection avoids the blocked segment without relying on stairs or an unverified narrow passage?",
+    "mvp": "Allow a user to mark a blocked OSM path segment with barrier type and expected duration; recalculate on the mapped network with explicit stairs excluded and unknown accessibility clearly flagged, then share the detour and report.",
+    "entries": [9, 27],
+    "fields": "Entry 9: OSM path geometry and barrier, access, steps, width, surface tags when available. Entry 27: public perception-map line/point geometry as contextual reported concern, not as accessibility certification. User report: obstruction, time and status.",
+    "limitation": "No listed dataset provides live construction barriers or a verified step-free sidewalk graph; perception reports concern safety generally and do not establish wheelchair passability."
+  },
+  {
+    "id": "20-08",
+    "title": "Curb-ramp upgrade location prioritizer",
+    "user": "A public-works budget planner selecting candidate corners for the next curb-ramp retrofit.",
+    "decision": "Which intersections merit an on-site accessibility assessment and potential curb-ramp investment first?",
+    "mvp": "Generate candidate intersection points from OSM crossing/road geometry, aggregate nearby UP workplaces and microzone population/service indicators, and rank candidates transparently by user-selected proximity criteria while reserving final decisions for field audit.",
+    "entries": [3, 7, 9, 14],
+    "fields": "Entry 3/7: microzone population, services, footpath and road-network indicators (where available). Entry 9: OSM intersections, crossings and path geometry. Entry 14: UP building/workplace coordinates as a destination layer.",
+    "limitation": "Population and proximity are only prioritization proxies: catalogue data does not show curb height, ramp condition, mobility-aid demand, or exact sidewalk accessibility; microzone spatial detail and OSM crossing completeness vary."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01-01",
+    "title": "Bedtime window planner",
+    "user": "Olomouc apartment resident deciding when to open windows before sleep",
+    "decision": "Choose whether and when to ventilate the bedroom tonight, balancing indoor heat against cooler outdoor air.",
+    "mvp": "User enters bedroom temperature, target bedtime, window constraints and optional indoor sensor readings. Combine forecast-like outdoor observations with hourly recent station temperatures to show a simple cooler-air window and a clear uncertainty note.",
+    "entries": [4, 8],
+    "fields": "User-entered indoor temperature, bedtime, window-open interval and constraints; open weather observations’ timestamp and air temperature if available.",
+    "limitation": "Catalogue confirms air temperature and sensor data, but does not verify a forecast feed, bedroom-level weather, or indoor conditions; MVP needs user-entered room readings and cannot promise an optimal interval."
+  },
+  {
+    "id": "01-02",
+    "title": "Fan-on threshold coach",
+    "user": "Household member choosing whether to run a portable fan overnight",
+    "decision": "Decide whether fan use is worthwhile tonight given outdoor conditions, personal comfort threshold and electricity concern.",
+    "mvp": "Collect preferred comfort threshold and bedroom temperature; display recent overnight outdoor temperature/humidity observations and a user-set fan schedule suggestion, with no energy-saving claim.",
+    "entries": [4, 8],
+    "fields": "User-entered indoor temperature, comfort threshold, fan schedule; observed outdoor air temperature and relative humidity if present in sensor records.",
+    "limitation": "No dataset documents fan use, bedroom air movement, power draw or electricity tariffs. Weather readings are outdoor proxies only; user supplies the relevant preferences and room value."
+  },
+  {
+    "id": "01-03",
+    "title": "Sleep-room choice helper",
+    "user": "Olomouc household choosing which of its own rooms to sleep in during a hot night",
+    "decision": "Select a room based on household-reported room temperatures and practical constraints, rather than assuming all rooms heat alike.",
+    "mvp": "A private local form records room labels, current temperatures, occupancy needs and accessibility constraints, then ranks rooms by the user's own comfort rule and provides a small plan for moving bedding.",
+    "entries": [4],
+    "fields": "User-entered room name, temperature, occupants, accessibility and preference; optional outdoor temperature for context.",
+    "limitation": "Public catalogue data cannot resolve room-level temperature or dwelling layouts. This prototype uses open weather only for context and relies on household-supplied readings; no personal data leaves the device."
+  },
+  {
+    "id": "01-04",
+    "title": "Heat-night sleep log",
+    "user": "Resident tracking whether hot nights disrupt their own sleep",
+    "decision": "Identify which personal cooling choice to try next based on a short self-observation log.",
+    "mvp": "A local-only diary captures date, bedtime, wake time, subjective sleep quality, room-temperature band, and cooling actions; align dates with public station night temperatures and summarize the user's own patterns without causal claims.",
+    "entries": [4, 8],
+    "fields": "User-entered sleep duration/quality, temperature band and actions; timestamped station air-temperature observations.",
+    "limitation": "No sleep or household records are in the catalogue, and station data are not bedroom measurements. Results are self-reported associations for one user, not medical advice or causal evidence."
+  },
+  {
+    "id": "01-05",
+    "title": "Night heat alert by microzone",
+    "user": "Olomouc resident deciding whether to prepare extra cooling measures tonight",
+    "decision": "Determine whether their neighborhood has recently experienced persistently warm nights, warranting a household preparation checklist.",
+    "mvp": "Provide a selectable microzone and show a recent-night heat summary from public station records where locations permit, alongside a user-authored checklist for shutters, water, and bedding; do not prescribe medical actions.",
+    "entries": [3, 4, 8],
+    "fields": "Microzone identifier and any listed night population/surface-temperature indicators; station identifier, timestamp and air temperature if available.",
+    "limitation": "Microzone night population and surface temperature are aggregate/static and do not establish bedroom exposure. Catalogue does not confirm station coverage per microzone or a particular heat-alert threshold."
+  },
+  {
+    "id": "01-06",
+    "title": "Window security routine builder",
+    "user": "Ground-floor Olomouc renter who is reluctant to leave windows open overnight",
+    "decision": "Choose a practical ventilation routine that respects the resident's own security boundaries while seeking cooler air.",
+    "mvp": "A decision wizard takes acceptable opening type, hours, household presence and preferred temperature; pair it with observed outdoor nighttime temperatures to suggest only user-approved ventilation intervals and a close-up reminder.",
+    "entries": [4, 8],
+    "fields": "User-entered security constraints, window type, schedule and indoor temperature; outdoor temperature and time from open measurements.",
+    "limitation": "The catalogue has no building access, crime, window orientation or security information. It cannot assess safety; all constraints and choices remain with the resident."
+  },
+  {
+    "id": "01-07",
+    "title": "Cooling-cost choice worksheet",
+    "user": "Household budgeting whether to use air conditioning for a hot night",
+    "decision": "Compare a user-estimated night's cooling cost with the household's own comfort and budget limit before switching on AC.",
+    "mvp": "Enter device wattage, hours, tariff and indoor target; calculate estimated cost locally and juxtapose with outdoor night temperature observations. Offer a blank comparison of AC, fan and no-device options, with all device assumptions user supplied.",
+    "entries": [4, 8],
+    "fields": "User-entered appliance wattage, hours, tariff and comfort target; outdoor air temperature and timestamps.",
+    "limitation": "Catalogue energy consumption is university-building aggregate data, not household tariff or appliance data, so it is deliberately not used for household cost estimates. User inputs are estimates."
+  },
+  {
+    "id": "01-08",
+    "title": "Hot-night household handoff",
+    "user": "Caregiver coordinating a shared bedtime cooling routine with other household members",
+    "decision": "Agree who performs which cooling task and when, without relying on a public alert or an individual health record.",
+    "mvp": "Create a printable/shared household checklist with chosen tasks, responsible person, timing, bedroom comfort threshold, and a link to recent public nighttime weather; supports local editing and completion marks.",
+    "entries": [4, 8],
+    "fields": "User-entered household roles, tasks, preferred threshold and schedule; public timestamp and observed air temperature for context.",
+    "limitation": "No household composition, care needs or sleep data are available openly. The workflow depends on voluntary household input and uses city sensors only as broad context."
+  }
+]

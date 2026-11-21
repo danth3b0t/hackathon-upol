@@ -1,0 +1,12 @@
+[
+  {
+    "id": "01-06",
+    "title": "Randomized household sleep diary for shade and ventilation",
+    "user": "Olomouc resident comparing practical bedroom cooling interventions across hot nights",
+    "decision": "Estimate whether a household-selected shade or ventilation intervention is associated with a change in that resident's reported sleep, without recommending a bedtime or ventilation schedule.",
+    "mvp": "A local diary lets one participant record nightly sleep quality and duration, bedroom temperature, intervention choice (usual practice, shade adjustment, or participant-chosen ventilation), and relevant notes. Randomize the order of eligible intervention nights within participant-selected blocks, summarize paired outcomes and show uncertainty and missing-night counts. Public station temperature/humidity observations provide outdoor context only; the participant supplies indoor observations.",
+    "entries": [4, 8],
+    "fields": "Participant-entered date, randomized assignment, actual intervention received, bedroom temperature, sleep duration/quality, adherence and notes; open station timestamp, air temperature and relative humidity where those variables are available.",
+    "limitation": "The catalogue provides outdoor station measurements, not bedroom conditions or sleep outcomes. Results are a small, self-reported n-of-1 comparison vulnerable to carryover, weather and adherence effects; it cannot establish general efficacy, diagnose sleep problems, or recommend when to go to bed or ventilate. This differs from the existing bedtime-window and security-routine workflows: it evaluates randomized intervention outcomes and offers no schedule recommendation."
+  }
+]

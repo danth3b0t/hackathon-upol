@@ -1,0 +1,82 @@
+[
+  {
+    "id": "43-01",
+    "title": "Tender trail: regional procurement records explorer",
+    "user": "Olomouc-region investigative journalist",
+    "decision": "Which publicly listed regional contracts merit follow-up reporting based on their published procurement record?",
+    "mvp": "Search and filter open regional tender records; present a source-linked record card with only fields exposed by the public layer, and export a shortlist for reporting.",
+    "entries": [22],
+    "fields": "Public-contract layer attributes only after schema inspection; likely title, contracting authority, dates, status and value only if present.",
+    "limitation": "Catalogue confirms a public ArcGIS REST layer but not its schema or completeness. Do not infer missing award, bidder or contract details; verify fields before implementation."
+  },
+  {
+    "id": "43-02",
+    "title": "Road authority tender watch",
+    "user": "Olomouc regional road-maintenance watchdog",
+    "decision": "Which publicly disclosed road-administration procurement notices should residents or journalists inspect next?",
+    "mvp": "A separate searchable queue for the road-administration tender dataset, linking each result to the source record and showing available dates, categories and value fields when verified.",
+    "entries": [22],
+    "fields": "Public-contract layer attributes for Správa silnic Olomouckého kraje, subject to schema verification; no assumed vendor or award fields.",
+    "limitation": "The catalogue lists a REST service but does not expose field definitions or guarantee historical coverage; no conclusions about competition or outcomes without verified fields."
+  },
+  {
+    "id": "43-03",
+    "title": "Publishing-plan coverage audit",
+    "user": "Olomouc-region open-data coordinator",
+    "decision": "Which items in the regional publishing plan appear to have a corresponding public dataset record, and which require a human coverage check?",
+    "mvp": "Load the public plan layer and compare its published item labels against the regional open-data catalogue, producing a review table with exact/possible/no match and source links.",
+    "entries": [22],
+    "fields": "Publishing-plan layer fields as verified at runtime; catalogue record titles and provider metadata. Matching uses visible labels, not presumed IDs.",
+    "limitation": "Plan schema, intended publication dates and a stable cross-catalogue identifier are not specified in the index; matches are candidates, not proof of delivery or compliance."
+  },
+  {
+    "id": "43-04",
+    "title": "Publication schedule exception inbox",
+    "user": "Regional department data steward",
+    "decision": "Which publishing-plan entries need a status update or a documented explanation because the listed publication timing has passed?",
+    "mvp": "If the public plan layer exposes dates and status, flag overdue or status-missing entries and create a department-facing checklist with record links; otherwise show a schema-gap report.",
+    "entries": [22],
+    "fields": "Plan dates, status, responsible unit or dataset label only when those fields are actually present in the public layer.",
+    "limitation": "The index verifies a plan layer exists, not that it contains dates, owners or delivery status; no overdue claim is valid until those fields and their meaning are checked."
+  },
+  {
+    "id": "43-05",
+    "title": "Spend-per-contract disclosure check",
+    "user": "Regional council budget committee member",
+    "decision": "Can the public contract records support a defensible summary of disclosed procurement amounts, and what remains unreported?",
+    "mvp": "Inspect public contract records for an explicit monetary field, report counts and totals only for records with valid amounts, and visibly separate missing, nonnumeric and present values.",
+    "entries": [22],
+    "fields": "An explicit contract value/estimated-price/award-price field if verified in the public tender layer; record identifiers and dates only if available.",
+    "limitation": "The index does not confirm any monetary field or its semantics. Totals must not be presented as actual spend unless field meaning, currency, tax treatment and coverage are established."
+  },
+  {
+    "id": "43-06",
+    "title": "Tender-to-plan join quality report",
+    "user": "Regional procurement data analyst",
+    "decision": "Can public tender records be reliably associated with planned publication items, and where does the join break down?",
+    "mvp": "Test candidate joins between the public plan and tender layers using only verified shared identifiers or normalized titles; output matched, ambiguous and unmatched rows for manual review.",
+    "entries": [22],
+    "fields": "Verified public plan and tender fields, especially any shared code, title, department or date; report the actual join key used.",
+    "limitation": "No shared key is documented in the index. A title/date-based join can misassociate records and must be presented as an auditable candidate match, not a fact."
+  },
+  {
+    "id": "43-07",
+    "title": "Public procurement record completeness scorecard",
+    "user": "Civic open-data volunteer",
+    "decision": "Which fields are consistently populated in the regional procurement dataset, and what concrete schema gaps should be raised with its publisher?",
+    "mvp": "Profile null/blank rates for each verified public field, provide examples of missingness and a downloadable field-coverage report without ranking individual records by risk.",
+    "entries": [22],
+    "fields": "All attributes actually returned by the open regional contract layer, with field names and null counts; no presumed fields.",
+    "limitation": "Coverage statistics describe only the retrieved public layer and cannot establish whether absent data were never collected, withheld, or omitted by a service query."
+  },
+  {
+    "id": "43-08",
+    "title": "Plan-to-publication change log",
+    "user": "Regional council clerk preparing a public accountability briefing",
+    "decision": "What observable changes have occurred in public publishing-plan records between two saved snapshots?",
+    "mvp": "Allow two user-supplied exports of the open plan layer, diff added/removed/changed records and fields, and produce a dated evidence appendix with source and snapshot timestamps.",
+    "entries": [22],
+    "fields": "Public plan record identifiers and attributes present in both snapshots; changed values are shown verbatim.",
+    "limitation": "The index provides no historical snapshots or documented change feed. Users must supply archived public exports; a changed snapshot cannot explain why a change occurred."
+  }
+]

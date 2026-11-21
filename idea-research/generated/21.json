@@ -1,0 +1,82 @@
+[
+  {
+    "id": "21-01",
+    "title": "Close the shortest cycle-network breaks",
+    "user": "Olomouc municipal cycling infrastructure planner",
+    "decision": "Choose which missing links to fund first to connect the most existing cycle-route fragments.",
+    "mvp": "Build a graph from city cycle-path lines and OSM streets; identify near-connected endpoints, rank proposed connector segments by the number and length of currently disconnected route components joined, and export a ranked shortlist with map and rationale.",
+    "entries": [9, 12, 17],
+    "fields": "Cycle-route geometry and STAV_REAL; OSM street geometry and road classification; derived endpoints, gap distance, components joined.",
+    "limitation": "Route layer coverage and status semantics should be checked before scoring. OSM is a road network, not a verified inventory of suitable cycling links; candidate links require engineering review."
+  },
+  {
+    "id": "21-02",
+    "title": "Protected-route priority register",
+    "user": "City transport committee preparing the next annual capital budget",
+    "decision": "Select candidate corridors for protected cycling infrastructure based on motor-traffic exposure and current protection gaps.",
+    "mvp": "Overlay cycle-route segments and STAV_REAL with available traffic-profile locations/counts; flag route segments near high-count traffic profiles without a protected implementation status and create an auditable corridor review list.",
+    "entries": [6, 12, 17, 23],
+    "fields": "Cycle-route geometry, STAV_REAL; traffic profile location and counts/time fields if exposed by the open service; derived nearest-profile distance and protection-status category.",
+    "limitation": "Traffic counts are point/profile measurements and do not establish traffic on every street. Status values and service schemas need validation; do not imply that every unprotected segment is unsafe."
+  },
+  {
+    "id": "21-03",
+    "title": "Community-reported cycling gap docket",
+    "user": "City cycling coordinator triaging public infrastructure requests",
+    "decision": "Convert mapped cycling complaints or desired connections into a deduplicated, evidence-linked work docket.",
+    "mvp": "Group public cycling perception-map line features by spatial overlap/proximity, intersect groups with existing cycle routes, and produce a queue of distinct candidate gap locations with report counts and route context.",
+    "entries": [12, 17, 27, 28],
+    "fields": "Public cycling perception line geometry and any published response/category attributes; cycle-route geometry and STAV_REAL; derived overlap, proximity, and duplicate cluster.",
+    "limitation": "Perception submissions are self-selected and may be stale or duplicated. ArcGIS service responses were unavailable in the index; the shared GeoJSON is the safer MVP input, and field availability must be inspected."
+  },
+  {
+    "id": "21-04",
+    "title": "Bike-to-campus access gap audit",
+    "user": "UP facilities and sustainability office",
+    "decision": "Identify university workplaces whose cycling access depends on a discontinuous or indirect route and nominate campus-edge connections for discussion.",
+    "mvp": "Use workplace coordinates as destinations, cycle-route lines as existing infrastructure, and OSM streets as a routable street proxy; calculate straight-line-to-network access and route continuity near each workplace, then provide a campus-specific issue sheet.",
+    "entries": [9, 12, 14, 17],
+    "fields": "Workplace name, address, Lat, Lon; OSM street geometry; cycle-route geometry and STAV_REAL; derived nearest network access distance and connected component.",
+    "limitation": "No verified routing dataset or entrance locations are supplied. Workplace points may not represent building entrances, and the analysis is a screening aid rather than a safe-route planner."
+  },
+  {
+    "id": "21-05",
+    "title": "Cycle link equity screening for microzones",
+    "user": "City spatial-planning analyst preparing a neighbourhood investment brief",
+    "decision": "Identify microzones with comparatively weak cycle-network access for targeted gap assessment.",
+    "mvp": "Aggregate mapped cycle-route length and distance to nearest route by microzone, compare with available population and amenity indicators, and export a ranked table of zones for field review.",
+    "entries": [3, 7, 12, 17],
+    "fields": "Microzone polygons and population/building/service indicators; cycle-route geometry and STAV_REAL; derived route length per zone and nearest-route distance.",
+    "limitation": "Microzone values are aggregated and do not reveal individual trip needs. Cycle-route data may include planned or non-protected paths; population and route vintages may differ."
+  },
+  {
+    "id": "21-06",
+    "title": "Brownfield-to-cycle connection feasibility shortlist",
+    "user": "Municipal brownfield redevelopment officer",
+    "decision": "Determine which redevelopment sites merit reserving a cycling connection in early site-planning conversations.",
+    "mvp": "Measure each public brownfield polygon's distance to the current cycle network and identify short OSM-street-based approaches that would connect it; export site name, area, nearest route and a conceptual link sketch.",
+    "entries": [9, 12, 17, 19],
+    "fields": "Brownfield polygon, name and area; OSM street geometry; cycle-route geometry and STAV_REAL; derived nearest-route distance and conceptual connection length.",
+    "limitation": "Brownfield boundaries do not establish ownership, access rights, redevelopment timing or buildability. OSM streets are only conceptual connection candidates; ownership/parcel data would be supplementary and unverified."
+  },
+  {
+    "id": "21-07",
+    "title": "Cycling investment pipeline and status reconciler",
+    "user": "City asset-management team maintaining the cycle infrastructure programme",
+    "decision": "Separate implemented route segments from proposed or unclear ones and decide which project records need status verification before reporting investment progress.",
+    "mvp": "Parse the cycle-route implementation status field, group connected lines by status and flag ambiguous/missing values or spatial discontinuities; generate a GIS-ready QA register rather than infer construction dates or costs.",
+    "entries": [12, 17],
+    "fields": "Route geometry, STAV_REAL, route attributes documented in metadata; derived connectedness, status completeness and adjacent-segment status mismatch.",
+    "limitation": "The indexed data do not document project budgets, delivery dates or maintenance condition. The city and university route sources may differ in coverage and definitions; only source-backed statuses can be reported."
+  },
+  {
+    "id": "21-08",
+    "title": "Cycling hazard-to-capital-project handoff",
+    "user": "Municipal road-safety coordinator working with the cycling infrastructure team",
+    "decision": "Decide which reported danger locations should trigger a physical infrastructure gap investigation rather than remain an unstructured safety report.",
+    "mvp": "Spatially join public danger-map features to nearby cycle-route segments and route gaps, then create a review queue with hazard location, nearest segment/gap, distance and evidence references.",
+    "entries": [9, 12, 17, 27, 28],
+    "fields": "Public danger-point geometry and available published category/text fields; cycle-route geometry and STAV_REAL; OSM street geometry; derived nearest route and gap proximity.",
+    "limitation": "Reported danger points are perception data, not verified crash records, and cannot establish causation or severity. Use public GeoJSON where possible; ArcGIS layer field availability is unverified."
+  }
+]

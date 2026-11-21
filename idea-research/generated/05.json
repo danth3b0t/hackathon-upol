@@ -1,0 +1,82 @@
+[
+  {
+    "id": "05-01",
+    "title": "Clinic access continuity board",
+    "user": "Olomouc hospital transport coordinator",
+    "decision": "Which open outpatient destinations need an alternate public approach when a flood cuts the usual pedestrian connection?",
+    "mvp": "Select a clinic and mark a user-supplied flooded road segment; compute alternate walking paths over the open street network and export an affected-destination list for manual confirmation.",
+    "entries": [9, 24],
+    "fields": "OSM walkable road/path geometry and connectivity; public-infrastructure accessibility catalog description for healthcare destinations (actual downloadable layers not verified).",
+    "limitation": "Entry 24's advertised accessibility layers were absent from the inspected folder; clinic locations and flood closures need verified supplementary open data or manual inputs. No live closure or flood-depth data."
+  },
+  {
+    "id": "05-02",
+    "title": "University building continuity roster",
+    "user": "UP facilities continuity planner",
+    "decision": "Which UP workplaces lose their ordinary walking access and what alternative campus building can host essential functions?",
+    "mvp": "Load workplace coordinates, let a planner sketch a closed crossing or road section, and produce a per-workplace reachable/unreachable roster plus candidate reachable UP buildings.",
+    "entries": [9, 14],
+    "fields": "UP workplace name, building code, address, latitude, longitude, web; OSM paths and roads.",
+    "limitation": "Workplace data is from 2023 and contains no function criticality, occupancy or building capacity; closures are hypothetical inputs, not flood observations."
+  },
+  {
+    "id": "05-03",
+    "title": "Accessible evacuation-to-service planner",
+    "user": "Municipal social-services accessibility coordinator",
+    "decision": "Which listed public-service destinations remain reachable on a step-free route from selected origins under a specified closure scenario?",
+    "mvp": "Use public OSM footway and crossing attributes to flag candidate routes with known accessibility barriers, accept manually entered closures, and output a review queue of affected destinations.",
+    "entries": [9, 24],
+    "fields": "OSM paths, steps, crossings and accessibility tags; public-infrastructure accessibility catalog's walking access layers (unverified in available folder).",
+    "limitation": "Neither complete step-free sidewalk attributes nor the advertised accessibility layers were verified; do not represent route results as certified accessible."
+  },
+  {
+    "id": "05-04",
+    "title": "Regional transit service reachability checklist",
+    "user": "Olomouc regional transit service planner",
+    "decision": "Which public-service sites lose transit connectivity if selected stops or line segments are unavailable during flooding?",
+    "mvp": "Render the region's published transit lines and stops, let the planner mark unavailable elements, and export impacted service sites and the required manual replacement-service checks.",
+    "entries": [22],
+    "fields": "Regional public-transport line geometries and stop locations from the listed regional open-data records; service-site coordinates from separately verified open records or manual input.",
+    "limitation": "Schedules, real-time operation and transfer timing are not established by the listed geometry records; site coordinates and service impacts require validation."
+  },
+  {
+    "id": "05-05",
+    "title": "School continuity catchment triage",
+    "user": "Olomouc school-district continuity officer",
+    "decision": "Which schools should be contacted first to plan temporary access or relocation when flood-related route closures isolate neighborhoods?",
+    "mvp": "Combine open school locations with OSM routes and selected microzone population indicators; model a manually specified network closure and produce an affected-school and population context report.",
+    "entries": [3, 9, 22],
+    "fields": "Microzone population/age groups and boundaries; regional school location records; OSM walk network and boundaries.",
+    "limitation": "Microzone aggregates are not student enrollment or household-level data; listed regional school layers need field/schema validation and no current closure data is supplied."
+  },
+  {
+    "id": "05-06",
+    "title": "Pharmacy and urgent-care handoff list",
+    "user": "Regional health-service duty coordinator",
+    "decision": "Which public pharmacies or urgent-care locations require an alternative public route or a public notice under a closure scenario?",
+    "mvp": "Import available regional pharmacy and urgent-care public records, apply planner-entered road closures, and generate destination-specific walking-route changes and a printable verification list.",
+    "entries": [9, 22],
+    "fields": "OSM pedestrian network; regional records for pharmacy availability and medical/pharmacy emergency service, with published location/address fields subject to validation.",
+    "limitation": "Catalogue lists these datasets but does not expose their fields in the index; opening hours, stock, staffing and live service status are not supplied or inferred."
+  },
+  {
+    "id": "05-07",
+    "title": "Public information point relocation worksheet",
+    "user": "Olomouc public information service manager",
+    "decision": "Where can a temporary public information point be placed so it remains walk-reachable from affected neighborhoods and existing university/civic sites?",
+    "mvp": "Allow selection of candidate public premises from open mapped sites, enter a closure scenario, score candidates by reachable service locations, and export a human-reviewed relocation worksheet.",
+    "entries": [9, 14, 22],
+    "fields": "OSM public-place/building points and pedestrian network; UP workplace coordinates; regional public-service site records where locations can be verified.",
+    "limitation": "The datasets do not state permission, usable space, power, staffing or flood-safe status of premises; candidate suitability requires on-site confirmation."
+  },
+  {
+    "id": "05-08",
+    "title": "Neighborhood service dependency register",
+    "user": "City resilience officer preparing neighborhood continuity plans",
+    "decision": "For each microzone, which categories of everyday public services depend on a small number of pedestrian access links and therefore need a fallback contact or destination?",
+    "mvp": "Join microzone boundaries and service counts to OSM pedestrian paths; simulate removal of one manually selected link and output a ranked dependency register by service category for staff follow-up.",
+    "entries": [3, 7, 9],
+    "fields": "Microzone boundaries, service and population indicators, footpath lengths; OSM pedestrian network and public-service points.",
+    "limitation": "Microzone indicators are aggregated/static and do not identify which individual service entrance is usable; calculated network dependency is a screening aid, not a flood-impact prediction."
+  }
+]

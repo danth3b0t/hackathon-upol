@@ -1,0 +1,82 @@
+[
+  {
+    "id": "16-01",
+    "title": "Library catchment gap finder",
+    "user": "Olomouc public-library planner deciding where a small branch or mobile-library stop would improve access.",
+    "decision": "Which residential microzones appear least served by existing libraries, meriting a site survey?",
+    "mvp": "Map known library locations and calculate walking-distance catchments against population by microzone; rank areas outside catchments for follow-up, not as a definitive service measure.",
+    "entries": [3, 7, 9],
+    "fields": "Microzone geometry and population/day-night population; OpenStreetMap library POI locations and pedestrian paths/roads.",
+    "limitation": "No library inventory or official service-area layer is verified in the catalogue. OSM completeness and opening/current status are uncertain; catchments are straight-line or network estimates, not proof of unmet demand."
+  },
+  {
+    "id": "16-02",
+    "title": "Post office access equity audit",
+    "user": "Olomoucký kraj service-planning analyst preparing a public review of post-office access across municipalities.",
+    "decision": "Which municipalities warrant verification of long travel distances to post offices?",
+    "mvp": "Combine the named regional post-office availability dataset with municipality population and boundary data to flag places with few or distant listed offices; expose records and assumptions for manual checking.",
+    "entries": [22, 25],
+    "fields": "Post office point/address and municipality; municipal population; boundary geometry. Supplementary open municipal boundaries/road network from ČSÚ or OSM are unverified.",
+    "limitation": "The catalogue verifies the dataset title but not its distributions or fields. Do not claim exact travel time, hours, services or operational status until verified; demographic workbook is through 2022."
+  },
+  {
+    "id": "16-03",
+    "title": "Counter-trip route planner",
+    "user": "Resident visiting a library or post office who wants a step-free walking route from a chosen address.",
+    "decision": "Which route to a chosen counter location avoids stairs and other reported barriers?",
+    "mvp": "Prototype routing over openly available OSM paths with a user-selected destination; mark steps, surface, and accessibility only where OSM explicitly records them, and let the user report a correction.",
+    "entries": [9],
+    "fields": "OSM path geometry and tags such as highway, wheelchair, steps, surface, crossings; manually entered origin and destination.",
+    "limitation": "The catalogue OSM extract describes topography, not a validated accessible-route network. Accessibility tags are sparse/unverified and counter entrances or indoor routes are absent; present as indicative only."
+  },
+  {
+    "id": "16-04",
+    "title": "Library outreach stop selector",
+    "user": "Municipal library outreach coordinator planning a pop-up lending desk in an underserved neighborhood.",
+    "decision": "Which microzone merits a temporary service stop and what population might it reach?",
+    "mvp": "Rank microzones by population and distance from existing library locations; let coordinator compare candidate public places entered manually and export a short field-check list.",
+    "entries": [3, 7, 9],
+    "fields": "Population totals and age groups by microzone; candidate and existing library coordinates; OSM public-space/amenity locations.",
+    "limitation": "The catalogue has no verified library branch or outreach-stop inventory. Candidate sites and suitability require human confirmation; population aggregates are not individual demand."
+  },
+  {
+    "id": "16-05",
+    "title": "Civic counter co-location shortlist",
+    "user": "Olomouc municipal facilities manager deciding whether a library could host a periodic post-office or civic service counter.",
+    "decision": "Which existing facilities are plausible sites for a co-located counter pilot?",
+    "mvp": "Accept a manually maintained list of candidate buildings and score them for neighborhood population reach and proximity to transit stops; produce a shortlist for an on-site operational assessment.",
+    "entries": [3, 7, 9],
+    "fields": "Candidate facility coordinates and opening/accessibility notes entered by staff; microzone population; OSM transit stops and pedestrian network.",
+    "limitation": "No public-library buildings, post-office services, building capacity, tenancy, or opening-hour data are verified in the catalogue. Candidate inventory and operational constraints are supplementary and unverified."
+  },
+  {
+    "id": "16-06",
+    "title": "Post office consolidation impact checker",
+    "user": "Regional public-service analyst assessing a hypothetical post-office closure before recommending further review.",
+    "decision": "Which areas would see the largest increase in distance to the nearest remaining office under a proposed closure scenario?",
+    "mvp": "Allow an analyst to toggle a manually selected office off and recompute nearest-office distances for population microzones, comparing before and after for consultation planning.",
+    "entries": [3, 22],
+    "fields": "Post-office locations from the regional availability dataset if its distribution is confirmed; microzone population and geometry; scenario closure selection.",
+    "limitation": "The post-office dataset's downloadable contents are not verified, and population microzones may not align with the regional coverage. No closure, hours, capacity, or transport schedule data is supplied."
+  },
+  {
+    "id": "16-07",
+    "title": "Library service-hours gap register",
+    "user": "Library branch manager coordinating evening and weekend access across a small branch network.",
+    "decision": "Which time periods have no nearby branch open, based on verified branch schedules?",
+    "mvp": "Provide a simple staff-entered branch-and-hours register, then show coverage gaps by day/time and export a schedule comparison for operational discussion.",
+    "entries": [9],
+    "fields": "Staff-maintained branch name, address, weekly opening intervals, temporary closure dates, and optional OSM location reference.",
+    "limitation": "The catalogue contains no library opening-hours records. This is primarily a manually maintained operational tool; OSM hours, if any, are unverified and should not be treated as authoritative."
+  },
+  {
+    "id": "16-08",
+    "title": "Accessible counter visit checklist",
+    "user": "Resident with mobility needs preparing a visit to a selected library or post office.",
+    "decision": "What accessibility details should be confirmed before choosing a destination or making the trip?",
+    "mvp": "A destination-specific checklist using publicly tagged OSM accessibility attributes where present, clearly distinguish unknown from inaccessible, and offer a printable set of questions for a phone call or visit.",
+    "entries": [9],
+    "fields": "OSM amenity location, wheelchair/entrance/steps tags when present; user-selected requirements such as step-free entry or accessible toilet.",
+    "limitation": "No verified branch accessibility or indoor-facility dataset is listed. OSM attributes may be missing or stale; unknown values remain unknown and the checklist is not an accessibility certification."
+  }
+]

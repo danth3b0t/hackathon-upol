@@ -1,0 +1,82 @@
+[
+  {
+    "id": "47-01",
+    "title": "Traffic-noise measurement deployment planner",
+    "user": "Olomouc municipal transport planner deciding where to commission acoustic monitoring",
+    "decision": "Select road segments and peak periods for a future calibrated noise-measurement campaign, without claiming traffic volume is noise exposure.",
+    "mvp": "Rank mapped traffic profiles by observed hourly and 15-minute vehicle counts, heavy-vehicle classes and speed bands; export a proposed measurement schedule explicitly labelled as a screening proxy.",
+    "entries": [6, 9],
+    "fields": "Traffic-profile location/geometry, timestamp or hour, direction/lane, vehicle count by class and speed band; OSM road geometry for matching segments.",
+    "limitation": "No acoustic measurements, pavement, building shielding, gradients or validated traffic-to-noise model. Use only to prioritize where to measure; open OSM extract is supplementary and may be stale."
+  },
+  {
+    "id": "47-02",
+    "title": "Quiet-route request evidence pack",
+    "user": "Olomouc resident preparing a request for a lower-traffic walking route",
+    "decision": "Choose between candidate streets for a route proposal based on traffic proxy rather than asserted sound levels.",
+    "mvp": "User draws a route or selects streets; tool compares available traffic counts on nearby profiles and generates a short evidence sheet distinguishing measured counts from unobserved links.",
+    "entries": [6, 9],
+    "fields": "Road segment geometry/name, profile location, hourly counts, direction and vehicle classes; route segments drawn by user.",
+    "limitation": "Sparse profiles do not characterize every street, and vehicle counts do not establish noise at a listener's location. No acoustic exposure or subjective complaint inference."
+  },
+  {
+    "id": "47-03",
+    "title": "School-street trial selection brief",
+    "user": "Olomouc school administrator coordinating a request with the city for a timed traffic restriction trial",
+    "decision": "Decide which school-adjacent road and time window merits a temporary traffic-management trial followed by acoustic evaluation.",
+    "mvp": "Match traffic-profile counts to nearby roads around a school chosen by the user; summarize count peaks by hour and vehicle class and output a trial-and-measurement checklist.",
+    "entries": [6, 9],
+    "fields": "Traffic profile coordinates/road segment, hour, count, vehicle class and speed band; school point/location supplied by user or optional open school locations (unverified supplement).",
+    "limitation": "Catalogue data does not provide verified school locations or school schedules; supplemental open school data is unverified. Traffic proxy cannot show sound levels or health impact."
+  },
+  {
+    "id": "47-04",
+    "title": "Construction detour traffic-noise watchlist",
+    "user": "City roadworks coordinator scheduling post-detour checks",
+    "decision": "Identify nearby monitored profiles where diverted traffic coincides with increased counts and schedule a follow-up acoustic check.",
+    "mvp": "Compare historical traffic-profile counts across selected dates before and during a user-entered roadworks window; produce candidate affected profiles and an inspection checklist, without asserting causation.",
+    "entries": [6, 9],
+    "fields": "Profile/site, timestamps, counts by vehicle class/direction, selected worksite location and dates entered by user.",
+    "limitation": "No public roadworks schedule or verified diversion routes in the cited entries; project dates are user-provided. Count changes do not verify rerouting or acoustic change."
+  },
+  {
+    "id": "47-05",
+    "title": "Freight-noise source screening memo",
+    "user": "Municipal freight and street-management officer reviewing heavy-vehicle restrictions",
+    "decision": "Select road profiles for a freight-management review and targeted noise measurement based on observed heavy-vehicle traffic.",
+    "mvp": "Summarize heavy-vehicle counts and their hourly concentration by profile from published traffic records; export ranked locations for policy review and on-site acoustic validation.",
+    "entries": [6],
+    "fields": "Profile/site, timestamp/hour, direction and vehicle class counts, including heavy-vehicle categories where published.",
+    "limitation": "Class categories and speed fields must be confirmed in the usable file before implementation; no vehicle-specific sound emissions, actual route attribution or measured noise."
+  },
+  {
+    "id": "47-06",
+    "title": "Night-time traffic proxy complaint triage",
+    "user": "Municipal environmental-health clerk triaging a resident's night-time road-noise report",
+    "decision": "Decide whether a report merits referral for acoustic measurement based on whether nearby traffic profiles have night-period count observations.",
+    "mvp": "Accept complaint location and time window, find the nearest available traffic profile, show observed count coverage and any counts for that period, then generate a referral note that makes no noise-level finding.",
+    "entries": [6, 9],
+    "fields": "User-entered location/time window; profile geometry; timestamp/hour, observed vehicle counts and data-coverage gaps.",
+    "limitation": "Traffic records may not cover the reported road or all night hours; proximity is not exposure. Complaints are not in the catalogue, and no subjective fear or pollution claims are used."
+  },
+  {
+    "id": "47-07",
+    "title": "Traffic intervention evaluation protocol builder",
+    "user": "City mobility analyst planning evaluation of a speed or access change",
+    "decision": "Choose matched traffic-count observation periods and profile locations for evaluating a proposed intervention, then commission acoustic measurements separately.",
+    "mvp": "Select profile and comparison dates; produce a before/after count table by hour and vehicle class plus a measurement protocol template for sound meters at the same locations.",
+    "entries": [6],
+    "fields": "Profile identifier/location, timestamps, counts by class and direction, intervention date and comparison windows entered by analyst.",
+    "limitation": "Traffic data alone cannot establish intervention causality or noise reduction; works/intervention records and calibrated acoustic readings are absent and must be supplied outside the catalogue."
+  },
+  {
+    "id": "47-08",
+    "title": "Traffic-noise measurement equity audit",
+    "user": "Municipal public-health analyst distributing a limited number of acoustic-monitoring visits",
+    "decision": "Identify which microzones have high traffic-count proxy but little or no nearby traffic-profile coverage, to prioritize additional measurement rather than infer population exposure.",
+    "mvp": "Join available traffic profiles to microzone boundaries and static population/building indicators; deliver a coverage-gap list for site visits, clearly separating traffic counts from residents and sound measurements.",
+    "entries": [3, 6, 7],
+    "fields": "Microzone geometry/ID and available population/building indicators; profile geometry, counts by time and class; distance-to-profile coverage threshold.",
+    "limitation": "Microzone indicator field definitions and profile-to-zone linkage need validation; sparse counts do not estimate noise or individual exposure. The coverage threshold is an explicit planning choice, not a measured acoustic boundary."
+  }
+]

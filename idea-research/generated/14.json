@@ -1,0 +1,82 @@
+[
+  {
+    "id": "14-01",
+    "title": "Room-to-room timetable feasibility checker",
+    "user": "UP timetable coordinator",
+    "decision": "Identify teaching locations whose assigned cohorts cannot realistically reach the next scheduled building and decide which room assignment to revise.",
+    "mvp": "Import a public timetable export if available, join room/building names to UP building coordinates, estimate walking times over the OSM pedestrian network, and flag consecutive classes whose transfer interval is shorter than the route estimate.",
+    "entries": [9, 14],
+    "fields": "Entry 14: Kod Budovy, Budova, Adresa, Lat, Lon; entry 09: OSM pedestrian paths and streets; supplementary timetable fields: course, weekday, start/end time, room/building (unverified open availability).",
+    "limitation": "The catalogue contains no timetable or course-to-room dataset; prototype needs a freely accessible timetable export. Building coordinates do not describe entrances or internal circulation, and OSM routes may omit campus shortcuts."
+  },
+  {
+    "id": "14-02",
+    "title": "Accessible campus transfer audit",
+    "user": "UP accessibility coordinator",
+    "decision": "Choose specific inter-building links for an accessibility inspection or improvement by finding routes with steep or otherwise unsuitable segments.",
+    "mvp": "Route between selected UP building points using OSM paths, display candidate routes and flag missing accessibility attributes for on-site audit; allow staff to record a manually verified alternative.",
+    "entries": [9, 14],
+    "fields": "Entry 14: building name and Lat/Lon; entry 09: OSM footways, steps, crossing and surface attributes where mapped; supplementary slope/elevation data may be needed (unverified).",
+    "limitation": "Neither the UP location catalogue nor OSM guarantees step-free routes, entrance accessibility, lift status or complete surface/gradient data; output is an audit planner, not a verified accessible navigation service."
+  },
+  {
+    "id": "14-03",
+    "title": "Teaching-space heating triage",
+    "user": "UP facilities energy manager",
+    "decision": "Prioritize campus buildings for an energy-use investigation or operational follow-up.",
+    "mvp": "Match public building-level utility consumption and costs to building names where identifiable, calculate year-to-year changes and normalize by reported student counts by workplace for a shortlist of buildings to investigate.",
+    "entries": [13, 14, 15],
+    "fields": "Entry 15: consumption point, reporting period, quantities and amounts by utility, total amount; entry 14: Kod Budovy, Budova, faculty, coordinates; entry 13: workplace/faculty and student count.",
+    "limitation": "Energy sheets cover 2020–2022 despite the catalogue label, and consumption points may not map cleanly to individual buildings. Student counts are 2022 totals, not building occupancy or room usage."
+  },
+  {
+    "id": "14-04",
+    "title": "Campus space activation shortlist",
+    "user": "UP estate-planning officer",
+    "decision": "Select underused university buildings or sites for a feasibility review of alternative teaching, study or community use.",
+    "mvp": "Join published UP building coordinates to OSM building footprints and nearby access/amenities, overlay public brownfield polygons only as contextual city land information, and produce a ranked review list based on explicit staff-entered criteria rather than claiming vacancy.",
+    "entries": [9, 14, 19],
+    "fields": "Entry 14: building code/name/address/Lat/Lon; entry 09: OSM building footprints, paths and amenities; entry 19: brownfield name, description, area where service data are available; staff-entered suitability criteria.",
+    "limitation": "No catalogue entry reports UP room capacity, vacancy, condition, ownership constraints or utilization; brownfield records are not a campus vacancy register. Shortlist requires facilities verification."
+  },
+  {
+    "id": "14-05",
+    "title": "Cross-campus bike-parking gap planner",
+    "user": "UP campus mobility and estate planner",
+    "decision": "Choose where to inspect or propose additional bicycle parking between UP buildings and existing cycle facilities.",
+    "mvp": "Map UP building/workplace coordinates, city bike racks and cycle routes; calculate buildings’ nearest mapped racks and identify long-distance clusters for an on-site capacity audit.",
+    "entries": [14, 17, 18],
+    "fields": "Entry 14: building name and Lat/Lon; entry 18: mapped bicycle-rack locations and available attributes; entry 17: cycle-path lines.",
+    "limitation": "The city service responses were not individually verified in the index, and rack capacity, condition, ownership and actual occupancy are not specified. Proximity is only a screening signal, not proof of unmet demand."
+  },
+  {
+    "id": "14-06",
+    "title": "Campus shade and heat-safe route selector",
+    "user": "UP campus operations coordinator",
+    "decision": "Choose which outdoor route links or waiting areas need shade or heat mitigation attention first.",
+    "mvp": "Overlay UP building locations and pedestrian paths with city microzone greenery and surface-temperature indicators; let an operator select a period and flag campus-adjacent hot, low-greenery zones for a walk-through.",
+    "entries": [3, 7, 9, 14],
+    "fields": "Entries 03/07: microzone greenery, surface temperature and footpath indicators; entry 14: building coordinates; entry 09: pedestrian paths and building context.",
+    "limitation": "Microzone indicators are aggregated city measures and their resolution or currentness may not resolve individual campus paths; no verified shade, canopy geometry or real-time campus temperature data are assured."
+  },
+  {
+    "id": "14-07",
+    "title": "Campus shared-space scheduling board",
+    "user": "UP faculty space-booking administrator",
+    "decision": "Resolve requests for shared study or meeting space by assigning a suitable listed workplace/building and time slot without double-booking.",
+    "mvp": "Create a small manual request and space inventory form seeded with UP workplace/building names and coordinates; validate time conflicts against the locally entered open-slot ledger and export a proposed assignment list.",
+    "entries": [14],
+    "fields": "Entry 14: ID pracoviste, Nazev, Kod budovy, Adresa, Lat, Lon, Web; user-entered availability, room capacity, equipment, requested times and booking status.",
+    "limitation": "The catalogue does not provide rooms, capacities, equipment, opening hours, availability or reservation records. Those fields must be entered by participating staff; this MVP is not an automatic university-wide booking integration."
+  },
+  {
+    "id": "14-08",
+    "title": "Campus event arrival and wayfinding sheet",
+    "user": "UP public-event organizer",
+    "decision": "Choose a clear arrival point and communicate walking directions and nearby bicycle parking for a specific event building.",
+    "mvp": "Select a UP workplace/building, generate a printable route from a manually chosen public arrival point over OSM paths, and list mapped bicycle racks and cycle-route access nearby.",
+    "entries": [9, 14, 17, 18],
+    "fields": "Entry 14: building/workplace name, address, Lat/Lon, Web; entry 09: OSM paths and public-place features; entry 17: cycle routes; entry 18: bicycle-rack locations; manually entered event arrival point and access notes.",
+    "limitation": "The index has no event schedules, venue entrances, transit timetables or crowd/access restrictions. OSM and city rack/path coverage may be incomplete, so organizer must verify directions and arrival instructions."
+  }
+]

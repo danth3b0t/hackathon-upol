@@ -1,0 +1,82 @@
+[
+  {
+    "id": "23-01",
+    "title": "Missed-connection risk register",
+    "user": "DPMO service planner deciding which bus-to-tram timed connections need timetable review.",
+    "decision": "Prioritize transfers where scheduled arrival margins are too narrow to be reliable.",
+    "mvp": "Combine published city transit stop/route schedules (supplementary open data, unverified) with observed road traffic profiles; calculate scheduled transfer margin and flag connections exposed to congested approaches, exporting a ranked review list.",
+    "entries": [6, 8, 22],
+    "fields": "route and trip identifiers, stop identifiers, scheduled arrival/departure times, transfer walking minutes, road-profile location, direction, time bucket and vehicle counts",
+    "limitation": "Catalogue has no transit running-time or vehicle arrival observations; road traffic counts are only a congestion proxy and the needed schedule feed is unverified."
+  },
+  {
+    "id": "23-02",
+    "title": "Transfer-walk accessibility audit",
+    "user": "City accessibility officer selecting bus-tram interchange paths for a field audit.",
+    "decision": "Choose which interchange pairs have the most difficult pedestrian connection geometry or reported safety concerns.",
+    "mvp": "Map transfers between open transit stops and routes, measure approximate pedestrian path distance from OpenStreetMap, and attach nearby perceived-danger submissions; generate an audit checklist per interchange.",
+    "entries": [9, 22, 27, 28],
+    "fields": "stop coordinates and names, route membership, pedestrian path geometry/length, crossing location, perception category and geometry",
+    "limitation": "The catalogue does not provide pedestrian crossing facilities, crossing wait times, curb/ramp condition or transit-specific transfer paths; OSM and crowd perceptions are incomplete proxies."
+  },
+  {
+    "id": "23-03",
+    "title": "Interchange heat-stress intervention shortlist",
+    "user": "Municipal public-space designer choosing bus-tram transfer stops for shade or cooling treatment.",
+    "decision": "Select candidate interchange areas where transfer waiting coincides with high heat exposure and nearby population/service demand.",
+    "mvp": "Join transit stops and routes to microzone population/temperature indicators and available sensor temperatures; produce a shortlist with evidence and a field-validation task for each location.",
+    "entries": [3, 4, 22],
+    "fields": "stop coordinates, route count, microzone population/day-night indicators, surface temperature, sensor air temperature, timestamp",
+    "limitation": "No measured passenger waiting or transfer volumes, shade inventory, or stop-level heat readings are assured; microzone data is aggregated and sensor coverage sparse."
+  },
+  {
+    "id": "23-04",
+    "title": "Transfer-stop disruption reroute planner",
+    "user": "DPMO control-room supervisor planning a temporary bus/tram stop closure or street work.",
+    "decision": "Choose a feasible substitute stop and notify riders of the impact on connecting services.",
+    "mvp": "Let a user mark a stop as unavailable; use public transit stop/route data and open street routing to list nearby substitute stops, affected routes, walking distances, and broken transfer links.",
+    "entries": [9, 22],
+    "fields": "stop ID/location, route and direction, closure dates, substitute stop, pedestrian distance, connection route and scheduled times",
+    "limitation": "No stop accessibility, platform capacity, service alerts or verified real-time feed is listed; schedules and route data would require supplementary open sources, unverified."
+  },
+  {
+    "id": "23-05",
+    "title": "Transfer demand-to-capacity review",
+    "user": "City transport commissioner deciding which bus-tram interchange needs a passenger-flow study before redesign.",
+    "decision": "Identify interchange locations where car traffic and population context justify collecting passenger counts, without claiming measured transit demand.",
+    "mvp": "Intersect transit interchange candidates with microzone population and nearby traffic-profile counts; create a transparent evidence table that ranks sites for follow-up counts rather than estimating riders.",
+    "entries": [3, 6, 22],
+    "fields": "stop coordinates, connecting route count, population/day-night, nearby profile location and direction, hourly vehicle counts",
+    "limitation": "Vehicle counts are not passenger counts; the catalogue offers no transit boarding, alighting, occupancy or transfer volume data, so ranking is only a study-prioritization proxy."
+  },
+  {
+    "id": "23-06",
+    "title": "Transfer timetable change impact checker",
+    "user": "Transit timetable editor reviewing a proposed bus or tram departure-time change.",
+    "decision": "Approve or reject a change based on how it alters reachable transfers across a defined interchange.",
+    "mvp": "Load a proposed departure offset and open transit schedules; recompute connection windows and walking-time-adjusted feasible transfers, then export old-versus-new affected connections.",
+    "entries": [9, 22],
+    "fields": "trip/route IDs, stop sequence, scheduled times, proposed offset, transfer walk time, minimum connection margin",
+    "limitation": "Open timetable fields and transfer walking times are not present in the catalogue and require supplementary open schedule data, unverified; no observed reliability data to validate a change."
+  },
+  {
+    "id": "23-07",
+    "title": "Interchange incident response playbook",
+    "user": "DPMO dispatcher handling a temporary road incident that threatens bus-to-tram connections.",
+    "decision": "Choose which connecting services to hold, divert or leave unchanged when a traffic disruption is reported.",
+    "mvp": "Select an incident road profile and time period; use open transit route geometry and schedules to identify intersecting services and downstream transfer nodes, then generate a dispatcher review sheet with affected links.",
+    "entries": [6, 8, 22],
+    "fields": "incident profile/location, direction, time interval, observed vehicle count, route geometry, scheduled arrival/departure, transfer stop and margin",
+    "limitation": "Traffic sensors measure general road vehicles, not bus positions or delay attribution; route/schedule data and incident locations need supplementary open sources, unverified."
+  },
+  {
+    "id": "23-08",
+    "title": "Transfer network redesign sandbox",
+    "user": "Municipal mobility planner comparing a bus-tram interchange redesign before commissioning detailed modelling.",
+    "decision": "Determine whether a proposed stop relocation or connection pattern improves network connectivity without increasing transfer walk distance excessively.",
+    "mvp": "Allow planner to move candidate stop nodes or alter route-stop links on an open transit network; report changed reachable transfer pairs and pedestrian distances before and after, with assumptions visible.",
+    "entries": [9, 22],
+    "fields": "stop coordinates, route-stop sequence, service frequency, pedestrian network edges, transfer distance threshold, proposed stop coordinates and route links",
+    "limitation": "The catalogue does not supply transit graph, service frequency or passenger origin-destination demand; these require supplementary open schedule data (unverified), and results cannot predict ridership."
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "29-04",
+    "status": "gap",
+    "reason": "Olomouc publishes separate fear and cycling perception layers. Live GeoJSON samples returned point geometry plus a reported fear reason (duvod) and a cycling prompt category (typ_nazev), respectively. The closest local precedent, the UPOL two-wheeled mobility study, combines cycling geometries and uses follow-up interviews to interpret findings and recommend improvements. I found no public Olomouc workflow that pairs fear and cycling reports by proximity and turns those pairs into neutral, site-specific moderator questions. The closest revised idea, 29-05, also produces consultation prompts, but it selects broad-area themes to include and validates priorities; this one asks how to reconcile different accounts at the same site. Co-location alone is not evidence of conflict.",
+    "queries": [
+      "Olomouc pocitová mapa strachu cyklistika souběh podnětů konfliktní podněty workshop veřejná participace facilitace otázky",
+      "Olomouc \"pocitová mapa\" \"workshop\" cyklistická doprava podněty moderovaná diskuze prezentace výsledků KAM Olomouc",
+      "Olomouc participatory mapping cycling fear map conflicting suggestions spatial overlay moderation discussion agenda EnCLOD UPOL"
+    ],
+    "sources": [
+      {"url": "https://www.olomouc.eu/aktualni-informace/aktuality/31044", "title": "Nový web ukáže, jak lidé vnímají Olomouc. Pocitové mapy pomohou s plánováním města"},
+      {"url": "https://www.tandfonline.com/doi/full/10.1080/17445647.2026.2644002", "title": "Sustainable two-wheeled mobility in Olomouc: a participatory mapping approach"},
+      {"url": "https://services3.arcgis.com/W4pu2xsRj3cVEctz/arcgis/rest/services/pocit_nebezpe%C4%8D%C3%AD_v_Olomouci/FeatureServer/0?f=pjson", "title": "Pocit nebezpečí v Olomouci – point layer schema"},
+      {"url": "https://services3.arcgis.com/W4pu2xsRj3cVEctz/arcgis/rest/services/cyklistika_v_Olomouci_%E2%80%93_body/FeatureServer/0?f=pjson", "title": "Cyklistika v Olomouci – point layer schema"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "37-02",
+    "status": "data-blocked",
+    "reason": "The specified regional layer is a register of operators by predominant CZ-NACE activity. Its schema and a sample filtered to Olomouc show sector labels, not descriptions of individual activities; DATUM_VZNIKU is an operator establishment date, not an activity date. A retrieval date can date the sample but cannot turn the entries into documented activities. The city strategy discusses equipment loans and the regional KKO study identifies demand for shared facilities and equipment, but neither provides the proposed activity-to-equipment count matrix. A different, verified corpus of activity descriptions would be needed. The closest revised idea, 37-05, shortlists potential hosts and partners rather than deciding what equipment to stock.",
+    "queries": [
+      "Olomouc kulturní kreativní odvětví sdílený fond techniky vybavení půjčovna kulturní organizace potřeby průzkum zvuk světla vybavení Kreativní Olomouc",
+      "Olomouc půjčovna techniky kulturní spolky \"zápůjčky\" sdílené vybavení strategický plán kulturní instituce zjišťování potřeb",
+      "Olomouc creative cultural sector shared equipment loan pool needs assessment audio lighting projection fabrication survey creative hub Olomouc"
+    ],
+    "sources": [
+      {"url": "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F60609460%2F07482eadc7d31c2f016ee2dc6eb835f9", "title": "Provozovatelé kulturně kreativních odvětví – Národní katalog dat"},
+      {"url": "https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/provozovatel%C3%A9_kulturn%C4%9B_kreativn%C3%ADch_odv%C4%9Btv%C3%AD/FeatureServer/0?f=pjson", "title": "Provozovatelé kulturně-kreativních odvětví – regional layer schema"},
+      {"url": "https://www.olomouc.eu/administrace/repository/gallery/articles/26_/26196/220419_Strategie%20rozvoje%20kultury%20a%20kp.cs.pdf", "title": "Strategie rozvoje kultury a kreativních průmyslů města Olomouce"},
+      {"url": "https://www.inovaceok.cz/wp-content/uploads/2023/10/Kulturni-a-kreativni-odvetvi-v-Olomouckem-kraji-Psutka-2025-1.pdf", "title": "Kulturní a kreativní odvětví v Olomouckém kraji"}
+    ],
+    "duplicate_of": null
+  }
+]

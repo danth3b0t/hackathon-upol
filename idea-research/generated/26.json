@@ -1,0 +1,82 @@
+[
+  {
+    "id": "26-01",
+    "title": "Parking Capacity Audit Queue",
+    "user": "Olomouc city parking asset manager",
+    "decision": "Which parking areas should receive a capacity-count verification before investment or rule changes?",
+    "mvp": "Compare occupancy-series peak counts against published capacity by area; flag persistent over-capacity, implausibly low use, and missing months. Export a ranked field-audit list with evidence dates.",
+    "entries": [5],
+    "fields": "parking area, date/month, hour, capacity, vehicle entries, vehicle exits, reported occupancy",
+    "limitation": "Catalogue says eight car parks while CITIQ describes nine; definitions and coverage need reconciliation. Published aggregates do not reveal uncounted curbside parking or cause of discrepancies."
+  },
+  {
+    "id": "26-02",
+    "title": "Park-and-Ride Service Tuning Brief",
+    "user": "Olomouc transport-planning team",
+    "decision": "When should a park-and-ride site be promoted or its operating offer adjusted to absorb spare capacity?",
+    "mvp": "For each measured parking area, identify recurring low-occupancy windows and high-demand windows, then produce a timetable-style recommendation brief for a manually designated park-and-ride site.",
+    "entries": [5],
+    "fields": "parking area, capacity, timestamp/hour, occupancy, entries, exits",
+    "limitation": "The catalogue does not establish which areas are park-and-ride or provide transit schedules, user trip purpose, fares, or access mode; assignment and service response require human confirmation."
+  },
+  {
+    "id": "26-03",
+    "title": "Parking Tariff Scenario Calculator",
+    "user": "City councillor preparing a parking-pricing proposal",
+    "decision": "Would a proposed price or time-limit change plausibly relieve peak pressure without worsening underuse?",
+    "mvp": "Run transparent user-entered elasticity scenarios against observed hourly occupancy, showing assumed demand reduction, residual occupancy and revenue range; issue a one-page comparison of current and proposed tariff assumptions.",
+    "entries": [5, 23],
+    "fields": "hourly occupancy, capacity, area, tariff zone geometry, proposed price change, assumed demand elasticity",
+    "limitation": "No verified tariff amounts, payment records, duration-of-stay data, or price elasticity are included in the cited entries. Outputs are sensitivity scenarios, not causal forecasts."
+  },
+  {
+    "id": "26-04",
+    "title": "Parking-Zone Rule Impact Ledger",
+    "user": "Olomouc parking-zone policy officer",
+    "decision": "Which zone boundaries or parking rules merit review because measured facility demand and regulated-zone geography do not align?",
+    "mvp": "Overlay parking-area occupancy summaries with open parking-zone polygons, list nearby zone areas alongside utilization and capacity, and generate a review ledger for planning staff.",
+    "entries": [5, 23],
+    "fields": "parking area/location, capacity, occupancy by hour, parking-zone polygon and attributes",
+    "limitation": "The catalogue confirms zone geometry but not regulations, prices, eligibility, curb-space capacity, or an exact correspondence between monitored lots and zones; spatial proximity is only a screening method."
+  },
+  {
+    "id": "26-05",
+    "title": "Event Parking Contingency Sheet",
+    "user": "Municipal event-operations coordinator",
+    "decision": "Which monitored facilities can serve as overflow during a planned event, and what capacity buffer is prudent?",
+    "mvp": "Let the coordinator enter an event date/time and expected duration; summarize analogous occupancy windows from available months and return each facility's observed spare-space distribution and a printable contingency shortlist.",
+    "entries": [5],
+    "fields": "event date/time (user input), parking area, capacity, timestamp/hour, occupancy, entries, exits",
+    "limitation": "No event calendar or event attendance data is catalogued here; historical analogues may not represent event-day demand, and monthly files cover a limited period."
+  },
+  {
+    "id": "26-06",
+    "title": "Parking Equity Needs Screener",
+    "user": "City accessibility and inclusion planner",
+    "decision": "Where should staff investigate whether parking supply or accessibility needs are mismatched with local population and services?",
+    "mvp": "Aggregate available parking-space and population/service indicators by microzone, join nearby monitored-area utilization where feasible, and create a short list of zones for an accessibility audit rather than asserting unmet need.",
+    "entries": [3, 7, 5],
+    "fields": "microzone, parking-space count, population/day-night indicators, service indicators, nearby parking-area occupancy and capacity",
+    "limitation": "Microzone indicators are aggregated and static; no verified disability-accessible bay inventory, household car ownership, individual records, or fine-grained demand linkage is catalogued."
+  },
+  {
+    "id": "26-07",
+    "title": "Seasonal Parking Policy Review Pack",
+    "user": "City parking committee secretary",
+    "decision": "Should a parking policy be reviewed for season-specific excess demand or recurring spare capacity?",
+    "mvp": "Compare monthly occupancy profiles across the available file history, distinguish recurring patterns from isolated months, and export evidence tables with coverage gaps for the committee's annual review.",
+    "entries": [5],
+    "fields": "month, parking area, capacity, hourly occupancy, entries, exits",
+    "limitation": "The available series spans only the months listed in the catalogue and may have gaps or changing definitions; it cannot attribute seasonal shifts to holidays, weather, institutions, or policy."
+  },
+  {
+    "id": "26-08",
+    "title": "Winter Parking Capacity Readiness Checklist",
+    "user": "Municipal winter-maintenance coordinator",
+    "decision": "Which monitored parking facilities should be checked for winter readiness based on likely pressure and operating constraints?",
+    "mvp": "Combine observed winter-month occupancy peaks with a staff-entered closure or snow-clearance capacity reduction, then produce a ranked readiness checklist showing remaining capacity under each explicit scenario.",
+    "entries": [5, 4],
+    "fields": "parking area, capacity, hour/month, occupancy, air temperature or precipitation-related weather fields if available, user-entered temporary capacity reduction",
+    "limitation": "Catalogue lists weather measurements but does not verify precipitation or snow fields, and parking files do not record closures or winter operations. Weather linkage and operational assumptions must be validated; no street traffic signal planning is involved."
+  }
+]

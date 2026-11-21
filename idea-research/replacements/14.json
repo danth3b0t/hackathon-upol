@@ -1,0 +1,13 @@
+{
+  "id": "14-03",
+  "title": "UP Exam Venue Name and Address Reconciler",
+  "user": "UP examination timetable administrator",
+  "decision": "Resolve which official university workplace corresponds to each exam venue label and flag address discrepancies before publishing the exam venue assignment list.",
+  "mvp": "Import an exam schedule's venue labels and the 2023 UP workplaces table; normalize text for candidate matching, compare the matched workplace name and address with the schedule's venue details, and produce a review queue of unmatched, ambiguous, or address-mismatched assignments with the source row and candidate workplace. This is specifically a reconciliation workflow, not a travel-time checker or general developer catalogue QA.",
+  "entries": [14],
+  "fields": [
+    "Entry 14's pracoviště table: workplace names, coordinates and addresses for matching official workplaces to exam schedule labels.",
+    "User-supplied exam schedule fields: exam identifier/date, venue label, and scheduled venue address when available; these provide the values to reconcile against the university table."
+  ],
+  "limitation": "The indexed workplace table contains names, coordinates and addresses but is not an exam schedule or authoritative exam-venue assignment source. The schedule must be supplied separately; absent schedule addresses, the tool can only flag name ambiguity or unmatched labels, and all proposed matches require administrator confirmation."
+}

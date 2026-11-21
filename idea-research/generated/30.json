@@ -1,0 +1,82 @@
+[
+  {
+    "id": "30-01",
+    "title": "Lamp-gap repair queue",
+    "user": "Olomouc municipal public-lighting maintenance planner",
+    "decision": "Which street segments should be surveyed first for missing or sparse luminaires?",
+    "mvp": "Join microzone lighting indicators to OSM street segments, rank segments in microzones with low lighting provision and high road length, then export a field-survey route and candidate list. Treat results as screening, not confirmed faults.",
+    "entries": [3, 9],
+    "fields": "Microzone geometry and lighting/road-network indicators; OSM street geometry and road class.",
+    "limitation": "Entry 03 describes aggregated microzone lighting, not lamp-level inventory or condition; exact layer fields must be checked. OSM does not guarantee completeness."
+  },
+  {
+    "id": "30-02",
+    "title": "Night-route lighting equity audit",
+    "user": "City lighting-equity analyst preparing an annual capital-prioritization memo",
+    "decision": "Which microzones have the greatest mismatch between resident presence and reported lighting provision?",
+    "mvp": "Calculate lighting provision per resident for day and night populations by microzone, flagging low-coverage/high-night-population zones for inspection and publishing a concise ranked audit table.",
+    "entries": [3],
+    "fields": "Microzone ID/geometry, lighting indicator, day population, night population.",
+    "limitation": "Aggregated statistics cannot show which specific streets or people are underserved, nor whether fixtures work; indicator definitions and version consistency need verification."
+  },
+  {
+    "id": "30-03",
+    "title": "Dark-walk access to transit",
+    "user": "Olomouc transit-stop and street-lighting coordination officer",
+    "decision": "Which walking approaches to major stops merit a lighting survey or upgrade request?",
+    "mvp": "Use open OSM footpaths/roads to create short walk buffers around transit-stop locations from a verified supplementary open stop dataset, overlay microzone lighting supply, and produce a ranked list of approaches for field check.",
+    "entries": [3, 9],
+    "fields": "OSM pedestrian paths and streets; microzone lighting indicator; stop point coordinates and names from supplementary open data (unverified).",
+    "limitation": "The catalogue has no verified Olomouc transit-stop dataset. OSM routes and aggregated lighting are only proxies; the supplementary stop source and field schema must be confirmed."
+  },
+  {
+    "id": "30-04",
+    "title": "Lighting maintenance weather planner",
+    "user": "Municipal lighting crew dispatcher",
+    "decision": "When should inspection and repair crews schedule outdoor work, considering local weather conditions?",
+    "mvp": "Combine published sensor-network meteorological sample files or accessible public series with a crew-entered job list; summarize recent temperature, rain-related proxies if available, wind and forecast-free work windows for scheduling. No prediction of lamp faults.",
+    "entries": [4, 8],
+    "fields": "Station/location, timestamp, air temperature, humidity, wind speed/direction and pressure where supplied; crew job location and task (manual input).",
+    "limitation": "The index does not guarantee complete historical weather fields or an operational forecast; sensor measurements may be sparse and do not establish lighting failures."
+  },
+  {
+    "id": "30-05",
+    "title": "Lighting complaints-to-survey intake",
+    "user": "City public-realm service-desk supervisor",
+    "decision": "How should public reports of dark or failed lighting be converted into a deduplicated, inspectable work queue?",
+    "mvp": "A lightweight intake form accepting location, date/time, issue category and optional photo, snapping reports to OSM streets and grouping nearby reports into one survey ticket; export tickets for municipal staff.",
+    "entries": [9],
+    "fields": "User-submitted location, report timestamp, issue category and optional image; OSM street geometry/name for ticket location.",
+    "limitation": "The catalogue contains no public lighting-complaint records or lamp asset register. This workflow needs new voluntary reports and staff validation; submissions are not proof of a defect."
+  },
+  {
+    "id": "30-06",
+    "title": "Lighting retrofit candidate ledger",
+    "user": "City energy and public-lighting investment officer",
+    "decision": "Which areas should be assessed for a lighting retrofit business case, rather than assuming an energy saving from map data?",
+    "mvp": "Generate a candidate ledger by joining microzone lighting and built-environment indicators with microzone geometry, leaving fixture wattage, ownership, energy and condition as explicit survey fields for staff to complete.",
+    "entries": [3, 7],
+    "fields": "Microzone geometry, lighting measure, road/building indicators available in the layer, plus manually collected fixture type, wattage, operating hours and ownership.",
+    "limitation": "No verified luminaire inventory, electricity consumption for streetlights, ownership or maintenance condition is listed; the open data can only nominate areas for audit."
+  },
+  {
+    "id": "30-07",
+    "title": "Work-zone lighting handoff",
+    "user": "Municipal roadworks coordinator",
+    "decision": "Which planned roadworks need an explicit temporary-lighting check before a street is closed or rerouted?",
+    "mvp": "Allow coordinators to upload or draw a works area and dates, intersect it with OSM pedestrian routes and microzone lighting indicators, then issue a checklist of segments requiring temporary-lighting review.",
+    "entries": [3, 9],
+    "fields": "Manually entered works polygon/line, schedule and closure notes; OSM streets/footways; microzone lighting measure.",
+    "limitation": "No verified current roadworks schedule appears in the catalogue, and aggregated lighting cannot determine actual nighttime illumination; works data must be supplied by the coordinator."
+  },
+  {
+    "id": "30-08",
+    "title": "Lighting inspection evidence tracker",
+    "user": "Public-lighting maintenance team lead",
+    "decision": "Which candidate locations have been inspected, what evidence supports a repair, and which remain unresolved?",
+    "mvp": "Create a geospatial field log for crew inspections with location, date, observed fixture count/state, evidence photo and disposition; seed its survey map from microzone lighting indicators and export an auditable repair list.",
+    "entries": [3],
+    "fields": "Microzone geometry/lighting indicator as a survey seed; crew-entered inspection location, timestamp, observed condition, action and optional photo.",
+    "limitation": "The catalogue provides no lamp-level maintenance history or condition records; the tracker only becomes useful after field collection and its observations may not represent unvisited locations."
+  }
+]

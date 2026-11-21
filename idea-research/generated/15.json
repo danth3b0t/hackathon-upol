@@ -1,0 +1,82 @@
+[
+  {
+    "id": "15-01",
+    "title": "School-gate arrival pulse planner",
+    "user": "Olomouc primary-school facilities manager",
+    "decision": "Choose a practical staggered drop-off window and gate-side traffic steward schedule to reduce vehicle-pedestrian overlap.",
+    "mvp": "Combine published traffic counts near the selected school with a configurable school arrival window; show observed busy intervals and let staff export a proposed 10-minute steward roster. Treat this as a planning aid, not measured school-gate flow.",
+    "entries": [6, 9],
+    "fields": "Traffic profile location/direction, timestamp or hour, vehicle count/class where supplied; OSM road geometry and school/gate location manually selected.",
+    "limitation": "Traffic profiles are not confirmed to be at school gates and do not identify school trips or drop-offs; exact school arrival schedule and safe steward coverage must be entered locally."
+  },
+  {
+    "id": "15-02",
+    "title": "Walk-to-school route audit cards",
+    "user": "Parent-school association volunteer coordinating a walking bus",
+    "decision": "Select a candidate walking-bus corridor and identify segments requiring an on-foot safety audit before launch.",
+    "mvp": "Let a volunteer choose a school and manually entered meeting point, build a route over OSM streets, overlay reported danger/cycling concerns from the perception maps, and print an audit checklist for crossings, visibility and supervision.",
+    "entries": [9, 27],
+    "fields": "OSM street/path geometry and tags; perception point/line geometry and any published response attributes; user-entered school, meeting point and audit notes.",
+    "limitation": "Perception mapping is not a child-specific safety assessment, and OSM completeness and crossing attributes may be uneven; route quality requires an in-person audit."
+  },
+  {
+    "id": "15-03",
+    "title": "Rainy-morning active-travel readiness bulletin",
+    "user": "Municipal school travel coordinator",
+    "decision": "Decide whether to activate covered-waiting guidance or a bad-weather travel notice for a school morning.",
+    "mvp": "Use open weather station readings/forecasts if available in the public feed to create a simple rain/temperature threshold bulletin for a selected school and nearby walk/cycle routes; allow staff to set thresholds and review the bulletin before publishing.",
+    "entries": [4, 8, 9, 12],
+    "fields": "Weather station location, observation time, temperature, precipitation only if actually present in the chosen feed; OSM/cycle route geometry; user-defined thresholds and school location.",
+    "limitation": "The catalogue confirms meteorological data but not that precipitation is included or provides forecast values; precipitation and forecast fields must be verified, otherwise the prototype is limited to observed temperature/weather inputs."
+  },
+  {
+    "id": "15-04",
+    "title": "Car-free arrival trial evidence pack",
+    "user": "Olomouc school head planning a one-week car-free arrival trial",
+    "decision": "Choose a trial date and define a nearby monitoring point and before/after comparison window.",
+    "mvp": "Generate a one-page trial plan using available hourly or 15-minute traffic counts at selected nearby profiles, recording baseline periods and an explicit checklist of what the school must count manually during the trial.",
+    "entries": [6, 8],
+    "fields": "Traffic profile/sensor identifier, location, date-time, interval, count and direction where provided; manually selected trial dates and observation points.",
+    "limitation": "Existing counts may not coincide with school arrival times or the school frontage, and no open dataset establishes which vehicles are dropping children; causal evaluation needs a local trial count."
+  },
+  {
+    "id": "15-05",
+    "title": "School-cycle parking readiness check",
+    "user": "Primary-school caretaker deciding whether to add or re-site bicycle parking",
+    "decision": "Choose which school entrance should receive a pilot bike rack and what access route to audit.",
+    "mvp": "Map a chosen school, published public bicycle racks and cycle routes; produce a site-visit worksheet to record rack occupancy and secure, supervised access at morning arrival.",
+    "entries": [9, 12, 18],
+    "fields": "School point/address entered by user; rack point geometry and attributes if available; cycle route geometry and implementation-status field STAV_REAL where present.",
+    "limitation": "Public rack inventory is not a school rack inventory, rack capacity/condition may be absent, and no dataset reports pupils’ cycling demand or school access permissions."
+  },
+  {
+    "id": "15-06",
+    "title": "School commute connection checklist",
+    "user": "Regional transport planner coordinating a school commute pilot",
+    "decision": "Select a school for a first-mile/last-mile walking or cycling connection improvement around public transport access.",
+    "mvp": "For a selected school, show the nearest mapped public transport stops and routes alongside OSM walking/cycling links; export a shortlist of candidate access links for field verification and a pilot scope.",
+    "entries": [9, 22],
+    "fields": "School location/type from school-site catalogue; stop point locations and transit route geometries; OSM pedestrian/cycle links.",
+    "limitation": "Catalogue records identify regional stop and route datasets but not necessarily schedules, service frequency, school bell times, or safe child-specific walking paths; those require open timetable data or local verification."
+  },
+  {
+    "id": "15-07",
+    "title": "School-street restriction case builder",
+    "user": "City traffic engineer assessing a temporary school-street closure",
+    "decision": "Decide which approach street and hours merit a temporary closure trial and what diversion must be assessed.",
+    "mvp": "Let an engineer select a school and candidate street, inspect its OSM connectivity and nearby published traffic profiles, then export a field-survey case sheet documenting access, emergency needs, counts and diversion questions.",
+    "entries": [6, 9],
+    "fields": "OSM road graph and road classification/access tags; traffic profile location, timestamp and counts; manually entered school boundary, closure hours and exceptions.",
+    "limitation": "No listed open data gives school-gate vehicle movements, legal restriction status, emergency access requirements, or reliable diversion volumes; the tool frames a trial assessment rather than recommending closure automatically."
+  },
+  {
+    "id": "15-08",
+    "title": "School pickup kerbside turnover audit",
+    "user": "Municipal parking manager responding to a school pickup obstruction complaint",
+    "decision": "Choose a kerbside location and monitoring period for a targeted pickup-time enforcement or loading-bay review.",
+    "mvp": "Use open parking-zone geometry and nearby road traffic counts to create a georeferenced observation form; the user records, during a short manual survey, dwell time, double-parking and accessible-kerb obstruction in aggregated counts.",
+    "entries": [6, 22],
+    "fields": "Parking-zone geometry/attributes; traffic profile point and interval counts; manual survey fields for time band, observed dwell-duration band, obstruction category and aggregate count, with no plates or personal data.",
+    "limitation": "Parking zones and traffic-profile counts do not represent school pickup bays or identify pickup vehicles; kerb regulations and observed activity require local field verification, and no individual vehicle records should be collected."
+  }
+]

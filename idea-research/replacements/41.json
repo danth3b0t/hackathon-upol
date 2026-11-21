@@ -1,0 +1,10 @@
+{
+  "id": "41-03",
+  "title": "Regional winter-plan exception handoff finder",
+  "user": "Regional winter-maintenance plan reviewer coordinating with municipalities and road authorities",
+  "decision": "Which planned route segments or boundary crossings may be affected by a winter-service exception or responsibility handoff, for verification with the responsible municipality or road authority.",
+  "mvp": "Map published winter-plan route geometry against route class and municipality/administrative boundaries; identify segments whose class or boundary crossing suggests an exception or a responsibility handoff, and produce a review list with the relevant segment, class and adjoining areas. This is a document-checking workflow only, not weather dispatch.",
+  "entries": [9, 22],
+  "fields": "Winter-plan route geometry and published route class/exception annotations if present; OSM road class, road geometry and administrative boundaries; segment-to-boundary intersections.",
+  "limitation": "Catalogue verification confirms the winter-plan dataset but does not establish that class or exception fields are available or define legal responsibility at boundaries. The MVP flags candidate cases for manual confirmation and does not infer statutory ownership, current conditions or dispatch actions."
+}

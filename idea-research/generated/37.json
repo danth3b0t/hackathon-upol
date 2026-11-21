@@ -1,0 +1,82 @@
+[
+  {
+    "id": "37-01",
+    "title": "Creative-space partner prospecting",
+    "user": "Olomouc cultural development officer",
+    "decision": "Which existing cultural and creative-sector operators could be approached as partners for a city-supported programme?",
+    "mvp": "Filter operator points by municipality/district and export a contact-free shortlist with location and source attribution for manual follow-up.",
+    "entries": [22],
+    "fields": "Operator name, mapped location/geometry, sector or activity and any published descriptive attributes available in the regional KKO operator layer.",
+    "limitation": "Layer fields and completeness require verification; a public operator point does not prove current operation, willingness to partner, capacity or a valid contact."
+  },
+  {
+    "id": "37-02",
+    "title": "University venue energy retrofit triage",
+    "user": "UP facilities sustainability coordinator",
+    "decision": "Which university buildings merit a first energy-efficiency investigation for cultural/event use?",
+    "mvp": "Join UP energy consumption points to UP building locations where identifiers permit, then produce a ranked building review sheet by available utility consumption/cost.",
+    "entries": [14, 15],
+    "fields": "Building code/name/address/coordinates; consumption point, reporting period, utility quantity and amount.",
+    "limitation": "Published energy workbooks cover 2020–2022, not the catalogue's stated 2023; consumption may not be normalized by floor area, opening hours or event use, and building-key matching is unverified."
+  },
+  {
+    "id": "37-03",
+    "title": "Vacant-site cultural reuse screen",
+    "user": "Olomouc cultural property officer",
+    "decision": "Which mapped brownfields should be assessed first for temporary cultural production or rehearsal use?",
+    "mvp": "Create a site screening list combining mapped brownfield descriptions/areas with a manual feasibility checklist and flag candidates for inspection.",
+    "entries": [19],
+    "fields": "Brownfield geometry, name, description and area.",
+    "limitation": "Brownfield records do not establish ownership, vacancy, structural safety, utilities, planning permission or availability; all require owner and site verification."
+  },
+  {
+    "id": "37-04",
+    "title": "Creative venue capital-siting brief",
+    "user": "Olomouc arts infrastructure grant panel",
+    "decision": "Which neighborhoods warrant further study for a new publicly supported cultural venue based on existing provision and development pressure?",
+    "mvp": "Overlay open KKO operator locations and microzone service/population indicators with historical land valuation polygons to create a documented shortlist of areas for feasibility study.",
+    "entries": [3, 20, 22],
+    "fields": "Microzone population and service indicators; KKO operator location/category; land valuation polygon/value and year where exposed.",
+    "limitation": "The data do not identify venue capacity, audiences, property availability or current market prices; the city's valuation series ends in 2023 and layer fields require inspection."
+  },
+  {
+    "id": "37-05",
+    "title": "Shared workshop access partnership map",
+    "user": "Olomouc makerspace coordinator",
+    "decision": "Which UP workplaces could be approached to host a shared creative workshop or equipment partnership?",
+    "mvp": "Match UP workplace/building locations to nearby mapped KKO operators and export candidate institutional contacts for outreach, without asserting available rooms.",
+    "entries": [14, 22],
+    "fields": "UP workplace and building names, faculty codes, addresses, coordinates, web links; KKO operator location and available category fields.",
+    "limitation": "Neither dataset publishes room inventory, workshop equipment, access rules or partnership intent; spatial proximity is only a lead for direct enquiry."
+  },
+  {
+    "id": "37-06",
+    "title": "Culture participation funding case",
+    "user": "Olomouc regional cultural grant officer",
+    "decision": "What evidence can support a decision to commission local cultural participation research or targeted venue outreach?",
+    "mvp": "Turn the regional cultural participation research layer into a sourced summary of its published indicators and geography, with an explicit data-quality and coverage checklist.",
+    "entries": [22],
+    "fields": "Published participation measure/value, geographic unit, survey period, and any available method/sample metadata.",
+    "limitation": "The index verifies the dataset listing but not field schema or methodology; sample sizes, representativeness, venue-level use and currentness must be confirmed before drawing funding conclusions."
+  },
+  {
+    "id": "37-07",
+    "title": "Regional touring venue partnership shortlist",
+    "user": "Olomouc-based performing-arts producer",
+    "decision": "Which regional cultural operators and public institutions are plausible candidates for a touring or co-production network?",
+    "mvp": "Build a deduplicated regional shortlist from KKO operators and provincial contribution-organization sites, grouped by municipality for manual eligibility review.",
+    "entries": [22],
+    "fields": "Operator name, category/sector, coordinates; contribution-organization site/building names and locations where available.",
+    "limitation": "Catalogue confirms these open layer families, not their exact fields or cultural remit; a site point alone says nothing about performance facilities, programming or partnership capacity."
+  },
+  {
+    "id": "37-08",
+    "title": "Venue operating-cost baseline",
+    "user": "UP venue manager preparing a public cultural-space operating plan",
+    "decision": "What historical utility-cost baseline can be used to scope further operating-budget work for university spaces?",
+    "mvp": "Extract utility quantities and costs by consumption point and year from the public UP sheets and generate a transparent baseline worksheet for identified buildings.",
+    "entries": [14, 15, 16],
+    "fields": "Building/workplace identity and location; reporting year/period, gas/heat/water/electricity quantities and costs; sustainability report context where relevant.",
+    "limitation": "Historic university-wide consumption is not venue-specific; workbook years are 2020–2022 despite catalogue label, allocation to individual cultural rooms and future prices are unavailable."
+  }
+]

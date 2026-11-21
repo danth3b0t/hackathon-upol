@@ -1,0 +1,10 @@
+{
+  "id": "46-02",
+  "title": "Publish comparable Telraam day/night class counts",
+  "user": "Olomouc mobility-statistics publisher",
+  "decision": "Choose and document a defensible day/night aggregation for publishing comparable counts by Telraam road-user class, without turning the result into a general counter incident queue.",
+  "mvp": "Use the three Olomouc Telraam sensors' hourly directional counts to define explicit local-time day and night windows, aggregate each available pedestrian, bicycle, car and larger-vehicle class over matched dates, and publish a table showing coverage, units and class-specific day/night totals. Include only intervals and sensors with documented availability; do not present the comparison as a citywide traffic estimate.",
+  "entries": [29, 30],
+  "fields": "Publicly obtainable Telraam hourly timestamp, sensor identity, direction and counts for pedestrians, bicycles, cars and larger vehicles; local-time/date interpretation and observed interval coverage. These support grouping comparable hours and calculating class-specific totals and coverage.",
+  "limitation": "The catalogue describes hourly counts and three sensors, but the dashboard sensor list was not readable and API documentation returned 404 during inspection; actual public field access and timezone conventions must be verified before implementation. These point observations do not establish citywide day/night mobility or explain causes of differences."
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "33-05",
+    "title": "Administrative-boundary break audit for population trends",
+    "user": "Olomouc Region demographic data analyst",
+    "decision": "Determine whether apparent municipality-level population trend breaks warrant correction or qualification because administrative boundaries changed.",
+    "mvp": "Use the 1971–2022 municipality population series alongside the workbook's territorial-structure data to flag years and municipalities where boundary or territorial-unit changes may disrupt comparison; export a review table separating observed breaks from verified boundary events and analyst notes. This is a boundary comparability audit, not facility-capacity review or GIS joining.",
+    "entries": [25],
+    "fields": "Municipality and district identifiers/names, year, population, births, deaths, natural change, migration, and territorial-structure or boundary-change records only if explicitly available in the workbook; analyst-entered validation status and notes.",
+    "limitation": "The index verifies municipality-level demographic data for 1971–2022 and names the workbook's ST_uzemi sheet, but does not confirm that it contains dated boundary-change history or stable municipality identifiers. Missing boundary evidence must be reported as unverified; do not infer causes of breaks or claim boundary-adjusted trends without validated crosswalks."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "29-01",
+    "title": "Fear-to-Comfort Street Retrofit Brief",
+    "user": "Olomouc public-space planner preparing the annual small-street retrofit shortlist",
+    "decision": "Which publicly reported uncomfortable street segments merit a low-cost lighting, seating, or visibility audit before the next works programme?",
+    "mvp": "Aggregate fear-map submissions into coarse street-segment clusters, suppress sparse clusters, and produce a ranked audit brief with an explicit resident-feedback caveat.",
+    "entries": [27, 28, 3],
+    "fields": "Fear-map geometry and any published response/category fields; microzone lighting, footpath and population indicators if available; segment identifier and aggregate count.",
+    "limitation": "Feedback is voluntary and may be old or unevenly distributed; do not infer crime, specific hazards, or individual experiences. Exact response attributes require inspection of the public GeoJSON/service; microzone fields are catalogue-described."
+  },
+  {
+    "id": "29-02",
+    "title": "Summer Shade Comfort Maintenance Queue",
+    "user": "City greenery maintenance coordinator",
+    "decision": "Where should crews first inspect shade and resting comfort based on residents' reported heat discomfort?",
+    "mvp": "Join summer perceived-temperature polygons to microzone greenery and surface-temperature indicators; create a short inspection queue, not a heat-risk score.",
+    "entries": [27, 28, 3],
+    "fields": "Summer temperature-perception polygon geometry and published category; microzone greenery, forest and surface-temperature indicators; aggregated feedback count.",
+    "limitation": "Perception submissions are not measured temperatures and may represent a limited season/sample. The heat-island control-measurement view lists no files; any exact response fields need verification."
+  },
+  {
+    "id": "29-03",
+    "title": "Winter Comfort Route Treatment Planner",
+    "user": "Municipal winter-maintenance route supervisor",
+    "decision": "Which walking-route stretches should be reviewed for winter comfort treatment such as snow clearance or grit allocation?",
+    "mvp": "Aggregate winter comfort-map reports to coarse route corridors and intersect them with mapped footpaths; export candidate stretches for human review.",
+    "entries": [27, 28, 3],
+    "fields": "Winter perceived-temperature geometry/category; footpath geometry or length by microzone; aggregate counts per corridor.",
+    "limitation": "Reported cold discomfort is not proof of icy or unsafe conditions; route-level footpath geometry and usable map fields must be confirmed from open sources."
+  },
+  {
+    "id": "29-04",
+    "title": "Comfortable Cycling Connection Worklist",
+    "user": "City cycling-network design engineer",
+    "decision": "Which gaps between existing cycle routes and resident-reported uncomfortable cycling links should receive a design review?",
+    "mvp": "Overlay cycling perception lines/points with mapped cycle routes, identify reported links not near mapped routes, and produce a field-review list.",
+    "entries": [27, 28, 12, 17],
+    "fields": "Cycling-feedback geometry and published tags; cycle-route geometry and implementation status where present; distance-to-route threshold and aggregate report count.",
+    "limitation": "Perceptions are not a measured quality or crash record, and the 2023 UP route file may be stale. City service responses were unavailable during catalogue inspection; verify access and schema."
+  },
+  {
+    "id": "29-05",
+    "title": "Resident Comfort Evidence Pack for Public-Space Consultations",
+    "user": "Neighborhood participation officer preparing a council consultation",
+    "decision": "Which publicly raised comfort themes and places should be included in the next public-space consultation agenda?",
+    "mvp": "Create a privacy-preserving digest of aggregated fear, city-wide perception and heat-map themes by broad area, with printable prompts for residents to validate priorities.",
+    "entries": [27, 28],
+    "fields": "Map category/theme, generalized geometry, source dataset, aggregate count, and coverage caveat.",
+    "limitation": "The catalogue describes map topics but not a complete verified response schema; historical submissions cannot substitute for fresh consultation or represent all residents."
+  },
+  {
+    "id": "29-06",
+    "title": "Comfort-First Walking Access Review",
+    "user": "Municipal accessibility and public-realm coordinator",
+    "decision": "Which everyday destinations have walking approaches that residents flag as uncomfortable and deserve an accessibility walk-through?",
+    "mvp": "Combine aggregated perceived-safety/comfort reports with open footpaths and publicly available destination points; list destinations with nearby reports for an on-foot review.",
+    "entries": [27, 28, 3, 9],
+    "fields": "Coarse feedback geometry/category; microzone footpath indicator; OSM pedestrian paths and public destination categories; nearby aggregate counts.",
+    "limitation": "Entry 03 indicators are aggregated and OSM completeness varies; precise accessibility attributes and step-free conditions are not established by these datasets."
+  },
+  {
+    "id": "29-07",
+    "title": "Public-Realm Comfort Maintenance Ticket Triage",
+    "user": "City parks and public-realm operations dispatcher",
+    "decision": "Which anonymous, aggregated resident comfort themes should be routed to a maintenance inspection versus a planning review?",
+    "mvp": "Translate broad feedback categories and locations into two non-enforcement queues: maintainable public-realm checks (for example, seating/lighting inspection) and longer-term design review; require staff validation before creating work orders.",
+    "entries": [27, 28, 3],
+    "fields": "Generalized map location, feedback theme/category, aggregate threshold, nearby microzone lighting/greenery indicators, proposed non-policing routing label.",
+    "limitation": "No verified field maps a report to a specific maintenance defect; the tool must not auto-create tickets or imply danger. Actual work-order categories would be supplementary and unverified."
+  },
+  {
+    "id": "29-08",
+    "title": "Comfort-Impact Review for Planned Cycle Works",
+    "user": "City transport project manager evaluating a proposed cycle-route change",
+    "decision": "What existing resident comfort concerns should be explicitly checked during design review of a proposed cycling connection?",
+    "mvp": "Let the project manager sketch a proposed corridor, retrieve intersecting nearby cycling and fear/comfort aggregates, and generate a checklist of resident-raised themes for design review.",
+    "entries": [27, 28, 12, 17],
+    "fields": "Proposed corridor geometry; generalized resident feedback geometry and category; cycle-route lines and status; aggregate counts and distance buffer.",
+    "limitation": "This is a review aid, not evidence that a design will improve safety; user-supplied project geometry is required and current project pipeline data is not verified openly."
+  }
+]

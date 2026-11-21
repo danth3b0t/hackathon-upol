@@ -1,0 +1,82 @@
+[
+  {
+    "id": "24-01",
+    "title": "Station-to-campus walkability audit",
+    "user": "UP facilities planner choosing which walking approaches from Olomouc hlavní nádraží to improve first",
+    "decision": "Select a short list of station-to-campus pedestrian corridors for a field audit and maintenance request.",
+    "mvp": "Let the planner choose a UP building and a rail station; generate candidate walking routes on OSM, then score distance and nearby mapped footways/cycleways and show missing or indirect links for on-site verification.",
+    "entries": [9, 14],
+    "fields": "OSM railway/station and pedestrian path/road geometry; UP building name, address, latitude and longitude.",
+    "limitation": "OSM completeness and pedestrian access restrictions are not verified; route output is a screening aid, not a surveyed accessible route."
+  },
+  {
+    "id": "24-02",
+    "title": "Regional rail-stop catchment brief",
+    "user": "Olomouc Region transport analyst preparing a station-area investment brief",
+    "decision": "Choose which railway stations merit closer study for access to local population and services.",
+    "mvp": "Map listed railway stations and produce a one-page station profile with municipality population and nearest mapped schools, healthcare, post offices and public transport stops.",
+    "entries": [9, 22, 25],
+    "fields": "Station point/name; municipal population and demographic totals; geocoded service and stop locations where available from regional open records; OSM pedestrian network for approximate proximity.",
+    "limitation": "Regional station dataset is catalogued but its distributions were not confirmed here; facilities/stop records may have uneven coverage, and straight-line proximity is not a timetable connection."
+  },
+  {
+    "id": "24-03",
+    "title": "Bike-to-train parking gap shortlist",
+    "user": "Olomouc city bicycle infrastructure coordinator deciding where to inspect for additional cycle parking near the main station",
+    "decision": "Rank station-area locations for a bike-rack field survey, avoiding sites already served by mapped cycle routes and racks.",
+    "mvp": "Overlay city cycle routes and bicycle rack locations with OSM rail station access points; output candidate route-access gaps and downloadable inspection checklist.",
+    "entries": [9, 12, 18],
+    "fields": "Cycle route geometry and implementation status STAV_REAL; rack coordinates; OSM railway/station and street/path geometry.",
+    "limitation": "Rack counts/capacity and secure parking availability are not described; city service responses were unavailable for some layers, so verify fields and locations before relying on rankings."
+  },
+  {
+    "id": "24-04",
+    "title": "Train-arrival car-park contingency sheet",
+    "user": "Olomouc station-area parking operations coordinator planning for visitors arriving by train",
+    "decision": "Identify which monitored public car parks can be presented as alternatives when a preferred lot is typically full.",
+    "mvp": "For each monitored parking area, summarize monthly entries, exits, capacity and hourly occupancy patterns; print a simple alternative-parking note with observed busy periods.",
+    "entries": [5],
+    "fields": "Parking area identifier/name, capacity, vehicle entries/exits by day or month, occupancy by hour and timestamp.",
+    "limitation": "The parking view describes nine areas while the catalogue describes eight; it does not establish station access, live availability, prices or walking time, so the MVP must not claim real-time train-linked availability."
+  },
+  {
+    "id": "24-05",
+    "title": "Safer station approach evidence packet",
+    "user": "City road-safety officer deciding which pedestrian approach to Olomouc hlavní nádraží to investigate",
+    "decision": "Choose a specific approach segment for a safety site visit by combining reported fear with mapped walking connections.",
+    "mvp": "Select a station approach corridor and export nearby fear-map submissions plus OSM path/street context as a field-visit packet; show reports as qualitative evidence, not incident counts.",
+    "entries": [9, 27],
+    "fields": "Fear-map point/line/polygon geometry and available response attributes; OSM street, footway and railway geometry.",
+    "limitation": "Perception submissions are self-selected and not crash or crime records; reporting dates and representativeness may be limited."
+  },
+  {
+    "id": "24-06",
+    "title": "Train-to-city heat refuge walk card",
+    "user": "Olomouc visitor-information desk staff advising arriving summer visitors on a shaded-feeling walk from the station",
+    "decision": "Offer a heat-aware walking option and pause locations, rather than simply the shortest station-to-centre route.",
+    "mvp": "Create a route card from OSM walking paths and mapped greenery, with nearby microzone surface-temperature context and a clear note to verify shade and open access in person.",
+    "entries": [3, 9],
+    "fields": "Microzone geometry and surface-temperature/greenery indicators; OSM pedestrian paths, rail station and destination points.",
+    "limitation": "Microzone temperature/greenery are aggregated context, not live street-level shade or heat; OSM may omit access constraints and the catalogue did not expose layer IDs."
+  },
+  {
+    "id": "24-07",
+    "title": "Last-mile cycle route works tracker",
+    "user": "Olomouc cycle network project manager coordinating delivery of links that would improve rail-station access",
+    "decision": "Prioritize which planned or incomplete cycle route links to verify or advance for station connectivity.",
+    "mvp": "Filter the city's cycle-route layer by implementation status, identify gaps near OSM railway stations and export a short candidate works/verification list.",
+    "entries": [9, 12],
+    "fields": "Cycle-route geometry and STAV_REAL implementation-status attribute; OSM railway/station points and street/path geometry.",
+    "limitation": "The route archive and metadata are listed, but currentness and status semantics require confirmation; proximity alone does not prove a useful continuous connection."
+  },
+  {
+    "id": "24-08",
+    "title": "Station-area access equity screening",
+    "user": "Regional planning officer deciding which municipality's station access needs a deeper equity study",
+    "decision": "Select municipalities for follow-up study where population characteristics and railway-station proximity suggest potential access gaps.",
+    "mvp": "Aggregate public municipal demographic counts around listed railway stations, show station-to-municipality coverage and flag areas for field research; avoid estimating individual travel behavior.",
+    "entries": [22, 25],
+    "fields": "Railway station locations/names from regional catalogue where downloadable; municipality identifiers and population, age, births/deaths and migration totals from the 2022 statistics workbook.",
+    "limitation": "Station layer distributions were not verified and municipal aggregates cannot establish who uses trains, station catchments or service frequency; no individual mobility data is used."
+  }
+]

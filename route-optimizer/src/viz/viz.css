@@ -1,0 +1,18 @@
+/* Zoomed-in visualisation (src/viz). Scoped to .viz-* classes. */
+.viz-pitch-btn { font: 600 12px/29px system-ui, sans-serif; width: 29px; padding: 0; }
+.viz-legend { background: rgba(255, 255, 255, .92); border-radius: 4px; padding: 6px 8px; max-width: 250px;
+  font: 11.5px/1.35 system-ui, sans-serif; color: #1d232a; box-shadow: 0 0 0 2px rgba(0, 0, 0, .1); }
+.viz-legend[hidden] { display: none; }
+.viz-legend-row { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.viz-legend-row > span:last-child { flex: 1; }
+.viz-sw-car { flex: none; width: 12px; height: 6px; border-radius: 2px; border: 1px solid #1d232a; }
+.viz-sw-light { flex: none; display: inline-flex; flex-direction: column; gap: 1px; padding: 2px; background: #1d232a; border-radius: 2px; }
+.viz-sw-light i { width: 4px; height: 4px; border-radius: 50%; background: #ff3b30; }
+.viz-sw-light i:nth-child(2) { background: #ffb300; }
+.viz-sw-light i:nth-child(3) { background: #2ee86b; }
+.viz-sw-closed { flex: none; width: 14px; height: 6px; background: repeating-linear-gradient(90deg, #d32f2f 0 4px, #fff 4px 8px); border: 1px solid #b0b0b0; }
+.viz-tbl { margin: 4px 0; font-size: 12px; }
+.viz-tbl td, .viz-tbl th { padding: 2px 4px; }
+.viz-lamp { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #1d232a; }
+.viz-lamp-g { background: #2ee86b; } .viz-lamp-a { background: #ffb300; } .viz-lamp-r { background: #ff3b30; }
+@media (max-width: 760px) { .viz-legend { max-width: 190px; font-size: 11px; } }

@@ -1,0 +1,575 @@
+{
+ "protocol": "Each variant: level factors, matrix estimation with the number of iterations (and ridge for 'factors') chosen by 5-fold cross-validation over whole junctions of the calibration stations; selection metric = cross-validated Σ GEH² over all calibration stations (cvGeh2). Outer validation (held-out junctions, ŘSD sections, Telraam) is reported, never used for selection. Note: outer-validation residuals were inspected while debugging data errors (connectors between detector and stop line, motorway loading of external zones, census sections snapped to parallel streets); every fix is a global rule.",
+ "rounds": {
+  "r1 (old data: 7 gateways, Vodafone D, even loading)": [
+   {
+    "variant": {
+     "junctions": null,
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 3.891,
+     "external": 2.991
+    },
+    "iterations": 5,
+    "cvGeh2": 15082,
+    "cv": {
+     "n": 96,
+     "gehUnder5": 23,
+     "gehUnder10": 56,
+     "medianGeh": 9.1
+    },
+    "fit07": {
+     "n": 96,
+     "gehUnder5": 43,
+     "gehUnder10": 74,
+     "medianGeh": 5.9
+    },
+    "validation07": {
+     "n": 26,
+     "gehUnder5": 14,
+     "gehUnder10": 18,
+     "medianGeh": 4.7
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 6.593,
+     "external": 2.16
+    },
+    "iterations": 9,
+    "cvGeh2": 13512,
+    "cv": {
+     "n": 96,
+     "gehUnder5": 34,
+     "gehUnder10": 64,
+     "medianGeh": 7.6
+    },
+    "fit07": {
+     "n": 96,
+     "gehUnder5": 48,
+     "gehUnder10": 80,
+     "medianGeh": 5.1
+    },
+    "validation07": {
+     "n": 26,
+     "gehUnder5": 10,
+     "gehUnder10": 18,
+     "medianGeh": 6.7
+    }
+   }
+  ],
+  "r8 (regional network, Vodafone C external zones, ŘSD cordon, land-use loading, Vodafone net trip ends)": [
+   {
+    "variant": {
+     "junctions": null,
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 6.513,
+     "external": 3.187
+    },
+    "iterations": 10,
+    "cvGeh2": 15954,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 38,
+     "gehUnder5ci95": [
+      0.24,
+      0.4
+     ],
+     "gehUnder10": 79,
+     "medianGeh": 7.7
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 69,
+     "gehUnder5ci95": [
+      0.48,
+      0.65
+     ],
+     "gehUnder10": 101,
+     "medianGeh": 4.6
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 17,
+     "gehUnder5ci95": [
+      0.33,
+      0.64
+     ],
+     "gehUnder10": 23,
+     "medianGeh": 5.2
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 7.176,
+     "external": 2.731
+    },
+    "iterations": 9,
+    "cvGeh2": 15579,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 44,
+     "gehUnder5ci95": [
+      0.28,
+      0.45
+     ],
+     "gehUnder10": 75,
+     "medianGeh": 8
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 70,
+     "gehUnder5ci95": [
+      0.49,
+      0.66
+     ],
+     "gehUnder10": 103,
+     "medianGeh": 4.4
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 16,
+     "gehUnder5ci95": [
+      0.3,
+      0.62
+     ],
+     "gehUnder10": 25,
+     "medianGeh": 6.2
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0,
+     "estimator": "factors"
+    },
+    "level": {
+     "internal": 7.176,
+     "external": 2.731
+    },
+    "iterations": 4,
+    "cvGeh2": 17985,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 37,
+     "gehUnder5ci95": [
+      0.23,
+      0.39
+     ],
+     "gehUnder10": 69,
+     "medianGeh": 8.1
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 55,
+     "gehUnder5ci95": [
+      0.37,
+      0.54
+     ],
+     "gehUnder10": 86,
+     "medianGeh": 6.1
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 12,
+     "gehUnder5ci95": [
+      0.21,
+      0.51
+     ],
+     "gehUnder10": 20,
+     "medianGeh": 8.3
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0.1
+    },
+    "level": {
+     "internal": 7.024,
+     "external": 2.749
+    },
+    "iterations": 11,
+    "cvGeh2": 14587,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 48,
+     "gehUnder5ci95": [
+      0.31,
+      0.48
+     ],
+     "gehUnder10": 78,
+     "medianGeh": 7.4
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 62,
+     "gehUnder5ci95": [
+      0.42,
+      0.6
+     ],
+     "gehUnder10": 99,
+     "medianGeh": 4.9
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 11,
+     "gehUnder5ci95": [
+      0.19,
+      0.48
+     ],
+     "gehUnder10": 20,
+     "medianGeh": 7.3
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0.1,
+     "estimator": "factors"
+    },
+    "level": {
+     "internal": 7.024,
+     "external": 2.749
+    },
+    "iterations": 2,
+    "cvGeh2": 17450,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 45,
+     "gehUnder5ci95": [
+      0.29,
+      0.46
+     ],
+     "gehUnder10": 74,
+     "medianGeh": 8.1
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 46,
+     "gehUnder5ci95": [
+      0.3,
+      0.47
+     ],
+     "gehUnder10": 83,
+     "medianGeh": 7.3
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 9,
+     "gehUnder5ci95": [
+      0.14,
+      0.42
+     ],
+     "gehUnder10": 19,
+     "medianGeh": 8.9
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 2,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 6.628,
+     "external": 2.795
+    },
+    "iterations": 12,
+    "cvGeh2": 15038,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 47,
+     "gehUnder5ci95": [
+      0.3,
+      0.47
+     ],
+     "gehUnder10": 75,
+     "medianGeh": 7.2
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 78,
+     "gehUnder5ci95": [
+      0.55,
+      0.72
+     ],
+     "gehUnder10": 105,
+     "medianGeh": 3.5
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 18,
+     "gehUnder5ci95": [
+      0.36,
+      0.67
+     ],
+     "gehUnder10": 25,
+     "medianGeh": 4.6
+    }
+   }
+  ],
+  "r9 vodafone trip ends + intrazonal": [
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 2,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 6.815,
+     "external": 2.749
+    },
+    "iterations": 9,
+    "cvGeh2": 14723,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 43,
+     "gehUnder5ci95": [
+      0.27,
+      0.44
+     ],
+     "gehUnder10": 77,
+     "medianGeh": 7.2
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 76,
+     "gehUnder5ci95": [
+      0.53,
+      0.7
+     ],
+     "gehUnder10": 108,
+     "medianGeh": 3.7
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 16,
+     "gehUnder5ci95": [
+      0.3,
+      0.62
+     ],
+     "gehUnder10": 24,
+     "medianGeh": 6.1
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0.1
+    },
+    "level": {
+     "internal": 6.664,
+     "external": 2.813
+    },
+    "iterations": 11,
+    "cvGeh2": 14553,
+    "cv": {
+     "n": 122,
+     "gehUnder5": 47,
+     "gehUnder5ci95": [
+      0.3,
+      0.47
+     ],
+     "gehUnder10": 81,
+     "medianGeh": 7.1
+    },
+    "fit07": {
+     "n": 122,
+     "gehUnder5": 64,
+     "gehUnder5ci95": [
+      0.44,
+      0.61
+     ],
+     "gehUnder10": 101,
+     "medianGeh": 4.6
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 14,
+     "gehUnder5ci95": [
+      0.26,
+      0.56
+     ],
+     "gehUnder10": 21,
+     "medianGeh": 6.9
+    }
+   }
+  ],
+  "r9 gross trip ends + intrazonal": [
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 2,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 2.574,
+     "external": 2.131
+    },
+    "iterations": 3,
+    "cvGeh2": 14237,
+    "cv": {
+     "n": 123,
+     "gehUnder5": 42,
+     "gehUnder5ci95": [
+      0.26,
+      0.43
+     ],
+     "gehUnder10": 78,
+     "medianGeh": 7.3
+    },
+    "fit07": {
+     "n": 123,
+     "gehUnder5": 59,
+     "gehUnder5ci95": [
+      0.39,
+      0.57
+     ],
+     "gehUnder10": 92,
+     "medianGeh": 5.3
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 16,
+     "gehUnder5ci95": [
+      0.3,
+      0.62
+     ],
+     "gehUnder10": 23,
+     "medianGeh": 6.3
+    }
+   },
+   {
+    "variant": {
+     "junctions": {
+      "delayScale": 1,
+      "akcelikJ": 0.5
+     },
+     "modelWeight": 0.1
+    },
+    "level": {
+     "internal": 2.61,
+     "external": 2.177
+    },
+    "iterations": 3,
+    "cvGeh2": 14763,
+    "cv": {
+     "n": 123,
+     "gehUnder5": 45,
+     "gehUnder5ci95": [
+      0.29,
+      0.45
+     ],
+     "gehUnder10": 80,
+     "medianGeh": 8.3
+    },
+    "fit07": {
+     "n": 123,
+     "gehUnder5": 53,
+     "gehUnder5ci95": [
+      0.35,
+      0.52
+     ],
+     "gehUnder10": 93,
+     "medianGeh": 6.2
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 16,
+     "gehUnder5ci95": [
+      0.3,
+      0.62
+     ],
+     "gehUnder10": 19,
+     "medianGeh": 7
+    }
+   },
+   {
+    "variant": {
+     "junctions": null,
+     "modelWeight": 0
+    },
+    "level": {
+     "internal": 2.574,
+     "external": 2.506
+    },
+    "iterations": 4,
+    "cvGeh2": 15538,
+    "cv": {
+     "n": 123,
+     "gehUnder5": 42,
+     "gehUnder5ci95": [
+      0.26,
+      0.43
+     ],
+     "gehUnder10": 84,
+     "medianGeh": 7.8
+    },
+    "fit07": {
+     "n": 123,
+     "gehUnder5": 54,
+     "gehUnder5ci95": [
+      0.35,
+      0.53
+     ],
+     "gehUnder10": 94,
+     "medianGeh": 5.5
+    },
+    "validation07": {
+     "n": 35,
+     "gehUnder5": 16,
+     "gehUnder5ci95": [
+      0.3,
+      0.62
+     ],
+     "gehUnder10": 25,
+     "medianGeh": 6.5
+    }
+   }
+  ]
+ },
+ "selected": {
+  "junctions": {
+   "delayScale": 2,
+   "akcelikJ": 0.5
+  },
+  "modelWeight": 0
+ },
+ "selectedData": "TRIP_ENDS=gross"
+}

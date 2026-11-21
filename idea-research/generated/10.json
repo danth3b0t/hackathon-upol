@@ -1,0 +1,82 @@
+[
+  {
+    "id": "10-01",
+    "title": "Sensor completeness handover ledger",
+    "user": "Olomouc municipal sensor-network operator",
+    "decision": "Which station-channel outages need a maintenance ticket before the next data handover?",
+    "mvp": "Ingest openly listed meteorological time series, compute expected versus observed intervals per station and variable, flag gaps and stale feeds, and export a ticket-ready CSV with evidence windows.",
+    "entries": [4, 8, 23],
+    "fields": "timestamp, station identifier, air temperature, relative humidity, pressure, wind speed and direction, soil temperature depths where present",
+    "limitation": "The published samples do not establish a stable production schema, cadence, or complete station inventory; anomaly thresholds and expected cadence require operator confirmation."
+  },
+  {
+    "id": "10-02",
+    "title": "Unit and range contract checker",
+    "user": "UPOL researcher preparing a reproducible weather-data release",
+    "decision": "Can a dataset be safely combined with another study's measurements, or must units and conventions be clarified first?",
+    "mvp": "Profile the open weather tables for numeric ranges and unit-like patterns, compare against explicit user-supplied unit declarations and plausible physical bounds, then produce a machine-readable QA report without silently converting values.",
+    "entries": [4, 8, 23],
+    "fields": "temperature and soil temperature values, relative humidity, air pressure, wind speed, wind direction, stated units if supplied",
+    "limitation": "Catalogue descriptions name variables but do not give verified units or calibration conventions; unit declarations must be supplied and results are not proof of calibration."
+  },
+  {
+    "id": "10-03",
+    "title": "Cross-feed disagreement casebook",
+    "user": "City data steward deciding whether two public weather feeds are comparable",
+    "decision": "Which station/time intervals warrant investigation because separately published feeds disagree?",
+    "mvp": "Align overlapping observations from the EnCLOD/CITIQ and regional catalogue weather records by timestamp and station where identifiers permit; emit ranked disagreement cases with raw values, alignment assumptions, and missing-pair counts.",
+    "entries": [4, 8, 23],
+    "fields": "timestamp, station/location key, air temperature, humidity, pressure, wind variables where shared",
+    "limitation": "Feeds may be mirrored rather than independent, and the index does not verify common station identifiers, matching cadence, or overlapping coverage; no independent reference truth is established."
+  },
+  {
+    "id": "10-04",
+    "title": "Sensor footprint coverage audit",
+    "user": "Olomouc climate-adaptation analyst",
+    "decision": "Which parts of the city have sparse or absent weather-station representation when reporting observed conditions?",
+    "mvp": "Use published station GeoJSON/metadata and recent weather records to map station locations, variable availability and data freshness, then export a coverage table by station and variable; do not interpolate weather values.",
+    "entries": [4, 8],
+    "fields": "station coordinates, station identifier, timestamp, available weather variables, last observation time",
+    "limitation": "The sample GeoJSON and metadata are examples rather than a guaranteed complete inventory; representativeness cannot be inferred from station count alone."
+  },
+  {
+    "id": "10-05",
+    "title": "Weather archive release gate",
+    "user": "City open-data publisher",
+    "decision": "Is a proposed monthly weather export complete and structurally consistent enough to publish?",
+    "mvp": "Accept a public weather CSV plus the previous export, test schema drift, duplicate keys, timestamp parseability, null fractions and row-count discontinuities, and generate a pass/warn/fail release checklist.",
+    "entries": [4, 8, 23],
+    "fields": "timestamp, station ID, variable columns, values, export file/month, optional metadata units",
+    "limitation": "A historical export cadence and official schema version are not specified in the index; comparisons are possible only where files are actually downloadable and overlapping."
+  },
+  {
+    "id": "10-06",
+    "title": "Calibration visit prioritizer",
+    "user": "Municipal field technician scheduling station checks",
+    "decision": "Which accessible station should be checked first, based on persistent drift-like behaviour rather than a single spike?",
+    "mvp": "Calculate robust rolling jumps, stuck-value runs, and paired-station residual persistence from open time series; produce a ranked field-check list and diagnostic plots, explicitly labeling alerts as suspects.",
+    "entries": [4, 8],
+    "fields": "station ID, timestamp, air temperature and other common channels, station coordinates where available",
+    "limitation": "No verified calibrated reference sensor, maintenance log, or calibration coefficients are supplied; this identifies investigation priorities, not actual bias or correction values."
+  },
+  {
+    "id": "10-07",
+    "title": "Timestamp integrity and daylight-saving audit",
+    "user": "UPOL analyst merging multi-station hourly weather observations",
+    "decision": "Can observations be safely grouped into local days or compared across stations without hidden time shifts?",
+    "mvp": "Parse timestamps, detect duplicates, non-monotonic sequences, irregular intervals and daylight-saving ambiguous/nonexistent local times, and export a corrected-index proposal while preserving original timestamps.",
+    "entries": [4, 8, 23],
+    "fields": "raw timestamp, station ID, observation variables, declared timezone if present",
+    "limitation": "The catalogue does not specify timestamp timezone or encoding; without source confirmation, timezone interpretation remains an explicit selectable assumption."
+  },
+  {
+    "id": "10-08",
+    "title": "Public reference-station comparison dossier",
+    "user": "Olomouc environmental-data auditor",
+    "decision": "What evidence supports or weakens a claim that local sensor readings are consistent with an independent public reference?",
+    "mvp": "Compare selected city weather channels with a separately obtained openly licensed ČHMÚ station export, document station-distance and time-alignment choices, summarize paired residuals and missingness, and export a review dossier.",
+    "entries": [4, 8],
+    "fields": "city and reference timestamps, station coordinates/IDs, temperature and any explicitly overlapping variables, source and unit metadata",
+    "limitation": "ČHMÚ open export availability, licence, matching nearby station, variable definitions and cadence are supplementary and unverified; spatial separation and instrument differences prevent treating it as ground truth."
+  }
+]

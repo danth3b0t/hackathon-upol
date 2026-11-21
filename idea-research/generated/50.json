@@ -1,0 +1,82 @@
+[
+  {
+    "id": "50-01",
+    "title": "Microzone Evidence Lab",
+    "user": "Olomouc geography teacher preparing a class exercise on how neighborhood indicators affect comparisons.",
+    "decision": "Which two microzones are meaningfully comparable for a student-led evidence claim, and which indicators make them unlike?",
+    "mvp": "Load the public microzone indicators and let students select two zones and indicators, calculate per-area or per-resident ratios where denominator data is present, and export a comparison card distinguishing observed values from interpretation.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier; population age groups; day/night population; buildings and dwellings; services and businesses; greenery; footpaths/cycleways; parking; indicator units and denominators when available.",
+    "limitation": "ArcGIS layer IDs and exact schemas were not exposed in the catalogue inspection; confirm denominator definitions before computing rates. Aggregated zones cannot explain within-zone variation."
+  },
+  {
+    "id": "50-02",
+    "title": "A Street Count Is Not a Citywide Trend",
+    "user": "Civics or geography teacher leading a short lesson on interpreting traffic counts.",
+    "decision": "What can a pupil responsibly conclude from a selected traffic profile and time window, and what cannot be generalized?",
+    "mvp": "Students choose a profile, date range, interval, and vehicle category; make a small-multiple count chart and write a claim with a built-in coverage caveat showing that the sensor samples a location rather than all city travel.",
+    "entries": [6, 8],
+    "fields": "Profile/detector identifier; timestamp; 15-minute or hourly interval; direction where published; vehicle class; count; speed band where present.",
+    "limitation": "Catalogue identifies sample CSVs and public views but not a guaranteed complete historical extract or common field schema; profile coverage is only roughly 30 locations and cannot represent all streets."
+  },
+  {
+    "id": "50-03",
+    "title": "Heat Measurement Fieldwork Planner",
+    "user": "Olomouc secondary-school geography teacher planning an outdoor microclimate investigation.",
+    "decision": "Which accessible locations and times make a fair student comparison of urban heat conditions?",
+    "mvp": "Use publicly available weather-station sample data and station locations to make a printable fieldwork plan: select a station/time baseline, show variables and units, and provide a student worksheet for recording paired manual readings at chosen sites.",
+    "entries": [4, 8],
+    "fields": "Station coordinates where published; timestamp; air temperature; relative humidity; pressure; wind direction/speed; soil temperature at depth; fieldwork site and manual reading (entered by class).",
+    "limitation": "The listed heat-island control-measurement view has zero files; dashboard panel inventories are not exposed. Station examples may be sparse and are not a spatially complete temperature surface."
+  },
+  {
+    "id": "50-04",
+    "title": "Who Owns the Cycle Route?",
+    "user": "Olomouc geography teacher helping students audit how a named cycle-route plan differs from built cycle-path data.",
+    "decision": "For one selected corridor, what route segments are represented as planned/designated versus mapped as cycle paths, and what follow-up verification is needed?",
+    "mvp": "Overlay the open city cycle-path lines with the UP cycle-route layer, filter route features by implementation-status attribute when available, and export a discrepancy list for a student field check rather than labeling unmatched lines as errors.",
+    "entries": [12, 17],
+    "fields": "Route geometry; route name or identifier where present; STAV_REAL implementation status from entry 12 metadata; cycle-path geometry and any published attributes.",
+    "limitation": "The city service responses were unavailable during inspection and field schemas may differ; route plan and path inventory may have different purposes, dates, and definitions."
+  },
+  {
+    "id": "50-05",
+    "title": "Parking Capacity Arithmetic Challenge",
+    "user": "Olomouc classroom teacher running a lesson on capacity, occupancy, and the difference between counts and percentages.",
+    "decision": "Which public car-park time slots are near capacity, and how sensitive is that judgment to the chosen threshold?",
+    "mvp": "Students select one monthly CSV, identify capacity and occupancy fields from its description, compute occupancy share, test two thresholds, and produce a short evidence table with missing-data flags.",
+    "entries": [5, 8],
+    "fields": "Parking area; month/date; hour; capacity; vehicle entries/exits; occupancy count or occupancy percentage as supplied.",
+    "limitation": "Catalogue descriptions differ between eight city car parks and nine CITIQ areas; verify each file's field meaning and completeness. Occupancy does not establish why drivers chose a location."
+  },
+  {
+    "id": "50-06",
+    "title": "Perception Map Sampling Clinic",
+    "user": "Civic geography instructor teaching students to distinguish public opinion reports from a representative survey.",
+    "decision": "What statement about a reported place-based feeling is supported by the perception records, and which sampling caveats must accompany it?",
+    "mvp": "Select one open perception GeoJSON theme, inspect its geometry and available response attributes, count/map records by a user-drawn area, and generate a report template requiring a caveat about self-selection and response coverage.",
+    "entries": [27, 28],
+    "fields": "Theme; point/line/polygon geometry; response category or text fields only if present in the open file; feature count by selected area.",
+    "limitation": "Exact attributes and response metadata were not verified in the index; submissions are not a random or necessarily current sample, and small counts may identify individual contributions."
+  },
+  {
+    "id": "50-07",
+    "title": "A Boundary Changes the Story",
+    "user": "Olomouc geography teacher using public municipal statistics to teach the modifiable areal unit problem.",
+    "decision": "How does a demographic comparison change when students aggregate municipalities into different geographic groupings?",
+    "mvp": "Use the 2022 regional statistical workbook to select a population indicator and municipality set, compare district or user-defined aggregation totals/rates, and produce a worksheet explaining how boundaries and denominators alter the apparent pattern.",
+    "entries": [25],
+    "fields": "Municipality; district; year; population; births; deaths; natural change; migration; housing or structural indicators where present in workbook sheets.",
+    "limitation": "The file is a 2022 model workbook/GDB and not confirmed as a current annual series; municipality-level statistics do not directly describe neighborhoods within Olomouc."
+  },
+  {
+    "id": "50-08",
+    "title": "Read a City Valuation Surface Carefully",
+    "user": "Olomouc geography teacher teaching students how map classes and year labels shape a spatial comparison.",
+    "decision": "Which mapped areas appear to change between two published land-valuation vintages, and is that comparison valid given legend and coverage differences?",
+    "mvp": "Choose two public city valuation layers, inspect their published year and value/class fields, compare only overlapping geometry, and export a paired map plus a checklist documenting legend and coverage compatibility.",
+    "entries": [20],
+    "fields": "Geometry; valuation value or class where exposed; layer/vintage label; spatial overlap; legend/class breaks when published.",
+    "limitation": "Individual service responses and field schemas were not verified; vintages may use different valuation conventions or classification breaks, so apparent change is not automatically a market-price trend."
+  }
+]

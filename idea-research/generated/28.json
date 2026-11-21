@@ -1,0 +1,82 @@
+[
+  {
+    "id": "28-01",
+    "title": "Sidewalk Gap Triage Ledger",
+    "user": "Olomouc municipal street-maintenance coordinator",
+    "decision": "Which candidate pedestrian-network breaks should be checked on foot and entered into the maintenance work queue first?",
+    "mvp": "Extract OSM footway, pedestrian, path and sidewalk-tagged street segments; flag endpoint discontinuities, abrupt sidewalk-tag changes and isolated pedestrian links; deliver a ranked, editable field-check list with map pins and evidence tags.",
+    "entries": [9],
+    "fields": "OSM geometry and available highway, footway, sidewalk, access and surface tags; calculated endpoint gap and adjacent-link continuity indicators.",
+    "limitation": "OSM sidewalk tagging is incomplete and may be stale; algorithmic breaks are inspection leads, not confirmed defects. No city sidewalk inventory is verified in the catalogue."
+  },
+  {
+    "id": "28-02",
+    "title": "Walking Detour Cost Auditor",
+    "user": "City transport planner reviewing a proposed pedestrian-link improvement",
+    "decision": "How much network distance does a missing or disconnected pedestrian link add between two everyday destinations, and which connection would remove the most detour?",
+    "mvp": "Let planner select endpoint pairs and a candidate connector; compare shortest walkable paths in current OSM network against the same network with the connector added; export before/after distances and a prioritized connector shortlist.",
+    "entries": [9],
+    "fields": "OSM routable street/path geometry and pedestrian access tags; user-entered connector endpoints and length; origin/destination coordinates.",
+    "limitation": "A routable OSM extract is openly downloadable, but sidewalk presence and legal pedestrian access may be missing or miscoded; the hypothetical connector is not a surveyed design."
+  },
+  {
+    "id": "28-03",
+    "title": "University Walk-Link Catchment Brief",
+    "user": "UP facilities planner coordinating pedestrian links between university buildings",
+    "decision": "Which pairs of UP buildings have unexpectedly long walking routes relative to straight-line distance and merit a campus-link review?",
+    "mvp": "Join workplace coordinates to an OSM walking graph; calculate pairwise route distance and detour ratio for selected buildings; produce a table of high-detour pairs and their route traces for facilities discussion.",
+    "entries": [9, 14],
+    "fields": "UP workplace building name, address, latitude and longitude; OSM path/street geometry and pedestrian access tags.",
+    "limitation": "The workplace sheet provides locations, not entrances; OSM may omit campus shortcuts or building access paths, so computed routes are screening results only."
+  },
+  {
+    "id": "28-04",
+    "title": "Microzone Walking-Connection Opportunity Queue",
+    "user": "Olomouc planning analyst preparing a neighborhood public-realm project shortlist",
+    "decision": "Which microzones combine short pedestrian-network links with comparatively poor network connectivity, making them candidates for a targeted link study?",
+    "mvp": "Use OSM walking links and the published 61-zone microzone geography/indicators to calculate simple pedestrian-link density and graph fragmentation by zone; export a ranked zone-level candidate queue with the component links shown.",
+    "entries": [3, 9],
+    "fields": "Microzone polygons and available footpath/cycleway length indicators; OSM footway, path and pedestrian-road geometry and access tags; computed network components and link density.",
+    "limitation": "The microzone layer versions and downloadable sublayers need confirmation, and aggregate footpath indicators are not a sidewalk audit; OSM incompleteness can distort comparisons."
+  },
+  {
+    "id": "28-05",
+    "title": "Pedestrian Route Change-Impact Note",
+    "user": "City street-works coordinator communicating a temporary pedestrian-network disruption",
+    "decision": "For a planned blocked street segment, which routine walking origin-destination pairs acquire the largest detours and what alternate route should be communicated?",
+    "mvp": "Allow a coordinator to mark a blocked OSM link and enter a small set of public destinations and representative origins; recalculate routes with that link removed; create a printable detour-impact note with affected pairs and alternate paths.",
+    "entries": [9, 14],
+    "fields": "OSM pedestrian network and tags; UP workplace locations as optional destination catalogue; coordinator-entered closure geometry, dates and origin points.",
+    "limitation": "No verified city construction-closure feed is listed; closures and dates must be entered manually, and routing reflects mapped rather than confirmed temporary conditions."
+  },
+  {
+    "id": "28-06",
+    "title": "Cycle-Route-to-Walk Network Seam Review",
+    "user": "Olomouc active-mobility planner coordinating pedestrian connections near cycle routes",
+    "decision": "Where do mapped cycle-route corridors end near a poorly connected pedestrian path network, warranting a field review of walking continuity?",
+    "mvp": "Load the verified Olomouc cycle-route file and OSM pedestrian links; identify cycle-route endpoints or crossings with a configurable walking-network gap; deliver a seam-by-seam review sheet rather than a cycle navigation product.",
+    "entries": [9, 12],
+    "fields": "Cycle-route geometry and STAV_REAL implementation-status attribute; OSM pedestrian-path geometry, pedestrian access tags and calculated nearest-network distance.",
+    "limitation": "The cycle file describes cycle routes, not sidewalk connections; its status legend and coordinate handling must be checked, and OSM walking links may be incomplete."
+  },
+  {
+    "id": "28-07",
+    "title": "Walking Graph Change Watch",
+    "user": "UP student mapping-club volunteer maintaining a local walking-network contribution queue",
+    "decision": "Which pedestrian-network links have changed in successive open OSM extracts and should be verified as genuine additions, removals or corrections?",
+    "mvp": "Compare dated and current openly available regional OSM extracts for pedestrian-relevant ways; summarize added/removed/retagged links and export a review queue with location, change type and tags.",
+    "entries": [9],
+    "fields": "Dated/current OSM way identifiers, geometry, pedestrian-relevant tags and extract timestamp; derived change class and affected endpoints.",
+    "limitation": "The indexed archive offers extract updates, but change comparison does not establish on-the-ground truth; deletions can reflect editing or tagging changes rather than a real walking-network closure."
+  },
+  {
+    "id": "28-08",
+    "title": "Pedestrian Link Proposal Evidence Pack",
+    "user": "Neighborhood association representative submitting a specific missing-connection proposal to the city",
+    "decision": "Can a proposed pedestrian connector be presented with clear evidence of the current route detour and the exact gap the proposal addresses?",
+    "mvp": "User selects two mapped endpoints and draws a proposed link; generate a one-page evidence pack showing current OSM route, proposed connector, route-distance difference, nearby mapped pedestrian links and source/date notes for a city submission.",
+    "entries": [9],
+    "fields": "OSM walking-network geometry and access tags; user-drawn connector endpoints/geometry; user-selected origin and destination; calculated present/proposed route lengths.",
+    "limitation": "The evidence describes mapped network conditions and a user-sketched concept only; property ownership, engineering feasibility, actual sidewalk provision and city acceptance are not represented."
+  }
+]

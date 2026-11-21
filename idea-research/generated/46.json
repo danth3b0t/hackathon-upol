@@ -1,0 +1,82 @@
+[
+  {
+    "id": "46-01",
+    "title": "Which counters can be compared?",
+    "user": "Olomouc mobility-data steward",
+    "decision": "Decide which EnCLOD and Telraam series are fit to combine in a published mobility metric.",
+    "mvp": "Build a sensor-pair comparability matrix with overlapping timestamps, count categories, direction and sampling interval where available; label unsupported comparisons rather than implying equivalence.",
+    "entries": [4, 8, 29, 30],
+    "fields": "EnCLOD traffic detector/profile time series and metadata; Telraam hourly directional counts by pedestrians, bicycles, cars and larger vehicles; sensor identity and timestamps where publicly obtainable.",
+    "limitation": "Telraam sensor IDs and field schema were not verified in the catalogue; cross-provider calibration or co-location ground truth is absent, so similarity cannot establish hardware equivalence."
+  },
+  {
+    "id": "46-02",
+    "title": "Counter outage versus quiet street",
+    "user": "Olomouc traffic operations analyst",
+    "decision": "Decide whether a missing or anomalous interval is a sensor/data-quality incident to investigate, rather than a real low count.",
+    "mvp": "For open EnCLOD traffic samples, flag gaps, repeated values, impossible negatives, abrupt resets and inconsistent 15-minute/hourly coverage; produce a ranked incident list with evidence and confidence, not inferred traffic volumes.",
+    "entries": [4, 6, 8],
+    "fields": "Detector/profile identifier, timestamp, interval, count, vehicle class or speed band if present, missingness and repeated-value run length.",
+    "limitation": "The catalogue describes sample files rather than guaranteed complete operational history; no verified maintenance/outage log or ground-truth event labels are available."
+  },
+  {
+    "id": "46-03",
+    "title": "Choose a site for the next counter",
+    "user": "Olomouc transport sensor-network planner",
+    "decision": "Choose a candidate road segment for a future permanent mobility counter where current measured coverage leaves the largest useful blind spot.",
+    "mvp": "Map known traffic-profile observations against an openly downloadable Olomoucký kraj road network; score road segments by distance from known profiles and clearly mark any sensor coordinates as unverified until validated.",
+    "entries": [6, 8, 9, 23],
+    "fields": "Road geometry/class from regional OSM extract; profile/detector location, measured interval and available count coverage from public traffic samples/catalogue records.",
+    "limitation": "Exact locations and coverage of all Olomouc detectors are not confirmed by the index; OSM is not a sensor inventory, and a geometric gap is not proof of measurement need."
+  },
+  {
+    "id": "46-04",
+    "title": "Sensor placement audit for crossing approaches",
+    "user": "Olomouc road-safety engineer",
+    "decision": "Identify pedestrian/cycling crossing approaches where current sensor placement cannot observe the approach or distinguish relevant users, to target a field audit.",
+    "mvp": "Overlay open cycle-route and crossing/road geometry with the published sensor locations only if locational records can be obtained from open catalogue data; output a field-check list of coverage gaps, not safety rankings.",
+    "entries": [8, 9, 12, 17, 27, 28],
+    "fields": "Cycle-route geometry; OSM roads; publicly available sensor point/location, sensor type and monitored direction if documented; crossing features only if available openly.",
+    "limitation": "The index does not verify an Olomouc sensor-location catalogue or crossing inventory. Any missing supplementary open locations must be treated as a blocker, not invented or replaced by protected records."
+  },
+  {
+    "id": "46-05",
+    "title": "Weather-aware detector validity report",
+    "user": "EnCLOD sensor maintenance technician",
+    "decision": "Select traffic-sensor periods that merit inspection because recorded mobility counts coincide with environmental conditions that could affect detection reliability.",
+    "mvp": "Join open EnCLOD traffic intervals to nearby open station meteorology by time; report count discontinuities and missingness alongside temperature, humidity, wind and pressure, with uncertainty and no causal claim.",
+    "entries": [4, 6, 8, 23],
+    "fields": "Detector/profile timestamp and count; station timestamp/location; air temperature, relative humidity, wind speed/direction and pressure where present.",
+    "limitation": "The catalogue lists these environmental fields but does not establish detector susceptibility, station-to-detector representativeness, or a verified sensor-to-station mapping; correlation is not a validity test."
+  },
+  {
+    "id": "46-06",
+    "title": "Independent reference check for traffic counts",
+    "user": "Olomouc municipal data-quality reviewer",
+    "decision": "Decide whether a traffic-count profile has enough independent corroboration to publish as a benchmark.",
+    "mvp": "Compare overlapping EnCLOD traffic profiles with Telraam hourly counts only at documented nearby sites and align compatible time bins/categories; produce discrepancy ranges and explicitly retain unmatched categories.",
+    "entries": [4, 6, 8, 29, 30],
+    "fields": "Timestamp, site/location, direction, interval, pedestrian/bicycle/vehicle class counts, and aggregation period when actually exposed by the open series.",
+    "limitation": "Co-location, same-direction alignment, and comparable class definitions are unverified; the listed Telraam dashboard does not expose a verified sensor list, so this is conditional on public data access."
+  },
+  {
+    "id": "46-07",
+    "title": "Microzone coverage representativeness check",
+    "user": "Olomouc mobility research coordinator",
+    "decision": "Decide which microzones should be described as lacking mobility observations rather than as having low mobility.",
+    "mvp": "Aggregate observed sensor/profile coverage by microzone, count covered road segments or observation-hours, and produce a coverage denominator sheet alongside any later count analysis.",
+    "entries": [3, 4, 6, 7, 9],
+    "fields": "Microzone geometry and road/network indicators; profile/detector identifier, location, timestamps and observed hours; counts are secondary and never used as the coverage denominator.",
+    "limitation": "The microzone item advertises network indicators but its layer schema and IDs were not exposed; full sensor coordinates and complete operational series are not verified."
+  },
+  {
+    "id": "46-08",
+    "title": "Compare the same road profile across time resolutions",
+    "user": "Olomouc mobility-statistics publisher",
+    "decision": "Choose a defensible aggregation interval for publishing detector benchmarks without concealing variability or introducing false precision.",
+    "mvp": "Using the open 15-minute detector sample and hourly profile samples, compute hourly totals where interval data permits; compare missingness, dispersion and aggregation error on overlapping profile/time keys and state when identifiers cannot be matched.",
+    "entries": [4, 6, 8],
+    "fields": "Detector/profile ID, timestamp, 15-minute count, hourly count, class/direction fields where supplied, completeness and aggregation rule.",
+    "limitation": "The catalogue points to example CSVs, not confirmed matched records or continuous periods; profile identifiers, interval definitions and class semantics may not align."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "36-01",
+    "title": "Regional Heritage Footfall Triage",
+    "user": "Olomouc Region tourism analyst",
+    "decision": "Which monitored attractions warrant capacity or interpretation investment because their visitor totals are unusually high or low?",
+    "mvp": "Rank attractions by published visitor counts, show count ranges by available period, and export a shortlist for staff review.",
+    "entries": [22],
+    "fields": "Tourist destination name/location and whatever visitor-count period/value attributes the open regional layer actually exposes.",
+    "limitation": "The catalogue verifies an open ArcGIS layer but not its attribute schema, update cadence, or completeness; validate these before promising comparisons."
+  },
+  {
+    "id": "36-02",
+    "title": "Heritage Reachability Gap Finder",
+    "user": "Regional destination-management planner",
+    "decision": "Which counted attractions are relatively difficult to reach by public transport, meriting access improvements or better visitor information?",
+    "mvp": "Join destination points to regional transit stops and routes, calculate nearest-stop distance, then deliver a ranked access-gap worksheet.",
+    "entries": [22],
+    "fields": "Attraction location and visitor counts (schema to verify); stop coordinates and route geometry from the regional open catalogue.",
+    "limitation": "The catalogue lists transit layers but does not verify schedules, walk-network routing, service frequency, or attraction-layer fields; proximity is not a service-quality measure."
+  },
+  {
+    "id": "36-03",
+    "title": "Quiet-Heritage Itinerary Builder",
+    "user": "Regional tourist information centre staff",
+    "decision": "Which under-visited heritage places can be recommended as a coherent alternative to a heavily visited attraction?",
+    "mvp": "Let staff choose a busy anchor and travel mode, then assemble a short route through nearby lower-count heritage candidates from open POIs and the visitor layer.",
+    "entries": [9, 22],
+    "fields": "Visitor-layer place/location/count (schema to verify); OSM place name, coordinates, category, and routable road/path geometry.",
+    "limitation": "OSM heritage tagging and counts may be incomplete or inconsistent, and a routable route is not necessarily safe, accessible, or open to visitors."
+  },
+  {
+    "id": "36-04",
+    "title": "Visitor Impact Watchlist",
+    "user": "Regional heritage conservation officer",
+    "decision": "Which monitored destinations should receive a site-condition inspection because high footfall may create pressure?",
+    "mvp": "Produce a transparent watchlist combining reported visitor totals with proximity to mapped natural parks, with no automatic claim of damage.",
+    "entries": [22],
+    "fields": "Destination location/count (schema to verify); natural-park boundary geometry.",
+    "limitation": "Visitor counts do not measure on-site concentration or ecological harm, and overlap/proximity to parks is only a screening signal."
+  },
+  {
+    "id": "36-05",
+    "title": "Bike-and-Visit Heritage Connector",
+    "user": "Regional cycle-tourism coordinator",
+    "decision": "Which counted destinations have a practical cycle-route connection and can be promoted as part of a regional heritage loop?",
+    "mvp": "Snap destination points to OSM cycling routes, create a simple loop proposal and list candidate links for manual validation.",
+    "entries": [9, 22],
+    "fields": "Destination coordinates and visitor counts (schema to verify); OSM cycling route/road geometry and cycle-related tags.",
+    "limitation": "OSM cycling coverage and surface/access tags are community-maintained; the catalogue's destination attributes and current conditions require verification."
+  },
+  {
+    "id": "36-06",
+    "title": "Heritage Access Equity Audit",
+    "user": "Regional public-transport accessibility planner",
+    "decision": "Which municipalities with counted attractions appear poorly connected to rail or scheduled transit, for further access study?",
+    "mvp": "Aggregate attractions by municipality, join to regional station and stop locations, and issue a municipality-level gap table rather than an individual recommendation.",
+    "entries": [22],
+    "fields": "Attraction location/count (schema to verify); regional railway station and public-transport stop coordinates, with municipal boundaries from open supplementary geography if needed.",
+    "limitation": "No verified timetable or visitor origin data is listed; straight-line distance and municipal aggregation cannot establish actual accessibility or demand."
+  },
+  {
+    "id": "36-07",
+    "title": "Tourism Counts Context Brief",
+    "user": "Regional tourism board communications officer",
+    "decision": "How should public claims about tourism concentration be contextualized against long-term municipality population change?",
+    "mvp": "Create a one-page briefing pairing available attraction-count summaries with municipality population trends, clearly separating the two measures.",
+    "entries": [22, 25],
+    "fields": "Attraction location/count and reporting period (schema to verify); municipality name and year-based population counts.",
+    "limitation": "The visitor layer's geography and dates may not align with the 1971–2022 municipal demography workbook; population is not a visitor denominator or tourism-impact measure."
+  },
+  {
+    "id": "36-08",
+    "title": "Heritage Discovery Signage Prioritizer",
+    "user": "Municipal heritage interpretation officer",
+    "decision": "Where would signs best connect a well-visited heritage site with nearby lesser-visited cultural places?",
+    "mvp": "Identify lower-count destinations near high-count sites and export candidate sign locations and links for a field survey.",
+    "entries": [9, 22],
+    "fields": "Destination coordinates and visitor counts (schema to verify); OSM cultural/heritage POI names, types, and coordinates.",
+    "limitation": "OSM places may be missing, duplicated, or not publicly visitable; counts may cover only selected attractions, so recommendations need field verification."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "06-01",
+    "title": "Young-tree establishment watering roster",
+    "user": "Olomouc municipal tree-care crew lead",
+    "decision": "Which newly planted street-tree sites should receive watering first during a hot, dry workweek?",
+    "mvp": "Import an open tree-planting/site register supplied by the crew, combine it with public sensor air temperature and humidity where available, and produce a ranked route-ready roster with reason codes; allow staff to confirm watering completion in a local form.",
+    "entries": [4, 8, 23],
+    "fields": "Supplementary open tree/site register: site ID, coordinates, planting date or establishment year, species, last-watered date, watering status. Public weather fields: timestamp, station/location, air temperature, relative humidity; all tree-specific inputs are unverified supplementary fields.",
+    "limitation": "The indexed catalogue does not provide tree inventory, planting dates, irrigation history, or a validated soil-moisture feed. Weather stations are proxies and cannot establish individual tree water need; the roster is decision support, not an automated prescription."
+  },
+  {
+    "id": "06-02",
+    "title": "Planting-site feasibility and species shortlist",
+    "user": "City landscape architect preparing a street-tree planting proposal",
+    "decision": "Which candidate public sites can support planting, and which species shortlist merits field review?",
+    "mvp": "Let the architect draw candidate planting points/polygons, record available rooting-space and utility-conflict observations, and screen against public land-cover/greenery context plus locally entered species tolerances; export a shortlist and field-survey sheet.",
+    "entries": [3, 7, 9, 17],
+    "fields": "Microzone greenery and forest indicators; OSM land cover/forests and road features; candidate site coordinates, available soil volume, paving, utilities, sunlight and species drought/flood tolerance entered by staff.",
+    "limitation": "Catalogue greenery is aggregated by microzone and OSM is not a verified planting-space or underground-utility inventory. Rooting volume, ownership, sunlight and species suitability require field assessment or supplementary open data not verified in the index."
+  },
+  {
+    "id": "06-03",
+    "title": "Tree-condition inspection dispatch",
+    "user": "Municipal arborist coordinating seasonal inspections",
+    "decision": "Which trees or vegetation sites need an inspection visit, and what should the inspector check?",
+    "mvp": "Provide a mobile checklist for recording a site, observable defect, urgency, photo reference and follow-up; cluster submitted reports into an arborist review queue and provide an inspection worksheet. Use only a voluntarily supplied public asset layer or manually entered sites.",
+    "entries": [9, 27, 28],
+    "fields": "OSM tree/wood/green-space features where present; public map feedback categories and locations from entries 27–28 if suitable; new report fields: location, observation date, defect category, severity, photo, reporter consent, status.",
+    "limitation": "The index does not establish a complete tree-level asset register or tree health observations. Public map submissions may concern other topics and are not an arborist diagnosis; completeness and positional accuracy need validation."
+  },
+  {
+    "id": "06-04",
+    "title": "Pruning-work package and seasonal clearance queue",
+    "user": "Municipal arboricultural works scheduler",
+    "decision": "Which reported vegetation-clearance jobs should be grouped into a work package for crew scheduling?",
+    "mvp": "Capture work orders with location, requested task, urgency, access notes and completion status; group accepted jobs into printable crew packages and expose an editable seasonal calendar. Optionally attach public OSM road/footpath context for access planning.",
+    "entries": [9, 27, 28],
+    "fields": "Work order ID, coordinates, task type (prune, clearance, formative cut), safety urgency, access constraint, preferred season, crew status and completion note; OSM road/path geometry for orientation.",
+    "limitation": "No tree-pruning schedule, work-order feed, canopy clearance measurement, or maintenance ownership is supplied by these catalogue entries. Public reports require staff triage, and any safety priority must be set by qualified personnel."
+  },
+  {
+    "id": "06-05",
+    "title": "Drought and frost establishment-risk review",
+    "user": "City parks horticulturalist reviewing young planting cohorts",
+    "decision": "Which establishment cohorts warrant a targeted post-weather survival check?",
+    "mvp": "Compare staff-entered planting cohorts and follow-up survival observations with open historical meteorological time series; flag cohorts for inspection after user-defined hot/dry or frost periods and export a survey list.",
+    "entries": [4, 8, 23],
+    "fields": "Weather timestamp, air temperature, humidity, wind and soil temperature when provided; supplementary planting cohort fields: location, planting date, species, establishment phase, inspection date, alive/dead/uncertain status.",
+    "limitation": "The index describes meteorological measurements but does not provide planting cohorts or survival outcomes. Weather stations do not represent each root zone, and no causal survival model can be validated without repeated site observations."
+  },
+  {
+    "id": "06-06",
+    "title": "Volunteer tree-pit stewardship handoff",
+    "user": "Neighbourhood association volunteer coordinator",
+    "decision": "Which available tree pits can be assigned to volunteers, and what care tasks remain unclaimed?",
+    "mvp": "Maintain an opt-in public-facing roster of approved sites and non-sensitive task assignments; volunteers claim watering, litter removal or mulch checks and submit completion dates, while the coordinator sees overdue tasks.",
+    "entries": [27, 28, 9],
+    "fields": "Approved site ID and coordinates (supplementary), task type, due date, claimed/completed state, volunteer contact managed privately, and public map feedback location/category only where relevant; OSM features provide orientation.",
+    "limitation": "No approved tree-pit inventory, volunteer programme records, or maintenance permissions are listed. Sites and tasks need municipal authorization; individual contact data should not be published, and map feedback is not proof of a maintainable tree pit."
+  },
+  {
+    "id": "06-07",
+    "title": "Invasive-plant removal verification ledger",
+    "user": "City biodiversity officer coordinating invasive vegetation control",
+    "decision": "Where should a follow-up visit verify whether a treated invasive-plant patch has regrown?",
+    "mvp": "Map staff-confirmed treatment polygons, record treatment date and method, and create a follow-up inspection queue with presence/absence and photo notes; summarize treated versus checked area for reporting.",
+    "entries": [3, 9, 27, 28],
+    "fields": "Supplementary patch polygon, target species, treatment date/method, responsible crew, revisit date, regrowth observation and photo; microzone greenery/forest context and OSM forest/vegetation features for broad orientation.",
+    "limitation": "The catalogue does not include invasive species distributions, treatment records, or species-level vegetation. OSM and microzone greenery cannot identify target plants; all patches need expert confirmation and treatment safety protocols."
+  },
+  {
+    "id": "06-08",
+    "title": "Tree-establishment contract acceptance tracker",
+    "user": "Municipal contract manager accepting planting and maintenance milestones",
+    "decision": "Does a planting contractor's submitted site batch meet the evidence requirements for milestone acceptance or rework?",
+    "mvp": "Create a batch checklist linking each site to planting evidence, inspection date, establishment-care obligations and acceptance outcome; calculate due/overdue checks and export a contractor-facing exception list.",
+    "entries": [16, 22, 23],
+    "fields": "Supplementary contract/site fields: procurement or contract ID, site coordinates, planted quantity/species, planting date, evidence checklist, warranty period, scheduled maintenance, inspection result and acceptance status; open regional procurement records only as contextual reference.",
+    "limitation": "The index contains no tree-planting contract, invoice, warranty, or acceptance dataset. Regional public procurement records are not verified as covering relevant city work; the tracker requires authorized contract documents and staff-entered inspections."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "32-01",
+    "title": "Day–night service capacity stress test",
+    "user": "Olomouc municipal service planner allocating neighborhood service desks",
+    "decision": "Which microzones need more or less staffed service capacity when daytime presence differs from nighttime population?",
+    "mvp": "Rank the 61 microzones by day-minus-night population and compare with counts of services; export a shortlist for capacity review, not a forecast.",
+    "entries": [3],
+    "fields": "Microzone ID/geometry, daytime population, nighttime population, service counts/categories where present",
+    "limitation": "Catalogue describes aggregate indicators but does not enumerate exact field names, dates, or service definitions; population is not a direct measure of service demand."
+  },
+  {
+    "id": "32-02",
+    "title": "Campus opening-hours catchment brief",
+    "user": "UP facilities manager planning shared daytime amenities near university workplaces",
+    "decision": "Which workplace clusters have the strongest daytime catchment and where could a shared amenity serve multiple buildings?",
+    "mvp": "Map UP building/workplace coordinates against intersecting microzones' day/night population; return candidate clusters and a printable facilities brief.",
+    "entries": [3, 14],
+    "fields": "Kod Budovy, Budova, Adresa, Lat, Lon; ID pracoviste, Nazev, Kod budovy; microzone day/night population and geometry",
+    "limitation": "UP workplace records are from 2023 and microzone population vintage is unspecified; no student/staff count per building or walking catchments is verified."
+  },
+  {
+    "id": "32-03",
+    "title": "School-seat catchment balance sheet",
+    "user": "Olomouc school-planning officer screening school catchments for daytime pressure",
+    "decision": "Which school areas warrant investigation for capacity imbalance between local night population and daytime presence?",
+    "mvp": "Place school locations in microzones and compare local day/night population with reported school/service indicators; generate a review list, explicitly not enrollment forecasts.",
+    "entries": [3, 22],
+    "fields": "Microzone geometry, day/night population, schools/services count if available; school point locations from regional basic/secondary school or school-seat records",
+    "limitation": "Regional catalogue lists school datasets but this index does not verify capacity, enrollment, age cohorts, or all exact fields; school locations alone do not define catchments."
+  },
+  {
+    "id": "32-04",
+    "title": "Night pharmacy coverage audit",
+    "user": "Olomouc regional health-access planner reviewing out-of-hours pharmacy provision",
+    "decision": "Where is a sizable nighttime population far from an available pharmacy, meriting service-hours or location review?",
+    "mvp": "Combine microzone night population with pharmacy points and compute straight-line distance bands; produce ranked underserved zones for human validation.",
+    "entries": [3, 22],
+    "fields": "Microzone geometry/night population; pharmacy locations from regional Dostupnost lékáren catalogue record",
+    "limitation": "The regional pharmacy record's downloadable contents and opening hours are unverified; distances are not route-based, and population cells do not establish actual nighttime need."
+  },
+  {
+    "id": "32-05",
+    "title": "Daytime shade-and-rest stop siting shortlist",
+    "user": "Olomouc public-space designer selecting locations for daytime cooling/rest interventions",
+    "decision": "Which populated daytime areas combine high presence with heat exposure and limited nearby greenery or amenities?",
+    "mvp": "Score microzones using daytime population, surface-temperature and greenery indicators; produce a ranked shortlist and field-check worksheet.",
+    "entries": [3],
+    "fields": "Microzone geometry, daytime population, surface temperature, greenery/forests, services",
+    "limitation": "Microzone indicators' dates, units, and exact schema are not exposed in the catalogue; a zone-level score cannot identify a precise installation site."
+  },
+  {
+    "id": "32-06",
+    "title": "Parking zone day/night demand review",
+    "user": "Olomouc parking policy analyst deciding which zones need a tariff or capacity review",
+    "decision": "Which parking areas show occupancy patterns poorly aligned with nearby day/night population balance?",
+    "mvp": "Compare published car-park occupancy summaries/time series with surrounding microzone day/night populations and flag persistent mismatch for policy review.",
+    "entries": [3, 5, 23],
+    "fields": "Microzone day/night population and geometry; parking-area identifier, capacity, entries/exits, occupancy by hour/month",
+    "limitation": "Parking datasets describe facilities/zones rather than all on-street parking; spatial linkage and comparable time periods may be unavailable, and occupancy does not reveal users' purpose."
+  },
+  {
+    "id": "32-07",
+    "title": "Tourist-season service provisioning worksheet",
+    "user": "Olomouc regional visitor-service coordinator planning staffed information points",
+    "decision": "Which tourist destinations justify seasonal visitor-service coverage relative to local daytime/nighttime population context?",
+    "mvp": "Join regional tourist-attraction visit counts with microzone day/night indicators and tourism information-centre locations; export candidate staffing areas.",
+    "entries": [3, 22],
+    "fields": "Microzone day/night population and geometry; tourist destination location and visit count; tourism information centre location",
+    "limitation": "The regional catalogue lists visitor-count and information-centre datasets but exact fields, temporal coverage, and downloadable access are not verified; visitor counts may not spatially align with zones."
+  },
+  {
+    "id": "32-08",
+    "title": "Nighttime public-service continuity checklist",
+    "user": "Olomouc emergency-planning coordinator prioritizing overnight service-point readiness",
+    "decision": "Which areas with high nighttime population have weak proximity to mapped public-service facilities for continuity planning?",
+    "mvp": "Rank microzones by night population and proximity to a chosen open service catalogue category, then produce a checklist for operational validation.",
+    "entries": [3, 22],
+    "fields": "Microzone geometry/night population; selected facility point locations from public regional service records (e.g. health, school, post office)",
+    "limitation": "The catalogue does not verify facility operating hours, emergency capability, or detailed contents for several records; this is a screening aid, not a response-time or coverage guarantee."
+  }
+]

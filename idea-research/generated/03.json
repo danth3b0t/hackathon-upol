@@ -1,0 +1,82 @@
+[
+  {
+    "id": "03-01",
+    "title": "Freeze-thaw dispatch queue",
+    "user": "Olomouc municipal winter-maintenance dispatcher",
+    "decision": "Which monitored road segments should receive the next inspection or preventive treatment when sensor temperatures cross freezing conditions?",
+    "mvp": "Ingest public meteorological station time series, identify repeated air/soil zero-crossings and temperature reversals, join stations to the nearby road network, and export a ranked inspection queue with timestamps and evidence. Treat it as a screening aid, not a claim of measured pavement ice.",
+    "entries": [4, 8, 9],
+    "fields": "Entry 04: timestamps, air temperature, soil temperatures at depths, station location from GeoJSON example; entry 08: public meteorological time series; entry 09: road geometry and OSM road tags.",
+    "limitation": "Sensor coverage may be sparse and soil temperature is not road-surface temperature; station-road proximity is only a proxy. Verify downloadable historical series and field names before integration."
+  },
+  {
+    "id": "03-02",
+    "title": "Winter route coverage audit",
+    "user": "Olomouc district maintenance supervisor",
+    "decision": "Which publicly listed road links appear outside the regional winter-maintenance plan and need an ownership or responsibility check?",
+    "mvp": "Load the open regional winter maintenance plan, overlay it with open road geometry, highlight connected road segments that do not intersect any planned route, and produce a review list for staff rather than asserting omissions.",
+    "entries": [9, 22],
+    "fields": "Entry 22: planned winter road-maintenance route geometries and any published route class/priority attributes; entry 09: road line geometry and road classifications.",
+    "limitation": "Entry 22's dataset is listed but no actual distribution or schema was verified; it may describe regional roads, not municipal paved streets. Open road tags do not establish legal responsibility or pavement status."
+  },
+  {
+    "id": "03-03",
+    "title": "Priority-class consistency checker",
+    "user": "Olomouc regional road-maintenance plan editor",
+    "decision": "Do planned route classes and maintenance sequence appear consistent with road hierarchy and traffic exposure, and which links warrant manual review?",
+    "mvp": "For roads where the open winter-maintenance plan exposes route class/priority, compare that value against OSM road class and openly published traffic-profile counts, flag outliers, and generate a documented review spreadsheet.",
+    "entries": [6, 9, 22],
+    "fields": "Entry 22: planned route class, sequence or maintenance category if present; entry 09: OSM road class and geometry; entry 06: profile location and vehicle counts by time/class where available.",
+    "limitation": "Plan attributes are unverified and traffic profiles cover only selected locations. Counts do not encode winter risk, and the checker cannot recommend changing legally approved priorities."
+  },
+  {
+    "id": "03-04",
+    "title": "Cold-spell treatment timing brief",
+    "user": "Olomouc winter-service shift lead",
+    "decision": "Is the current weather pattern approaching a freeze-thaw window that merits a precautionary field check before the next shift?",
+    "mvp": "Create a simple operational briefing from public city station readings: show recent air and soil temperature trend, hours around zero, and forecast-free uncertainty note; allow the lead to select a station and print a timestamped check recommendation.",
+    "entries": [4, 8],
+    "fields": "Entry 04: timestamp, air temperature, soil temperatures at multiple depths and station coordinates; entry 08: meteorological time-series view and measurement dictionary.",
+    "limitation": "No verified forecast or pavement sensor is included in these entries. It can summarize observed conditions only and should not trigger automatic salting."
+  },
+  {
+    "id": "03-05",
+    "title": "School-access winter patrol planner",
+    "user": "Olomouc school facilities coordinator",
+    "decision": "Which paved approach links to school sites should be included in a targeted morning inspection request during freeze-thaw periods?",
+    "mvp": "Combine public school locations, OSM walkable/road links and station-derived freeze-thaw screening; produce a short list of nearby approach segments with distance and sensor evidence for the city maintenance contact.",
+    "entries": [9, 22],
+    "fields": "Entry 22: open school locations; entry 09: OSM street/path geometry and tags; supplementary open weather observations from entries 04/08 may be joined by location and time.",
+    "limitation": "School dataset availability/schema is not confirmed from the index, and OSM paths do not reliably distinguish treated paved surfaces. Sensor conditions are spatial proxies, not site measurements."
+  },
+  {
+    "id": "03-06",
+    "title": "Reported winter hazard triage",
+    "user": "Olomouc municipal road-safety coordinator",
+    "decision": "Which locations residents already identify as unsafe or difficult in winter merit a maintenance-route or inspection review?",
+    "mvp": "Filter the winter temperature perception GeoJSON for winter-related unsafe-place reports, cluster nearby points/polygons, intersect with open road geometry, and export locations for a human review meeting; keep perceptions distinct from verified ice incidents.",
+    "entries": [27, 28, 9],
+    "fields": "Entry 27: winter temperature perception feature geometry and available response/category attributes; entry 28: winter perception map layers if usable; entry 09: road network geometry.",
+    "limitation": "Perception submissions are not validated hazard reports and may have no dates, pavement type, or treatment history. The portal services were not individually verified; the downloadable GeoJSON is the safer MVP source."
+  },
+  {
+    "id": "03-07",
+    "title": "Winter treatment capacity scenario",
+    "user": "Olomouc winter-maintenance budget planner",
+    "decision": "Given a fixed number of crews or available treatment hours, which listed planned route sections could be covered first under an explicitly chosen priority policy?",
+    "mvp": "Let staff enter crew-hours and assumed service times; use the open winter route plan's published ordering/classes, if available, to generate a transparent feasible route-section worklist and show deferred sections. No live dispatch or optimization based on invented data.",
+    "entries": [22, 9],
+    "fields": "Entry 22: planned route sections, published sequence/class and length if present; entry 09: road geometry for length estimates where the plan lacks lengths. User-entered crew-hours and service-time assumptions.",
+    "limitation": "The plan's downloadable contents and attributes are unverified, and no open crew roster, depot, treatment rate or travel-time data is identified. Scenario results depend on staff-entered assumptions."
+  },
+  {
+    "id": "03-08",
+    "title": "Treatment evidence and repeat-risk ledger",
+    "user": "Olomouc winter-maintenance contract monitor",
+    "decision": "Which road links repeatedly exhibit observed freeze-thaw conditions but lack a documented inspection or treatment record in the monitor's own evidence log?",
+    "mvp": "Provide a small manual log for inspectors to record location, time, observed surface condition and action; align entries to nearby public weather-station readings and road links, then produce an auditable list of repeated-risk links and missing evidence.",
+    "entries": [4, 8, 9],
+    "fields": "Entry 04/08: timestamp, air and soil temperatures, station coordinates; entry 09: road geometry and road tags; user-entered inspection time, surface observation, action and note.",
+    "limitation": "The catalogue has no open treatment or inspection logs, so evidence is user-entered and incomplete. Station readings cannot establish road-surface state or whether a contractor treated a segment."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "32-05",
+    "title": "Weekday–overnight field-survey sampling frame",
+    "user": "Olomouc municipal field-research coordinator designing a resident and visitor survey",
+    "decision": "Which microzones should receive field-survey sampling effort to represent both weekday daytime presence and overnight population, rather than simply where services or amenities are located?",
+    "mvp": "Create a microzone sampling table that contrasts weekday daytime and overnight population denominators, groups zones into low/medium/high strata for each, and recommends a balanced zone sample spanning daytime-heavy, overnight-heavy, and similar-population zones. Include population denominators and stratum labels in a fieldwork export; do not rank sites for service placement.",
+    "entries": [3],
+    "fields": "Microzone ID and geometry; weekday daytime population; overnight population; derived day/night population ratio and sampling stratum. Entry 3 documents 61 microzones and day/night population indicators, but exact source field names and time definitions require dataset verification before implementation.",
+    "limitation": "The catalogue does not specify the population indicator definitions, reference dates, or exact schema, and zone-level totals are not individual survey sampling frames. Validate denominators and weekday/time-period meaning with the data steward; the output selects zones for representative fieldwork, not service or amenity locations."
+  }
+]

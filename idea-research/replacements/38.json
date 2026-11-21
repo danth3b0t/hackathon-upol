@@ -1,0 +1,10 @@
+{
+  "id": "38-08",
+  "title": "Outdoor Facility Coexistence Trial Allocator",
+  "user": "Olomouc municipal recreation coordinator assigning pilot sessions across existing outdoor facilities",
+  "decision": "Which existing outdoor facility and space can accommodate a proposed mix of overlapping activities for a limited trial?",
+  "mvp": "Display mapped outdoor recreation facility geometries and let a coordinator enter candidate activities, session times, and required space dimensions. Flag spatially overlapping proposed sessions at the same facility and allow the coordinator to test alternate allocations of sessions to mapped facility spaces; export the conflict list and proposed trial schedule for confirmation with facility operators.",
+  "entries": [9],
+  "fields": "Mapped OSM outdoor recreation facility geometries and facility-type tags; coordinator-entered session start/end times, activity labels, and required space dimensions; proposed activity-to-facility-space assignments.",
+  "limitation": "Mapped facility geometry and tags do not establish actual usable capacity, boundaries of bookable spaces, operating rules, surface conditions, or existing bookings. Session dimensions and schedules are user-supplied; results only identify geometric and time overlaps for a manually verified coexistence trial, not facility siting or a confirmed reservation."
+}

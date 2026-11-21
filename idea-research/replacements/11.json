@@ -1,0 +1,10 @@
+{
+  "id": "11-08",
+  "title": "Administrative catchment change communication audit",
+  "user": "Olomouc municipal education communications coordinator",
+  "decision": "Which public-facing school-service information should be updated or clarified when an administrative catchment boundary changes?",
+  "mvp": "Compare an old and new supplied catchment-boundary layer, identify schools and municipalities intersected by changed boundaries, and generate a communication checklist naming affected areas and linked school listings for staff verification.",
+  "entries": [22],
+  "fields": "School locations/listings from the regional open-data portal and old/new catchment boundary geometries supplied by the responsible authority; overlay differences identify affected schools and administrative areas. Boundary versions and effective dates must be supplied and confirmed by staff.",
+  "limitation": "The catalogued school listings do not themselves provide historic or current catchment boundary versions or notices of boundary decisions. This is a change-audit and communications aid, not a capacity forecast, eligibility determination, or automatic claim that a boundary change is legally effective. It does not duplicate demographic-change mapping or enrollment-pressure analysis."
+}

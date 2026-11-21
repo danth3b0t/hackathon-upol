@@ -1,0 +1,12 @@
+[
+  {
+    "id": "25-06",
+    "title": "Gate-pair conservation assumption checker",
+    "user": "Olomouc transport analyst reviewing whether counted gate movements support an origin-destination claim",
+    "decision": "Do the observed gate counts, under explicitly entered closures and turning assumptions, support a proposed origin-destination interpretation, or must the claim be withheld?",
+    "mvp": "Select a time window and gate pair, enter closure status and assumed turning proportions for the intervening network, then calculate whether inflows/outflows can be reconciled within a stated tolerance. Show the raw directional counts, assumption set, residual imbalance and a clear pass/indeterminate result; never infer or present a before/after effect.",
+    "entries": [6, 8, 9],
+    "fields": "Timestamp and interval, gate/profile identifier, direction, lane and vehicle count from traffic-profile and gate time series; analyst-entered gate-to-network mapping, closure status, turning assumptions and reconciliation tolerance.",
+    "limitation": "Published materials describe directional and gate traffic series but do not verify a complete, simultaneous screenline or turning-movement observations. Gate mappings, coverage and assumptions require analyst validation; conservation is only a consistency check and cannot establish individual trips or an origin-destination matrix. This workflow is distinct from the closure before/during comparison in 25-02 and the directional count workflows in the other slots."
+  }
+]

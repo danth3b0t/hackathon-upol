@@ -1,0 +1,82 @@
+[
+  {
+    "id": "33-01",
+    "title": "Municipal cohort budget stress test",
+    "user": "Olomouc Region budget analyst",
+    "decision": "Identify municipalities where aging, youth decline, or population change could pressure service budgets over the next decade.",
+    "mvp": "Import historic municipality population and demographic change; let analyst set transparent per-capita service-cost assumptions and three population scenarios; export municipality-level stress table with assumptions.",
+    "entries": [25],
+    "fields": "Municipality, district, year, population, births, deaths, natural change, migration, marriages, divorces; derived age-specific fields only if present in workbook.",
+    "limitation": "Catalogue describes municipality and district statistics for 1971–2022 but does not promise age cohorts or future projections; scenario rates and service costs are user assumptions, not forecasts."
+  },
+  {
+    "id": "33-02",
+    "title": "School-place cohort warning",
+    "user": "Municipal school-planning officer",
+    "decision": "Decide which municipalities need an early capacity review for primary and nursery education as child cohorts change.",
+    "mvp": "Use historical municipal population trend as a screening signal, combine with school and nursery locations, and produce a ranked review queue; allow manual entry of current places and target utilization.",
+    "entries": [22, 25],
+    "fields": "Municipality/year/population and demographic change from #25; school or nursery facility name and location from #22; current capacity and catchment are manual inputs.",
+    "limitation": "The listed facility records do not establish enrolment, capacity, catchment, or child-age cohort counts. Requires those as explicit user inputs; location matching is not proof of access."
+  },
+  {
+    "id": "33-03",
+    "title": "Primary-care succession watchlist",
+    "user": "Olomouc Region health-service planner",
+    "decision": "Prioritize municipalities for primary-care service continuity review where demographic need and provider availability may diverge.",
+    "mvp": "Create a municipality checklist joining population trend summaries with the catalogue-listed adult-practitioner accessibility dataset when obtainable; flag places for human review rather than predicting closures.",
+    "entries": [22, 25],
+    "fields": "Municipality/year/population and migration or natural change (#25); adult-practitioner accessibility indicator or service location if the #22 record exposes it; review status entered by planner.",
+    "limitation": "The index verifies the dataset record but not its distribution contents. Provider age, panel size, appointment availability, and future retirement are not established; the prototype must not infer them."
+  },
+  {
+    "id": "33-04",
+    "title": "Rural settlement trend triage",
+    "user": "Regional-development officer supporting municipalities",
+    "decision": "Select settlements for a planning conversation about persistent population loss or growth before allocating advisory support.",
+    "mvp": "Calculate rolling multi-year population and natural-change/migration summaries per municipality from the historical table; let staff mark context and export a shortlist with the underlying years.",
+    "entries": [25],
+    "fields": "Municipality, district, year, population, births, deaths, natural change, migration.",
+    "limitation": "Historical municipality series to 2022 cannot establish causes, settlement-level variation within municipalities, or future trajectory; shortlisted cases require local validation."
+  },
+  {
+    "id": "33-05",
+    "title": "Student population exposure ledger",
+    "user": "UP facilities-planning office",
+    "decision": "Decide which university workplaces warrant a capacity check under alternative student-count scenarios.",
+    "mvp": "Join workplace-level student counts to workplace catalogue locations, let staff enter building capacity or demand assumptions, and generate a non-predictive exposure ledger for planning meetings.",
+    "entries": [13, 14],
+    "fields": "Faculty or department and student count at 31 December 2022 (#13); workplace/building name, faculty code, address, latitude, longitude (#14); capacity assumptions entered locally.",
+    "limitation": "Student counts are a single 2022 snapshot by workplace and may not align cleanly with building assignments. No long-run enrolment series or building capacity is verified."
+  },
+  {
+    "id": "33-06",
+    "title": "Commuter-versus-resident service sizing",
+    "user": "Olomouc municipal service-capacity coordinator",
+    "decision": "Choose whether a service review should use resident population alone or account for observed daytime commuter and visitor presence.",
+    "mvp": "Compare public municipal resident counts and movement-category totals from the geolocation portal for its four periods; generate an auditable resident-versus-presence comparison by municipality.",
+    "entries": [31],
+    "fields": "Municipality, period, resident counts, commuting frequency/categories, second-home and visitor categories, origin-destination counts; use only columns actually supplied in downloaded public files.",
+    "limitation": "Only four 28-day seasonal snapshots in 2021–23 are described, not a continuous demographic series. Mobile-data estimates and categories may not represent all people or current demand."
+  },
+  {
+    "id": "33-07",
+    "title": "Population-to-amenity coverage review",
+    "user": "Olomouc municipal strategic-planning analyst",
+    "decision": "Choose microzones for an on-the-ground amenity coverage audit as local population composition changes.",
+    "mvp": "Rank the 61 microzones by published population and amenity indicators, let analyst set transparent coverage thresholds, and export a field-audit list rather than recommending construction.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier, aggregated age groups, day/night population, buildings/dwellings, and available service/amenity indicators from the microzone layers or static table.",
+    "limitation": "Microzone versions and layer IDs are not resolved in the index; indicator date and definitions need checking. Aggregate indicators cannot establish demand, capacity, or individual access."
+  },
+  {
+    "id": "33-08",
+    "title": "Public-facility footprint and demographic scenario register",
+    "user": "Olomouc Region property-planning team",
+    "decision": "Select publicly owned facility sites for a scenario review when municipal population trends suggest possible over- or under-utilization.",
+    "mvp": "Join publicly listed regional contribution-organization buildings and sites to municipality boundaries and population trend summaries; produce a review register with editable scenario notes, not an automated closure plan.",
+    "entries": [22, 25],
+    "fields": "Facility/building identifier, name, geometry or address and organization where exposed by #22; municipality/year/population trend fields from #25; utilization and service role entered by planner.",
+    "limitation": "The index confirms regional facility dataset records but not their exact attributes or linkage to municipalities. No facility utilization, service catchment, ownership status beyond catalogue label, or future population forecast is verified."
+  }
+]

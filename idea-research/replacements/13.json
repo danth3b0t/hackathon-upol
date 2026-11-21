@@ -1,0 +1,10 @@
+{
+  "id": "13-05",
+  "title": "Cross-municipality vocational internship placement burden",
+  "user": "Olomouc Region vocational education and employer-partnership coordinator",
+  "decision": "Identify municipalities where vocational students’ potential internship destinations are geographically concentrated outside their school municipality, to target cross-municipality placement coordination.",
+  "mvp": "Map secondary vocational-school locations alongside openly mapped employer locations as candidate internship sites, summarize school-to-municipality and municipality-to-municipality separation, and produce a shortlist for manual placement outreach. Employer geography denotes candidate sites only, not internship vacancies or willingness to host.",
+  "entries": [22, 31],
+  "fields": "Secondary-school coordinates and school type; employer point locations and municipality assignment from the open regional business/employer geography layer; municipal boundaries/identifiers; intermunicipal origin-destination counts and movement-category labels from the geolocation data for contextualizing cross-municipality movement.",
+  "limitation": "The verified regional school layer provides locations, not student enrollment, vocational specialties, internship assignments or student origins. Employer points indicate mapped establishments, not vacancies, suitability or consent to host. Geolocation origin-destination counts are aggregated population movements, not student commutes; the MVP therefore measures geographic separation and contextual movement patterns only, not placement burden experienced by students or employer capacity."
+}

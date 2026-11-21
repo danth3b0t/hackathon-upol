@@ -1,0 +1,10 @@
+{
+  "id": "05-06",
+  "title": "Flood notice reference-time and stage consistency check",
+  "user": "Olomouc city communications editor",
+  "decision": "Do public flood-service notices use consistent reference times and event stages before the city republishes or summarizes them?",
+  "mvp": "An editor pastes or records public flood-service notices, then checks their stated issue/reference times, valid-until times, and named event stages side by side; the tool flags mismatches or missing values for human clarification before a city summary is drafted.",
+  "entries": [27, 28],
+  "fields": "The public flood-protection perception-map features in entry 27/28 provide contextual local flood-protection perception geometry for identifying the Olomouc context of the editorial check; notice text, timestamps, validity intervals, and stage labels are supplied directly by the editor as explicit comparison inputs. The dataset does not itself encode operational warnings.",
+  "limitation": "The cited perception data records residents' reported perceptions, not flood alerts, water levels, official event stages, or notice timestamps. This is an editorial consistency aid for supplied public notices only; it cannot establish which notice is authoritative or infer actual flood conditions."
+}

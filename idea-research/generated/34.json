@@ -1,0 +1,82 @@
+[
+  {
+    "id": "34-01",
+    "title": "Brownfield-to-housing pre-screen",
+    "user": "Olomouc city regeneration planner",
+    "decision": "Which listed brownfield sites merit an initial housing feasibility review?",
+    "mvp": "Rank brownfield polygons by area and nearby access to mapped roads and services; export a shortlist with explicit screening criteria, not a development recommendation.",
+    "entries": [19, 9, 3],
+    "fields": "Brownfield polygon geometry, name, description and area; OSM road/POI features; microzone buildings, dwellings and services.",
+    "limitation": "Brownfield listing does not establish ownership, contamination, zoning, infrastructure capacity or residential permission; parcel-level feasibility needs verification."
+  },
+  {
+    "id": "34-02",
+    "title": "Residential land-value change brief",
+    "user": "Olomouc municipal land acquisition analyst",
+    "decision": "Where have building-land valuation areas changed enough to warrant a closer review before a public land decision?",
+    "mvp": "Compare the city’s annual valuation map layers from 2006–2023, summarize spatially aligned area/value changes, and produce a review brief for selected districts.",
+    "entries": [20, 3],
+    "fields": "Annual valuation-map geometries and available valuation attributes; microzone boundaries for aggregation.",
+    "limitation": "Catalogue confirms valuation maps but not exact schema or consistent geometry across years; valuation is not transaction price, rent, or an affordability measure."
+  },
+  {
+    "id": "34-03",
+    "title": "Microzone housing-capacity context cards",
+    "user": "Olomouc spatial-planning team",
+    "decision": "Which microzones have relatively little dwelling stock compared with resident and service context, meriting planning investigation?",
+    "mvp": "Create one-page profiles for the 61 microzones using dwelling/building and population indicators, with cross-zone comparisons and a documented shortlist for further study.",
+    "entries": [3, 7],
+    "fields": "Microzone identifiers/geometries, buildings, dwellings, day/night population, age groups, services and greenery.",
+    "limitation": "Aggregated indicators do not reveal developable land, dwelling condition, household size, tenure or actual vacant homes; low dwelling counts are only a planning signal."
+  },
+  {
+    "id": "34-04",
+    "title": "Student housing location trade-off tool",
+    "user": "UP student services housing coordinator",
+    "decision": "Which neighborhoods should be prioritized for outreach or future student-housing partnerships near UP workplaces?",
+    "mvp": "Score microzones by proximity to geocoded UP workplaces and aggregate dwelling/service context; let the user adjust travel and amenity weights and export candidate zones.",
+    "entries": [14, 3, 7, 9],
+    "fields": "UP workplace coordinates and addresses; microzone dwellings, buildings, services, greenery and population; OSM roads and points of interest.",
+    "limitation": "No listing, rent, room availability or student residential-address data is provided; proximity and dwelling totals cannot establish spare student housing capacity."
+  },
+  {
+    "id": "34-05",
+    "title": "Heat-aware housing retrofit triage",
+    "user": "Olomouc municipal climate adaptation officer",
+    "decision": "Which residential-context microzones should receive a first-pass heat adaptation or retrofit assessment?",
+    "mvp": "Join microzone dwelling/building indicators to available surface-temperature and greenery measures, then generate a transparent priority table with the input indicators visible.",
+    "entries": [3, 7, 4],
+    "fields": "Microzone dwelling/building counts, surface temperature and greenery; optional sensor temperature observations where openly downloadable.",
+    "limitation": "Microzone heat indicators are not building-level exposure or condition; the linked heat control-measurement view listed no files, and no energy-performance records are catalogued."
+  },
+  {
+    "id": "34-06",
+    "title": "Flood-perception review queue for housing plans",
+    "user": "Olomouc development-plan consultation officer",
+    "decision": "Which proposed-area consultations should receive targeted resident follow-up about perceived flood protection?",
+    "mvp": "Aggregate flood-protection perception features from the open participatory map to microzones and generate a consultation queue alongside dwelling context, clearly labeling responses as perceptions.",
+    "entries": [27, 28, 3],
+    "fields": "Perception-map geometry and response attributes available in GeoJSON/services; microzone dwelling counts and boundaries.",
+    "limitation": "Self-selected perceptions do not measure flood probability or represent all residents; official flood hazard layers are supplementary and unverified in this catalogue."
+  },
+  {
+    "id": "34-07",
+    "title": "Parcel-to-daily-needs housing suitability screen",
+    "user": "Olomouc planning consultant preparing a housing-site options memo",
+    "decision": "Which candidate sites appear better served by everyday destinations for an initial suitability comparison?",
+    "mvp": "Accept manually drawn candidate polygons, compute straight-line proximity to OSM points of interest and roads, and return a ranked, explainable site-comparison table.",
+    "entries": [9, 3],
+    "fields": "Candidate geometry supplied by user; OSM roads and points of interest; optional microzone service indicators for context.",
+    "limitation": "The catalogue contains no authoritative zoning, parcel boundaries, transit timetable or walking-network quality; proximity is a coarse screen and does not establish legal suitability."
+  },
+  {
+    "id": "34-08",
+    "title": "Housing pressure context for municipal strategy",
+    "user": "Olomouc regional-development policy analyst",
+    "decision": "Which municipalities should be selected for deeper housing-needs research based on demographic trends and housing stock context?",
+    "mvp": "Combine municipality-level demographic time series with the regional statistical model’s housing indicators; flag divergent population/housing trends and export a research-priority table.",
+    "entries": [25],
+    "fields": "Municipality and district identifiers; population, births, deaths, migration and other demographic series; ST_bydleni housing indicators in the workbook/geodatabase.",
+    "limitation": "The model is municipality-scale and ends in 2022; indicators do not identify vacant dwellings or local market supply, and definitions/coverage require checking before comparisons."
+  }
+]

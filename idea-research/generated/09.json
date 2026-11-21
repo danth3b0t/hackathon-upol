@@ -1,0 +1,82 @@
+[
+  {
+    "id": "09-01",
+    "title": "UP Heat Retrofit Queue",
+    "user": "UP facilities energy manager",
+    "decision": "Choose which university buildings should receive an envelope/heating audit first.",
+    "mvp": "Join building-level 2020–2022 gas and heat quantities with building identifiers; rank only buildings with comparable reporting periods by weather-normalized heat intensity and trend. Export an audit shortlist with evidence and missing-data flags.",
+    "entries": [14, 15, 16],
+    "fields": "Building code/name, consumption point, reporting period, heat and gas quantities/costs; building coordinates/address; HDD from a documented open weather series is supplementary and unverified.",
+    "limitation": "Energy records are only documented for 2020–2022, and the index does not establish floor area, occupancy, envelope condition, or a reliable mapping for every consumption point; this is screening, not measured retrofit savings."
+  },
+  {
+    "id": "09-02",
+    "title": "Campus Heat Exposure Triage",
+    "user": "UP campus operations coordinator",
+    "decision": "Which UP work sites need a summer cooling/shading walkthrough first, while distinguishing heat exposure from building energy use.",
+    "mvp": "Locate UP workplaces, overlay nearby EnCLOD air-temperature readings and microzone surface-temperature indicators, and produce a site visit list with exposure evidence and source distance.",
+    "entries": [3, 4, 7, 14],
+    "fields": "UP workplace/building coordinates and names; sensor coordinates and air temperature; microzone surface temperature and greenery/buildings indicators.",
+    "limitation": "Outdoor air and surface temperatures do not establish indoor overheating, cooling demand, or building condition; sensor coverage and temporal alignment may be sparse."
+  },
+  {
+    "id": "09-03",
+    "title": "Municipal Building Retrofit Grant Scorer",
+    "user": "Olomouc municipal property portfolio officer",
+    "decision": "Select city-owned sites for the next publicly funded space-conditioning retrofit feasibility study.",
+    "mvp": "Create a transparent, editable scorecard that lets staff enter building-use category and known heating system/condition, then combines their entries with locally observed HDD and heat-island context to prioritize inspections; no automatic energy-use inference.",
+    "entries": [1, 2, 3, 4, 8],
+    "fields": "User-entered asset name, use, heating type, known defects and audit status; public weather temperature and site/microzone location; supplementary public municipal building inventory is unverified.",
+    "limitation": "The listed catalogue has no verified municipal building asset register or municipal building energy records; scores are an explicit inspection-priority aid reliant on staff inputs, not an objective consumption ranking."
+  },
+  {
+    "id": "09-04",
+    "title": "School Heating Season Calendar",
+    "user": "Facilities lead for an Olomouc school operator",
+    "decision": "Set a practical seasonal heating-system commissioning and maintenance window for school buildings.",
+    "mvp": "Summarize historical outdoor temperature and HDD/CDD by month, identify shoulder-season variability, and generate a configurable checklist schedule for boiler checks, controls review, and heating start/stop review.",
+    "entries": [4, 8, 23],
+    "fields": "Timestamped air temperature and weather observations; user-entered school opening constraints and heating-system type; optional public school-site locations from regional school records.",
+    "limitation": "Outdoor weather supports planning but does not reveal indoor conditions, school-specific thermal response, or actual heating schedules; the regional dataset is not a school energy dataset."
+  },
+  {
+    "id": "09-05",
+    "title": "Brownfield Conditioning Reuse Brief",
+    "user": "Olomouc brownfield redevelopment planner",
+    "decision": "Choose which brownfield parcel needs a building-condition and heating/cooling feasibility survey before reuse planning.",
+    "mvp": "Turn listed brownfield polygons, names, descriptions and areas into a survey brief with parcel area, nearby weather exposure context, and a form for recording building presence, condition, and intended conditioned use on site.",
+    "entries": [3, 4, 19],
+    "fields": "Brownfield name, description, polygon/area; microzone surface temperature and greenery; weather series; surveyor-entered existing structure, envelope state and proposed conditioned use.",
+    "limitation": "Brownfield polygons do not establish which buildings remain or their envelope/HVAC state; these require field survey, and parcel area is not conditioned floor area."
+  },
+  {
+    "id": "09-06",
+    "title": "Heating-Risk Capital Plan for Regional Institutions",
+    "user": "Olomouc Region capital-programme analyst",
+    "decision": "Allocate limited technical-assistance visits among the region's contributory-organization buildings for space-heating retrofit scoping.",
+    "mvp": "Map regional organization buildings, allow analysts to record known heating-fuel/system and condition from open records or site surveys, and order candidates by a documented weather exposure and condition rubric; export an evidence-backed visit plan.",
+    "entries": [4, 8, 22],
+    "fields": "Organization/building location and identity where present in regional open records; weather temperature; analyst-entered building use, heating system, condition, and audit status.",
+    "limitation": "Regional open-data catalogue confirms building/organization spatial records but not building energy consumption, heated area, envelope properties, or heating systems; scoring depends on transparent manual evidence."
+  },
+  {
+    "id": "09-07",
+    "title": "Heat-Demand Retrofit Scenario Worksheet",
+    "user": "Small Olomouc housing cooperative board member",
+    "decision": "Decide which envelope or heating-system improvement to commission for a building based on its own survey inputs, not inferred meter data.",
+    "mvp": "A local worksheet accepts heated floor area, construction era, insulation/window status, heating fuel/system and setpoint assumptions, then applies published Czech/EU engineering ranges to compare space-heating demand scenarios and list the assumptions to verify.",
+    "entries": [4, 8, 9],
+    "fields": "User-provided floor area, envelope assemblies/condition, heating system, operating assumptions; local climate temperature/HDD; OSM building footprint as optional location context, not a verified building-energy attribute.",
+    "limitation": "The catalogue provides no cooperative building records or envelope specifications; engineering coefficients require cited, openly available supplementary references and outputs remain rough scenario estimates, not a diagnosis."
+  },
+  {
+    "id": "09-08",
+    "title": "UP Heating Spend-to-Audit Reconciliation",
+    "user": "UP procurement and energy-contract reviewer",
+    "decision": "Identify which utility accounts require billing-period reconciliation before committing to heating retrofit procurement.",
+    "mvp": "Normalize the public UP utility sheets by consumption point and period, compare heat/gas quantities and costs across years, flag missing or inconsistent periods and produce a review packet for the relevant building contact.",
+    "entries": [14, 15, 16],
+    "fields": "Consumption point, reporting period, utility quantities, amounts and totals; building code/name/address for mapping; user-entered tariff or contract notes.",
+    "limitation": "Records are annual/period aggregates rather than interval measurements, and tariff, meter-to-building mapping, weather normalization and operational changes are not fully documented; anomaly flags cannot establish waste or retrofit potential."
+  }
+]

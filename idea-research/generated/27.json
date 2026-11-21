@@ -1,0 +1,82 @@
+[
+  {
+    "id":"27-01",
+    "title":"Van-Sized Route Screening",
+    "user":"A local parcel courier dispatcher",
+    "decision":"Choose a feasible route for a specified delivery vehicle while avoiding roads not suitable for its declared dimensions.",
+    "mvp":"Let the dispatcher enter origin, destination, vehicle height/weight/length, and optional restriction assumptions; route over the open OSM road graph and flag segments requiring manual verification.",
+    "entries":[9],
+    "fields":"OSM road geometry, highway class, access, maxheight, maxweight, maxlength, one-way direction; user-entered vehicle dimensions.",
+    "limitation":"OSM restriction tags may be incomplete or stale; not a legal or guaranteed truck-routing service. Verify restrictions against signage."
+  },
+  {
+    "id":"27-02",
+    "title":"Delivery Slot Load Planner",
+    "user":"A city-centre bakery receiving wholesale deliveries",
+    "decision":"Assign its own delivery appointments to available unloading slots to reduce overlapping arrivals.",
+    "mvp":"A small schedule board where staff enter delivery date, promised time window, expected unloading duration, vehicle type (delivery van/truck), and loading-bay capacity; highlights conflicts and suggests alternate slots.",
+    "entries":[6],
+    "fields":"User-entered delivery stop, time-window start/end, service duration, bay count and vehicle category; traffic profile location/hour and vehicle-class counts as context.",
+    "limitation":"Catalogue traffic counts are not parcel arrivals or kerbside occupancy; appointments and bay capacity must be supplied by the business."
+  },
+  {
+    "id":"27-03",
+    "title":"Kerb Access Permit Triage",
+    "user":"Olomouc municipal officer reviewing temporary loading-zone requests",
+    "decision":"Prioritize permit applications for field review and identify missing operational details before approval.",
+    "mvp":"Structured intake for address, requested dates/hours, vehicle type and footprint, loading duration, and purpose; map candidate street segment and produce a review checklist. Display traffic counts as context, not as proof of delivery activity.",
+    "entries":[6,9],
+    "fields":"Applicant-entered location, dates, hours, vehicle class/footprint, dwell duration; OSM road geometry/access and traffic counts by profile/time.",
+    "limitation":"No verified catalogue of loading bays, kerb regulations, permits or work zones; those layers and the application record are supplementary/unverified."
+  },
+  {
+    "id":"27-04",
+    "title":"Campus Receiving Dock Roster",
+    "user":"UP facilities coordinator scheduling campus freight arrivals",
+    "decision":"Select receiving windows and dock assignments that avoid building access conflicts.",
+    "mvp":"Import UP workplace names and coordinates, then let staff add dock capacity, booking window, shipment size, vehicle category and unloading duration; export a daily dock roster.",
+    "entries":[14,9],
+    "fields":"UP building/workplace name, address, latitude, longitude; user-entered dock, shipment, vehicle category, arrival window, duration and capacity.",
+    "limitation":"The workplace catalogue does not describe loading docks, access gates, delivery bookings or freight volumes; these need local staff input."
+  },
+  {
+    "id":"27-05",
+    "title":"Heavy-Vehicle Proxy Monitor",
+    "user":"City transport analyst assessing heavy-vehicle pressure at count profiles",
+    "decision":"Determine which monitored corridors merit a targeted freight survey or enforcement investigation.",
+    "mvp":"Compare counts by profile, time, vehicle class and speed band; explicitly label heavy-vehicle classes as proxies, separate from delivery van estimates, and generate a ranked list of candidate survey sites.",
+    "entries":[6,30],
+    "fields":"Profile location, timestamp, vehicle class, count, direction and speed band; Telraam category counts where accessible.",
+    "limitation":"Vehicle-class counts do not reveal cargo, trip purpose, origin/destination or whether a vehicle is making a delivery; Telraam larger-vehicle category is not a delivery label."
+  },
+  {
+    "id":"27-06",
+    "title":"Perishable Delivery Weather Trigger",
+    "user":"A refrigerated-food distributor planning the dispatch sequence",
+    "decision":"Decide whether to bring forward, delay or reorder planned perishable deliveries during adverse weather.",
+    "mvp":"Accept planned stops, promised windows, temperature-sensitive load and vehicle class; compare dispatch hours with open weather measurements and show a simple alert plus a manual resequencing worksheet.",
+    "entries":[4,8],
+    "fields":"User-entered stop, delivery window, commodity sensitivity and vehicle category; published temperature, precipitation if present, wind and observation timestamp.",
+    "limitation":"Weather observations do not predict road conditions or shipment temperature; the open samples/views may not provide complete forecasts or route-level coverage."
+  },
+  {
+    "id":"27-07",
+    "title":"Parcel Locker Siting Shortlist",
+    "user":"A parcel-network planner choosing candidate locker sites",
+    "decision":"Shortlist public locations for a new locker based on surrounding demand context and road access for replenishment vehicles.",
+    "mvp":"Allow candidate points and a service-radius setting; summarize microzone population, businesses/services and road access around each, then export a ranked shortlist for field inspection.",
+    "entries":[3,7,9],
+    "fields":"Microzone population/day-night residents, services, businesses and road lengths; OSM road/access tags; planner-entered candidate coordinates and replenishment vehicle type.",
+    "limitation":"Aggregate population and amenities are only demand proxies; no open parcel volumes, locker inventory, property permission or verified loading access."
+  },
+  {
+    "id":"27-08",
+    "title":"Delivery Service Area Change Audit",
+    "user":"A small local courier company revising its published delivery zones",
+    "decision":"Identify customer areas whose service promise should be narrowed or whose delivery window needs extra buffer.",
+    "mvp":"Compare courier-defined zones and promised windows against observed corridor traffic by hour and public road connectivity; produce a human-reviewed list of zones and window exceptions.",
+    "entries":[3,6,9],
+    "fields":"Courier-entered service polygons, cutoff times and promised durations; traffic profile counts by hour/class and microzone boundaries/population; OSM road connectivity.",
+    "limitation":"Public traffic is aggregate corridor movement, not courier travel-time or delivery-stop data; no reliable travel-time model or customer-level records are available."
+  }
+]

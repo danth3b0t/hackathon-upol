@@ -1,0 +1,82 @@
+[
+  {
+    "id": "07-01",
+    "title": "Garden Watering Shift Planner",
+    "user": "Coordinator of a community garden in Olomouc",
+    "decision": "Which beds need a volunteer watering visit first, and who can cover it?",
+    "mvp": "Garden manager enters bed-level crop, last watering date, observed soil dryness, and available volunteer slots; use public weather observations to flag heat/dry conditions and produce an editable ranked task roster.",
+    "entries": [4, 8],
+    "fields": "User-entered bed_id, crop_group, last_watered_at, hand_check_dryness, volunteer_name_or_alias, availability; public air temperature, relative humidity, precipitation only if present in retrieved meteorological data.",
+    "limitation": "Catalogued weather fields include temperature/humidity and soil temperatures at sensor depths, not plot-level moisture or assured rainfall; recommendations rely on garden observations and must not present proxies as soil measurements."
+  },
+  {
+    "id": "07-02",
+    "title": "Rain-Barrel Allocation Ledger",
+    "user": "Volunteer treasurer managing shared rainwater tanks at a community garden",
+    "decision": "Which planting group should receive a limited stored-water allocation today?",
+    "mvp": "A simple allocation worksheet records tank volume, planned liters per bed, and measured bed moisture; reconcile daily allocations and flag when proposed withdrawals exceed the entered stock.",
+    "entries": [4],
+    "fields": "User-entered tank_id, stored_liters, bed_id, crop_group, moisture_check, requested_liters, delivered_liters, date; optional weather observation timestamp and air temperature from entry 04.",
+    "limitation": "No rainwater tank or garden inventory is in the catalogue; all operational quantities are manual. Public weather stations cannot validate local rainfall capture."
+  },
+  {
+    "id": "07-03",
+    "title": "Campus Grounds Irrigation Work-Order Triage",
+    "user": "UP facilities grounds supervisor",
+    "decision": "Which landscaped ground zones should receive a maintenance inspection or irrigation work order?",
+    "mvp": "Import UP workplace coordinates, let staff draw/label maintained turf and beds, enter symptoms and last inspection, and export a prioritized inspection work-order list; show nearby weather station readings for context.",
+    "entries": [4, 14],
+    "fields": "Entry 14 building/workplace name and coordinates; manually entered zone_id, polygon, surface_type, symptoms, last_inspected, irrigation_status; entry 04 public meteorological readings where available.",
+    "limitation": "Workplace coordinates do not describe grounds boundaries, irrigation infrastructure, or soil condition; user must provide and maintain those records."
+  },
+  {
+    "id": "07-04",
+    "title": "Bed Moisture Sampling Route",
+    "user": "Community-garden soil-monitoring volunteer",
+    "decision": "In what order should moisture checks be collected to get representative coverage during a short visit?",
+    "mvp": "Volunteer registers bed locations, sampling points and a short manual moisture scale; app generates a non-duplicative walk route and produces a timestamped sampling sheet for future comparisons.",
+    "entries": [9],
+    "fields": "Entry 09 open road/path network geometry; manually entered garden boundary, point_id, bed_id, moisture_score, depth_cm, timestamp, observer.",
+    "limitation": "OpenStreetMap paths are not verified as garden paths or accessible; no catalogue entry provides soil moisture. Route and measurements require user-submitted local data."
+  },
+  {
+    "id": "07-05",
+    "title": "Drought-Resilient Bed Conversion Queue",
+    "user": "Community garden committee deciding which beds to convert to lower-water planting",
+    "decision": "Which bed should be converted first when labor and drought-tolerant seed are limited?",
+    "mvp": "Score manually registered beds by repeated dry-soil observations, crop water needs, yield priority and conversion effort; generate a committee-ready ranked conversion queue with transparent scoring.",
+    "entries": [4],
+    "fields": "User-entered bed_id, crop, repeated moisture observations, yield_priority, conversion_hours, proposed_crop; optional local air temperature/humidity series from entry 04.",
+    "limitation": "Catalogue data has no crop, yield, soil texture, or garden-bed records; scoring is a decision aid based on locally supplied observations, not a calibrated agronomic model."
+  },
+  {
+    "id": "07-06",
+    "title": "Irrigation Leak and Overwatering Incident Log",
+    "user": "Olomouc public-grounds maintenance crew lead",
+    "decision": "Which reported irrigation faults should be dispatched for repair before the next watering cycle?",
+    "mvp": "Accept staff incident reports with location, leak/ponding type, severity and photo reference; group duplicates and export repair tickets, with open basemap context.",
+    "entries": [9],
+    "fields": "Entry 09 open roads/paths as map context; user-entered incident_id, coordinates, asset_id if known, fault_type, severity, reported_at, status, photo_reference.",
+    "limitation": "No city irrigation asset inventory, leak reports, or repair history is listed in the catalogue; the workflow depends on new staff-submitted reports and asset identifiers."
+  },
+  {
+    "id": "07-07",
+    "title": "Garden Water-Use Budget Approval",
+    "user": "Community-garden board member approving seasonal water spending",
+    "decision": "How much water and budget should be authorized for each garden area for the coming month?",
+    "mvp": "Combine garden-entered meter readings, area-by-area irrigation logs and tariff assumptions into a transparent monthly budget forecast and approval record; annotate unusually hot periods from public weather observations.",
+    "entries": [4],
+    "fields": "User-entered meter_reading, read_date, tariff_per_m3, area_id, watered_liters, area_m2, crop_group; entry 04 temperature and humidity observations for contextual notes.",
+    "limitation": "No garden water consumption or tariff dataset is catalogued; the forecast is only as reliable as manually entered readings, and weather is not a substitute for evapotranspiration."
+  },
+  {
+    "id": "07-08",
+    "title": "Heat-Exposed Ground Irrigation Inspection List",
+    "user": "Olomouc parks maintenance planner responsible for non-tree planted grounds",
+    "decision": "Which ground zones merit an on-site soil-moisture check after hot weather?",
+    "mvp": "Overlay user-drawn lawn/flowerbed zones with public microzone surface-temperature and greenery indicators; after a selected hot period, export a field-check list ordered by exposure and staff-entered last-check status.",
+    "entries": [3, 7],
+    "fields": "Entry 03 microzone surface temperature and greenery indicators; entry 07 microzone identifiers/greenery indicators; user-entered zone polygon, ground_cover, last_checked, field_moisture_result.",
+    "limitation": "Microzone-scale temperature and greenery are not plot-level soil moisture, may be static or coarse, and do not identify irrigation assets; field checks remain essential."
+  }
+]

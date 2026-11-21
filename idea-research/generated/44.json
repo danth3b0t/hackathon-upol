@@ -1,0 +1,82 @@
+[
+  {
+    "id": "44-01",
+    "title": "Who has a seat at the survey table?",
+    "user": "Olomouc city participation coordinator",
+    "decision": "Choose which channels and outreach partners to fund for the next municipal consultation round.",
+    "mvp": "A consultation setup worksheet that accepts a proposed audience, recruitment channel, and response target; compares intended coverage with public microzone population and age-group indicators, then outputs a gap checklist and suggested offline recruitment locations to verify with staff.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier, population and age-group indicators, proposed audience, recruitment channel, expected responses, and target subgroup.",
+    "limitation": "The catalogue indicators describe resident population but not who participates in consultations; no response-level survey records or channel conversion rates are available. Audience and channel inputs are planning assumptions."
+  },
+  {
+    "id": "44-02",
+    "title": "Campus voices beyond the lecture hall",
+    "user": "UP student affairs office",
+    "decision": "Select university workplaces where to host short student listening sessions, including sites serving departments with weak representation in a consultation.",
+    "mvp": "A session-planning roster that joins publicly listed UP workplace addresses to department-level student counts and lets organizers flag which sites are already covered; exports a prioritized contact-and-visit list, not a student-level inference.",
+    "entries": [13, 14],
+    "fields": "Faculty or department, student count as of 31 December 2022, workplace name, building code, address, latitude, longitude, and organizer-entered session coverage.",
+    "limitation": "Student counts are from 2022 and are aggregated by workplace; neither individual student locations nor current attendance patterns are available. Department-to-workplace assignment may require manual confirmation."
+  },
+  {
+    "id": "44-03",
+    "title": "Language access for city consultations",
+    "user": "Olomouc public engagement team",
+    "decision": "Decide which consultation materials and outreach events need translated or plain-language versions before launch.",
+    "mvp": "A small planning form combining census-like microzone age/population context with a manually entered list of consultation locations and languages requested during outreach; produces a translation task list and explicitly marks evidence versus requests.",
+    "entries": [3, 7],
+    "fields": "Microzone, population and age-group indicators, event location, requested language, request count entered by staff, and translation status.",
+    "limitation": "The catalogue contains no language proficiency, language preference, or consultation-language fields. Translation demand must be collected through a new voluntary intake; population indicators cannot stand in for language need."
+  },
+  {
+    "id": "44-04",
+    "title": "Consultation hours that reach working residents",
+    "user": "City district consultation organizer",
+    "decision": "Schedule the next public meeting at hours that do not systematically exclude people whose daily presence differs from residents at home.",
+    "mvp": "A meeting-schedule brief that contrasts municipal resident counts with published hourly-presence patterns from open mobile-data portal views and lets organizers record actual event attendance by time slot for future planning.",
+    "entries": [31],
+    "fields": "Municipality, hour of day, day of week, population category, resident count, meeting date/time, and aggregate attendance entered by organizers.",
+    "limitation": "Portal figures are modeled aggregates from four 28-day periods in 2021–23, not current attendance or individual behavior; data are municipality-level and cannot establish why anyone is absent."
+  },
+  {
+    "id": "44-05",
+    "title": "Accessible listening-session route plan",
+    "user": "City accessibility and participation officer",
+    "decision": "Choose pop-up consultation venues near transit and public services for residents who may not travel to central city-hall events.",
+    "mvp": "A venue shortlist and fieldwork route planner using public transport stop locations, routes, schools and service destinations from the regional open catalogue; staff can add candidate venues and verify access on site.",
+    "entries": [22],
+    "fields": "Stop location, transit route, school/service facility location, candidate venue address, walking distance estimate, and staff accessibility checklist.",
+    "limitation": "The catalogue's broad record list does not guarantee that every listed layer is downloadable or city-specific; walking-network detail and step-free access are not established by the indexed records. Verify layers and venue accessibility before deployment."
+  },
+  {
+    "id": "44-06",
+    "title": "Who did we actually hear from?",
+    "user": "Olomouc consultation evaluation officer",
+    "decision": "Decide whether a consultation can be reported as representative enough for a policy decision or must be supplemented with further recruitment.",
+    "mvp": "A privacy-preserving aggregate audit tool: organizers upload counts by self-selected broad age band and neighborhood, enter the matching public population denominators, and receive response-rate gaps plus a clear 'supplement before claiming representativeness' threshold report.",
+    "entries": [3, 7],
+    "fields": "Broad age band, neighborhood or microzone, response count, eligible population denominator, survey period, and optional recruitment channel.",
+    "limitation": "The catalogue supplies population context, not consultation response records. Response counts must be collected voluntarily by the organizer, and coarse microzone population comparisons do not correct nonresponse bias or prove representativeness."
+  },
+  {
+    "id": "44-07",
+    "title": "Street-corner intercept shift allocator",
+    "user": "Municipal outreach volunteer coordinator",
+    "decision": "Assign limited intercept-survey shifts to places and times where everyday users are likely to differ from the existing consultation audience.",
+    "mvp": "A shift-planning board combining open directional pedestrian/cycling/vehicle counts where exposed with staff-entered intercept totals and subgroup coverage; exports a schedule of under-sampled shifts rather than a map of perceptions.",
+    "entries": [4, 29, 30],
+    "fields": "Sensor or profile, timestamp/hour, directional mode counts where available, intercept shift location and time, number approached, completed responses, and voluntary broad audience category.",
+    "limitation": "Traffic and Telraam counts are not demographic profiles or survey participation measures; the linked dashboard/API documentation does not verify all sensor identifiers or fields. Use only downloadable public counts and label any counts unavailable at implementation."
+  },
+  {
+    "id": "44-08",
+    "title": "Public feedback response ledger",
+    "user": "City department consultation lead",
+    "decision": "Assign each received consultation theme to an accountable department and decide which unanswered concerns need a public follow-up before the decision closes.",
+    "mvp": "A lightweight issue-to-response register with no personal records: staff enter anonymized theme, policy topic, owning department, number of submissions, response status, and due date; it checks coverage against the public organizational structure and exports a closure report.",
+    "entries": [22],
+    "fields": "Anonymized feedback theme, topic, submission count, responsible unit, status, due date, and public organizational-unit name.",
+    "limitation": "The catalogue lists the regional authority organizational structure, not Olomouc city departments or actual feedback submissions. A city unit directory and anonymized issue counts are necessary supplementary inputs and are unverified; do not ingest individual records."
+  }
+]

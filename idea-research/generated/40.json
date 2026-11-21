@@ -1,0 +1,82 @@
+[
+  {
+    "id": "40-01",
+    "title": "Roadworks Clash Triage",
+    "user": "Olomouc municipal roadworks coordinator",
+    "decision": "Which proposed road occupation should be rescheduled because another planned work overlaps the same street and dates?",
+    "mvp": "Accept a coordinator-maintained list of proposed works with street segment, start/end dates, work type and owner; snap locations to the open road graph, detect same-segment or adjacent-segment date overlaps, and produce a ranked conflict queue with suggested contact actions.",
+    "entries": [9],
+    "fields": "OpenStreetMap road geometry, road names and classes from entry 09; manually supplied work ID, segment/location, planned start/end, owner and work category.",
+    "limitation": "The catalogue contains no Olomouc roadworks schedule. Work records and dates must be entered by a participating coordinator; OSM completeness and freshness must be checked."
+  },
+  {
+    "id": "40-02",
+    "title": "Dig Once Candidate Register",
+    "user": "Olomouc utility-planning liaison",
+    "decision": "Which proposed works are close enough in place and time to invite another utility owner to coordinate a shared excavation?",
+    "mvp": "Import proposed works as manually entered point/line and date records, find nearby works within a configurable distance and time window, and generate a candidate invitation sheet without asserting that buried utilities exist.",
+    "entries": [9],
+    "fields": "OpenStreetMap road network for named street context; manually supplied project location/geometry, schedule window, work scope and organization contact.",
+    "limitation": "No verified public works pipeline or utility-asset map is identified in the catalogue. Candidate works and contacts require voluntary open project submissions; proximity is only a coordination lead."
+  },
+  {
+    "id": "40-03",
+    "title": "Road Occupation Detour Review",
+    "user": "Olomouc traffic-management officer",
+    "decision": "Which alternative route should be checked or published when a scheduled work closes a road segment?",
+    "mvp": "Let an officer select an OSM road segment, enter closure dates and mode restrictions, compute a basic alternate route on the routable graph, and export a review card identifying affected streets and detour length.",
+    "entries": [9],
+    "fields": "OSM road geometry and routable connectivity; manually entered closure segment, dates, vehicle/mode restriction and review status.",
+    "limitation": "Entry 09 supplies an open regional extract, not an authoritative legal traffic network or live restrictions. A detour is a draft for officer review and needs current access, capacity and signed-route information."
+  },
+  {
+    "id": "40-04",
+    "title": "Work Window Traffic Impact Brief",
+    "user": "Olomouc roadworks permit reviewer",
+    "decision": "Should a proposed work window avoid particular hours because the nearby road profile has high observed traffic?",
+    "mvp": "Allow entry of work location and candidate dates/hours; associate it with the nearest published traffic profile where location matching is possible, summarize observed hourly counts, and flag candidate hours for human review.",
+    "entries": [6, 22],
+    "fields": "Traffic profile counts by time, vehicle class/direction where provided, and profile geometry or identifier; manually supplied work location and candidate schedule.",
+    "limitation": "Entry 06 has sample downloads and entry 22 describes a regional profile service, but neither promises coverage at every work site or current counts. Traffic observations cannot establish closure impact or predict future flows."
+  },
+  {
+    "id": "40-05",
+    "title": "Construction Access and Parking Plan",
+    "user": "Olomouc public-space works site manager",
+    "decision": "Where can a contractor stage vehicles or materials near the work while limiting displacement of public parking?",
+    "mvp": "Compare a manually entered work location and staging footprint with nearby OSM roads and parking features; where available, show published parking-area occupancy summaries as context and export a staging review checklist.",
+    "entries": [5, 9],
+    "fields": "OSM road and mapped parking features; entry 05 parking-area capacity and observed occupancy by date/hour where published; manually entered work area, equipment footprint and dates.",
+    "limitation": "Entry 05 covers a limited set of parking areas and time periods, not curbside or contractor permissions. OSM parking tags may be incomplete; no legal staging inventory is supplied."
+  },
+  {
+    "id": "40-06",
+    "title": "Cycle Route Works Diversion Checklist",
+    "user": "Olomouc cycling-infrastructure project coordinator",
+    "decision": "Which cycle-route links need a temporary safe diversion or explicit closure notice during a roadwork period?",
+    "mvp": "Overlay a coordinator-entered work footprint and dates on open OSM cycle-route ways, enumerate intersecting route segments, and create a checklist for diversion, signage and public notice review.",
+    "entries": [9, 17],
+    "fields": "OSM cycleway/route tags and geometry; entry 17 city cycle-path lines where the public service is accessible; manually supplied work footprint, dates and closure details.",
+    "limitation": "Entry 17 service responses were unavailable during catalogue inspection and route coverage may differ from OSM. Neither source supplies temporary diversion plans or confirms whether a path is legally closed."
+  },
+  {
+    "id": "40-07",
+    "title": "Public Facility Works Notice Planner",
+    "user": "Olomouc works communications officer",
+    "decision": "Which nearby public facilities should receive advance notice of a planned street occupation?",
+    "mvp": "For each manually registered work segment and date, find nearby public facilities from OSM amenity/transport features, draft a recipient checklist and export a notice schedule for staff verification.",
+    "entries": [9],
+    "fields": "OSM mapped schools, healthcare, transit stops and other tagged amenities plus road geometry; manually supplied project location, dates, impact type and notice lead time.",
+    "limitation": "OpenStreetMap facility tags are not an authoritative directory and do not establish operational access or notification obligations. The catalogue has no public works schedule or verified recipient contacts."
+  },
+  {
+    "id": "40-08",
+    "title": "Post-Work Repeat-Dig Watchlist",
+    "user": "Olomouc street maintenance asset coordinator",
+    "decision": "Which newly proposed excavation sites warrant checking for recent resurfacing or another project before issuing a permit?",
+    "mvp": "Keep a manually curated, dated register of completed surface works and proposed excavations; match nearby locations and flag recent interventions for a staff check before approval.",
+    "entries": [9],
+    "fields": "OSM road geometry and names for location normalization; manually recorded completed-work segment, completion date, surface treatment, proposed excavation location and review outcome.",
+    "limitation": "No street-resurfacing history or excavation permit records are verified in the catalogue. The watchlist only becomes useful as agencies contribute records and cannot infer pavement condition or underground assets."
+  }
+]

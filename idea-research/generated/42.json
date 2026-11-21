@@ -1,0 +1,82 @@
+[
+  {
+    "id": "42-01",
+    "title": "Corridor pinch-point screening",
+    "user": "Olomouc Region landscape planner",
+    "decision": "Which landscape bottlenecks should be taken into regional conservation planning for field verification?",
+    "mvp": "Overlay the published migration-corridor geometry with open land-cover and road layers; flag corridor segments intersecting major transport lines or extensive built-up areas and export a ranked field-check list.",
+    "entries": [22, 9],
+    "fields": "Migration corridor geometry and any published corridor identifiers; OSM road class, land-use/land-cover polygons and geometry from regional Geofabrik extract. Supplementary open land-cover source is unverified.",
+    "limitation": "The catalogue names a regional migration-corridor dataset but does not expose its service or schema; road crossings are screening proxies, not measured wildlife barriers or validated corridor condition."
+  },
+  {
+    "id": "42-02",
+    "title": "Nature park management brief",
+    "user": "Olomouc Region nature-park administrator",
+    "decision": "Which designated nature park needs a targeted landscape-management brief first, and what pressures merit site inspection?",
+    "mvp": "Select a regional nature-park polygon, summarize intersecting mapped roads, forest and settlement edges, and produce a one-page park-by-park inspection brief with source links.",
+    "entries": [22, 9],
+    "fields": "Park boundary geometry from the regional nature-parks record; OSM road, forest and settlement feature classes and geometry.",
+    "limitation": "Park boundaries are available as a regional ArcGIS REST layer, but ecological objectives, management plans, habitat quality and condition measurements are not established by these catalogue entries."
+  },
+  {
+    "id": "42-03",
+    "title": "Wildlife-safe road project review",
+    "user": "Olomouc Region road-planning officer",
+    "decision": "Which planned road-maintenance segments overlap mapped migration corridors and should trigger ecological review before works are scheduled?",
+    "mvp": "Load the published winter road-maintenance route geometry and corridor geometry, intersect them, and generate a review queue of overlapping route sections with map and downloadable table.",
+    "entries": [22],
+    "fields": "Winter road-maintenance plan route geometry and road identifiers; migration corridor geometry/identifier. Any segment-name or maintenance-class field is conditional on actual layer schema.",
+    "limitation": "The regional catalogue lists both datasets but did not expose the corridor layer and the maintenance dataset's usable schema was not verified; overlap indicates review priority, not an observed wildlife impact."
+  },
+  {
+    "id": "42-04",
+    "title": "Corridor-sensitive municipal plan checklist",
+    "user": "Municipal land-use planner in Olomouc Region",
+    "decision": "Does a municipality's development plan area overlap a mapped migration corridor, requiring early coordination with conservation authorities?",
+    "mvp": "Accept a municipality or uploaded plan-area polygon, test overlap with the regional corridor layer, and produce a printable checklist naming affected mapped areas and the need for authority review.",
+    "entries": [22, 25],
+    "fields": "Migration corridor geometry; municipality names and boundaries from open municipal boundary data (supplementary open source unverified); optional user-supplied plan polygon.",
+    "limitation": "No planning-permit or municipal zoning polygons are established in the catalogue, so the MVP depends on an uploaded plan area and cannot determine legal restrictions or approve development."
+  },
+  {
+    "id": "42-05",
+    "title": "Habitat-link restoration shortlist",
+    "user": "Regional conservation grant officer",
+    "decision": "Which candidate gaps between mapped natural areas merit a restoration feasibility assessment?",
+    "mvp": "From OSM forest and natural-land polygons, identify narrow gaps separating larger patches, intersect candidates with mapped corridors, and export candidate locations for expert site assessment.",
+    "entries": [9, 22],
+    "fields": "OSM land-use/natural-feature polygon geometry and corridor geometry; patch area, edge distance and intersection are computed from geometry, not assumed source attributes.",
+    "limitation": "OSM mapping completeness and tags vary; mapped forest/natural features are not habitat surveys, and candidate gaps are not evidence of species use or restoration feasibility."
+  },
+  {
+    "id": "42-06",
+    "title": "Corridor-adjacent land stewardship outreach",
+    "user": "Local Action Group (MAS) conservation coordinator",
+    "decision": "Which municipalities in the group's area should receive a corridor-conservation partnership invitation?",
+    "mvp": "Intersect the group's published territorial polygon with the regional migration corridor and municipal boundaries, then create a municipality-level outreach list and simple map.",
+    "entries": [22],
+    "fields": "MAS territorial geometry, migration corridor geometry; municipality boundaries/names from supplementary open data, unverified.",
+    "limitation": "The corridor geometry and exact downloadable schemas need confirmation; municipal overlap cannot identify landowners, parcel-level responsibilities or willing partners."
+  },
+  {
+    "id": "42-07",
+    "title": "Cross-boundary corridor coordination pack",
+    "user": "Olomouc Region conservation liaison",
+    "decision": "Which neighbouring municipalities or local action groups need a shared meeting about a continuous corridor section crossing their administrative areas?",
+    "mvp": "Split corridor lines by intersecting administrative polygons, detect sections spanning multiple jurisdictions, and export a meeting pack showing shared sections and the involved jurisdictions.",
+    "entries": [22],
+    "fields": "Migration corridor geometry; MAS territorial polygons or municipal administrative boundaries and names; the latter boundary source is supplementary open data, unverified.",
+    "limitation": "The catalogue identifies MAS territorial and corridor records but not their exposed field schemas; geometry splitting gives a coordination aid, not an official boundary determination or habitat continuity assessment."
+  },
+  {
+    "id": "42-08",
+    "title": "Protected-park pressure change ledger",
+    "user": "Regional protected-landscape monitoring officer",
+    "decision": "Which nature parks have the largest increase in mapped road or built-up footprint between dated open-map snapshots and should be checked on site?",
+    "mvp": "Compare two archived regional OSM extracts, calculate changes in mapped road/built-up lengths or area within each nature-park polygon, and export a change ledger for monitoring visits.",
+    "entries": [9, 22],
+    "fields": "Nature-park polygon geometry; dated Geofabrik OSM road and built-up feature geometries; derived intersection lengths/areas.",
+    "limitation": "OSM snapshots reflect mapping edits as well as real-world change, and the index does not guarantee archival dates or consistent tagging; results are change-screening signals, not verified construction or ecological pressure."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "18-06",
+  "title": "Research release gate for hospital arrival counts",
+  "user": "FN Olomouc data steward preparing an arrival-statistics release for researchers",
+  "decision": "Which grouping and suppression rules make hospital vehicle-arrival statistics useful for research without exposing small or distinctive gate-time counts?",
+  "mvp": "Prototype a release table from anonymised gate records aggregated by gate, broad date/time period and vehicle type; apply minimum-cell suppression and complementary suppression where totals would reveal suppressed cells, then compare released summaries with unsuppressed aggregates to document utility loss. The workflow is a disclosure/utility review, not an infrastructure or service audit.",
+  "entries": [26],
+  "fields": "Entry 26 lists anonymised vehicle entries/exits, day, place, vehicle type and GPS; the accompanying workbook legend and campus map identify gate/place context. Use only fields verified in the workbook, and omit or generalize GPS in the released table.",
+  "limitation": "The catalogue does not establish exact timestamp granularity, stable gate categories, or a formal privacy guarantee; rare vehicle types and distinctive locations may remain identifying. Validate source fields and suppression thresholds with a disclosure review before any publication."
+}

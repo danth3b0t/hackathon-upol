@@ -1,0 +1,139 @@
+[
+  {
+    "id": "01-06",
+    "status": "gap",
+    "reason": "Olomouc's EnCLOD work provides outdoor heat observations, not a household experiment; Sleep as Android provides sleep tracking, not randomized assignment of shade or ventilation nights with paired summaries. The targeted local and Czech searches did not identify that combined workflow. Unlike 01-04, the decision is based on assigned intervention nights rather than retrospective patterns in self-selected actions; indoor and sleep observations are collected by the participant, not assumed to be in public data.",
+    "queries": [
+      "Olomouc UPOL spánek tropické noci deník spánku randomizovaný pokus domácnost stínění větrání ložnice EnCLOD",
+      "Česko Olomouc individuální experiment aplikace deník spánku větrání ložnice stínění n-of-1 Sleep as Android porovnání intervencí"
+    ],
+    "sources": [
+      {"url": "https://www.geoinformatics.upol.cz/the-enclod-project-delivers-the-first-outputs-from-the-smart-sensor-network-in-olomouc/", "title": "The EnCLOD project delivers the first outputs from the smart sensor network in Olomouc!"},
+      {"url": "https://sleep.urbandroid.org/docs/sleep/automatic_sleep_tracking.html", "title": "Automatic sleep tracking • Sleep as Android Docs"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "05-06",
+    "status": "gap",
+    "reason": "Olomouc's AHČPK schedules flood measures and public communications from modeled flood stages. ČHMÚ publishes warning issuance and validity separately from local flood-stage decisions. The targeted local and CAP searches identified these inputs but not a public pre-publication check that flags conflicting or missing time and stage fields across separately issued notices. The check would use the notices themselves, not perception-map features as operational evidence.",
+    "queries": [
+      "Olomouc povodňová komise aktivní harmonogram varovný systém kontrola shody čas vydání platnost stupeň povodňové aktivity zprávy ČHMÚ povodňové oznámení",
+      "Olomouc povodně ČHMÚ CAP výstrahy porovnání aktualizace platnost vydání SPA obec editor VISO povodňový plán"
+    ],
+    "sources": [
+      {"url": "https://www.olomouc.eu/aktualni-informace/aktuality/31654", "title": "Olomouc má nový nástroj, který pomůže plánovat opatření proti povodním"},
+      {"url": "https://www.chmi.cz/predpoved-pocasi/system-integrovane-vystrazne-sluzby", "title": "Systém integrované výstražné služby"},
+      {"url": "https://www.chmi.cz/predpoved-pocasi/napoveda-k-vystrazne-strance", "title": "Nápověda k výstražné stránce"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "11-08",
+    "status": "exists",
+    "reason": "The 2025 catchment revision already produced a public update at FZŠ Hálkova explaining new streets, reassigned streets and divisions by house number. The city's school portal provides the current catchment lookup, and the superseded ordinance remains published. This demonstrates the change-to-public-guidance workflow; a GIS-generated staff checklist is a different way to prepare it, not evidence of a new public communication decision. An automated GIS diff was not verified.",
+    "queries": [
+      "Olomouc změna školských spádových obvodů porovnání map vyhláška změněné ulice informování školy zápisy geoportál",
+      "Olomouc spádové obvody základních škol data vrstvy archiv vyhláška 2023 2025 porovnání změny"
+    ],
+    "sources": [
+      {"url": "https://www.zshalkova.cz/aktuality/469-vyhlaska-o-skolskych-obvodech", "title": "Vyhláška o školských obvodech – FZŠ Hálkova"},
+      {"url": "https://www.olomouc.eu/aktualni-informace/aktuality/30825", "title": "Nový web přehledně představuje olomoucké školství"},
+      {"url": "https://www.olomouc.eu/administrace/repository/gallery/articles/10_/10813/02-2023.cs.pdf", "title": "Vyhláška č. 2/2023 o školských obvodech základních škol"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "13-05",
+    "status": "data-blocked",
+    "reason": "The regional education analysis already documents a shortage of suitable firms and travel funding needs; IDZOK coordinates vocational partnerships. The school atlas and regional company directory do not verify which worksites are plausible for which vocational specialties. That school/programme-to-suitable-worksite link is needed even for a candidate-placement shortlist; generic employer points and population OD counts cannot distinguish internship geography from general employment geography.",
+    "queries": [
+      "Olomoucký kraj odborná praxe žáků středních odborných škol mapa zaměstnavatelů místa praxí dojížďka duální vzdělávání databáze nabídka",
+      "Krajské centrum odborných praxí Olomoucký kraj mapa databáze firem platforma nabídka praxí místa dopravní dostupnost IDZOK"
+    ],
+    "sources": [
+      {"url": "https://edu.gov.cz/wp-content/uploads/2023/06/Analyticky-podklad-pro-tvorbu-DZ-v-Olomouckem-kraji-1.pdf", "title": "Analytický podklad pro tvorbu dlouhodobého záměru v Olomouckém kraji"},
+      {"url": "https://idzok.cz/", "title": "Implementace dlouhodobého záměru v Olomouckém kraji – IDZOK"},
+      {"url": "https://www.olkraj.cz/podnikani-inovace-a-zamestnanost", "title": "Podnikání, inovace a zaměstnanost | Olomoucký kraj"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "14-03",
+    "status": "uncertain",
+    "reason": "UP already uses STAG for exam dates and room information, and publishes building plans for locating rooms. The reviewed public guides do not establish whether the administrator workflow handles discrepancies in imported venue labels and addresses before publication. A separate check could matter for schedules produced outside STAG, but its need relative to existing room-code validation and the availability of a representative schedule export remain unverified.",
+    "queries": [
+      "Univerzita Palackého Olomouc STAG zkouškové termíny místnosti číselník pracoviště adresy kontrola rozvrh učebny nesoulad zveřejnění",
+      "Olomouc IS STAG zkouškový termín místnost výběr číselník místností nápověda budova adresa zt",
+      "site:stag.zcu.cz IS/STAG zadávání termínů zkoušek vyhledávání místnosti kód budova adresa číselník"
+    ],
+    "sources": [
+      {"url": "https://www.pf.upol.cz/studenti/studium/organizace-studia/", "title": "Organizace studia – Právnická fakulta UP"},
+      {"url": "https://kma.upol.cz/studenti/stag/", "title": "STAG – KMAAM PřF UP"},
+      {"url": "https://wiki.upol.cz/upwiki/Plany_budov", "title": "Plány budov – wiki.upol.cz"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "16-04",
+    "status": "data-blocked",
+    "reason": "KMOL publishes pickup rules and aggregate visitor figures; Neředín explicitly says it does not transfer books from other branches. Branch hours and rules can constrain a scenario but cannot tell how often returns and holds could have been combined, or how many repeat trips a different policy could avoid. No linked, anonymized pickup/return visit sequences or validated sample was found; these are core inputs for a local benefit estimate, not optional enrichment.",
+    "queries": [
+      "Knihovna města Olomouce rezervace vyzvednutí vracení knih na jiné pobočce analýza opakovaných návštěv výpůjční řád",
+      "Olomouc Knihovna města Olomouce výroční zpráva rezervace nevyzvednuté výpůjčky návštěvy podle poboček výdejní box"
+    ],
+    "sources": [
+      {"url": "https://kmol.cz/faq/", "title": "FAQ – Knihovna města Olomouce"},
+      {"url": "https://kmol.cz/knihovna/pobocky/pobocka-neredin/", "title": "Pobočka Neředín – Knihovna města Olomouce"},
+      {"url": "https://kmol.cz/wp-content/uploads/2025/05/vyrocni-zprava-kmol-2024.pdf", "title": "Výroční zpráva Knihovny města Olomouce za rok 2024"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "18-06",
+    "status": "gap",
+    "reason": "FNOL/UP publicly document gate-data analysis and an already anonymized hackathon extract with day, place and vehicle-type context. The targeted release searches did not find a local table-release review that compares grouping and complementary suppression with the unsuppressed aggregate to quantify utility loss. ČSÚ's confidentiality practice is a methodological precedent, not a release review for these hospital counts. The demo can start with documented day-level fields and does not certify publication safety.",
+    "queries": [
+      "Fakultní nemocnice Olomouc analýza vjezdového systému anonymizace agregace statistická důvěrnost potlačení malých četností zveřejnění EnCLOD hackathon",
+      "Olomouc hackathon projekt FNOL zveřejnění agregované vjezdy potlačení četností ČSÚ statistická důvěrnost tabulek sekundární potlačení"
+    ],
+    "sources": [
+      {"url": "https://hackathon.upol.cz/en/data/", "title": "Data | Hackathon Olomouckého kraje"},
+      {"url": "https://www.geoinformatics.upol.cz/projekty/analyza-a-vizualizace-dat-z-vjezdoveho-systemu-fnol/?lang=en", "title": "Analysis and visualization of data from the entrance system of Olomouc University Hospital"},
+      {"url": "https://csu.gov.cz/verejna_databaze_na_internetu_csu", "title": "Veřejná databáze na internetu ČSÚ"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "24-06",
+    "status": "exists",
+    "reason": "The Gdzie Pociąg Olomouc main-station arrivals page already combines train information with station facilities, nearby businesses, posted hours and an open-now filter. Správa železnic separately publishes the official arrival board and facility inventory. A printable last-train card with hours evaluated at arrival rather than now is a narrow adaptation of the same visitor decision, without new availability evidence.",
+    "queries": [
+      "Olomouc hlavní nádraží poslední vlak příjezd noční otevřeno občerstvení čekárna toalety služby stanice otevírací doba České dráhy",
+      "Olomouc hlavní nádraží noční prodejna otevřeno 23:00 24 hodin potraviny Relay Billa Express seznam služby příjezdy",
+      "Olomouc hlavní nádraží Jeremenkova pozdní občerstvení otevírací doba oficiální provozovna nádraží Relay Pont Burger King nosreti"
+    ],
+    "sources": [
+      {"url": "https://ramatika.pl/uk/stantsiia/olomouc-hlavni-nadrazi/prybuttia", "title": "Olomouc Hlavni Nadrazi – прибуття потягів наживо, затримки | Gdzie Pociąg"},
+      {"url": "https://www.spravazeleznic.cz/cestujici/stanice?station=5434362", "title": "Stanice Olomouc hlavní nádraží – Správa železnic"},
+      {"url": "https://provoz.spravazeleznic.cz/tabule/Pages/StationTable.aspx?Arr=1&Key=3073", "title": "Olomouc hlavní nádraží (příjezdy) – TABULE"}
+    ],
+    "duplicate_of": null
+  },
+  {
+    "id": "25-06",
+    "status": "uncertain",
+    "reason": "EnCLOD's public Olomouc workshop slides already compare Envelopa IN/OUT counts and show net campus vehicle change by hour and vehicle type. The city also publishes a calibrated traffic model. Neither reviewed publication establishes the more specific gate-pair review that varies turning and closure assumptions before deciding whether to withhold an OD claim. Simultaneous coverage of the relevant paths for such a test was not verified; a small residual alone cannot substantiate an OD interpretation.",
+    "queries": [
+      "Olomouc EnCLOD směrové profily kordon bilance dopravy matice zdroj cíl kontrola konzistence vjezdy výjezdy model dopravy Envelopa",
+      "Olomouc dopravní průzkum kordonový zdroj cíl kalibrace matice sčítání bilance turning movements Olomouc 2025",
+      "Olomouc Envelopa mobility dashboard directional sensor comparison OD origin destination gate pair traffic flow conservation balance count Anna Olomouc"
+    ],
+    "sources": [
+      {"url": "https://olomouc.digital/wp-content/uploads/2025/06/EnCLOD_open_data.pdf", "title": "(Otevřená) data pro plánování v Olomouci – EnCLOD workshop, slides 49–52"},
+      {"url": "https://kam.olomouc.eu/s/model-dopravy/", "title": "Model dopravy města – Kancelář architekta města Olomouce"},
+      {"url": "https://iot.citiq.cloud/portal/docs/olomouc-traffic/", "title": "Doprava – Olomouc | Data Portal"}
+    ],
+    "duplicate_of": null
+  }
+]

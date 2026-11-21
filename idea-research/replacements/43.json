@@ -1,0 +1,12 @@
+[
+  {
+    "id": "43-02",
+    "title": "Verified procurement revision diff",
+    "user": "Olomouc-region public-records researcher",
+    "decision": "Which documented changes to a procurement record can be established from publicly available versions, and which records need a source check?",
+    "mvp": "Accept two archived, publicly sourced versions of the same procurement record; match only on a verified stable identifier, compare amount and date values where both versions expose them, and produce a source-linked diff showing unchanged, changed, or unverifiable fields.",
+    "entries": [22],
+    "fields": "Record identifier and version/publication timestamp, plus amount and date fields present in each archived version; only fields with documented matching semantics are compared.",
+    "limitation": "Entry 22 verifies a public-contract ArcGIS REST layer but not schema, stable identifiers, version history, or archival completeness. Users must supply independently sourced versions; the MVP neither discovers tenders nor sends alerts, and it must report unverifiable comparisons rather than infer a change."
+  }
+]

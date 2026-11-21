@@ -1,0 +1,82 @@
+[
+  {
+    "id": "12-01",
+    "title": "Preschool capacity stress-test by municipality",
+    "user": "Olomouc Region education planner",
+    "decision": "Which municipalities should receive planning attention for preschool places as the child population changes?",
+    "mvp": "Combine municipality-level births and age/population indicators with open kindergarten locations; expose transparent low/medium/high pressure flags and a downloadable shortlist for human review.",
+    "entries": [22, 25],
+    "fields": "Municipality, annual live births, population by age where available, kindergarten name/location; derived birth trend and child-population proxy.",
+    "limitation": "Catalogue does not verify current licensed capacity, attendance or applications; indicators flag places for investigation, not actual shortages. Age-band availability in entry 25 must be confirmed."
+  },
+  {
+    "id": "12-02",
+    "title": "Kindergarten catchment access audit",
+    "user": "Municipal early-years coordinator",
+    "decision": "Which residential areas lack a reasonably close kindergarten and need a catchment or service review?",
+    "mvp": "Map kindergarten sites against microzone population and estimate straight-line proximity bands; provide an auditable list of microzones outside chosen thresholds.",
+    "entries": [3, 7, 22],
+    "fields": "Microzone geometry, residents/age groups, kindergarten location, user-set distance thresholds; derived nearest-site distance and population potentially distant.",
+    "limitation": "No verified enrollment capacity or official catchment boundaries; straight-line distance is not a travel-time or admission-eligibility measure."
+  },
+  {
+    "id": "12-03",
+    "title": "New housing preschool impact screening",
+    "user": "City spatial-planning officer reviewing redevelopment proposals",
+    "decision": "Should a proposed brownfield redevelopment trigger an early-years capacity assessment before planning proceeds?",
+    "mvp": "Select a brownfield polygon, compare its area and nearby microzone child-population indicators with kindergarten locations, then generate a screening note identifying the need for a formal capacity study.",
+    "entries": [3, 19, 22],
+    "fields": "Brownfield polygon/name/area, nearby microzones, age-group indicators, kindergarten locations, manually entered proposed dwelling count; derived screening flag.",
+    "limitation": "No verified housing-unit proposal counts, household child yield, kindergarten spare places or planning pipeline; user-entered proposal figures are assumptions."
+  },
+  {
+    "id": "12-04",
+    "title": "Preschool commute feasibility checker",
+    "user": "Parent choosing among listed kindergartens",
+    "decision": "Which candidate kindergarten locations are reachable from home using a practical walking or cycling route?",
+    "mvp": "Allow a parent to enter a home address and choose a kindergarten; calculate and compare routes using openly downloadable OSM road/path data, clearly separating routed estimates from confirmed access information.",
+    "entries": [9, 22],
+    "fields": "User-entered origin, kindergarten locations, OSM routable roads/paths, travel mode; derived route distance and estimated duration.",
+    "limitation": "OpenStreetMap completeness and path accessibility vary; catalogue kindergarten listing may not include current opening, eligibility or places. Requires geocoding/routing from supplementary open OSM data."
+  },
+  {
+    "id": "12-05",
+    "title": "Safe arrival street-priority brief for preschools",
+    "user": "City traffic-safety officer coordinating preschool arrival improvements",
+    "decision": "Which kindergarten-adjacent streets merit a site visit or low-cost safety intervention assessment?",
+    "mvp": "Join kindergarten locations to nearby traffic-profile counts and residents' perceived-danger points; produce a ranked site-visit checklist, not an automated safety verdict.",
+    "entries": [6, 22, 27],
+    "fields": "Kindergarten location, nearby traffic profile and count/time if available, danger-map point/geometry, configurable proximity; derived co-location screening score.",
+    "limitation": "Traffic sites are sparse and not necessarily at school gates; perception reports are not child-specific and cannot establish crash risk or causation."
+  },
+  {
+    "id": "12-06",
+    "title": "Preschool outdoor heat exposure action list",
+    "user": "Kindergarten facilities manager deciding where to assess shade and outdoor-space adaptations",
+    "decision": "Which preschool sites should be checked first for heat mitigation on hot days?",
+    "mvp": "Rank kindergarten locations by nearby microzone surface-temperature/greenery indicators and nearby public sensor observations; export a shortlist for on-site shade audits.",
+    "entries": [3, 4, 22],
+    "fields": "Kindergarten location, microzone surface temperature/greenery, sensor location and temperature/time where available; derived proximity and audit priority.",
+    "limitation": "No kindergarten-yard boundaries, shade measurements or indoor temperatures; sensors may be distant and the listed heat-island control view has no files. Results are screening only."
+  },
+  {
+    "id": "12-07",
+    "title": "Preschool access via public transport",
+    "user": "Regional transport planner assessing access to early-childhood services",
+    "decision": "Which kindergarten sites have weak nearby public-transport coverage and warrant a timetable or stop-access review?",
+    "mvp": "Measure distance from kindergarten locations to regional public-transport stops and lines, then create a service-review queue by municipality.",
+    "entries": [22],
+    "fields": "Kindergarten point, stop point, line geometry/name where provided, municipality; derived nearest-stop distance and sites without nearby stops.",
+    "limitation": "Catalogue confirms relevant regional datasets but not their timetable, frequency, operating hours or detailed field schema; proximity alone is not usable service accessibility."
+  },
+  {
+    "id": "12-08",
+    "title": "Preschool site relocation and reuse shortlist",
+    "user": "Municipal property and early-years teams",
+    "decision": "Which existing brownfield parcels could be investigated as candidate sites for a new or expanded preschool?",
+    "mvp": "Filter brownfields by mapped area and proximity to microzones with child-population indicators and existing kindergartens; generate a parcel comparison sheet for feasibility review.",
+    "entries": [3, 19, 22],
+    "fields": "Brownfield name/polygon/area, microzone population/age groups and greenery, kindergarten locations, user-set minimum area and distance criteria.",
+    "limitation": "Brownfield records do not establish ownership, contamination, zoning, building condition, utilities or acquisition feasibility; no capacity data."
+  }
+]

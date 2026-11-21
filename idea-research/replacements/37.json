@@ -1,0 +1,10 @@
+{
+  "id": "37-02",
+  "title": "Creative activity equipment-pool evidence brief",
+  "user": "Olomouc cultural coalition coordinator deciding what equipment to include in a shared pilot loan pool",
+  "decision": "Which shared equipment categories should the coalition include in an initial loan-pool pilot, based on publicly documented cultural and creative activities?",
+  "mvp": "Take a dated, bounded sample of publicly documented cultural and creative activities in Olomouc, classify each activity using its public description into explicit equipment-need categories (for example audio, lighting, projection, fabrication or textiles), and produce a transparent count matrix with source links and coding notes to inform the pilot's equipment mix.",
+  "entries": [22],
+  "fields": "For the regional open-data catalogue's cultural and creative industries operator layer: operator/activity name, published activity or sector description, location, and any exposed date or record metadata. Preserve source URL and retrieval/sample date for each sampled record; classify only from documented activity text.",
+  "limitation": "The catalogue confirms the regional open-data record 'provozovatelé kulturně kreativních odvětví' and its ArcGIS REST layer, but does not establish that the layer exposes activity descriptions or dates. Verify schema and usable dated records before building the sample; if those fields are absent, the proposed classification cannot be supported from this source. Public activity descriptions do not document actual equipment holdings, demand, technical specifications or loan willingness, and inferred needs are only a transparent planning proxy—not a facility access, rental, scheduling, organiser-contact or energy assessment."
+}

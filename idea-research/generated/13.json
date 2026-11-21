@@ -1,0 +1,82 @@
+[
+  {
+    "id": "13-01",
+    "title": "Where the next vocational cohort should go",
+    "user": "Olomouc Region secondary-education planner",
+    "decision": "Choose which municipalities merit outreach or a new secondary/vocational program based on youth population and existing school locations.",
+    "mvp": "Combine municipality population age structure with secondary-school locations; output a ranked shortlist of municipalities distant from existing school sites and a transparent map.",
+    "entries": [22, 25],
+    "fields": "School coordinates/type from the regional secondary-schools layer; municipality population by age and municipality identifier from ČSÚ demographic workbook.",
+    "limitation": "The index confirms the datasets but not specific age-band fields or current school capacity; use only confirmed fields after inspecting source schemas. Age-appropriate population projections are supplementary and unverified."
+  },
+  {
+    "id": "13-02",
+    "title": "Open-day route and outreach planner",
+    "user": "Admissions coordinator at an Olomouc secondary vocational school",
+    "decision": "Select a compact sequence of towns for school visits and open-day promotion to reach communities with practical transport access.",
+    "mvp": "Show public transport stops and regional lines near secondary-school campuses; let staff select towns and export a visit itinerary for manual scheduling.",
+    "entries": [22],
+    "fields": "Secondary-school and school-facility locations; public transport line geometry; stop locations.",
+    "limitation": "Catalogue verifies locations and lines/stops, not service timetables, journey times or admission areas. Timetable feed (e.g. open GTFS) is a supplementary source, unverified."
+  },
+  {
+    "id": "13-03",
+    "title": "Dormitory need screening for regional students",
+    "user": "Regional education facilities officer",
+    "decision": "Identify secondary schools where commuting distance suggests investigating additional student accommodation.",
+    "mvp": "Compare secondary-school sites with regional transport stops and population centres, then flag schools with limited nearby transit connections for follow-up.",
+    "entries": [22],
+    "fields": "School locations and school-facility locations; stop coordinates and line geometry.",
+    "limitation": "The index lists student accommodation facilities separately but provides no bed counts, occupancy, student origins or schedules. Any need score is a screening proxy, not a demand estimate; open timetable data would be supplementary and unverified."
+  },
+  {
+    "id": "13-04",
+    "title": "UP campus student load brief",
+    "user": "UP faculty operations manager",
+    "decision": "Decide which campus workplaces need operational coordination or student-facing service review because of their student counts.",
+    "mvp": "Join 2022 student counts by faculty/department with 2023 workplace names and coordinates; generate a faculty-to-site allocation brief and mark unmatched units for review.",
+    "entries": [13, 14],
+    "fields": "Faculty or department, student count and unassigned-guarantor share; workplace name, faculty code, building code, address, latitude and longitude.",
+    "limitation": "Student counts are a single 31 December 2022 snapshot and not individual records. Unit codes may not align across workbooks; no class schedule, room capacity or daily attendance is supplied."
+  },
+  {
+    "id": "13-05",
+    "title": "Teaching-space energy review queue",
+    "user": "UP sustainability and campus facilities coordinator",
+    "decision": "Choose which university buildings should receive an energy-use audit or efficiency review first.",
+    "mvp": "Create a building-level review queue from reported utility quantities and costs across 2020–2022, allowing manual matching to workplace buildings by address or consumption-point label.",
+    "entries": [14, 15, 16],
+    "fields": "Building/address and faculty code; reporting period, consumption-point label, utility quantities, amounts and totals; report action context.",
+    "limitation": "The listed energy files cover 2020–2022 although the catalogue title says 2021–2023. Consumption points may not resolve to unique buildings; no floor area, occupancy, classroom timetable or weather-normalized benchmark is confirmed."
+  },
+  {
+    "id": "13-06",
+    "title": "International-student support location brief",
+    "user": "UP international student support office",
+    "decision": "Choose which faculty workplaces should host targeted Czech-language or orientation support for international students in Czech-taught programs.",
+    "mvp": "Summarize international-student counts by the available program/faculty categories and associate relevant UP workplace sites where the public workbook provides a reliable match; export a support-planning brief.",
+    "entries": [10, 14],
+    "fields": "Counts and grouping labels in the international-student workbook; workplace faculty code, name and address.",
+    "limitation": "Entry 10 describes counts but does not document detailed columns beyond the workbook name; it is not individual-level data and may not support campus-level linkage. The 2024 snapshot says nothing about current enrollment or class schedules."
+  },
+  {
+    "id": "13-07",
+    "title": "Low-carbon campus operations shortlist",
+    "user": "UP estate and sustainability manager",
+    "decision": "Select university buildings for an operational intervention such as heating controls, water-saving checks or electricity review.",
+    "mvp": "Join reported utility quantities/costs to building and workplace registers where labels match, then produce an intervention shortlist with evidence and unresolved matches.",
+    "entries": [14, 15, 16],
+    "fields": "Building and workplace addresses; consumption period, utility type, quantities and costs; sustainability report action categories.",
+    "limitation": "Energy measurements are by consumption point and the documented files end in 2022; building matching and report action detail require validation. No room-level use, teaching timetable, occupancy or emissions factors are confirmed."
+  },
+  {
+    "id": "13-08",
+    "title": "School transport contingency planner",
+    "user": "Regional vocational-school administrator coordinating a disrupted teaching day",
+    "decision": "Decide which school sites need an alternate arrival or remote-learning contingency when transport connections are disrupted.",
+    "mvp": "For each secondary-school site, list nearby public-transport stops and lines and let staff record a manual disruption notice and affected campuses; export a contact/contingency checklist.",
+    "entries": [22],
+    "fields": "Secondary-school coordinates; public-transport stop positions and line geometry; manually entered disruption area and notice validity.",
+    "limitation": "Open catalogue data verifies network locations only, not live disruption status, departure times, school bell schedules, student home locations or school contact details. Live alerts and timetable fields are supplementary and unverified."
+  }
+]

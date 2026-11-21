@@ -1,0 +1,82 @@
+[
+  {
+    "id": "49-01",
+    "title": "Open Data License Linter",
+    "user": "A UPOL student building a public hackathon app",
+    "decision": "Can this dataset be legally reused, redistributed, and included in a reproducible demo?",
+    "mvp": "A form accepts dataset URL, declared license, attribution text, and intended use; emits a human-readable pass/warn/block report plus an attribution snippet and records which license facts were explicit versus missing.",
+    "entries": [8, 9, 12, 15, 25],
+    "fields": "source_url, provider, declared_license, attribution, intended_use, redistribution_plan",
+    "limitation": "The index does not verify license terms for every linked file; tool must distinguish missing evidence from a legal conclusion and request users to inspect provider terms."
+  },
+  {
+    "id": "49-02",
+    "title": "Dataset Provenance Lockfile",
+    "user": "A civic-tech developer maintaining a data-backed application",
+    "decision": "Can I rebuild this exact application later from the same source versions?",
+    "mvp": "CLI records chosen catalogue entries, download URLs, retrieval time, file checksums, declared format/license, and transformation command into a lockfile; a verify command detects changed files and outputs a reproducibility report.",
+    "entries": [5, 9, 12, 15, 25, 27],
+    "fields": "entry_number, source_url, retrieved_at, checksum, file_format, license_claim, transformation",
+    "limitation": "Some services are live and mutable or inaccessible at times; a checksum records bytes obtained but does not guarantee the provider retains the same version or permits archiving."
+  },
+  {
+    "id": "49-03",
+    "title": "Schema Drift Sentinel",
+    "user": "A data engineer consuming municipal or regional ArcGIS open datasets",
+    "decision": "Did a published layer's structure change in a way that will break my ingestion pipeline?",
+    "mvp": "Given a public service URL and layer, periodically fetches metadata and a small public sample, snapshots field names/types, geometry type, and spatial reference, then produces a diff and CI-friendly alert.",
+    "entries": [17, 18, 19, 20, 22],
+    "fields": "service_url, layer_id, field_name, field_type, geometry_type, spatial_reference",
+    "limitation": "The index notes some service responses were unavailable and does not establish stable layer IDs or uptime; service access and metadata must be checked before relying on monitoring."
+  },
+  {
+    "id": "49-04",
+    "title": "Open Catalog Harvest Recipe",
+    "user": "A local journalist or researcher who needs a repeatable collection of municipal data",
+    "decision": "Which currently discoverable catalogue records match a topic, and how can I fetch their openly listed distributions again?",
+    "mvp": "Searches a curated list of public catalogue record URLs, extracts title/provider/distribution URL/media type where present, and exports a dated CSV plus a runnable fetch manifest; unknown metadata is flagged rather than inferred.",
+    "entries": [22, 23, 25],
+    "fields": "record_title, record_url, provider, distribution_url, media_type, accessed_date",
+    "limitation": "Regional interactive catalogue listings did not render during inspection, and some record links resolve only to a provider search page; harvest coverage will be partial."
+  },
+  {
+    "id": "49-05",
+    "title": "CSV-to-Analysis Notebook Packager",
+    "user": "A UPOL student handing a data analysis to a supervisor",
+    "decision": "Can another person rerun my analysis from the openly downloadable source files without guessing setup steps?",
+    "mvp": "A template notebook accepts public CSV/XLSX files, writes a manifest of source URL, checksum, sheet selection, parsing choices, and software versions, then bundles notebook, outputs, and a one-command rerun script.",
+    "entries": [5, 6, 13, 15, 25],
+    "fields": "source_url, checksum, worksheet, delimiter, encoding, date_parse_rule, dependency_versions",
+    "limitation": "The catalogue describes available tables but does not guarantee consistent encodings, column schemas, or stable URLs; parsing choices require human confirmation."
+  },
+  {
+    "id": "49-06",
+    "title": "Open Data Field Dictionary Builder",
+    "user": "A city data steward preparing datasets for external developers",
+    "decision": "What does each field mean, and what should a consumer expect before writing code against this dataset?",
+    "mvp": "A small authoring interface lets a steward define field name, plain-language meaning, unit, example, allowed values, null semantics, and provenance; exports a machine-readable JSON Schema and Markdown dictionary.",
+    "entries": [6, 12, 14, 15, 25],
+    "fields": "field_name, description, unit, example, enum_values, nullable, source_entry, update_frequency",
+    "limitation": "The catalogue only confirms some fields and points to route metadata in one case; meanings, null conventions, and update frequency must be supplied by the data owner, not invented."
+  },
+  {
+    "id": "49-07",
+    "title": "Dataset Change Citation Generator",
+    "user": "A UPOL researcher citing a public dataset in a report or repository",
+    "decision": "How do I give readers enough information to identify the exact data release and reproduce my citation?",
+    "mvp": "User enters catalogue entry, provider, resource URL, retrieval date, resource title, and optional version/checksum; generates a formatted citation and a compact provenance block for reports and README files.",
+    "entries": [9, 12, 15, 25, 27],
+    "fields": "dataset_title, provider, catalogue_entry, resource_url, version_or_date, accessed_date, checksum, license",
+    "limitation": "Several sources are rolling downloads without a versioned release; citation can identify retrieval time and checksum but cannot assert that this is the provider's canonical version."
+  },
+  {
+    "id": "49-08",
+    "title": "Public Data Endpoint Smoke-Test Kit",
+    "user": "A regional open-data publisher responsible for developer-facing services",
+    "decision": "Are advertised public download and API links reachable and returning the expected kind of response today?",
+    "mvp": "A scheduled checker tests a supplied allowlist of public URLs for HTTP status, content type, basic parseability, and whether expected catalogue formats are offered; creates a dated status report without storing data rows.",
+    "entries": [8, 17, 18, 19, 20, 22, 23],
+    "fields": "url, expected_status, expected_media_type, expected_format, check_time, response_status, parse_result",
+    "limitation": "A successful HTTP response does not prove completeness, freshness, license suitability, or semantic correctness; some endpoints were unavailable during catalogue inspection and may remain unstable."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "29-02",
+    "title": "Perceived Heat and Station Exposure Interpretation Check",
+    "user": "Olomouc city climate-adaptation analyst preparing a resident-facing heat consultation",
+    "decision": "At matched locations, where do seasonal resident heat perceptions and nearby measured station exposure diverge, and how should that affect interpretation of consultation feedback?",
+    "mvp": "Match summer perceived-temperature map locations to the nearest suitable public meteorological station, compare the available seasonal summaries at an explicitly stated spatial and temporal scale, and produce a comparison table and map highlighting agreement, disagreement, and unmatched records for consultation interpreters. This assesses interpretation of feedback only; it does not propose site works.",
+    "entries": [27, 28, 3],
+    "fields": "Summer perception geometry and published category from the resident heat map; station geometry, timestamp and temperature observations from the Olomouc meteorological/station time-series resources; matched distance, overlapping season/time window, observation count and comparison summary.",
+    "limitation": "Resident perceptions and station measurements differ in scale, timing and meaning; nearest-station readings are not measurements at respondents' locations. Match only where source fields and overlapping periods are verifiable, show unmatched/low-coverage cases, and do not interpret disagreement as a local temperature or causal effect. This is for consultation interpretation, not site works."
+  },
+  {
+    "id": "29-04",
+    "title": "Co-Located Suggestions Reconciliation Agenda",
+    "user": "Olomouc public-consultation moderator preparing a facilitated discussion of conflicting place-based suggestions",
+    "decision": "Where do open perception GeoJSON layers place different resident concerns together, and what concrete questions should a moderator ask to reconcile them without deciding which infrastructure should win?",
+    "mvp": "Overlay available open fear and cycling-perception GeoJSON features, identify locations where distinct suggestion themes overlap or fall within a stated proximity, and prepare a moderator's case sheet for each co-location. Each sheet records the source themes and geometry and offers neutral, specific prompts about the situations, users, times, and trade-offs participants mean; it produces discussion questions, not a ranking, recommendation, or new public map.",
+    "entries": [27, 28],
+    "fields": "Verified GeoJSON feature geometry and available published category/theme attributes from the fear and cycling-perception layers; source feature references; overlap/proximity rule and resulting co-location groups; generated agenda questions tied to the observed themes.",
+    "limitation": "Layer schemas and category fields must be verified before use; co-location indicates spatial coincidence, not that the same people submitted both suggestions or that either claim is representative or objectively true. Proximity is a discussion aid, not a conflict score. Use only open layers, retain source references for moderator review, and do not rank infrastructure, assess survey coverage, suppress data, or publish new maps."
+  }
+]

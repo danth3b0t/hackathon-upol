@@ -1,0 +1,82 @@
+[
+  {
+    "id": "04-01",
+    "title": "Rain-Ready Campus Opening Checklist",
+    "user": "UP facilities duty manager for Envelopa campus",
+    "decision": "Which campus access points and outdoor areas should be checked or temporarily closed before an intense shower?",
+    "mvp": "A campus checklist builder overlays open OSM paths and buildings with a stormwater low-spot proxy derived from terrain; user exports a prioritized inspection sheet with location, check and status.",
+    "entries": [9, 14],
+    "fields": "OSM paths/buildings and coordinates; UP workplace building code, name, address, latitude, longitude; supplementary open elevation raster and campus boundary (unverified).",
+    "limitation": "Catalogue entries provide no campus drainage assets, observed ponding, rainfall forecast or validated flood-depth model; terrain proxy only prioritizes field inspection."
+  },
+  {
+    "id": "04-02",
+    "title": "Underpass Closure Trigger Card",
+    "user": "Olomouc municipal road-operations dispatcher",
+    "decision": "When does a low road segment merit a crew visit or a precautionary temporary closure during a cloudburst?",
+    "mvp": "An operator sets a rainfall trigger and sees road segments intersecting terrain-derived depressions, with a printable dispatch card recording trigger, inspection and closure decision.",
+    "entries": [4, 9, 17],
+    "fields": "Weather-station timestamp, rainfall amount if present (not verified), temperature, humidity, wind; OSM road geometry; city cycle-path geometry as supplementary route context.",
+    "limitation": "Entry 04 lists weather fields but not rainfall; local elevation, underpass inventory and road-closure status are not catalogued, so rainfall and low-point inputs need open supplementary sources or field confirmation."
+  },
+  {
+    "id": "04-03",
+    "title": "Storm-Safe Walk Route Notice",
+    "user": "Olomouc public-transport stop-accessibility coordinator",
+    "decision": "Which walking approaches to bus stops should be flagged for inspection or detour after intense rain?",
+    "mvp": "Combine open road/path network and public stop locations with terrain low-point screening to propose alternate dry-ish approaches, then produce a stop-by-stop notice for staff validation.",
+    "entries": [9, 22],
+    "fields": "OSM pedestrian paths/roads; regional public transport stop coordinates and line association; supplementary open elevation data and current rain information (unverified).",
+    "limitation": "Regional catalogue identifies stop data but does not confirm detailed footpath connectivity, sidewalk condition, drainage or live service changes; model cannot certify a route as passable."
+  },
+  {
+    "id": "04-04",
+    "title": "Rain-Event Parking Relocation Planner",
+    "user": "Olomouc parking-area operations supervisor",
+    "decision": "Which parking areas should be prioritized for advance vehicle relocation or post-storm inspection?",
+    "mvp": "For each parking area, compare monthly/hourly occupancy patterns with a terrain-based surface-water exposure proxy and generate an event checklist showing likely vehicle load and site inspection priority.",
+    "entries": [5, 9],
+    "fields": "Parking capacity, vehicle entries/exits by day and month, occupancy by hour; OSM parking polygons; supplementary open elevation and rainfall records (unverified).",
+    "limitation": "Published parking files are monthly and occupancy semantics vary by file; no drainage, parking polygon coordinates, real-time occupancy feed or verified rainfall field is guaranteed."
+  },
+  {
+    "id": "04-05",
+    "title": "Rain-Event Traffic Detour Brief",
+    "user": "Olomouc traffic management centre shift lead",
+    "decision": "Which monitored traffic approaches should receive a detour message or post-rain capacity check?",
+    "mvp": "Compare traffic profile counts around rain-event timestamps with baseline by profile and hour, then draft a shift brief listing unusual drops/spikes and the profile locations for manual road inspection.",
+    "entries": [6, 9],
+    "fields": "Traffic profile, direction, timestamp, hourly/15-minute vehicle count and vehicle class where available; OSM road network; supplementary open rainfall time series (unverified).",
+    "limitation": "Traffic sample files are examples and profile coordinates or closures are not assured; temporal coincidence cannot establish water disruption without rainfall and incident ground truth."
+  },
+  {
+    "id": "04-06",
+    "title": "Neighborhood Runoff Retrofit Triage",
+    "user": "Olomouc municipal blue-green infrastructure planner",
+    "decision": "Which microzones should be screened first for permeable-surface or rain-garden retrofit feasibility?",
+    "mvp": "Rank 61 microzones by available greenery, buildings, population and surface-temperature indicators plus an open terrain-derived runoff accumulation proxy; export a shortlist for engineering survey.",
+    "entries": [3, 7, 9],
+    "fields": "Microzone greenery, buildings, dwellings, population and surface temperature indicators; OSM land cover/building geometry; supplementary open elevation and imperviousness layers (unverified).",
+    "limitation": "Microzone versions and fields need schema inspection; no soil infiltration, storm sewer capacity, rainfall intensity or parcel ownership is established, so ranking is screening rather than engineering design."
+  },
+  {
+    "id": "04-07",
+    "title": "Street-Level Waterlogging Report Triage",
+    "user": "Olomouc city service-request coordinator",
+    "decision": "Which crowd-reported wet or impassable locations should be grouped into a maintenance inspection work order?",
+    "mvp": "A small public reporting form captures location, time, water depth band, passability and photo; it clusters reports against the open street network and outputs a deduplicated work-order queue, optionally cross-checking fear/perception map hotspots.",
+    "entries": [9, 27, 28],
+    "fields": "New voluntary report coordinates, time, depth band, passability, optional photo; OSM streets; existing perception-map geometry only as contextual reference.",
+    "limitation": "Catalogue perception maps are not verified stormwater incident reports and may be sparse or old; new submissions are needed, and reports are not a substitute for official hazard assessment."
+  },
+  {
+    "id": "04-08",
+    "title": "Rain-Ready Outdoor Event Go/No-Go Sheet",
+    "user": "UP campus event safety coordinator",
+    "decision": "Should an outdoor event move, postpone, or activate a wet-weather access plan based on forecast and site exposure?",
+    "mvp": "Event organizer enters event footprint, hours and attendance; a checklist combines open campus/building context with a supplied public forecast and terrain exposure proxy to create a documented go/no-go review sheet.",
+    "entries": [9, 14, 16],
+    "fields": "User-entered footprint, event hours and attendance; UP workplace address/coordinates; OSM buildings/paths; supplementary public forecast and elevation data (unverified).",
+    "limitation": "No event schedule, forecast, drainage condition or campus inundation record appears in the catalogue; this is a decision aid requiring an organizer-provided forecast and human safety sign-off."
+  }
+]

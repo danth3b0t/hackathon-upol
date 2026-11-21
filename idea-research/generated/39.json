@@ -1,0 +1,82 @@
+[
+  {
+    "id": "39-01",
+    "title": "Certified Producer Wholesale Shortlist",
+    "user": "A regional grocery buyer deciding which certified local products to approach for a seasonal shelf",
+    "decision": "Which officially recognized producers and products match a chosen category and offer a credible regional provenance story?",
+    "mvp": "Load the open catalogue of regional-brand certified products and present a buyer's shortlist by product/category, with producer/contact discovery marked for manual follow-up; support a simple export for outreach.",
+    "entries": [22],
+    "fields": "Catalogue title certifikované produkty pod regionálními značkami Olomouckého kraje; supplement with verified product and producer attributes only if present in the open record. Optional open producer contact details: unverified supplementary data.",
+    "limitation": "The index verifies the dataset record but not its downloadable schema or fields; do not promise prices, stock, wholesale terms, contacts, or current certification until verified."
+  },
+  {
+    "id": "39-02",
+    "title": "Awarded Food Product Buyer Brief",
+    "user": "An independent shop owner selecting a small assortment of award-winning regional foods",
+    "decision": "Which products recognized by the Regionální potravina competition are suitable candidates for a new assortment and what award context can be shared with customers?",
+    "mvp": "Import the open ArcGIS layer for awarded products, create product cards from verified attributes, and export a focused enquiry list for the shop's own supplier contact process.",
+    "entries": [22],
+    "fields": "Open layer record 'oceněné produkty soutěže Regionální potravina Olomouckého kraje' (ArcGIS REST, layer 2); use only fields confirmed in its schema, such as product/award/producer if available.",
+    "limitation": "The index confirms a public layer, not its field schema, currentness, or sales availability; awards are not evidence of current production or wholesale supply."
+  },
+  {
+    "id": "39-03",
+    "title": "Regional Product Provenance Label Maker",
+    "user": "A deli marketing manager preparing accurate shelf cards for locally certified products",
+    "decision": "What provenance and recognition wording can be safely printed for each listed regional product?",
+    "mvp": "Turn the open regional-brand certified-products catalogue into printable draft shelf labels, preserving source wording and requiring human approval for each label before print.",
+    "entries": [22],
+    "fields": "Catalogue record 'certifikované produkty pod regionálními značkami Olomouckého kraje'; product name, brand/certification, maker and locality only where explicitly supplied in the open record.",
+    "limitation": "The record's actual downloadable fields and license are not described in the index; do not infer ingredients, production method, or certification validity dates."
+  },
+  {
+    "id": "39-04",
+    "title": "Producer Pickup-Day Route Planner",
+    "user": "A small regional producer coordinating delivery and collection stops with retailers",
+    "decision": "In what order should the producer visit a chosen set of retailer and market pickup points on a delivery day?",
+    "mvp": "Let the producer enter their depot and manually chosen buyer/pickup addresses, geocode via a verified open source or manual pin, and calculate a road route using the open regional OSM extract; let them attach relevant certified-product records as a printable delivery list.",
+    "entries": [9, 22],
+    "fields": "OpenStreetMap Olomoucký kraj extract roads and routable network; catalogue record 'certifikované produkty pod regionálními značkami Olomouckého kraje' for optional product selection; retailer stops are user-entered.",
+    "limitation": "OSM may omit restrictions, closures, access rules, or recent road changes; the catalogue does not contain verified retailer locations or delivery schedules. Routing engine/traffic data are supplementary and must be verified open."
+  },
+  {
+    "id": "39-05",
+    "title": "Rural Retail Pickup Catchment Checker",
+    "user": "A village shop cooperative assessing whether a proposed weekly local-producer pickup point is reachable by public transport",
+    "decision": "Which candidate pickup point is most accessible to nearby municipalities by the published regional transit network?",
+    "mvp": "Accept candidate pickup locations and compare straight-line proximity to open regional public-transport stops and route lines, presenting a transparent screening list for cooperative discussion.",
+    "entries": [22],
+    "fields": "ArcGIS layer 'linky hromadné dopravy v Olomouckém kraji' and/or 'zastávky hromadné dopravy v Olomouckém kraji'; user-entered candidate pickup coordinates; optionally regional certified products catalogue [22] to identify participating product categories.",
+    "limitation": "The index identifies open layers but not schedules or detailed schemas; proximity to a stop does not establish service frequency, operating hours, or a viable customer base."
+  },
+  {
+    "id": "39-06",
+    "title": "Tourist Information Local-Goods Referral Kit",
+    "user": "A regional tourist information centre staff member assembling a visitor handout for local food and craft discovery",
+    "decision": "Which open, officially recognized regional products can be referred to visitors, alongside which tourist information centres can direct them onward?",
+    "mvp": "Create a printable product discovery sheet from the regional product award/certification records, paired with verified TIC locations from the open regional layer; mark retailer locations as an explicit manually maintained supplement.",
+    "entries": [22],
+    "fields": "Regional product layers 'oceněné produkty soutěže Regionální potravina Olomouckého kraje' and 'oceněné produkty soutěže Výrobek Olomouckého kraje'; 'turistická informační centra v Olomouckém kraji' ArcGIS layer; use only confirmed schema fields.",
+    "limitation": "TICs may not sell or stock any listed products; the index does not verify product schemas, outlet stockists, opening hours, or whether products remain available."
+  },
+  {
+    "id": "39-07",
+    "title": "Local Product Pop-Up Site Feasibility Screen",
+    "user": "A regional market organizer choosing among vacant sites for a producer pop-up",
+    "decision": "Which candidate brownfield site merits a feasibility visit for a temporary local-producer market, considering parcel scale and nearby population context?",
+    "mvp": "Allow organizer to select public brownfield polygons and rank them by area and nearby microzone population/building context; output a visit checklist, not an automated permit or suitability decision.",
+    "entries": [3, 19],
+    "fields": "City Brownfield polygons with names/descriptions/areas [19]; Olomouc microzones aggregated population, buildings and dwellings [3]; user-entered market requirements and candidate dates.",
+    "limitation": "Brownfield status does not imply availability, ownership permission, utilities, safety, or legal suitability; microzone indicators are aggregate and cannot establish demand."
+  },
+  {
+    "id": "39-08",
+    "title": "Regional Foods for Public Procurement Discovery",
+    "user": "A public-sector canteen procurement officer seeking regional producers to invite to a future market-sounding exercise",
+    "decision": "Which publicly recognized regional food products and makers should be included in a non-exclusive supplier discovery list before drafting procurement requirements?",
+    "mvp": "Search open regional food award and certification listings, export source-attributed product candidates, and provide a neutral checklist for the officer to verify capacity and run a compliant procurement process.",
+    "entries": [22],
+    "fields": "Open regional catalogue layers 'oceněné produkty soutěže Regionální potravina Olomouckého kraje' and 'oceněné produkty soutěže Výrobek Olomouckého kraje'; product, category, maker and award year only if fields exist.",
+    "limitation": "Awards do not establish capacity, prices, procurement eligibility, delivery terms, or current supply; this is supplier discovery only, not a product recommendation or procurement award."
+  }
+]

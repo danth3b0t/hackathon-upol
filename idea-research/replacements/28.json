@@ -1,0 +1,12 @@
+[
+  {
+    "id": "28-08",
+    "title": "Pedestrian Path Endpoint Topology Review",
+    "user": "Olomouc municipal pedestrian-network data steward preparing an OSM quality-review queue",
+    "decision": "Which apparent endpoint discontinuities in mapped pedestrian paths are topology errors suitable for an evidence-backed mapping edit, and which need field confirmation as possible physical gaps?",
+    "mvp": "Extract pedestrian-relevant OSM ways from the openly downloadable Olomoucký kraj Geofabrik extract; find nearby unconnected way endpoints, classify candidates by endpoint distance, tags and nearby mapped crossings/links, and produce an editable case sheet with OSM object references, map context and an explicit evidence checklist. The workflow separates likely digitizing/topology issues from uncertain on-the-ground gaps and proposes no new links, route comparisons or journey calculations.",
+    "entries": [9],
+    "fields": "OSM way and node identifiers, pedestrian-relevant highway/footway/path/pedestrian tags, access tags, geometry and endpoint coordinates; computed endpoint separation and local connection context; reviewer-entered evidence status and disposition.",
+    "limitation": "The catalogue verifies current and dated regional OSM extracts, not a surveyed pedestrian inventory or ground truth. Geometric proximity and tags can identify review candidates but cannot prove a path connection exists physically or legally; ambiguous cases require field verification, and the classifier must not auto-edit OSM."
+  }
+]

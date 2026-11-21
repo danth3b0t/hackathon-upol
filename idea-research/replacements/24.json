@@ -1,0 +1,12 @@
+[
+  {
+    "id": "24-06",
+    "title": "Last-train arrival readiness card",
+    "user": "Olomouc visitor-information desk staff preparing practical guidance for passengers arriving on the last train",
+    "decision": "Tell a late-arriving passenger which documented station-area amenities or retail services are likely to be open on arrival, and what facilities are available at the station.",
+    "mvp": "Combine published rail arrival times with documented station amenities and retail opening hours into a time-specific arrival card. Flag services whose published hours cover the scheduled arrival and distinguish station facilities from nearby businesses; do not plan routes or recommend a route.",
+    "entries": [9, 22],
+    "fields": "Published rail station name and scheduled arrival time; documented station amenity names, locations and availability; nearby retail/service name, location and published opening-hours intervals. Match records to the Olomouc station and compare arrival time against stated opening intervals.",
+    "limitation": "The regional open-data index identifies a rail-station layer, but its distributions were not confirmed; the cited sources do not establish a unified timetable, station-amenity or retailer-hours feed. Populate from verifiable published records and label missing or stale hours; scheduled arrival and posted opening times do not guarantee actual operation. This is arrival readiness information, not a route planner."
+  }
+]

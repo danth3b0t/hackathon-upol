@@ -1,0 +1,12 @@
+[
+  {
+    "id": "16-04",
+    "title": "Library return-and-reservation trip reducer",
+    "user": "Olomouc public-library network operations coordinator reviewing how existing branches handle returns and reserved-item collection.",
+    "decision": "Would changing the sequence or branch assignment of returns and reservation pickups reduce repeat trips for library users?",
+    "mvp": "Build a small scenario comparison tool using staff-entered branch locations, opening times, return rules, reservation destination/current branch, and anonymized trip episodes. Compare the current process with alternative sequencing or assignment rules and report estimated repeat visits and distance; do not recommend a new branch or outreach stop.",
+    "entries": [9],
+    "fields": "Staff-verified existing branch coordinates and opening intervals; manually supplied return/hold-routing rules and anonymized transaction/trip sequence (item availability, chosen pickup branch, dates and whether another visit was needed); OSM pedestrian or road network for indicative route distances.",
+    "limitation": "The catalogue verifies only OSM topography, not library locations, circulation, reservation workflow, opening times or trip records. Operational inputs must be supplied and validated by the library; absent trip evidence, results are scenario estimates, not measured reductions. This workflow is distinct from branch/access-gap mapping, outreach-stop selection, accessible routing, service-hours auditing, and facility co-location or closure scenarios."
+  }
+]

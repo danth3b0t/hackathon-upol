@@ -1,0 +1,82 @@
+[
+  {
+    "id": "35-01",
+    "title": "Neighborhood essentials diversity audit",
+    "user": "Olomouc municipal neighborhood-planning officer",
+    "decision": "Choose which microzones need an outreach or planning review because everyday service types are unusually sparse.",
+    "mvp": "Join the published service and business counts to the 61 microzones, calculate category counts and a simple diversity score, then export a ranked review list with its underlying counts.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier; services and businesses by available category; population and dwellings for context.",
+    "limitation": "The index describes aggregate indicators but does not enumerate their exact columns or category taxonomy; confirm schema before scoring. Counts show presence, not quality, opening hours, prices, or current operation."
+  },
+  {
+    "id": "35-02",
+    "title": "Everyday-needs access gap triage",
+    "user": "Olomouc community-development coordinator",
+    "decision": "Select neighborhoods for a field audit of walking access to routine services.",
+    "mvp": "Use microzone service counts to flag zones with few or no listed services, rank them against resident and dwelling totals, and produce a short site-visit checklist; do not claim travel-time coverage.",
+    "entries": [3, 7],
+    "fields": "Microzone; service count categories; population; dwellings; optional building counts.",
+    "limitation": "Catalogue advertises counts, not precise service locations or walking routes; this is a screening tool, not a measured accessibility model."
+  },
+  {
+    "id": "35-03",
+    "title": "Affordable daily basket gap register",
+    "user": "Local food-access nonprofit coordinator",
+    "decision": "Choose where to investigate low-cost grocery options with residents before proposing an intervention.",
+    "mvp": "Create a neighborhood register of population, dwellings and business/service counts as a baseline, alongside a clearly labeled manually collected sample-price basket and its date; distinguish observed from catalogue data.",
+    "entries": [3, 7, 9],
+    "fields": "Microzone; population; dwellings; business/service counts; OSM shop category, name and coordinates; manually observed basket item, price, date and source.",
+    "limitation": "Catalogue data do not include consumer prices or verified grocery inventories. The open OSM extract is supplementary and may be incomplete; price collection must be openly documented and is not supplied by these entries."
+  },
+  {
+    "id": "35-04",
+    "title": "Neighborhood small-business succession watchlist",
+    "user": "Olomouc economic-development officer",
+    "decision": "Prioritize which districts warrant a small-business retention conversation or storefront survey.",
+    "mvp": "Compare microzone business counts and population/dwelling context to generate a watchlist of low business presence and a reproducible outreach worksheet.",
+    "entries": [3, 7],
+    "fields": "Microzone; business count categories; population; dwellings; building count if available.",
+    "limitation": "Aggregate counts cannot identify individual firms, vacancy, ownership, closures, employment, or rent; the output prioritizes fieldwork and must not be treated as a business register."
+  },
+  {
+    "id": "35-05",
+    "title": "Reuse-site everyday-service brief",
+    "user": "City brownfield redevelopment project manager",
+    "decision": "Decide which listed brownfield sites merit a feasibility brief focused on everyday neighborhood services.",
+    "mvp": "Combine brownfield name, description and area with surrounding microzone service/business counts and population/dwellings; export a one-page comparison of candidate sites and service gaps.",
+    "entries": [3, 7, 19],
+    "fields": "Brownfield name, description, polygon/area; neighboring microzone; service and business category counts; population; dwellings.",
+    "limitation": "Brownfield service responses were unavailable for individual verification in the index, and microzone adjacency requires spatial processing. No site readiness, land ownership, remediation, or demand forecast is provided."
+  },
+  {
+    "id": "35-06",
+    "title": "Neighborhood affordability pressure context sheet",
+    "user": "Municipal housing and social-policy analyst",
+    "decision": "Choose neighborhoods where a deeper resident affordability assessment should be commissioned.",
+    "mvp": "Build a contextual screening sheet joining microzone population, dwellings, service/business counts and the city land-valuation map; flag areas for follow-up without presenting land value as household cost.",
+    "entries": [3, 7, 20],
+    "fields": "Microzone; population; dwelling and service/business counts; valuation-map period and polygon value/label where available.",
+    "limitation": "The valuation layers describe building-land valuation, not rents, sale prices actually paid, utility bills, income, or cost of living. Exact layer fields are not specified; treat as contextual signal only."
+  },
+  {
+    "id": "35-07",
+    "title": "University-area everyday-service planning memo",
+    "user": "UP facilities and community-engagement planner",
+    "decision": "Choose which university workplace catchments should receive a student/staff everyday-needs consultation.",
+    "mvp": "Map workplace coordinates and nearby microzone service/business counts, then generate a consultation shortlist with a clear inventory of which everyday categories appear underrepresented.",
+    "entries": [3, 7, 14],
+    "fields": "Workplace name, faculty code, address, latitude, longitude; microzone service/business categories; population and dwellings.",
+    "limitation": "Workplace records locate university sites but provide no attendance or neighborhood spending; published microzone aggregates may not align with campus catchments or represent current opening/price conditions."
+  },
+  {
+    "id": "35-08",
+    "title": "District service-investment balance note",
+    "user": "Olomouc council budget analyst",
+    "decision": "Select districts for a budget hearing discussion about balancing everyday-service provision against resident and dwelling scale.",
+    "mvp": "Produce a reproducible table of microzone service/business counts per resident and per dwelling, flagging low-coverage zones for deliberation rather than automatically allocating funds.",
+    "entries": [3, 7],
+    "fields": "Microzone; population; dwellings; service and business counts by available category; calculated per-capita and per-dwelling ratios.",
+    "limitation": "Ratios are proxies only: no service capacity, affordability, opening status, utilization, or public/private distinction is established by the catalogue descriptions, and small-area counts can be unstable."
+  }
+]

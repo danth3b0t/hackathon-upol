@@ -1,0 +1,12 @@
+[
+  {
+    "id": "48-07",
+    "title": "Wind-stratified traffic and roadside indicator disagreement study",
+    "user": "Olomouc environmental data analyst",
+    "decision": "Determine whether observed roadside air indicators and traffic-count proxy move together or diverge under different wind conditions, and whether a follow-up validation study is warranted.",
+    "mvp": "Build a paired observational analysis plan and, where overlapping records permit, compare traffic-count periods with timestamped roadside air-indicator observations stratified by wind direction and speed. Report paired records, missingness, and descriptive disagreement patterns; if compatible air observations are unavailable, deliver a preregistered sampling design without making an inference.",
+    "entries": [4, 6, 8],
+    "fields": "For each paired observation: timestamp and location, traffic count/profile and interval, air-indicator name/value/unit and measurement provenance, weather station identifier, wind direction and speed, timestamp alignment rule, and coverage/missingness flags.",
+    "limitation": "The indexed meteorological feed measures weather, not pollution, and the catalogue does not establish a compatible roadside air-indicator series. Station distances, units, temporal alignment and sensor quality require verification; associations are observational and cannot establish traffic-caused pollution. If suitable paired air data are absent, the output is study design only."
+  }
+]

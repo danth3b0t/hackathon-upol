@@ -1,0 +1,82 @@
+[
+  {
+    "id": "41-01",
+    "title": "Route continuity triage",
+    "user": "Winter-maintenance dispatcher at Správa silnic Olomouckého kraje",
+    "decision": "Which planned treatment route to dispatch first when a closure or hazard threatens continuity across the regional network.",
+    "mvp": "Load the published winter maintenance plan and open road graph, identify plan segments whose removal disconnects service areas, and generate a ranked manual detour/dispatch worksheet.",
+    "entries": [9, 22],
+    "fields": "Plan geometry and any published route/order attributes; OSM road geometry, connectivity, road class and names.",
+    "limitation": "Catalogue confirms the maintenance-plan dataset but no distribution or fields were verified; graph routing is prototype-only and needs operationally validated closures and vehicle constraints."
+  },
+  {
+    "id": "41-02",
+    "title": "Maintenance priority coverage audit",
+    "user": "Regional road-maintenance planner reviewing the seasonal plan",
+    "decision": "Which communities or important destinations appear to have weak or indirect access to a maintained road under the plan.",
+    "mvp": "Overlay winter-plan roads with OSM roads and public regional facility/community locations; flag areas with long network detours to a planned segment for review, not automatic service promises.",
+    "entries": [9, 22],
+    "fields": "Winter-plan lines; OSM road topology; regional facility coordinates where openly available; optional municipal boundary data from an open source, unverified.",
+    "limitation": "No plan attribute schema or distribution was verified, and public facility points do not establish official service priority or actual response times."
+  },
+  {
+    "id": "41-03",
+    "title": "Weather-triggered patrol queue",
+    "user": "Duty officer assigning winter road inspection patrols",
+    "decision": "Which monitored road areas should receive a field check first during freeze/thaw conditions.",
+    "mvp": "Use public Olomouc meteorological samples and station locations to show the latest available temperature, humidity and wind observations with timestamps; let the dispatcher associate nearby planned road segments and issue a manual patrol list.",
+    "entries": [4, 8, 22],
+    "fields": "Air/soil temperature where present, humidity, wind, station coordinates and timestamps; maintenance-plan geometry.",
+    "limitation": "Samples are explicitly city-network examples and may not provide live regional coverage or road-surface condition; no automatic treatment threshold is justified."
+  },
+  {
+    "id": "41-04",
+    "title": "Salt and treatment stock allocation planner",
+    "user": "District depot supervisor coordinating replenishment",
+    "decision": "How to allocate a limited treatment-material stock across depots and planned routes before a winter shift.",
+    "mvp": "A what-if spreadsheet tool that accepts depot stock and route demand as operator-entered values, maps planned routes, and calculates a transparent allocation under user-set priorities.",
+    "entries": [9, 22],
+    "fields": "Plan route geometry; OSM road distances; user-entered stock, vehicle capacity, treatment rate and depot locations.",
+    "limitation": "The catalogue provides no verified salt inventories, depots, treatment rates or route consumption records; these remain explicit manual inputs."
+  },
+  {
+    "id": "41-05",
+    "title": "Dispatch workload and route-time estimator",
+    "user": "Winter shift coordinator preparing vehicle assignments",
+    "decision": "How many vehicles and shift hours to reserve for the planned network under a chosen speed and service scenario.",
+    "mvp": "Calculate network length and estimate round-trip route durations from plan geometry and an editable speed/stop-time assumption; export a vehicle-shift allocation table.",
+    "entries": [9, 22],
+    "fields": "Plan line lengths and route attributes if published; OSM road lengths; dispatcher-entered operating speed, turnaround and treatment duration.",
+    "limitation": "No measured winter truck speeds, treatment durations, fleet inventory or verified plan fields are in the catalogue, so estimates are scenario bounds only."
+  },
+  {
+    "id": "41-06",
+    "title": "Winter access continuity for public transport",
+    "user": "Regional bus-service coordinator",
+    "decision": "Which bus corridors may lose road-network continuity if a planned road segment is unavailable and merit coordination with road dispatch.",
+    "mvp": "Overlay regional public-transport line geometries with the winter maintenance plan; identify line sections that intersect few or no planned segments and produce a coordination list.",
+    "entries": [9, 22],
+    "fields": "Plan lines; regional public-transport line geometry from the listed open catalogue entry; OSM road links for connectivity.",
+    "limitation": "Catalogue listing confirms transport-line data but does not verify its fields, freshness or downloadable access; no timetable or live disruption feed is assumed."
+  },
+  {
+    "id": "41-07",
+    "title": "Seasonal plan change reviewer",
+    "user": "Regional maintenance-plan editor",
+    "decision": "Whether a proposed plan revision unintentionally removes network links or leaves a formerly covered connection without planned treatment.",
+    "mvp": "Upload two plan versions, compare geometry and route attributes, then report added/removed segments and graph components affected for human sign-off.",
+    "entries": [9, 22],
+    "fields": "Two locally supplied plan versions, their geometries and any available identifiers/order fields; OSM road network as contextual reference.",
+    "limitation": "The catalogue exposes no verified version history or plan schema; this workflow requires the editor to supply both openly usable versions."
+  },
+  {
+    "id": "41-08",
+    "title": "Traffic exposure for maintenance sequencing",
+    "user": "Regional dispatcher deciding the order of comparable route treatments",
+    "decision": "When priorities are otherwise equal, which accessible road sections carry greater observed traffic and may justify earlier service.",
+    "mvp": "For Olomouc-area planned roads near published traffic profiles, join hourly/day traffic samples to nearby road locations and produce a clearly labeled relative-exposure ranking for dispatcher review.",
+    "entries": [6, 22],
+    "fields": "Traffic profile location, time, counts, direction and vehicle classes when included in the samples; plan geometry.",
+    "limitation": "Traffic examples are city-specific and sampled rather than a regional road census; spatial matching and any priority weighting require validation."
+  }
+]

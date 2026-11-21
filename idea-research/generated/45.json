@@ -1,0 +1,82 @@
+[
+  {
+    "id": "45-01",
+    "title": "Microzone Census Crosswalk for City Reporting",
+    "user": "Olomouc municipal analyst preparing an annual neighborhood indicator report",
+    "decision": "Choose whether to report a trend on the published microzone boundaries or recompute it on one stable reference geography.",
+    "mvp": "Compare v1, v1_2 and v2 microzone polygons, compute area-overlap weights, and export a documented crosswalk and recalculated totals for indicators available in both vintages.",
+    "entries": [3, 7],
+    "fields": "Microzone ID and geometry for each version; indicator name, value and unit; overlap area and source/target zone IDs.",
+    "limitation": "Catalogue confirms versions and formats but does not expose layer IDs, schema or vintage dates; usable fields and matching versions must be verified from downloads. Area weighting is not population weighting."
+  },
+  {
+    "id": "45-02",
+    "title": "Indicator Denominator Standardizer",
+    "user": "City social-policy analyst comparing service intensity between neighborhoods",
+    "decision": "Decide which denominator and harmonized unit to use before ranking microzones by amenity or network provision.",
+    "mvp": "Create a reproducible table of selected microzone counts per resident, per land area and per relevant population group, clearly flagging unsupported denominators and mismatched zone versions.",
+    "entries": [3, 7],
+    "fields": "Microzone identifier; population totals and age groups; area; buildings/dwellings; services/businesses; greenery and network lengths; indicator units.",
+    "limitation": "The catalogue describes these indicator families but not exact column names, dates or whether all fields coexist in one release; derived ratios inherit source coverage and boundary mismatch."
+  },
+  {
+    "id": "45-03",
+    "title": "Boundary-Safe Capital Project Catchment Ledger",
+    "user": "Olomouc capital-planning officer screening brownfield reuse proposals",
+    "decision": "Determine which neighborhood indicators to attach to a site when the candidate polygon straddles microzone edges.",
+    "mvp": "Intersect city brownfield polygons with microzones and produce a per-site ledger of intersected zones, area shares, sensitivity range for population/service indicators, and an auditable export.",
+    "entries": [3, 19],
+    "fields": "Brownfield geometry, name and area; microzone ID and geometry; population, dwellings or services; intersection area and site-area share.",
+    "limitation": "Brownfield service responses were not all available during catalog inspection, and exact schemas are unverified. Area-share allocation is a proxy, not parcel-level occupancy or population."
+  },
+  {
+    "id": "45-04",
+    "title": "Perception-to-Microzone Evidence Aggregator",
+    "user": "City public-realm team prioritizing neighborhood-level cycling safety interventions",
+    "decision": "Select areas for follow-up based on how reported safety/cycling perceptions distribute across microzones, without equating reports with population prevalence.",
+    "mvp": "Spatially assign open perception points or lines to a chosen microzone vintage; publish counts, category shares and boundary-version metadata with minimum-count suppression and downloadable aggregation tables.",
+    "entries": [3, 27, 28],
+    "fields": "Perception geometry and available category/response attributes; microzone ID and geometry; assignment method; counts by category.",
+    "limitation": "Service schemas and response fields were not verified in the index; participatory responses are self-selected and may cluster spatially. Avoid demographic or population-prevalence claims."
+  },
+  {
+    "id": "45-05",
+    "title": "Traffic Profile Allocation Audit",
+    "user": "Olomouc transport planner comparing traffic burden across neighborhood units",
+    "decision": "Decide whether profile-based traffic indicators are comparable after their point locations are assigned to microzones or alternative districts.",
+    "mvp": "Assign open traffic profile locations to microzones, produce counts and rates only where a defensible denominator exists, and expose a QA report for points near boundaries and unmatched profiles.",
+    "entries": [3, 6, 23],
+    "fields": "Profile location/geometry; time period; vehicle counts, direction and class where published; microzone geometry/ID; boundary distance and assignment status.",
+    "limitation": "Some listed traffic services were not verified field-by-field; profile points measure selected roads rather than total neighborhood traffic, and counts should not be interpreted as resident exposure."
+  },
+  {
+    "id": "45-06",
+    "title": "Cadastral-to-Microzone Service Coverage Translator",
+    "user": "Regional infrastructure analyst translating municipal microzone evidence into administrative coverage summaries",
+    "decision": "Choose a defensible aggregation method when municipal service/access results and microzone indicators use different geographic units.",
+    "mvp": "Build an explicit polygon-overlap crosswalk between microzones and publicly available administrative/access zones, summarize only confirmed common measures, and export overlap weights plus caveats.",
+    "entries": [3, 24],
+    "fields": "Microzone and source-area identifiers/geometries; service type; distance/time category if present; overlap area; optional population weights if openly available.",
+    "limitation": "Entry 24's advertised accessibility layers were not present in its inspected folder; prototype requires a verified open copy of those polygons or another openly available boundary layer."
+  },
+  {
+    "id": "45-07",
+    "title": "Microzone Version Migration QA Report",
+    "user": "City GIS data steward accepting a refreshed microzone dataset into a reporting pipeline",
+    "decision": "Approve, reject or flag a new boundary release before analysts compare its statistics with prior editions.",
+    "mvp": "Run topology and correspondence checks across the three listed versions: geometry validity, splits/merges, sliver overlaps, unmatched zones, area changes and indicator-field coverage; emit a concise machine-readable QA report.",
+    "entries": [3, 7],
+    "fields": "Version label; zone ID; geometry; area; overlap matrix; indicator names and null counts.",
+    "limitation": "The index does not provide actual layer IDs, schemas or version dates; QA can validate supplied files but cannot infer why a boundary changed or certify official status."
+  },
+  {
+    "id": "45-08",
+    "title": "Open Indicator Portability Benchmark",
+    "user": "UPOL urban geographer comparing Olomouc with another city using microzone-style statistics",
+    "decision": "Decide which indicator comparisons are valid across cities and which must be excluded or normalized for differing zone design and definitions.",
+    "mvp": "Create a metadata-first comparison matrix for available Olomouc indicators and a second city's openly published microzones, matching units/categories, documenting geographic support, and computing only explicitly comparable measures.",
+    "entries": [3, 7, 8],
+    "fields": "Zone geometry and identifier; indicator label, definition, unit and reference period; population/area denominator; available category breakdowns.",
+    "limitation": "Entry 8 lists a public Žilina microzone file but its indicator schema and comparability to Olomouc are unverified; cross-city conclusions require manual definition checks and may be limited to geometry/method metadata."
+  }
+]

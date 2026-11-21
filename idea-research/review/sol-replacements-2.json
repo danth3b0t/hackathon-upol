@@ -1,0 +1,130 @@
+[
+  {
+    "id": "28-08",
+    "status": "uncertain",
+    "reason": "KeepRight and Osmose already flag near-unconnected OSM ways for mapper review, which is substantial overlap. I did not verify local pedestrian results or a local case sheet separating likely digitizing errors from breaks needing field confirmation. Revised idea 28-01 also exports breaks for field checks, but its decision is which physical maintenance cases to prioritize, not which OSM edits are justified.",
+    "queries": ["OSM Osmose Czechia Olomouc 1210 unconnected highway footway OSM QA map Czech Republic", "Olomouc OSM KeepRight pedestrian footways almost junctions Czech republic Olomouc unconnected footway case map"],
+    "sources": [{"url": "https://keepright.at/", "title": "KeepRight – data consistency checks for OSM"}, {"url": "https://github.com/osmose-qa/osmose-backend/issues/570", "title": "Osmose QA – not-connected highway/cycleway (1210)"}, {"url": "https://wiki.openstreetmap.org/wiki/Unconnected_ways", "title": "Unconnected ways – OpenStreetMap Wiki"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "29-02",
+    "status": "exists",
+    "reason": "Olomouc was already studied by pairing reported heat perception with meteorological measurements and UTCI, and a separate mapped comparison evaluated disagreement between perceived heat and satellite surface temperatures. The proposed nearest-station join and unmatched-record table differ in implementation, but the local interpretation task and evidence comparison are already public. This is not the instrument-to-instrument comparison in 10-03.",
+    "queries": ["Olomouc pocitová teplota pocitová mapa porovnání meteorologická stanice vnímaná teplota Olomouc studie thermal perception", "site:theses.cz/id/jnwcoh Olomouc tepelný komfort pocit měření UTCI dotazování"],
+    "sources": [{"url": "https://theses.cz/id/jnwcoh/", "title": "Tepelný komfort v městském centru během letních dní"}, {"url": "https://www.sciencedirect.com/science/article/abs/pii/S0360132321004923", "title": "Comparison between mental mapping and land surface temperature in two Czech cities"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "29-04",
+    "status": "duplicate",
+    "reason": "Like 18-06, the steward chooses grouping and minimum-count suppression rules, compares the resulting loss of utility, and exports an aggregate release. Spatial generalization replaces gate/time grouping but does not change the release decision or artifact. The Olomouc portal already publishes anonymized perception data, but the sources reviewed do not establish a local minimum-count threshold. In 45-04 suppression is incidental to deciding where to investigate cycling safety, not the decision itself.",
+    "queries": ["Olomouc pocitová mapa strachu anonymizace zveřejnění agregace minimum odpovědí body GIS EnCLOD"],
+    "sources": [{"url": "https://pocitove-mapovani-olomouce-smol.hub.arcgis.com/", "title": "Pocitové mapování Olomouce"}, {"url": "https://theses.cz/id/ps6741/", "title": "Vývoj webové mapové platformy pro vizualizaci pocitových map města Olomouce"}],
+    "duplicate_of": "18-06"
+  },
+  {
+    "id": "32-05",
+    "status": "gap",
+    "reason": "EnCLOD publishes microzone indicators and UPOL documents day/night population estimates. The closest public work describes or compares where people are estimated to be; it does not turn those estimates into a stratified zone sample and fieldwork table. This is a sampling frame, not a guarantee of representativeness or the volunteer shift assignment in 44-07.",
+    "queries": ["Olomouc EnCLOD mikrozóny PopGrid denní noční obyvatel stratifikovaný terénní průzkum výběr vzorku", "Olomouc EnCLOD Open Data Hackathon Olomouckého kraje vítězové aplikace dashboard mikrozóny projekty pocitové mapy"],
+    "sources": [{"url": "https://www.interreg-central.eu/wp-content/uploads/2025/05/EnCLOD_D1.4.1.pdf", "title": "EnCLOD local action plans"}, {"url": "https://www.geoinformatics.upol.cz/projekt-enclod-prinasi-prvni-vystupy-z-chytre-senzorove-site-v-olomouci/", "title": "Projekt EnCLOD přináší první výstupy z chytré senzorové sítě v Olomouci"}, {"url": "https://dprace.geoinf.upol.cz/dprace/bakalarske/koutnik25/vystupy.html", "title": "UPOL day and night population grid outputs"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "33-05",
+    "status": "exists",
+    "reason": "ČSÚ already publishes the population series for Olomouc Region districts alongside territorial-change fields and an OD_KAM origin/destination sheet for municipal transfers. Its instructions explain how to distinguish mergers, splits and census rebasing from demographic changes, with a local Kožušany–Tážaly example. An automated review export would package an existing public audit workflow. Unlike 45-01, the task is to explain breaks, not to recompute trends on a fixed geography.",
+    "queries": ["Olomoucký kraj ČSÚ demografická databáze územní změny obcí 1971 2022 Olomouc populační skok"],
+    "sources": [{"url": "https://csu.gov.cz/databaze-demografickych-udaju-za-obce-cr", "title": "Databáze demografických údajů za obce ČR"}, {"url": "https://csu.gov.cz/vysvetlivky-k-databazi", "title": "Vysvětlivky k databázi"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "35-02",
+    "status": "gap",
+    "reason": "The EnCLOD dashboard and dataset report existing provision; the schema supports counts for selected categories such as pharmacies, post offices and schools. The unfilled workflow in the local material is testing whether the mix fails a minimum after hypothetical category removal and exporting the before/after assumptions. 35-01 flags existing sparsity, not sensitivity to loss. The prototype should cover only categories the data actually enumerate.",
+    "queries": ["Olomouc EnCLOD mikrozóny kategorie služby vybavenost výpadek služby scénář diverzita počty", "Olomouc EnCLOD Open Data Hackathon Olomouckého kraje vítězové aplikace dashboard mikrozóny projekty pocitové mapy"],
+    "sources": [{"url": "https://hackathon.upol.cz/en/data/", "title": "Hackathon Olomouckého kraje – data catalogue"}, {"url": "https://kgi-upol.maps.arcgis.com/apps/dashboards/54f9fe79fe6c480fa85afbcfc61e4e54", "title": "Mikrozóny v Olomouci"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "35-08",
+    "status": "exists",
+    "reason": "A published field study includes Olomouc in repeated collection of a fixed basket across supermarkets, hypermarkets and discount stores. An independent local survey also bought a common basket across six Olomouc chains and reported the observed comparisons. An OSM sampling frame and an unvisited-venue log improve auditability, but the local field-sampling and observed-price baseline workflow is already demonstrated. 35-03 uses such a basket to prioritize neighborhoods, rather than designing the sample.",
+    "queries": ["Olomouc potravinový koš terénní šetření ceny typy prodejen Srovnání obchodních řetězců Olomouc"],
+    "sources": [{"url": "https://acta.ef.jcu.cz/pdfs/aub/2014/01/02.pdf", "title": "Consumer Food Prices in the Czech Republic in the European and Global Context"}, {"url": "https://pres.upmedia.cz/publicistika/srovnani-obchodnich-retezcu-kde-se-vyplati-nakupovat", "title": "Srovnání obchodních řetězců: kde se vyplatí nakupovat?"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "37-02",
+    "status": "duplicate",
+    "reason": "11-05 and this proposal both turn a public institutional directory into a per-listing checklist of contact details to verify manually before use. Reconciling organizers adds a way to surface conflicting or missing records, but does not change the decision or artifact. Olomouc already publishes a creative directory and a separate event-organizer list; those do not by themselves demonstrate a reconciliation queue.",
+    "queries": ["Olomouc kulturní kreativní odvětví databáze kontakty aktualizace ověření registr pořadatelů kreativní Olomouc", "Olomouc kulturní pořadatelé veřejný registr pořadatelů kulturních akcí seznam evidence veřejně ke stažení"],
+    "sources": [{"url": "https://databaze.kreativniolomouc.cz/", "title": "Kreativní Olomouc – Databáze subjektů"}, {"url": "https://www.olomouc.cz/akce-kalendar/poradatele", "title": "Kalendář akcí / pořadatelé – OLOMOUC.CZ"}],
+    "duplicate_of": "11-05"
+  },
+  {
+    "id": "38-08",
+    "status": "gap",
+    "reason": "UPOL mapped Olomouc recreation facilities as points and polygons, and TJ Sokol Olomouc–Nemilany publishes reservations for named sports spaces. Neither reviewed workflow lets a coordinator test whether simultaneous activities fit in distinct parts of one mapped facility and export a trial layout for operator confirmation. 14-07 covers exclusive room/time bookings, not spatial coexistence within a single facility. The trial layout does not establish permission or certified usable dimensions.",
+    "queries": ["Olomouc sportoviště rezervace venkovní sportoviště sdílení plochy rozdělení souběžné aktivity hřiště", "Olomouc venkovní sportoviště pasport GIS polygony sportovní plochy rezervace rozdělení sdílení plochy Olomouc"],
+    "sources": [{"url": "https://gis.upol.cz/", "title": "Rozcestník otevřených dat a mapových aplikací Olomouce"}, {"url": "https://dprace.geoinf.upol.cz/dprace/bakalarske/urbancik20/zaver.html", "title": "Aktualizace dat dětských hřišť a sportovišť v Olomouci"}, {"url": "https://www.sokolnemilany.cz/rozpis-a-rezervace", "title": "Rozpis a Rezervace – TJ Sokol Olomouc Nemilany"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "39-02",
+    "status": "gap",
+    "reason": "The region publishes winner brochures, two award layers with producer/product names and award years, and a separate list of currently valid regional-brand certifications. These provide evidence for manual matching but do not present a cross-list claim verification queue. Different labels, years or missing certification are not inherently errors: separate schemes can validly recognize the same product. Unlike 39-03, the output is a maintainer's exception list, not shelf-label wording.",
+    "queries": ["Olomoucký kraj oceněné produkty Výrobek Olomouckého kraje Regionální potravina certifikované produkty evidence kontrola shody rok"],
+    "sources": [{"url": "https://www.olkraj.cz/regionalni-rozvoj-rozvoj-venkova/regionalni-souteze-olomouckeho-kraje", "title": "Regionální soutěže Olomouckého kraje"}, {"url": "https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/ocen%C4%9Bn%C3%A9_produkty_sout%C4%9B%C5%BEe_Region%C3%A1ln%C3%AD_potravina_Olomouck%C3%A9ho_kraje/FeatureServer/2?f=pjson", "title": "Regionální potravina Olomouckého kraje – award layer schema"}, {"url": "https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/ocen%C4%9Bn%C3%A9_produkty_sout%C4%9B%C5%BEe_V%C3%BDrobek_Olomouck%C3%A9ho_kraje/FeatureServer/2?f=pjson", "title": "Výrobek Olomouckého kraje – award table schema"}, {"url": "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F60609460%2Fe8f0d77654e4889a7672f3e1f784b86c", "title": "Certifikované produkty pod regionálními značkami Olomouckého kraje"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "41-03",
+    "status": "exists",
+    "reason": "SSOK's public operating plan already documents treatment classes, route sections and responsibilities, with a dedicated section for continuity and mutual-cooperation agreements. The route material and agreement section cover the underlying exception/handoff document check; a boundary overlay would speed review but cannot establish a transfer of responsibility. 41-02 instead assesses indirect access from destinations to treated roads.",
+    "queries": ["Olomouc Správa silnic plán zimní údržby dohody návaznost neudržované úseky hranice obcí"],
+    "sources": [{"url": "https://www.ssok.cz/zimni-udrzba", "title": "Zimní údržba – Správa silnic Olomouckého kraje"}, {"url": "https://www.ssok.cz/files/contentFiles/plan-zimni-udrzby-oddil-a-c.pdf", "title": "Operační plán zimní údržby silnic"}, {"url": "https://kraje.rsd.cz/olomoucky/priprava-na-zimni-udrzbu-v-olomouckem-a-moravskoslezskem-kraji/", "title": "Příprava na zimní údržbu v Olomouckém a Moravskoslezském kraji"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "43-02",
+    "status": "exists",
+    "reason": "TED change notices provide consolidated fields, a prior notice reference and an explicit change section. The Olomouc Region's Jesenec procurement notice 775623-2026 references 725376-2026 and records the deadline change. This meets the core source-linked revision decision for covered notices, although it is not a full automatic diff of unchanged or unavailable fields. 43-08 instead audits changes across snapshots of a publishing-plan inventory, including added and removed records.",
+    "queries": ["Olomoucký kraj veřejná zakázka změna oznámení předchozí oznámení datum lhůta TED \"Změna\" Olomouc", "eForms TED notice compare changes current previous version diff TED public procurement change notice comparison tool Czech Republic"],
+    "sources": [{"url": "https://docs.ted.europa.eu/eforms/latest/schema/change-notice.html", "title": "Change Notice – TED Developer Docs"}, {"url": "https://www.hellotender.eu/cs/verejne-zakazky/vystavba-nove-budovy-775623-2026", "title": "PD: Domov pro seniory Jesenec – výstavba nové budovy, change notice 775623-2026"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "46-02",
+    "status": "data-blocked",
+    "reason": "Telraam V1 does not count in darkness; S2 uses a single light-based night category, not comparable pedestrian, bicycle, car and large-vehicle classes. No comparable classified nighttime coverage was verified for the Olomouc sensors. A coverage table or a separate unclassified night series is feasible but cannot deliver the requested class-by-class comparison. 46-01 concerns cross-feed compatibility, not these matched day/night totals.",
+    "queries": ["Envelopa Olomouc Telraam night counts classification sensor IDs geovisualization mobility patterns wbg9rx", "Olomouc Telraam EnCLOD night light S2 day night road user counts foot pedestrians rejected low light"],
+    "sources": [{"url": "https://faq.telraam.net/en/article/311/nightcounts-with-telraam-s2", "title": "Nightcounts with Telraam S2"}, {"url": "https://faq.telraam.net/en/article/4/what-and-how-your-telraam-counts-and-does-not-count", "title": "What and how your Telraam counts and does not count"}, {"url": "https://theses.cz/id/wbg9rx/", "title": "Geovisualization of Mobility Patterns Using Multisource Data: Envelopa Campus, Olomouc"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "47-03",
+    "status": "exists",
+    "reason": "The published Svatoplukova school mobility plan is a close local plan: it assigns a volunteer school team to observe traffic and parking behavior and specifies morning and afternoon observation windows. It does not demonstrate sensor-informed blinding or an automated repeat-slot rota, but it already plans who should observe schoolfront traffic conditions and when. 15-04 is a before/after intervention plan, unlike this descriptive rota.",
+    "queries": ["Olomouc školní ulice dobrovolníci pozorování doprava hluk sčítání před školou měření směny plán", "Olomouc školní plán mobility Svatoplukova monitoring dobrovolníci sčítání hluk pozorování školní ulice"],
+    "sources": [{"url": "https://spokojena.olomouc.eu/wp-content/uploads/2023/03/ZS_Svatoplukova.pdf", "title": "Školní plán mobility – ZŠ a MŠ Olomouc, Svatoplukova 11"}, {"url": "https://olomouc.rozhlas.cz/konec-tzv-mamataxi-zastupci-zs-svatoplukova-v-olomouci-testuji-zakaz-parkovani-9013143", "title": "Český rozhlas – Svatoplukova school street trial"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "47-05",
+    "status": "gap",
+    "reason": "The Olomouc Pražská protocol reports sound and classified traffic in aligned intervals, and the national methodology already requires synchronized intervals and checking traffic representativeness. Neither is a traffic-data-only check that returns a pooling verdict for two selected local windows from profile coverage, class availability and explicit alignment rules. 47-07 designs a before/after evaluation; this gates whether existing windows should be pooled, without inferring sound levels.",
+    "queries": ["Olomouc měření hluku porovnání časové intervaly intenzita skladba dopravy protokol Olomouc hluková studie", "Olomouc EnCLOD profily dopravy srovnatelnost intervalů hluk měření 15 minut okna metoda"],
+    "sources": [{"url": "https://www.olomouc.eu/administrace/repository/gallery/articles/16_/16683/176_cele.cs.pdf", "title": "Olomouc Pražská traffic noise measurement protocol"}, {"url": "https://hluk.nrl.cz/Content/files/Metodicke-navody/vestnik-mz-14-2023.pdf", "title": "Věstník MZ ČR 14/2023 – noise measurement methodology"}, {"url": "https://hackathon.upol.cz/en/data/", "title": "Hackathon Olomouckého kraje – data catalogue"}],
+    "duplicate_of": null
+  },
+  {
+    "id": "48-07",
+    "status": "data-blocked",
+    "reason": "Velkomoravská historically monitored traffic, pollution and wind. A UPOL thesis already compares traffic and particulate patterns, and a ČHMÚ campaign reports wind-direction analysis of roadside pollution sources. I could not verify downloadable traffic, air and wind observations synchronized at a compatible site and resolution for the proposed paired analysis. The fallback sampling design is feasible but substantially overlaps 48-08; it cannot substantiate the claimed disagreement analysis.",
+    "queries": ["Olomouc Velkomoravská ČHMÚ dopravní sčítání vítr měření znečištění ovzduší data archiv", "\"Hodnocení intenzity dopravy a imisí\" Velkomoravská vítr korelace Dobeš theses.cz 4ye3f8 směr větru intenzita dopravy"],
+    "sources": [{"url": "https://www.olomouc.eu/obcan/bezpecnost/monitoring-ovzdusi/14826", "title": "Město Olomouc obnovilo provoz stanice měřicí kvalitu ovzduší na ul. Velkomoravská"}, {"url": "https://theses.cz/id/4ye3f8/", "title": "Hodnocení intenzity dopravy a imisí v lokalitě Olomouc-Velkomoravská"}, {"url": "https://en.chmi.cz/documents/d/chmi.cz/TD000149-identifikace-zdroju-oblast-3?download=true", "title": "Identifikace zdrojů znečišťování ovzduší ve třech vybraných oblastech ČR – oblast 3"}, {"url": "https://intranet.chmi.cz/files/portal/docs/uoco/historicka_data/OpenIsko_data/index.html", "title": "ČHMÚ OpenISKO historical data"}],
+    "duplicate_of": null
+  }
+]

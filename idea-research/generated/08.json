@@ -1,0 +1,82 @@
+[
+  {
+    "id": "08-01",
+    "title": "Wind-safe stage orientation brief",
+    "user": "Olomouc outdoor concert production manager",
+    "decision": "Which direction should the temporary stage and speaker-side structures face to reduce exposure to prevailing and gusty winds?",
+    "mvp": "Summarize historical wind direction and speed distributions by season and hour from the public city station series, then produce a one-page site-planning brief that explicitly labels the station as a proxy rather than a venue forecast.",
+    "entries": [4, 8, 23],
+    "fields": "timestamp, wind direction, wind speed, station/location coordinates if published, selected event date range, stage orientation",
+    "limitation": "Catalogue confirms wind direction and speed in sensor-network data but does not establish station coverage at event sites, gust measurements, or a forecast; use only accessible public records and do not claim site-specific safety."
+  },
+  {
+    "id": "08-02",
+    "title": "Crosswind shift planner for street crews",
+    "user": "Olomouc municipal tree-maintenance crew dispatcher",
+    "decision": "Which exposed work zone should be handled first or deferred when crosswinds make elevated or roadside work less suitable?",
+    "mvp": "Crew lead selects work locations and task-defined wind threshold; tool compares recent measured wind against that threshold and orders the worklist, with a manual confirmation step before dispatch.",
+    "entries": [4, 8, 9],
+    "fields": "timestamp, wind speed, wind direction, sensor coordinates, worksite coordinates, task threshold supplied by employer",
+    "limitation": "No occupational safety thresholds or current forecast are established by the catalogue; threshold must be supplied by the employer, and sensor readings may not represent individual work locations."
+  },
+  {
+    "id": "08-03",
+    "title": "Wind-aware cycle route selector",
+    "user": "UP student cycling between a UP workplace and home in Olomouc",
+    "decision": "Which of two feasible cycling routes has less headwind or crosswind exposure for the chosen travel direction and departure time?",
+    "mvp": "Use open street geometry and cycle route data to let the rider compare bearing-weighted wind exposure along two manually selected routes using the latest available sensor reading; show assumptions and route segments without pretending to be a routing service.",
+    "entries": [4, 9, 12, 14, 17],
+    "fields": "wind speed, wind direction, timestamp, route segment geometry/bearing, origin/destination, selected departure time",
+    "limitation": "Catalogue does not verify local wind forecasts or wind measurements per street; cycle layer availability and route attributes vary, so output is an approximate directional comparison rather than a comfort or safety guarantee."
+  },
+  {
+    "id": "08-04",
+    "title": "Wind exposure work-window calendar",
+    "user": "Olomouc parks horticulture supervisor scheduling pruning and planting",
+    "decision": "Which recurring hours or days are historically calmer for a planned outdoor task that is sensitive to wind?",
+    "mvp": "Generate month-by-hour summaries from public historical wind series and let the supervisor enter a task-specific maximum speed to identify candidate work windows, retaining sample counts and missing-data flags.",
+    "entries": [4, 8, 23],
+    "fields": "timestamp, wind speed, wind direction, date/month, hour, user-defined maximum wind speed",
+    "limitation": "Historical patterns are not a forecast and may not reflect the specific park; completeness and duration of the published time series require validation before operational use."
+  },
+  {
+    "id": "08-05",
+    "title": "Pop-up event wind exposure screen",
+    "user": "Olomouc cultural-events permit reviewer",
+    "decision": "Which proposed public-space venue deserves extra review for wind exposure of temporary installations?",
+    "mvp": "Overlay candidate venue points or polygons entered by staff with open land-use/topographic context and nearest sensor locations, then provide a transparent checklist of known exposure proxies and missing evidence for each permit file.",
+    "entries": [4, 9, 19],
+    "fields": "venue location, geometry, nearest station distance, wind speed/direction history, surrounding land-use or obstacle context",
+    "limitation": "Catalogue provides no verified wind-risk classification, terrain roughness or building-height data; brownfield polygons and OSM context are only screening proxies and cannot approve or reject a venue."
+  },
+  {
+    "id": "08-06",
+    "title": "Wind-sensitive outdoor class roster",
+    "user": "UP physical-education instructor planning sessions on an outdoor campus field",
+    "decision": "Should a class involving lightweight equipment be scheduled in the outdoor slot or moved to an indoor alternative?",
+    "mvp": "Instructor records the field and an institution-approved wind threshold; a compact dashboard shows recent public wind readings, direction, data age, and a clear prompt to apply the institution's own policy.",
+    "entries": [4, 8, 14],
+    "fields": "timestamp, wind speed, wind direction, sensor location, class field location, policy threshold, scheduled time",
+    "limitation": "No campus-field anemometer or institutional threshold is supplied in the index; measured wind can differ across campus and cannot itself determine whether activity is safe."
+  },
+  {
+    "id": "08-07",
+    "title": "Temporary sign wind inspection queue",
+    "user": "Olomouc public-space maintenance coordinator responsible for temporary event signage",
+    "decision": "Which installed temporary signs should be inspected first after a period of stronger winds?",
+    "mvp": "Coordinator uploads or enters sign locations and inspection status; the tool matches them to the nearest public station's wind history and ranks locations by recent exceedance of a user-set inspection trigger, producing a crew checklist.",
+    "entries": [4, 8, 9],
+    "fields": "sign location, installation date, inspection status, timestamp, wind speed, wind direction, user-defined trigger",
+    "limitation": "No sign inventory, damage reports, or gust fields are verified in the catalogue; user-supplied locations and maintenance triggers are essential, and station observations are not site-level wind loads."
+  },
+  {
+    "id": "08-08",
+    "title": "Wind direction incident log for outdoor markets",
+    "user": "Olomouc market organizer documenting repeated stall disruption",
+    "decision": "Where should stalls or lightweight displays be repositioned for the next market after recurring wind-related disruption?",
+    "mvp": "Organizer logs disruption time, stall location and observed effect; the tool joins those voluntary event notes to public wind direction/speed records and exports a location-by-direction action list for the next layout meeting.",
+    "entries": [4, 8, 9],
+    "fields": "incident timestamp, stall location, disruption category entered by organizer, wind speed, wind direction, proposed layout position",
+    "limitation": "The incident observations are new organizer-entered data, not catalogue records; historical station data may be spatially unrepresentative and correlations do not establish causation or predict future conditions."
+  }
+]

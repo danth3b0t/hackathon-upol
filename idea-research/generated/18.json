@@ -1,0 +1,82 @@
+[
+  {
+    "id": "18-01",
+    "title": "Gate-to-shift staffing brief",
+    "user": "FN Olomouc transport operations coordinator",
+    "decision": "Choose which gate/parking approach and arrival window to communicate to staff for shift changes.",
+    "mvp": "Aggregate anonymised entries and exits by gate, vehicle type and broad time bucket; generate a one-page peak-period brief with caveats, without linking records or inferring people.",
+    "entries": [26],
+    "fields": "Day, place/gate, vehicle type, GPS and the workbook legend; exact time fields must be confirmed in the open workbook.",
+    "limitation": "Catalogue confirms anonymised vehicle entries/exits but not exact timestamp granularity or stable gate schema; vehicle counts are not staff counts and cannot identify shift workers."
+  },
+  {
+    "id": "18-02",
+    "title": "Visitor parking overflow trigger",
+    "user": "FN Olomouc visitor-services duty manager",
+    "decision": "When to direct arriving visitors toward an alternative public parking area rather than the hospital campus.",
+    "mvp": "Compare aggregate campus gate arrivals with public parking occupancy/capacity time series and publish a conservative threshold alert for the duty desk.",
+    "entries": [26, 5],
+    "fields": "Gate, day, vehicle type and GPS from 26; parking area, capacity, entries/exits, occupancy by hour and date from 05.",
+    "limitation": "Entry 05 covers city parking areas, not necessarily hospital-adjacent visitor lots, and no visitor-purpose label exists; area correspondence and time alignment need validation."
+  },
+  {
+    "id": "18-03",
+    "title": "Accessible approach maintenance shortlist",
+    "user": "FN Olomouc facilities accessibility officer",
+    "decision": "Prioritize which pedestrian/cycle approaches to inspect for access barriers around gates with high aggregate arrivals.",
+    "mvp": "Join aggregate gate locations and arrival volumes to open street/path geometry; output a ranked inspection checklist of approach segments, not a person-level route map.",
+    "entries": [26, 9],
+    "fields": "Gate GPS and aggregate entries from 26; OSM road/path geometry and available path classifications from 09.",
+    "limitation": "Open street data does not establish step-free surface, curb cuts, gradients or current construction; those accessibility attributes require field audit and are not asserted as present."
+  },
+  {
+    "id": "18-04",
+    "title": "Gate congestion traffic context",
+    "user": "FN Olomouc security and traffic-control supervisor",
+    "decision": "Decide whether a busy hospital gate coincides with elevated traffic on nearby city approaches and merits temporary traffic management.",
+    "mvp": "Produce an aggregate, time-bucketed comparison of gate vehicle movements against nearby traffic-profile counts, flagging only co-occurring peaks for human review.",
+    "entries": [26, 6],
+    "fields": "Anonymised gate movements by day/place/type/GPS from 26; traffic profile counts by lane, hour/day and vehicle class from 06.",
+    "limitation": "City detectors may not be close to hospital approaches and measures may use incompatible intervals or vehicle definitions; no causal inference or live control is supported."
+  },
+  {
+    "id": "18-05",
+    "title": "Arrival weather operations checklist",
+    "user": "FN Olomouc site operations duty officer",
+    "decision": "Decide whether to stage additional wayfinding or covered drop-off support during weather conditions that coincide with busy arrival periods.",
+    "mvp": "Summarize aggregate gate volumes alongside public hourly weather observations and provide a rule-based checklist for review, not an automated deployment order.",
+    "entries": [26, 4],
+    "fields": "Gate place/day/vehicle type and GPS from 26; public meteorological time series including temperature, humidity, wind and pressure from 04.",
+    "limitation": "Entry 04 describes city sensor data and sample files, not verified station coverage at the hospital; observed association cannot establish weather-driven demand."
+  },
+  {
+    "id": "18-06",
+    "title": "Hospital arrival access audit planner",
+    "user": "Olomouc municipal mobility planner",
+    "decision": "Select which public-road approaches to the hospital campus merit an accessibility or safety site audit first.",
+    "mvp": "Create an aggregate priority list by linking hospital gate points to nearby public road/cycle geometry and citywide aggregated microzone indicators; keep recommendations at segment/zone level.",
+    "entries": [26, 3],
+    "fields": "Gate GPS and aggregate vehicle movements from 26; microzone footpaths, cycleways, parking and population indicators from 03.",
+    "limitation": "Microzone indicators are aggregated and do not document curb-level accessibility or pedestrian arrivals at hospital gates; the result is an audit prioritization aid only."
+  },
+  {
+    "id": "18-07",
+    "title": "Staff commute mode-change candidate plan",
+    "user": "FN Olomouc sustainability and employee-mobility lead",
+    "decision": "Choose which campus arrival gates to target with a pilot promoting alternatives to solo car access.",
+    "mvp": "Compare anonymised aggregate vehicle arrivals by gate with nearby open cycle routes and bicycle-rack locations; nominate one pilot area and list infrastructure checks.",
+    "entries": [26, 12, 18],
+    "fields": "Gate GPS and vehicle type aggregates from 26; cycle route lines and implementation status where available from 12; bicycle rack locations from 18.",
+    "limitation": "Gate records do not reveal trip purpose or occupants, and mapped racks/routes do not prove capacity, condition or safe continuity; no individual commute tracking."
+  },
+  {
+    "id": "18-08",
+    "title": "Gate-area arrival safety prioritization",
+    "user": "FN Olomouc security liaison coordinating with the city",
+    "decision": "Which public approach zone should receive a joint safety walk-through based on aggregate vehicle arrivals and reported perceived danger.",
+    "mvp": "Overlay aggregate gate arrival intensity with generalized nearby fear-of-danger map features; produce a short list for a joint walk-through, suppressing fine-grained counts and individual submissions.",
+    "entries": [26, 27],
+    "fields": "Gate GPS and aggregate vehicle movements from 26; generalized spatial locations/categories in the fear-of-danger GeoJSON from 27.",
+    "limitation": "Perception submissions are not verified incidents and may have limited coverage; proximity is not evidence of risk or that hospital arrivals caused reported concerns."
+  }
+]

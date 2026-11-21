@@ -1,0 +1,82 @@
+[
+  {
+    "id": "02-01",
+    "title": "Cool-route wayfinding for a hot-afternoon walk",
+    "user": "Olomouc visitor information centre staff preparing a walking route for a visitor who wants to avoid heat",
+    "decision": "Choose a route between two landmarks that minimizes exposure to places reported as hot, while staying on mapped streets and paths.",
+    "mvp": "A route planner overlays summer perceived-temperature points and polygons on the pedestrian-accessible OpenStreetMap network; users enter origin, destination and heat-avoidance preference, and receive a route plus explicit caveat that it is perception-based, not live shade prediction.",
+    "entries": [9, 27, 28],
+    "fields": "OSM road/path geometry and tags; temperature-map feature geometry and any published perception/class attributes (exact field names to inspect); origin, destination, avoidance weight.",
+    "limitation": "The catalogue confirms open OSM extracts and summer heat-perception GeoJSON/services, but not exact heat attribute names or walking-network completeness; reported perceptions are not time-of-day shade measurements."
+  },
+  {
+    "id": "02-02",
+    "title": "Where should the next public bench go?",
+    "user": "Olomouc public-space planner allocating a small annual bench-installation budget",
+    "decision": "Select candidate street locations for a new resting place where hot-feeling walking areas and low existing amenity coverage coincide.",
+    "mvp": "An analyst tool ranks manually selected candidate curbside sites using proximity to summer hot-perception features, walking-network connectivity and a manually surveyed existing-bench inventory; export a short ranked site list with rationale.",
+    "entries": [9, 27, 28],
+    "fields": "OSM street/path geometry; heat-perception geometry and available attributes; candidate coordinates; manually collected bench coordinates and walking catchment radius.",
+    "limitation": "No bench catalogue is verified in the index, so existing benches and feasible installation sites require a small field survey; heat-perception attributes need inspection and do not measure actual shade."
+  },
+  {
+    "id": "02-03",
+    "title": "Shade-stop maintenance work orders",
+    "user": "City parks crew supervisor scheduling summer pruning and maintenance around street-side resting points",
+    "decision": "Which existing or proposed street-rest locations should receive an on-site shade and seating inspection first?",
+    "mvp": "A field-work queue combines user-entered resting-point locations with nearby greenery indicators and hot-perception reports; crew can mark inspect, repair, or plant-needed and export work orders.",
+    "entries": [3, 7, 27],
+    "fields": "Microzone greenery and surface-temperature indicators (exact schema to inspect); summer heat map geometries/attributes; manually entered rest-point location, condition, inspection status.",
+    "limitation": "The catalogue describes aggregated greenery and surface temperature but does not guarantee street-tree canopy, shade at a particular hour, bench locations, or exact layer field names; staff must verify sites on foot."
+  },
+  {
+    "id": "02-04",
+    "title": "Heat-safe outdoor queue layout",
+    "user": "Municipal event organizer deciding where to place a daytime queue and waiting area on a pedestrian street",
+    "decision": "Place temporary queue segments and rest points away from hot-feeling blocks without obstructing the walking route.",
+    "mvp": "A simple event layout canvas lets an organizer draw queue/rest zones over public street geometry, flags overlaps with perceived-hot areas, and exports a marked-up plan for manual accessibility review.",
+    "entries": [9, 27, 28],
+    "fields": "OSM pedestrian street/path geometry; heat-perception feature geometries and available attributes; organizer-drawn queue polygon, rest-point locations, event date/time.",
+    "limitation": "The perception map is not a forecast for event date or solar shade model; pedestrian clear-width, temporary permissions and current obstruction status are not verified datasets and need field/permit checks."
+  },
+  {
+    "id": "02-05",
+    "title": "Rest-point equity audit for walking streets",
+    "user": "City accessibility coordinator auditing whether residents across Olomouc microzones can reach a resting place",
+    "decision": "Identify microzones where public resting places should be added to address both heat exposure and weak walking access.",
+    "mvp": "A reproducible audit aggregates microzone population and greenery indicators, perceived-hot map coverage and distance to a manually collected inventory of public benches; it produces a prioritized table for field validation.",
+    "entries": [3, 7, 9, 27],
+    "fields": "Microzone population and greenery indicators; OSM walkable network; perceived-temperature geometry; manually gathered bench coordinates; chosen walking-distance threshold.",
+    "limitation": "The listed datasets do not include verified bench locations or person-level walking needs, microzone indicators are aggregated, and heat reports may have uneven respondent coverage."
+  },
+  {
+    "id": "02-06",
+    "title": "Shade-first pedestrian detour plan for street works",
+    "user": "City street-works coordinator approving a temporary pedestrian diversion during summer construction",
+    "decision": "Choose which of several feasible detours should keep walkers away from reported hot areas while retaining access to resting spots.",
+    "mvp": "Coordinator enters a closure line and diversion alternatives; the tool compares each against OSM pedestrian paths, summer heat-perception features and manually supplied rest points, then exports the selected detour for signage review.",
+    "entries": [9, 27, 28],
+    "fields": "OSM walkable network; closure geometry and candidate detours; heat-map geometries/attributes; manually entered resting-point coordinates.",
+    "limitation": "No construction closure feed or verified public rest-stop dataset is listed; the prototype requires manual inputs and perception-based heat scoring rather than guaranteed shade or real-time conditions."
+  },
+  {
+    "id": "02-07",
+    "title": "Summer shade-stop volunteer survey kit",
+    "user": "Neighborhood association volunteer coordinator organizing a one-day audit of walking-street shade and rest opportunities",
+    "decision": "Assign volunteers to street segments with the greatest apparent mismatch between reported heat and available places to pause.",
+    "mvp": "Generate segment assignments from OSM streets and hot-perception features, provide a mobile-friendly survey form for shade-at-time, seat presence and usability, then create a validated map and CSV for city staff.",
+    "entries": [9, 27, 28],
+    "fields": "OSM street/path segments; heat-perception map geometry/attributes; survey observations: location, timestamp, shade yes/no, usable seat yes/no, obstruction and optional note.",
+    "limitation": "The survey supplies the missing street-level shade and seat observations; the catalogue does not provide these fields, and a volunteer snapshot cannot represent all weather, times, or seasons."
+  },
+  {
+    "id": "02-08",
+    "title": "Rest-stop placement for high-footfall corridors",
+    "user": "Olomouc pedestrian-street manager choosing where to add temporary seats during a summer public-space trial",
+    "decision": "Prioritize trial locations that combine pedestrian activity, perceived heat and a practical place to pause.",
+    "mvp": "A corridor planning sheet joins the available pedestrian counts where sensor locations can be confirmed with hot-perception areas and candidate curbside sites; it ranks trial locations and records placement outcome for evaluation.",
+    "entries": [27, 28, 29, 30],
+    "fields": "Public Telraam pedestrian count by sensor/time where accessible; confirmed sensor coordinates; summer heat-perception geometry; candidate site coordinates and manually observed clearance/seat presence.",
+    "limitation": "The catalogue identifies three sensors but does not verify IDs or a readable sensor list; counts only represent sensor locations, while candidate locations, legal clearance and shade require field verification."
+  }
+]

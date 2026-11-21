@@ -1,0 +1,82 @@
+[
+  {
+    "id": "19-01",
+    "title": "Aging-in-place service finder",
+    "user": "An older Olomouc resident deciding whom to contact for practical help at home.",
+    "decision": "Which local social-support provider is relevant to the task and where should I start?",
+    "mvp": "A task-led directory prototype that lets the user choose needs such as meals, home assistance, or companionship and shows verified provider contact details; requires a supplementary open social-service-provider catalogue (unverified).",
+    "entries": [24],
+    "fields": "Supplementary catalogue: provider name, service category, address, phone, web, eligibility, service area (all unverified). Entry 24 advertises social-service accessibility but its downloaded folder did not contain those layers.",
+    "limitation": "No usable provider inventory or accessibility layer was verified in the catalogue, so the core directory needs supplementary open data and manual confirmation."
+  },
+  {
+    "id": "19-02",
+    "title": "Caregiver support referral handoff",
+    "user": "A municipal social worker supporting a family caregiver who is nearing burnout.",
+    "decision": "Which non-clinical support referral should I offer and what minimum context should accompany the handoff?",
+    "mvp": "A printable, consent-based referral checklist mapping a caregiver-selected need (respite, peer support, advice) to named contacts from a supplementary open directory; directory unverified.",
+    "entries": [24],
+    "fields": "Input: caregiver's chosen support need and preferred contact method; supplementary directory fields: organization, service scope, contact, eligibility (unverified). Entry 24 only describes intended social-service access data.",
+    "limitation": "The index does not verify actual caregiver-support providers, eligibility or referral processes; this is a workflow mock-up until an open, current directory is obtained."
+  },
+  {
+    "id": "19-03",
+    "title": "Social-service coverage gap brief",
+    "user": "An Olomouc municipal planner allocating outreach effort for older residents living alone.",
+    "decision": "Which microzones combine relatively high older-population counts with fewer nearby social-service locations?",
+    "mvp": "Join microzone age-group indicators to an open social-service locations catalogue, calculate simple counts within a user-set radius, and export a short list for outreach planning.",
+    "entries": [3, 7, 24],
+    "fields": "Microzone age-group/population indicators from entries 03/07; service location and type from supplementary open provider inventory (unverified); optional zone geometry from entry 03.",
+    "limitation": "Entry 24's promised accessibility layers were not present in its folder, and no social-service locations were verified; proximity is not capacity, eligibility or actual need."
+  },
+  {
+    "id": "19-04",
+    "title": "Older residents' social outing planner",
+    "user": "A volunteer coordinator arranging a low-stress group outing for older adults who feel unsafe walking in parts of town.",
+    "decision": "Which publicly listed community destination can be reached while avoiding places residents mark as unsafe?",
+    "mvp": "Let a coordinator choose a meeting point and destination from a supplementary open community-venue list, then overlay reported danger areas/segments and show an annotated route for human review.",
+    "entries": [9, 27, 28],
+    "fields": "OSM walking streets/paths and POIs from entry 09; fear-perception points/lines/polygons from entries 27/28; supplementary venue name, opening hours and accessibility (unverified).",
+    "limitation": "Perception maps are not safety guarantees, and destination opening times, step-free access and route suitability for mobility aids are not established by these datasets."
+  },
+  {
+    "id": "19-05",
+    "title": "Heat-safe doorstep check rota",
+    "user": "A neighborhood volunteer lead deciding which blocks to prioritize for voluntary welfare-check calls during hot spells.",
+    "decision": "Which microzones merit an earlier check-in based on older-population counts and measured heat exposure?",
+    "mvp": "Combine age-group microzone indicators with available sensor temperature readings or heat-island observations, rank zones transparently, and produce a call-list template without importing personal records.",
+    "entries": [3, 4, 7, 8],
+    "fields": "Older-age population by microzone from entries 03/07; sensor temperature/time/location where available from entries 04/08; volunteer-maintained zone contact assignments are supplementary and must not contain resident-level data.",
+    "limitation": "Aggregate population and sensor observations cannot identify who is isolated or at risk; control-measurement view in entry 08 lists zero files, and sensor coverage may be sparse."
+  },
+  {
+    "id": "19-06",
+    "title": "Volunteer mileage and pickup planner",
+    "user": "A charity volunteer dispatcher coordinating grocery or library-item deliveries for older adults.",
+    "decision": "How should a set of volunteer pickup/drop-off tasks be grouped to reduce travel while accommodating a chosen vehicle mode?",
+    "mvp": "A small route-planning form accepts dispatcher-entered task locations and volunteer capacity, uses open OSM roads/paths for approximate sequencing, and exports a route sheet; no beneficiary details retained.",
+    "entries": [9],
+    "fields": "Task coordinates, task time window and volunteer capacity are dispatcher-entered; road/path network and relevant OSM features from entry 09.",
+    "limitation": "OSM routing data may omit barriers, stairs, live closures and service-vehicle restrictions; all task inputs are manual and the prototype does not establish demand or eligibility."
+  },
+  {
+    "id": "19-07",
+    "title": "Community lunch-site access audit",
+    "user": "A senior-center manager choosing where to hold a weekly social lunch for attendees arriving by public transport.",
+    "decision": "Which candidate venue has the most practical transit access for attendees from their home municipalities?",
+    "mvp": "Compare manually entered candidate venues against open regional transit stop/line data and produce a simple nearest-stop and service-coverage audit for manager review.",
+    "entries": [22],
+    "fields": "Candidate venue coordinates entered by manager; regional public-transport stops and routes from entry 22, where the listed ArcGIS layers are available.",
+    "limitation": "The index does not verify schedules, real-time service, step-free boarding, walking access to stops or attendees' origins; a nearest stop is not proof of usable access."
+  },
+  {
+    "id": "19-08",
+    "title": "Caregiver-friendly community calendar",
+    "user": "A family caregiver looking for an affordable, non-clinical activity to attend with an older relative.",
+    "decision": "Which nearby cultural or community event fits the pair's preferred activity, time and travel range?",
+    "mvp": "A searchable calendar card interface populated from a supplementary open events/venue feed, with optional OSM mapping and a clear organizer-contact link; the feed is unverified.",
+    "entries": [9, 22],
+    "fields": "Supplementary feed: event name, date/time, cost, venue, organizer and accessibility (unverified); OSM POI/streets from entry 09 and regional transit stops/routes from entry 22 for basic context.",
+    "limitation": "No current public event calendar or social-program listings are verified in the index; accessibility, price and availability must be confirmed with organizers."
+  }
+]

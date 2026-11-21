@@ -1,0 +1,82 @@
+[
+  {
+    "id": "48-01",
+    "title": "Traffic-emissions screening for street maintenance",
+    "user": "Olomouc municipal road-maintenance planner",
+    "decision": "Choose which monitored road corridors merit a targeted dust/cleanliness inspection rather than treating traffic counts as measured pollution.",
+    "mvp": "Produce a ranked corridor worklist from traffic volume and vehicle class counts, with a transparent relative traffic-exposure proxy and links to the source periods.",
+    "entries": [6, 9],
+    "fields": "Traffic profile/location ID, timestamp or hour, vehicle count by class and direction where available, road geometry and road class from OSM.",
+    "limitation": "Traffic volume is only an emissions-pressure proxy; no pollutant concentrations, fleet emission factors, street-canyon dispersion or road-dust measurements are verified."
+  },
+  {
+    "id": "48-02",
+    "title": "School-route exposure-aware routing",
+    "user": "Olomouc parent or school travel coordinator",
+    "decision": "Select a walking route that trades off distance against traffic-related exposure proxy.",
+    "mvp": "Route between user-selected origin and school using the OSM road network, penalizing road segments near high-count traffic profiles; show the chosen route and a lower-exposure alternative.",
+    "entries": [6, 9, 22],
+    "fields": "Origin/destination, OSM road segments and attributes, traffic profile locations and counts, school locations from regional open-data catalogue if downloadable.",
+    "limitation": "Counts are point observations and do not establish concentrations along every segment; school point layer availability and profile-to-road matching need verification. Clearly label output as relative proxy, not health advice."
+  },
+  {
+    "id": "48-03",
+    "title": "Campus arrival-window planner",
+    "user": "UP campus facilities or sustainable-mobility coordinator",
+    "decision": "Recommend arrival windows and campus entrances that may avoid peak traffic exposure for routine campus access.",
+    "mvp": "Combine hourly traffic profiles with UP workplace coordinates to generate a simple weekday time-window comparison and a shortlist of nearby approaches with lower traffic-count proxy.",
+    "entries": [6, 14],
+    "fields": "Hourly traffic counts by profile/time, profile coordinates if available, UP building/workplace name and Lat/Lon, user-selected arrival time.",
+    "limitation": "No pedestrian trajectories or emissions/concentration data are supplied; proximity and traffic counts do not establish personal dose, and campus access routes require validation."
+  },
+  {
+    "id": "48-04",
+    "title": "Traffic exposure equity audit for microzones",
+    "user": "Olomouc municipal spatial-planning analyst",
+    "decision": "Identify microzones where higher traffic pressure coincides with higher resident presence for prioritizing follow-up assessment.",
+    "mvp": "Join traffic profile counts to nearby microzones and calculate a disclosed relative traffic-pressure indicator alongside day/night population; export a short list for field review.",
+    "entries": [3, 6, 7],
+    "fields": "Microzone geometry/ID, day and night population, profile locations and hourly/vehicle counts, road network lengths if exposed in microzone indicators.",
+    "limitation": "Spatial joins and population aggregation are coarse; traffic counts are not air-monitor readings and do not prove exposure or health impact."
+  },
+  {
+    "id": "48-05",
+    "title": "Green-buffer siting shortlist",
+    "user": "Olomouc parks and public-space project officer",
+    "decision": "Choose candidate street edges for feasibility review of vegetation buffers near high-traffic corridors.",
+    "mvp": "Rank road-adjacent candidate areas by traffic-count proxy and existing microzone greenery, then generate a one-page site inspection sheet for the top candidates.",
+    "entries": [3, 6, 9],
+    "fields": "Traffic profile location/counts, road geometry, microzone greenery indicators and boundaries, OSM land-use/road features.",
+    "limitation": "Greenery indicators do not describe barrier effectiveness or planting feasibility; no verified air quality measurements or detailed tree inventory are included."
+  },
+  {
+    "id": "48-06",
+    "title": "Parking-related idling pressure check",
+    "user": "Olomouc parking operations manager",
+    "decision": "Select parking areas and operating periods for an on-site check of queues and potential vehicle idling.",
+    "mvp": "Compare monthly/hourly parking occupancy with nearby traffic counts to flag locations and periods where high occupancy and traffic activity overlap; produce inspection tasks, not pollution alerts.",
+    "entries": [5, 6],
+    "fields": "Parking area, timestamp/month, capacity and occupancy or entries/exits where present, nearby traffic profile and count by hour.",
+    "limitation": "Parking occupancy does not measure idling, queues, fuel use or pollutant concentrations; matching periods/locations may be incomplete and the indicator is only a screening proxy."
+  },
+  {
+    "id": "48-07",
+    "title": "Cycle corridor prioritization brief",
+    "user": "Olomouc cycling infrastructure engineer",
+    "decision": "Choose which existing cycle-route segments should receive a traffic-exposure field assessment or separation upgrade study.",
+    "mvp": "Intersect cycle-route lines with nearby traffic-profile counts and road context, then export a prioritized engineering review list with evidence and missing-data flags.",
+    "entries": [12, 17, 6, 9],
+    "fields": "Cycle-route geometry and implementation status (where available), city cycle-path lines, traffic profile coordinates/counts, adjacent OSM road features.",
+    "limitation": "The route inventories may differ in coverage and attributes; point counts do not represent continuous roadside concentrations or cyclists' inhaled dose."
+  },
+  {
+    "id": "48-08",
+    "title": "Traffic-weather exposure survey scheduler",
+    "user": "UP environmental field-research team",
+    "decision": "Choose when and where to conduct supplementary open-air pollution measurements to capture contrasting traffic and weather conditions.",
+    "mvp": "Create a sampling schedule pairing traffic-count peaks/quiet periods with observed meteorological conditions and sensor locations; output candidate site-time slots for researchers to verify.",
+    "entries": [4, 6, 8],
+    "fields": "Traffic profile/time/count, weather station/time, air temperature, wind speed/direction and humidity where published, proposed measurement site and slot.",
+    "limitation": "Catalogue weather data are meteorological, not air pollution monitoring; sensor coverage, aligned timestamps and field site access need verification, and the prototype makes no concentration or clinical claims."
+  }
+]

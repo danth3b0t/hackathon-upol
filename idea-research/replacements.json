@@ -1,0 +1,316 @@
+[
+  {
+    "id": "01-06",
+    "title": "Randomized household sleep diary for shade and ventilation",
+    "user": "Olomouc resident comparing practical bedroom cooling interventions across hot nights",
+    "decision": "Estimate whether a household-selected shade or ventilation intervention is associated with a change in that resident's reported sleep, without recommending a bedtime or ventilation schedule.",
+    "mvp": "A local diary lets one participant record nightly sleep quality and duration, bedroom temperature, intervention choice (usual practice, shade adjustment, or participant-chosen ventilation), and relevant notes. Randomize the order of eligible intervention nights within participant-selected blocks, summarize paired outcomes and show uncertainty and missing-night counts. Public station temperature/humidity observations provide outdoor context only; the participant supplies indoor observations.",
+    "entries": [
+      4,
+      8
+    ],
+    "fields": "Participant-entered date, randomized assignment, actual intervention received, bedroom temperature, sleep duration/quality, adherence and notes; open station timestamp, air temperature and relative humidity where those variables are available.",
+    "limitation": "The catalogue provides outdoor station measurements, not bedroom conditions or sleep outcomes. Results are a small, self-reported n-of-1 comparison vulnerable to carryover, weather and adherence effects; it cannot establish general efficacy, diagnose sleep problems, or recommend when to go to bed or ventilate. This differs from the existing bedtime-window and security-routine workflows: it evaluates randomized intervention outcomes and offers no schedule recommendation."
+  },
+  {
+    "id": "05-06",
+    "title": "Flood notice reference-time and stage consistency check",
+    "user": "Olomouc city communications editor",
+    "decision": "Do public flood-service notices use consistent reference times and event stages before the city republishes or summarizes them?",
+    "mvp": "An editor pastes or records public flood-service notices, then checks their stated issue/reference times, valid-until times, and named event stages side by side; the tool flags mismatches or missing values for human clarification before a city summary is drafted.",
+    "entries": [
+      27,
+      28
+    ],
+    "fields": "The public flood-protection perception-map features in entry 27/28 provide contextual local flood-protection perception geometry for identifying the Olomouc context of the editorial check; notice text, timestamps, validity intervals, and stage labels are supplied directly by the editor as explicit comparison inputs. The dataset does not itself encode operational warnings.",
+    "limitation": "The cited perception data records residents' reported perceptions, not flood alerts, water levels, official event stages, or notice timestamps. This is an editorial consistency aid for supplied public notices only; it cannot establish which notice is authoritative or infer actual flood conditions."
+  },
+  {
+    "id": "11-08",
+    "title": "Administrative catchment change communication audit",
+    "user": "Olomouc municipal education communications coordinator",
+    "decision": "Which public-facing school-service information should be updated or clarified when an administrative catchment boundary changes?",
+    "mvp": "Compare an old and new supplied catchment-boundary layer, identify schools and municipalities intersected by changed boundaries, and generate a communication checklist naming affected areas and linked school listings for staff verification.",
+    "entries": [
+      22
+    ],
+    "fields": "School locations/listings from the regional open-data portal and old/new catchment boundary geometries supplied by the responsible authority; overlay differences identify affected schools and administrative areas. Boundary versions and effective dates must be supplied and confirmed by staff.",
+    "limitation": "The catalogued school listings do not themselves provide historic or current catchment boundary versions or notices of boundary decisions. This is a change-audit and communications aid, not a capacity forecast, eligibility determination, or automatic claim that a boundary change is legally effective. It does not duplicate demographic-change mapping or enrollment-pressure analysis."
+  },
+  {
+    "id": "13-05",
+    "title": "Cross-municipality vocational internship placement burden",
+    "user": "Olomouc Region vocational education and employer-partnership coordinator",
+    "decision": "Identify municipalities where vocational students’ potential internship destinations are geographically concentrated outside their school municipality, to target cross-municipality placement coordination.",
+    "mvp": "Map secondary vocational-school locations alongside openly mapped employer locations as candidate internship sites, summarize school-to-municipality and municipality-to-municipality separation, and produce a shortlist for manual placement outreach. Employer geography denotes candidate sites only, not internship vacancies or willingness to host.",
+    "entries": [
+      22,
+      31
+    ],
+    "fields": "Secondary-school coordinates and school type; employer point locations and municipality assignment from the open regional business/employer geography layer; municipal boundaries/identifiers; intermunicipal origin-destination counts and movement-category labels from the geolocation data for contextualizing cross-municipality movement.",
+    "limitation": "The verified regional school layer provides locations, not student enrollment, vocational specialties, internship assignments or student origins. Employer points indicate mapped establishments, not vacancies, suitability or consent to host. Geolocation origin-destination counts are aggregated population movements, not student commutes; the MVP therefore measures geographic separation and contextual movement patterns only, not placement burden experienced by students or employer capacity."
+  },
+  {
+    "id": "14-03",
+    "title": "UP Exam Venue Name and Address Reconciler",
+    "user": "UP examination timetable administrator",
+    "decision": "Resolve which official university workplace corresponds to each exam venue label and flag address discrepancies before publishing the exam venue assignment list.",
+    "mvp": "Import an exam schedule's venue labels and the 2023 UP workplaces table; normalize text for candidate matching, compare the matched workplace name and address with the schedule's venue details, and produce a review queue of unmatched, ambiguous, or address-mismatched assignments with the source row and candidate workplace. This is specifically a reconciliation workflow, not a travel-time checker or general developer catalogue QA.",
+    "entries": [
+      14
+    ],
+    "fields": "Entry 14's pracoviště table: workplace names, coordinates and addresses for matching official workplaces to exam schedule labels. User-supplied exam schedule fields: exam identifier/date, venue label, and scheduled venue address when available; these provide the values to reconcile against the university table.",
+    "limitation": "The indexed workplace table contains names, coordinates and addresses but is not an exam schedule or authoritative exam-venue assignment source. The schedule must be supplied separately; absent schedule addresses, the tool can only flag name ambiguity or unmatched labels, and all proposed matches require administrator confirmation."
+  },
+  {
+    "id": "16-04",
+    "title": "Library return-and-reservation trip reducer",
+    "user": "Olomouc public-library network operations coordinator reviewing how existing branches handle returns and reserved-item collection.",
+    "decision": "Would changing the sequence or branch assignment of returns and reservation pickups reduce repeat trips for library users?",
+    "mvp": "Build a small scenario comparison tool using staff-entered branch locations, opening times, return rules, reservation destination/current branch, and anonymized trip episodes. Compare the current process with alternative sequencing or assignment rules and report estimated repeat visits and distance; do not recommend a new branch or outreach stop.",
+    "entries": [
+      9
+    ],
+    "fields": "Staff-verified existing branch coordinates and opening intervals; manually supplied return/hold-routing rules and anonymized transaction/trip sequence (item availability, chosen pickup branch, dates and whether another visit was needed); OSM pedestrian or road network for indicative route distances.",
+    "limitation": "The catalogue verifies only OSM topography, not library locations, circulation, reservation workflow, opening times or trip records. Operational inputs must be supplied and validated by the library; absent trip evidence, results are scenario estimates, not measured reductions. This workflow is distinct from branch/access-gap mapping, outreach-stop selection, accessible routing, service-hours auditing, and facility co-location or closure scenarios."
+  },
+  {
+    "id": "18-06",
+    "title": "Research release gate for hospital arrival counts",
+    "user": "FN Olomouc data steward preparing an arrival-statistics release for researchers",
+    "decision": "Which grouping and suppression rules make hospital vehicle-arrival statistics useful for research without exposing small or distinctive gate-time counts?",
+    "mvp": "Prototype a release table from anonymised gate records aggregated by gate, broad date/time period and vehicle type; apply minimum-cell suppression and complementary suppression where totals would reveal suppressed cells, then compare released summaries with unsuppressed aggregates to document utility loss. The workflow is a disclosure/utility review, not an infrastructure or service audit.",
+    "entries": [
+      26
+    ],
+    "fields": "Entry 26 lists anonymised vehicle entries/exits, day, place, vehicle type and GPS; the accompanying workbook legend and campus map identify gate/place context. Use only fields verified in the workbook, and omit or generalize GPS in the released table.",
+    "limitation": "The catalogue does not establish exact timestamp granularity, stable gate categories, or a formal privacy guarantee; rare vehicle types and distinctive locations may remain identifying. Validate source fields and suppression thresholds with a disclosure review before any publication."
+  },
+  {
+    "id": "24-06",
+    "title": "Last-train arrival readiness card",
+    "user": "Olomouc visitor-information desk staff preparing practical guidance for passengers arriving on the last train",
+    "decision": "Tell a late-arriving passenger which documented station-area amenities or retail services are likely to be open on arrival, and what facilities are available at the station.",
+    "mvp": "Combine published rail arrival times with documented station amenities and retail opening hours into a time-specific arrival card. Flag services whose published hours cover the scheduled arrival and distinguish station facilities from nearby businesses; do not plan routes or recommend a route.",
+    "entries": [
+      9,
+      22
+    ],
+    "fields": "Published rail station name and scheduled arrival time; documented station amenity names, locations and availability; nearby retail/service name, location and published opening-hours intervals. Match records to the Olomouc station and compare arrival time against stated opening intervals.",
+    "limitation": "The regional open-data index identifies a rail-station layer, but its distributions were not confirmed; the cited sources do not establish a unified timetable, station-amenity or retailer-hours feed. Populate from verifiable published records and label missing or stale hours; scheduled arrival and posted opening times do not guarantee actual operation. This is arrival readiness information, not a route planner."
+  },
+  {
+    "id": "25-06",
+    "title": "Gate-pair conservation assumption checker",
+    "user": "Olomouc transport analyst reviewing whether counted gate movements support an origin-destination claim",
+    "decision": "Do the observed gate counts, under explicitly entered closures and turning assumptions, support a proposed origin-destination interpretation, or must the claim be withheld?",
+    "mvp": "Select a time window and gate pair, enter closure status and assumed turning proportions for the intervening network, then calculate whether inflows/outflows can be reconciled within a stated tolerance. Show the raw directional counts, assumption set, residual imbalance and a clear pass/indeterminate result; never infer or present a before/after effect.",
+    "entries": [
+      6,
+      8,
+      9
+    ],
+    "fields": "Timestamp and interval, gate/profile identifier, direction, lane and vehicle count from traffic-profile and gate time series; analyst-entered gate-to-network mapping, closure status, turning assumptions and reconciliation tolerance.",
+    "limitation": "Published materials describe directional and gate traffic series but do not verify a complete, simultaneous screenline or turning-movement observations. Gate mappings, coverage and assumptions require analyst validation; conservation is only a consistency check and cannot establish individual trips or an origin-destination matrix. This workflow is distinct from the closure before/during comparison in 25-02 and the directional count workflows in the other slots."
+  },
+  {
+    "id": "28-08",
+    "title": "Pedestrian Path Endpoint Topology Review",
+    "user": "Olomouc municipal pedestrian-network data steward preparing an OSM quality-review queue",
+    "decision": "Which apparent endpoint discontinuities in mapped pedestrian paths are topology errors suitable for an evidence-backed mapping edit, and which need field confirmation as possible physical gaps?",
+    "mvp": "Extract pedestrian-relevant OSM ways from the openly downloadable Olomoucký kraj Geofabrik extract; find nearby unconnected way endpoints, classify candidates by endpoint distance, tags and nearby mapped crossings/links, and produce an editable case sheet with OSM object references, map context and an explicit evidence checklist. The workflow separates likely digitizing/topology issues from uncertain on-the-ground gaps and proposes no new links, route comparisons or journey calculations.",
+    "entries": [
+      9
+    ],
+    "fields": "OSM way and node identifiers, pedestrian-relevant highway/footway/path/pedestrian tags, access tags, geometry and endpoint coordinates; computed endpoint separation and local connection context; reviewer-entered evidence status and disposition.",
+    "limitation": "The catalogue verifies current and dated regional OSM extracts, not a surveyed pedestrian inventory or ground truth. Geometric proximity and tags can identify review candidates but cannot prove a path connection exists physically or legally; ambiguous cases require field verification, and the classifier must not auto-edit OSM."
+  },
+  {
+    "id": "29-02",
+    "title": "Perceived Heat and Station Exposure Interpretation Check",
+    "user": "Olomouc city climate-adaptation analyst preparing a resident-facing heat consultation",
+    "decision": "At matched locations, where do seasonal resident heat perceptions and nearby measured station exposure diverge, and how should that affect interpretation of consultation feedback?",
+    "mvp": "Match summer perceived-temperature map locations to the nearest suitable public meteorological station, compare the available seasonal summaries at an explicitly stated spatial and temporal scale, and produce a comparison table and map highlighting agreement, disagreement, and unmatched records for consultation interpreters. This assesses interpretation of feedback only; it does not propose site works.",
+    "entries": [
+      27,
+      28,
+      3
+    ],
+    "fields": "Summer perception geometry and published category from the resident heat map; station geometry, timestamp and temperature observations from the Olomouc meteorological/station time-series resources; matched distance, overlapping season/time window, observation count and comparison summary.",
+    "limitation": "Resident perceptions and station measurements differ in scale, timing and meaning; nearest-station readings are not measurements at respondents' locations. Match only where source fields and overlapping periods are verifiable, show unmatched/low-coverage cases, and do not interpret disagreement as a local temperature or causal effect. This is for consultation interpretation, not site works."
+  },
+  {
+    "id": "29-04",
+    "title": "Co-Located Suggestions Reconciliation Agenda",
+    "user": "Olomouc public-consultation moderator preparing a facilitated discussion of conflicting place-based suggestions",
+    "decision": "Where do open perception GeoJSON layers place different resident concerns together, and what concrete questions should a moderator ask to reconcile them without deciding which infrastructure should win?",
+    "mvp": "Overlay available open fear and cycling-perception GeoJSON features, identify locations where distinct suggestion themes overlap or fall within a stated proximity, and prepare a moderator's case sheet for each co-location. Each sheet records the source themes and geometry and offers neutral, specific prompts about the situations, users, times, and trade-offs participants mean; it produces discussion questions, not a ranking, recommendation, or new public map.",
+    "entries": [
+      27,
+      28
+    ],
+    "fields": "Verified GeoJSON feature geometry and available published category/theme attributes from the fear and cycling-perception layers; source feature references; overlap/proximity rule and resulting co-location groups; generated agenda questions tied to the observed themes.",
+    "limitation": "Layer schemas and category fields must be verified before use; co-location indicates spatial coincidence, not that the same people submitted both suggestions or that either claim is representative or objectively true. Proximity is a discussion aid, not a conflict score. Use only open layers, retain source references for moderator review, and do not rank infrastructure, assess survey coverage, suppress data, or publish new maps."
+  },
+  {
+    "id": "32-05",
+    "title": "Weekday–overnight field-survey sampling frame",
+    "user": "Olomouc municipal field-research coordinator designing a resident and visitor survey",
+    "decision": "Which microzones should receive field-survey sampling effort to represent both weekday daytime presence and overnight population, rather than simply where services or amenities are located?",
+    "mvp": "Create a microzone sampling table that contrasts weekday daytime and overnight population denominators, groups zones into low/medium/high strata for each, and recommends a balanced zone sample spanning daytime-heavy, overnight-heavy, and similar-population zones. Include population denominators and stratum labels in a fieldwork export; do not rank sites for service placement.",
+    "entries": [
+      3
+    ],
+    "fields": "Microzone ID and geometry; weekday daytime population; overnight population; derived day/night population ratio and sampling stratum. Entry 3 documents 61 microzones and day/night population indicators, but exact source field names and time definitions require dataset verification before implementation.",
+    "limitation": "The catalogue does not specify the population indicator definitions, reference dates, or exact schema, and zone-level totals are not individual survey sampling frames. Validate denominators and weekday/time-period meaning with the data steward; the output selects zones for representative fieldwork, not service or amenity locations."
+  },
+  {
+    "id": "33-05",
+    "title": "Administrative-boundary break audit for population trends",
+    "user": "Olomouc Region demographic data analyst",
+    "decision": "Determine whether apparent municipality-level population trend breaks warrant correction or qualification because administrative boundaries changed.",
+    "mvp": "Use the 1971–2022 municipality population series alongside the workbook's territorial-structure data to flag years and municipalities where boundary or territorial-unit changes may disrupt comparison; export a review table separating observed breaks from verified boundary events and analyst notes. This is a boundary comparability audit, not facility-capacity review or GIS joining.",
+    "entries": [
+      25
+    ],
+    "fields": "Municipality and district identifiers/names, year, population, births, deaths, natural change, migration, and territorial-structure or boundary-change records only if explicitly available in the workbook; analyst-entered validation status and notes.",
+    "limitation": "The index verifies municipality-level demographic data for 1971–2022 and names the workbook's ST_uzemi sheet, but does not confirm that it contains dated boundary-change history or stable municipality identifiers. Missing boundary evidence must be reported as unverified; do not infer causes of breaks or claim boundary-adjusted trends without validated crosswalks."
+  },
+  {
+    "id": "35-02",
+    "title": "Amenity Category Removal Scenario Test",
+    "user": "Olomouc municipal neighborhood-planning officer",
+    "decision": "Choose which microzones merit a closer service-planning review after testing whether their amenity mix depends disproportionately on one business category under explicit removal scenarios.",
+    "mvp": "For each microzone, use the published counts by service/business category to recalculate the remaining category coverage after removing a selected category (for example, remove all businesses in that category, then remove the two largest categories). Report category counts before and after, identify zones whose remaining mix falls below a user-set minimum number of represented categories, and provide the scenario assumptions alongside the results. This is a robustness test of category mix, not general service coverage per resident.",
+    "entries": [
+      3,
+      7
+    ],
+    "fields": "Microzone identifier; counts of services and businesses by available category; scenario category-removal selections and threshold (user-defined).",
+    "limitation": "Entry 03 describes aggregate services and businesses across 61 microzones, and entry 07 describes amenity indicators, but neither documents exact category columns or taxonomy; verify schema and category comparability before running scenarios. Aggregate counts cannot establish capacity, quality, hours, affordability, or whether a business is currently operating. The removal scenarios are hypothetical stress tests, not predictions of closures."
+  },
+  {
+    "id": "35-08",
+    "title": "Open-Venue Field Price Sampling Protocol",
+    "user": "Olomouc food-access nonprofit coordinator",
+    "decision": "Design a transparent field-price sample stratified by open venue/business type to establish a dated affordability baseline for a defined basket, without claiming that current prices are available in open data.",
+    "mvp": "Use the open OSM shop extract to create a candidate venue list with mapped shop type, name and coordinates; classify candidate venues into declared business-type strata, select a documented sample per stratum, and provide a field sheet for recording the same basket items, prices, date/time and availability at each visited venue. Publish sample counts and observed-price summaries by stratum with missing/unvisited venues disclosed. Treat this as a collected snapshot, not a representative citywide price estimate or an existing open-price dataset.",
+    "entries": [
+      9
+    ],
+    "fields": "OSM shop category/type, venue name and coordinates; field-recorded venue type and visit status; basket item, observed price, currency, unit/pack size, date/time, availability and source/collector; sampling stratum and selection status.",
+    "limitation": "The cited open OSM extract provides mapped shop information, not verified operating status or prices. Venue hours/open status and price observations must be checked and collected in the field; the sample is a dated baseline whose coverage and selection limits must be reported, not a claim that current prices are open or exhaustive."
+  },
+  {
+    "id": "37-02",
+    "title": "Creative activity equipment-pool evidence brief",
+    "user": "Olomouc cultural coalition coordinator deciding what equipment to include in a shared pilot loan pool",
+    "decision": "Which shared equipment categories should the coalition include in an initial loan-pool pilot, based on publicly documented cultural and creative activities?",
+    "mvp": "Take a dated, bounded sample of publicly documented cultural and creative activities in Olomouc, classify each activity using its public description into explicit equipment-need categories (for example audio, lighting, projection, fabrication or textiles), and produce a transparent count matrix with source links and coding notes to inform the pilot's equipment mix.",
+    "entries": [
+      22
+    ],
+    "fields": "For the regional open-data catalogue's cultural and creative industries operator layer: operator/activity name, published activity or sector description, location, and any exposed date or record metadata. Preserve source URL and retrieval/sample date for each sampled record; classify only from documented activity text.",
+    "limitation": "The catalogue confirms the regional open-data record 'provozovatelé kulturně kreativních odvětví' and its ArcGIS REST layer, but does not establish that the layer exposes activity descriptions or dates. Verify schema and usable dated records before building the sample; if those fields are absent, the proposed classification cannot be supported from this source. Public activity descriptions do not document actual equipment holdings, demand, technical specifications or loan willingness, and inferred needs are only a transparent planning proxy—not a facility access, rental, scheduling, organiser-contact or energy assessment."
+  },
+  {
+    "id": "38-08",
+    "title": "Outdoor Facility Coexistence Trial Allocator",
+    "user": "Olomouc municipal recreation coordinator assigning pilot sessions across existing outdoor facilities",
+    "decision": "Which existing outdoor facility and space can accommodate a proposed mix of overlapping activities for a limited trial?",
+    "mvp": "Display mapped outdoor recreation facility geometries and let a coordinator enter candidate activities, session times, and required space dimensions. Flag spatially overlapping proposed sessions at the same facility and allow the coordinator to test alternate allocations of sessions to mapped facility spaces; export the conflict list and proposed trial schedule for confirmation with facility operators.",
+    "entries": [
+      9
+    ],
+    "fields": "Mapped OSM outdoor recreation facility geometries and facility-type tags; coordinator-entered session start/end times, activity labels, and required space dimensions; proposed activity-to-facility-space assignments.",
+    "limitation": "Mapped facility geometry and tags do not establish actual usable capacity, boundaries of bookable spaces, operating rules, surface conditions, or existing bookings. Session dimensions and schedules are user-supplied; results only identify geometric and time overlaps for a manually verified coexistence trial, not facility siting or a confirmed reservation."
+  },
+  {
+    "id": "39-02",
+    "title": "Regional Producer Directory Claim Reconciliation",
+    "user": "The Olomoucký kraj regional producer directory maintainer reviewing product records before a directory refresh",
+    "decision": "Which producer or product listings have an award-year inconsistency or apparent brand/rebrand mismatch that should be verified before publication?",
+    "mvp": "Compare producer/product names and award-year values across the two open regional award layers and the regional-brand certified-products record where available; flag exact or near-name matches with conflicting years or differing brand labels in a review queue. Include source record references and let the maintainer resolve each case manually. Explicitly avoid retailer or shop sourcing: the output is a directory-record verification queue, not a buyer shortlist, sales lead list, supplier recommendation, or retail availability search.",
+    "entries": [
+      22
+    ],
+    "fields": "Entry 22 verifies the regional open-data records for 'oceněné produkty soutěže Regionální potravina Olomouckého kraje' (ArcGIS REST layer 2), 'oceněné produkty soutěže Výrobek Olomouckého kraje' (ArcGIS REST layer 2), and 'certifikované produkty pod regionálními značkami Olomouckého kraje'. Use producer/product name, award or certification label, and award year only when those attributes are actually present in the service schemas/record; retain source layer and record identifier for review. These attributes materially enable detecting candidate year/rebrand discrepancies; schema availability must be confirmed before implementation.",
+    "limitation": "The index verifies the dataset records and award-layer services, but not the certified-products schema, downloadable fields, completeness, or update cadence. A name or year mismatch is only a verification lead, not proof of an error or rebrand; do not infer current certification, production, ownership, retailer stock, or commercial availability."
+  },
+  {
+    "id": "41-03",
+    "title": "Regional winter-plan exception handoff finder",
+    "user": "Regional winter-maintenance plan reviewer coordinating with municipalities and road authorities",
+    "decision": "Which planned route segments or boundary crossings may be affected by a winter-service exception or responsibility handoff, for verification with the responsible municipality or road authority.",
+    "mvp": "Map published winter-plan route geometry against route class and municipality/administrative boundaries; identify segments whose class or boundary crossing suggests an exception or a responsibility handoff, and produce a review list with the relevant segment, class and adjoining areas. This is a document-checking workflow only, not weather dispatch.",
+    "entries": [
+      9,
+      22
+    ],
+    "fields": "Winter-plan route geometry and published route class/exception annotations if present; OSM road class, road geometry and administrative boundaries; segment-to-boundary intersections.",
+    "limitation": "Catalogue verification confirms the winter-plan dataset but does not establish that class or exception fields are available or define legal responsibility at boundaries. The MVP flags candidate cases for manual confirmation and does not infer statutory ownership, current conditions or dispatch actions."
+  },
+  {
+    "id": "43-02",
+    "title": "Verified procurement revision diff",
+    "user": "Olomouc-region public-records researcher",
+    "decision": "Which documented changes to a procurement record can be established from publicly available versions, and which records need a source check?",
+    "mvp": "Accept two archived, publicly sourced versions of the same procurement record; match only on a verified stable identifier, compare amount and date values where both versions expose them, and produce a source-linked diff showing unchanged, changed, or unverifiable fields.",
+    "entries": [
+      22
+    ],
+    "fields": "Record identifier and version/publication timestamp, plus amount and date fields present in each archived version; only fields with documented matching semantics are compared.",
+    "limitation": "Entry 22 verifies a public-contract ArcGIS REST layer but not schema, stable identifiers, version history, or archival completeness. Users must supply independently sourced versions; the MVP neither discovers tenders nor sends alerts, and it must report unverifiable comparisons rather than infer a change."
+  },
+  {
+    "id": "46-02",
+    "title": "Publish comparable Telraam day/night class counts",
+    "user": "Olomouc mobility-statistics publisher",
+    "decision": "Choose and document a defensible day/night aggregation for publishing comparable counts by Telraam road-user class, without turning the result into a general counter incident queue.",
+    "mvp": "Use the three Olomouc Telraam sensors' hourly directional counts to define explicit local-time day and night windows, aggregate each available pedestrian, bicycle, car and larger-vehicle class over matched dates, and publish a table showing coverage, units and class-specific day/night totals. Include only intervals and sensors with documented availability; do not present the comparison as a citywide traffic estimate.",
+    "entries": [
+      29,
+      30
+    ],
+    "fields": "Publicly obtainable Telraam hourly timestamp, sensor identity, direction and counts for pedestrians, bicycles, cars and larger vehicles; local-time/date interpretation and observed interval coverage. These support grouping comparable hours and calculating class-specific totals and coverage.",
+    "limitation": "The catalogue describes hourly counts and three sensors, but the dashboard sensor list was not readable and API documentation returned 404 during inspection; actual public field access and timezone conventions must be verified before implementation. These point observations do not establish citywide day/night mobility or explain causes of differences."
+  },
+  {
+    "id": "47-03",
+    "title": "Schoolfront nuisance observation rota",
+    "user": "Olomouc school-community liaison organizing a small team to document traffic-related nuisance at a school frontage",
+    "decision": "Plan when and where observers should record nuisance conditions at the schoolfront so observations cover the chosen day and time periods consistently.",
+    "mvp": "Let a coordinator enter a schoolfront location and available volunteer shifts; use published traffic-profile hour/day and 15-minute observations as contextual coverage cues, then produce a blinded observation schedule assigning time blocks and repeat slots. The planner does not choose restrictions, evaluate an intervention or expose profile counts as observed nuisance.",
+    "entries": [
+      6
+    ],
+    "fields": "Traffic-profile time coverage (hour/day and 15-minute intervals) and profile locations from entry 06, used only as schedule context; schoolfront point, observation blocks, observer availability and rotation constraints entered by the coordinator. Nuisance ratings remain blinded field observations collected separately.",
+    "limitation": "Entry 06 contains traffic observations, not sound or nuisance measurements, and profiles do not establish conditions at a schoolfront. School location, observation logistics and actual nuisance ratings must be supplied/collected by the team; the schedule is not evidence of intervention effects or a recommendation for restrictions. This workflow is distinct from the existing school-street restriction/trial selection and intervention evaluation ideas."
+  },
+  {
+    "id": "47-05",
+    "title": "Sound-window comparability gate",
+    "user": "Olomouc field-research lead deciding whether two candidate nuisance-observation windows can be pooled for descriptive sound measurement",
+    "decision": "Decide whether two observed nuisance windows are sufficiently comparable in their contextual traffic coverage to pool measurements, or should remain separate and be reported as uncertain.",
+    "mvp": "For two user-selected windows, retrieve the available traffic-profile observations in entry 06 and show interval coverage, time-of-day/day-type alignment and vehicle-class availability side by side. Apply explicit user-set minimum coverage and alignment rules to return comparable, not comparable or insufficient evidence, with reasons; do not rank corridors or infer sound levels.",
+    "entries": [
+      6
+    ],
+    "fields": "Entry 06 traffic-profile location, timestamp/hour, 15-minute interval where available, count, direction, vehicle class and speed band; field lead's selected windows, profile-to-site association, comparison tolerances and coverage threshold; independently collected sound observations remain separate inputs and are not inferred.",
+    "limitation": "Traffic observations provide contextual comparability checks only: they neither measure sound nor guarantee equivalent acoustic conditions, and the roughly 30 profiles do not cover every site. Class, direction and interval completeness must be checked in the selected files; missing or mismatched context yields an insufficient/not-comparable result, not an adjustment or corridor ranking. This avoids freight-corridor selection and prior-intervention evaluation."
+  },
+  {
+    "id": "48-07",
+    "title": "Wind-stratified traffic and roadside indicator disagreement study",
+    "user": "Olomouc environmental data analyst",
+    "decision": "Determine whether observed roadside air indicators and traffic-count proxy move together or diverge under different wind conditions, and whether a follow-up validation study is warranted.",
+    "mvp": "Build a paired observational analysis plan and, where overlapping records permit, compare traffic-count periods with timestamped roadside air-indicator observations stratified by wind direction and speed. Report paired records, missingness, and descriptive disagreement patterns; if compatible air observations are unavailable, deliver a preregistered sampling design without making an inference.",
+    "entries": [
+      4,
+      6,
+      8
+    ],
+    "fields": "For each paired observation: timestamp and location, traffic count/profile and interval, air-indicator name/value/unit and measurement provenance, weather station identifier, wind direction and speed, timestamp alignment rule, and coverage/missingness flags.",
+    "limitation": "The indexed meteorological feed measures weather, not pollution, and the catalogue does not establish a compatible roadside air-indicator series. Station distances, units, temporal alignment and sensor quality require verification; associations are observational and cannot establish traffic-caused pollution. If suitable paired air data are absent, the output is study design only."
+  }
+]

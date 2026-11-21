@@ -1,0 +1,82 @@
+[
+  {
+    "id": "25-01",
+    "title": "Street direction operating plan",
+    "user": "Olomouc city traffic engineer",
+    "decision": "Which directional street approaches should receive peak-period management attention, such as signal timing review or turn restrictions?",
+    "mvp": "Aggregate hourly and 15-minute counts by profile and direction, identify peak direction and repeatable peak windows, then export a ranked field-review list with evidence charts.",
+    "entries": [6, 8, 9],
+    "fields": "Profile or detector identity, timestamp/hour, direction, lane, vehicle count; OSM road geometry for approximate matching.",
+    "limitation": "Catalogue confirms directional samples and profile counts but not exact column names, coverage completeness, or a reliable profile-to-street crosswalk; validate a small sample and treat recommendations as screening, not signal plans."
+  },
+  {
+    "id": "25-02",
+    "title": "Street closure impact comparison",
+    "user": "Municipal roadworks coordinator",
+    "decision": "Which nearby counted approaches are worth monitoring before and during a planned street closure, and did directional traffic shift at those counters?",
+    "mvp": "Select a closure location and dates, pick nearby profile counters manually on an OSM map, compare direction/hour counts for available before/during windows, and export a monitoring note.",
+    "entries": [6, 8, 9],
+    "fields": "Profile location, timestamp, direction, lane, count; OSM street network and user-entered closure dates/location.",
+    "limitation": "No verified closure events, diversion routes, or counter-to-road relationship is catalogued. Closure data must be entered by the user; observed counter changes do not establish that a closure caused them."
+  },
+  {
+    "id": "25-03",
+    "title": "Street speed management screening",
+    "user": "City road-safety and traffic-calming planner",
+    "decision": "Which counted street approaches should be prioritized for a speed-management site visit?",
+    "mvp": "Where speed-band fields are present, summarize the share of counts in each band by profile and time window, flag persistent high-speed-band observations, and produce a field-check worklist.",
+    "entries": [6, 8],
+    "fields": "Profile, timestamp, direction/lane if present, vehicle count, speed-band label/count if present.",
+    "limitation": "The catalogue mentions speed bands but does not expose schema, thresholds, calibration, or full coverage. No speed limit data is verified; this is a candidate screening tool, not enforcement evidence."
+  },
+  {
+    "id": "25-04",
+    "title": "Directional volume evidence for street redesign",
+    "user": "City street-design project manager",
+    "decision": "For a proposed street redesign, what directional vehicle demand evidence should be included in the option brief?",
+    "mvp": "Choose a project corridor and profile set, produce a concise appendix of observed directional hourly volumes and weekday/weekend contrasts, with data periods and gaps clearly labeled.",
+    "entries": [6, 8, 9],
+    "fields": "Profile, direction, lane, timestamp/hour, count; OSM street geometry and user-defined project corridor.",
+    "limitation": "Counts at roughly 30 profiles may not cover a chosen corridor or represent all traffic. Geometry matching and direction interpretation require manual verification; no capacity or turning-movement data is established."
+  },
+  {
+    "id": "25-05",
+    "title": "Directional count quality watch",
+    "user": "EnCLOD sensor network operator",
+    "decision": "Which directional counters need a data-quality check before planners use their counts?",
+    "mvp": "Check open count samples for missing time bins, implausible negative values, repeated flatlines, abrupt discontinuities, and mismatched direction/lane series; create an operator review queue.",
+    "entries": [6, 8],
+    "fields": "Sensor/profile ID, timestamp, direction, lane, vehicle count, vehicle class or speed band where supplied.",
+    "limitation": "The catalogue exposes sample files and portal views, not guaranteed complete histories or sensor-health/status fields. Statistical flags are review prompts and cannot distinguish a fault from real traffic change."
+  },
+  {
+    "id": "25-06",
+    "title": "Temporary one-way pilot evaluation",
+    "user": "Olomouc transport policy officer",
+    "decision": "Did a temporary one-way operation coincide with a directional-volume change at the selected approaches, sufficient to justify further evaluation?",
+    "mvp": "Let the officer enter pilot dates and affected approaches, compare available directional hourly counts against matched prior weekdays, and export before/after summary plus caveats.",
+    "entries": [6, 8, 9],
+    "fields": "Profile, direction, timestamp, lane, count; user-entered intervention dates and profile mapping; OSM roads for context.",
+    "limitation": "No one-way or pilot intervention history is verified. The tool depends on a manually supplied intervention and comparable observations; seasonal and concurrent-event effects remain uncontrolled."
+  },
+  {
+    "id": "25-07",
+    "title": "Street access rule evidence pack",
+    "user": "City mobility regulation officer",
+    "decision": "When reviewing a proposed time-window or directional access rule, which observed hours and directions would the rule affect most?",
+    "mvp": "User marks a street/profile and proposed hours/directions; tool returns matching observed vehicle counts by hour and direction and generates an evidence page for the regulation review.",
+    "entries": [6, 8, 9],
+    "fields": "Profile, timestamp/hour, direction, lane, count; user-entered proposed rule hours and affected approach; OSM road names for manual matching.",
+    "limitation": "The catalogue provides no verified legal restrictions, access exemptions, or authoritative profile address mapping. This supports review only and cannot draft an enforceable rule automatically."
+  },
+  {
+    "id": "25-08",
+    "title": "Traffic count survey placement planner",
+    "user": "City transport-data analyst commissioning counts",
+    "decision": "Where and at what time should the next manual directional count survey be placed to fill gaps in the existing evidence?",
+    "mvp": "Map available profiles and their observed temporal coverage, let analyst define a target corridor, and rank candidate survey windows/locations with no nearby usable directional sample.",
+    "entries": [6, 8, 9],
+    "fields": "Profile coordinates or approximate location, timestamp coverage, direction, lane, count; OSM road network and user-selected target corridor.",
+    "limitation": "Profile locations and coverage metadata may need manual extraction and verification; the catalogue does not provide a survey-gap standard or official road hierarchy. Rankings are planning aids, not an optimized sampling design."
+  }
+]

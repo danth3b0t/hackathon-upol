@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Dopravní model Olomouce: dopad uzavírek silnic na provoz v pracovní den." />
+    <title>Olomouc – simulace uzavírek silnic</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="stage">
+        <div id="map" role="region" aria-label="Mapa dopravy v Olomouci. Kliknutím na silnici ji uzavřete nebo znovu otevřete."></div>
+        <div class="map-overlay top">
+          <p id="busy" class="chip chip-busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Počítám…</span></p>
+          <p id="map-hint" class="chip">Klikněte na silnici v mapě a uzavřete ji.</p>
+          <p id="basemap-off" class="chip chip-warn" hidden>Podkladová mapa není dostupná, simulace běží dál.</p>
+        </div>
+        <details id="legend-card" class="map-card" open>
+          <summary>Legenda</summary>
+          <fieldset class="segmented">
+            <legend class="visually-hidden">Barva silnic</legend>
+            <label><input type="radio" name="color" value="delay" checked /><span>Zpomalení</span></label>
+            <label><input type="radio" name="color" value="change" /><span>Změna</span></label>
+          </fieldset>
+          <div id="legend"></div>
+          <div id="station-legend"></div>
+        </details>
+      </main>
+
+      <aside id="panel" aria-label="Ovládání simulace">
+        <header class="masthead">
+          <p class="eyebrow">Olomouc · dopravní model</p>
+          <h1>Simulace uzavírek silnic</h1>
+          <p class="lead">Osobní automobily v průměrný pracovní den. Vyberte hodinu, v mapě uzavřete úsek a porovnejte dopad se stavem bez uzavírek.</p>
+        </header>
+
+        <section class="block" aria-labelledby="h-hour">
+          <div class="block-head">
+            <h2 id="h-hour"><span class="step" aria-hidden="true">1</span>Hodina</h2>
+            <output id="hour-out" for="hour" class="value">07:00–08:00</output>
+          </div>
+          <input id="hour" type="range" min="0" max="23" step="1" value="7" aria-labelledby="h-hour" aria-describedby="hour-out" />
+          <div class="ticks" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>
+        </section>
+
+        <section class="block" aria-labelledby="h-closed">
+          <div class="block-head">
+            <h2 id="h-closed"><span class="step" aria-hidden="true">2</span>Uzavřené úseky</h2>
+            <button id="reopen-all" class="btn btn-quiet" type="button" disabled>Otevřít vše</button>
+          </div>
+          <ul id="closed" class="list"><li class="empty">Zatím žádné. Klikněte na silnici v mapě.</li></ul>
+        </section>
+
+        <section id="impact" class="block" aria-labelledby="h-impact">
+          <div class="block-head">
+            <h2 id="h-impact"><span class="step" aria-hidden="true">3</span>Dopad</h2>
+            <span id="status" class="status" role="status" data-state="busy">Načítám data…</span>
+          </div>
+          <div id="kpis" class="kpis"></div>
+          <p id="impact-note" class="note"></p>
+          <div id="affected-box" hidden>
+            <h3>Nejvíce zasažené ulice</h3>
+            <ol id="affected" class="list ranked"></ol>
+            <p class="note">Největší změna intenzity v jednom směru (voz/h), mimo uzavřené ulice. Kliknutím ulici ukážete v mapě.</p>
+          </div>
+          <p id="status-detail" class="note subtle"></p>
+        </section>
+
+        <section class="block" aria-labelledby="h-fit">
+          <div class="block-head"><h2 id="h-fit">Shoda modelu se sčítáním</h2></div>
+          <div id="fit"></div>
+        </section>
+
+        <details class="block disclosure">
+          <summary>Pokročilé</summary>
+
+          <fieldset class="field">
+            <legend>Volba tras řidiči</legend>
+            <label class="option"><input type="radio" name="mode" value="ue" checked />
+              <span><b>Uživatelská rovnováha</b> (výchozí) – každý řidič jede svou nejrychlejší trasou.</span></label>
+            <label class="option"><input type="radio" name="mode" value="so" />
+              <span><b>Systémové optimum</b> – trasy koordinované tak, aby byl celkový čas všech nejmenší. Teoretická mez, ne realita.</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="scale" class="field-label">Poptávka <output id="scale-out" for="scale" class="value">100 %</output></label>
+            <input id="scale" type="range" min="0.5" max="10" step="0.05" value="1" aria-describedby="scale-help" />
+            <p id="scale-help" class="note">Násobek kalibrované poptávky, pro zátěžové testy.</p>
+          </div>
+
+          <section id="optimizer" aria-labelledby="h-opt">
+            <h3 id="h-opt">Optimalizace uzavírek</h3>
+            <div class="tabs" role="tablist" aria-label="Optimalizace">
+              <button type="button" role="tab" id="tab-search-btn" aria-selected="true" aria-controls="tab-search">Hledat přínosné uzavírky</button>
+              <button type="button" role="tab" id="tab-plan-btn" aria-selected="false" aria-controls="tab-plan" tabindex="-1">Etapizace prací</button>
+            </div>
+
+            <div id="tab-search" role="tabpanel" aria-labelledby="tab-search-btn">
+              <p class="note">Najde úseky, kde se trasy řidičů nejvíce liší od systémového optima, a každý zkusmo uzavře. Počítá s uživatelskou rovnováhou při zvolené hodině a poptávce.</p>
+              <div class="row">
+                <label for="topk">Testovat</label>
+                <input id="topk" type="number" min="5" max="300" step="5" value="30" />
+                <span>kandidátů</span>
+                <button id="run-search" class="btn btn-primary" type="button">Hledat</button>
+              </div>
+              <p id="search-summary" class="note"></p>
+              <ol id="search-results" class="list ranked results"></ol>
+            </div>
+
+            <div id="tab-plan" role="tabpanel" aria-labelledby="tab-plan-btn" hidden>
+              <p class="note">Zadejte plánované stavební práce a rozdělte je do etap tak, aby neběžely současně práce, které se navzájem zhoršují. Každá dvojice prací se simuluje společně.</p>
+              <button id="pick-works" class="btn" type="button" aria-pressed="false">Přidat práce kliknutím v mapě</button>
+              <ul id="works" class="list results"><li class="empty">Zatím žádné práce.</li></ul>
+              <div class="row">
+                <label for="phases">Počet etap</label>
+                <input id="phases" type="number" min="1" max="12" value="2" />
+                <button id="run-plan" class="btn btn-primary" type="button" disabled>Naplánovat</button>
+                <button id="clear-works" class="btn btn-quiet" type="button" disabled>Vymazat</button>
+              </div>
+              <div id="plan-results"></div>
+            </div>
+
+            <div id="opt-progress" hidden>
+              <progress id="opt-bar" max="1" value="0" aria-labelledby="opt-label"></progress>
+              <div class="row"><span id="opt-label" class="note"></span><button id="opt-cancel" class="btn btn-quiet" type="button">Zrušit</button></div>
+            </div>
+          </section>
+        </details>
+
+        <details class="block disclosure">
+          <summary>O modelu a datech</summary>
+          <div id="about" class="prose"></div>
+        </details>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
