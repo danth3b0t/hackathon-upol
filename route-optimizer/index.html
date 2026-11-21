@@ -68,6 +68,17 @@
           <p id="status-detail" class="note subtle"></p>
         </section>
 
+        <section class="block" aria-labelledby="h-transit">
+          <div class="block-head"><h2 id="h-transit">Veřejná doprava</h2></div>
+          <label class="option"><input type="checkbox" id="show-transit" /> Zobrazit označníky MHD v mapě</label>
+          <p class="note">Jízdní řád pro <span id="transit-date">18. listopadu 2026</span>, ve zvolené hodině. Plný bod označuje blízkost uzavírky. Průjezdnost linky vyžaduje ověření.</p>
+          <p id="transit-summary" aria-live="polite" class="note"></p>
+          <ul id="transit-nearby" class="transit-list"></ul>
+          <p class="note">Číslo u linky udává počet plánovaných obsloužení daného označníku. Jeden spoj může obsloužit několik označníků.</p>
+          <p class="transit-case"><a href="./mhd.html">Vyzkoušet dopad uzavírky na náhradní linku X →</a></p>
+          <p class="note">Jízdní řád poskytl <a href="https://www.dpmo.cz/informace-pro-cestujici/jizdni-rady/jizdni-rady-gtfs/">Dopravní podnik města Olomouce, a.s.</a></p>
+        </section>
+
         <section class="block" aria-labelledby="h-fit">
           <div class="block-head"><h2 id="h-fit">Shoda modelu se sčítáním</h2></div>
           <div id="fit"></div>

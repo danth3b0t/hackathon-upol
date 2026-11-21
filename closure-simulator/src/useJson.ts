@@ -5,6 +5,7 @@ export function useJson<T>(name: string, enabled = true) {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled || data) return;
+    setError(null); // a new name retries
     fetch(`${import.meta.env.BASE_URL}data/${name}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then(setData)

@@ -93,6 +93,10 @@ h3 { font-size: 13px; margin: 14px 0 6px; color: var(--ink); }
 .value { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
 .note { color: var(--ink-3); font-size: 12.5px; margin-top: 6px; }
 .note.subtle:empty { display: none; }
+.transit-list { list-style: none; margin: 0; padding: 0; max-height: 17rem; overflow: auto; }
+.transit-list li { display: grid; justify-items: start; gap: 3px; font-size: 12px; padding-block: 5px; border-bottom: 1px solid var(--line); }
+.transit-list button { color: #752752; text-align: left; font: inherit; font-weight: 650; background: none; border: none; padding: 3px 0; text-decoration: underline; cursor: pointer; }
+.transit-case { font-size: 14px; margin-block: 10px 4px; }
 .prose { color: var(--ink-2); font-size: 13px; }
 .prose p + p { margin-top: 8px; }
 

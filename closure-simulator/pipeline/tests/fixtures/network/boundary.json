@@ -1,0 +1,41 @@
+{
+ "elements": [
+  {
+   "type": "relation",
+   "id": 1,
+   "members": [
+    {
+     "type": "way",
+     "ref": 1,
+     "role": "outer",
+     "geometry": [
+      {
+       "lat": 49.5891017,
+       "lon": 17.2486143
+      },
+      {
+       "lat": 49.5891017,
+       "lon": 17.2680146
+      },
+      {
+       "lat": 49.5944916,
+       "lon": 17.2680146
+      },
+      {
+       "lat": 49.5944916,
+       "lon": 17.2486143
+      },
+      {
+       "lat": 49.5891017,
+       "lon": 17.2486143
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "boundary": "administrative",
+    "name": "fixture"
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "about": "Hand-transcribed survey values and stated assumptions behind the demand prior (python -m demand). Every value names its source and page, or says it is an assumption. M5 fits level, deterrence, gateway and through factors around these; nothing here is fitted to counts.",
+  "sources": {
+    "pummoA": {
+      "title": "Plán udržitelné městské mobility Olomouc – aktualizace II, analytická fáze (v3, 11 Jun 2026); household travel survey Oct 2025, 512 households, 978 persons",
+      "url": "https://kam.olomouc.eu/wp-content/uploads/2026/06/A_pummo_akt_II_analyticka_faze_v3.pdf",
+      "sha256": "bba20fd12304114161e55e8f682a2510797618ddd3d6c63cff6fa8b5ecd4089e",
+      "bytes": 19401392
+    },
+    "brno": {
+      "title": "Průzkum dopravního chování v Brněnské metropolitní oblasti, závěrečná zpráva (Dec 2021); 16,898 working-day trips",
+      "url": "https://metropolitni.brno.cz/wp-content/uploads/2024/06/ZZ_Dopravni_chovani_Brno_FINAL.pdf",
+      "sha256": "aae8a20a0e2e5f39ca8acd25015b2d9e515a82bfb0630b93fdde4f77ef3a4661",
+      "bytes": 1427179
+    },
+    "tp189": {
+      "title": "TP 189 (2018) Stanovení intenzit dopravy na pozemních komunikacích, annex 2 (day-of-week factors), as quoted in route-optimizer/docs/truth-data-audit.md (not opened here)",
+      "url": null
+    }
+  },
+  "tripRatePerPerson": {
+    "value": 2.37,
+    "source": "pummoA",
+    "where": "p. 85-86, Graf 14: mean trips per person on a working day, 2025"
+  },
+  "carModeShare": {
+    "value": 0.27,
+    "source": "pummoA",
+    "where": "p. 88-89, Graf 17: main mode 'auto' (drivers and passengers), working day 2025, n = 2,318 trips"
+  },
+  "driverShareOfCarTrips": {
+    "value": 0.74,
+    "source": "brno",
+    "where": "Graf 5.20: 'řidič' 20 % and 'spolujezdec' 7 % of all trips -> 20/27. Olomouc publishes no driver/passenger split; transferred from Brno"
+  },
+  "returnHomeShare": {
+    "value": 0.41,
+    "source": "pummoA",
+    "where": "p. 90: 'návrat do bydliště' is 41 % of working-day trips; home-based = 2 x 41 %, non-home-based = the rest"
+  },
+  "tripLength": {
+    "source": "pummoA",
+    "where": "p. 88, Graf 16 (share of working-day trips by length, red bars) and p. 90, Graf 19 (share of 'auto' within each length band, working day)",
+    "bins": [
+      {"km": [0, 1], "share": 0.27, "car": 0.05},
+      {"km": [1, 2], "share": 0.15, "car": 0.20},
+      {"km": [2, 3], "share": 0.13, "car": 0.24},
+      {"km": [3, 4], "share": 0.08, "car": 0.24},
+      {"km": [4, 5], "share": 0.10, "car": 0.31},
+      {"km": [5, 6], "share": 0.04, "car": 0.27},
+      {"km": [6, 7], "share": 0.03, "car": 0.41},
+      {"km": [7, 8], "share": 0.03, "car": 0.37},
+      {"km": [8, 9], "share": 0.01, "car": 0.42},
+      {"km": [9, 10], "share": 0.03, "car": 0.36},
+      {"km": [10, 15], "share": 0.05, "car": 0.59},
+      {"km": [15, 20], "share": 0.02, "car": 0.67},
+      {"km": [20, 50], "share": 0.04, "car": 0.68},
+      {"km": [50, null], "share": 0.03, "car": 0.82}
+    ]
+  },
+  "internalTripMaxKm": {
+    "value": 10,
+    "assumption": "Survey trips up to 10 km stand for trips inside Olomouc (the city is about 12 x 10 km); the gravity deterrence is set so that internal car trips have the mean length of the survey's car trips up to this length (band midpoints)"
+  },
+  "schoolCommuterCarDriverShare": {
+    "value": 0.10,
+    "assumption": "Daily school commuters into or out of Olomouc are mostly pupils and students who do not drive; SLDB 2021 records no mode. Work commuters use the survey's car share for their route length times driverShareOfCarTrips"
+  },
+  "returnHomeByHour": {
+    "source": "brno",
+    "where": "Graf 5.4 (working day), read off the stacked chart: share of 'Návrat domů' among trips starting in each hour, +-0.05. The survey shows no trips 00-03; 00-02 take the late-evening value and 03 a mixed 0.3",
+    "values": [0.90, 0.90, 0.90, 0.30, 0.02, 0.01, 0.02, 0.06, 0.18, 0.30, 0.37, 0.46,
+               0.48, 0.53, 0.59, 0.60, 0.65, 0.66, 0.67, 0.70, 0.84, 0.90, 0.90, 0.90]
+  },
+  "rsdWeekdayFactor": {
+    "value": 1.10,
+    "source": "tp189",
+    "assumption": "Average Monday-Friday passenger-car volume relative to the annual average daily traffic. TP 189 annex 2 as quoted: Tue-Thu 1.11-1.14 of the weekly average (autumn); Monday and Friday are lower"
+  },
+  "throughShare": {
+    "values": {"motorway": 0.5, "trunk": 0.15, "primary": 0.15},
+    "assumption": "Share of a gateway's non-commuting cordon traffic that crosses the model area without stopping. No open source measures it for Olomouc. Motorway gateways (D35, D46, D55 around the city) carry long-distance traffic; other classes get none. M5's through-traffic factor scales it"
+  },
+  "rsdMatch": {
+    "maxDistanceM": 50,
+    "sameRoadFallbackKm": 10,
+    "rule": "A gateway takes the ŘSD 2025 census section passing within maxDistanceM of its end node; a section without counts (O = 0) is replaced by the nearest counted section of the same road number within sameRoadFallbackKm; a section shared by several gateways is split equally"
+  }
+}

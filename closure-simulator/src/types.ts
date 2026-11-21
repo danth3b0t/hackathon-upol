@@ -86,6 +86,8 @@ export interface Works {
   notice: { url: string; published: string; publisher: string };
   bridge: { id: string; lengthM: number; start: [number, number]; end: [number, number]; register: string };
   approximate: string;
+  events: string;
+  confounders: { what: string; from: string; to: string; onSite: boolean; ndic: string[] }[];
 }
 
 export interface Source {
@@ -142,6 +144,99 @@ export interface Scenario {
   bnRatePerMin?: number;
   checks: Check[];
 }
+
+export interface AuditCheck {
+  id: string;
+  label: string;
+  value: number | string;
+  target: number | string;
+  pass: boolean;
+}
+
+export interface NetworkAudit {
+  title: string;
+  sumo: string;
+  counts: { edges: number; passengerEdges: number; tramOnlyEdges: number; inCityPassengerEdges: number; junctions: number; signalisedJunctions: number; tlsPrograms: number };
+  checks: AuditCheck[];
+  problemTypes: { type: string; label: string; count: number }[];
+  problems: { id: string; type: string; lon: number; lat: number; message: string; edges?: string[] }[];
+}
+
+export type SensorSource = 'enclod' | 'invipo' | 'telraam' | 'rsd';
+
+export interface Sensor {
+  id: string;
+  source: SensorSource;
+  kind: string;
+  name: string;
+  lon: number;
+  lat: number;
+  controller: string | null;
+  /** Invipo approach sensors: the detector ids behind it (holdout ids are per detector) */
+  members?: string[];
+  status: 'matched' | 'rejected';
+  reason: string | null;
+  edges: string[];
+  snap: { lon: number; lat: number; distanceM: number; headingErrorDeg: number } | null;
+  coverage: { from: string; to: string } | null;
+}
+
+export interface Sensors {
+  /** sha256 is null while a feed is still being archived */
+  archive: { feed: string; rows: number; from: string | null; to: string | null; sha256: string | null; licence: string }[];
+  checks: AuditCheck[];
+  sensors: Sensor[];
+  controllers: { id: string; name: string; lon: number; lat: number; tls: string | null; distanceM: number | null; status: 'matched' | 'rejected'; reason: string | null }[];
+}
+
+export type EventRole = 'development' | 'heldout' | 'sealed' | 'prospective' | 'confounder' | 'null-check' | 'excluded';
+
+export interface Events {
+  lock: { sha256: string; frozenAt: string; file: string };
+  events: { id: string; title: string; from: string; to: string; role: EventRole; lon: number; lat: number; streets: string[]; ndic: string[]; sources: string[]; sensors: string[]; note: string | null }[];
+  heldOutSensors: string[];
+}
+
+/** public/data/traffic/base.json and the window part of a scenario result (PLAN.md H → browser) */
+export interface Traffic {
+  meta: { sumo: string; model: string; demand: 'prior' | 'placeholder'; calibrated: boolean; hours: number[]; runId: string; netSha256?: string };
+  edges: string[];
+  flow: number[][];
+  speed: (number | null)[][];
+  freeSpeed: number[];
+  kpi?: { vehHours: number[]; trips: number; unfinished: number };
+}
+
+export interface ScenarioResult extends Traffic {
+  closed: string[];
+  window: [number, number];
+  delta: {
+    vehHours: number;
+    unfinished: number;
+    affected: { edge: string; name: string | null; dFlow: number; dDelayS: number | null }[];
+    /** closure minus the paired run without closures, veh/h per edge and hour of the window */
+    flow: number[][];
+  };
+  report?: {
+    vehicles: number;
+    /** trips not inserted: they start on a closed edge, or no detour exists */
+    departOnClosed: number;
+    noDetour: number;
+    teleports: { closure: number; base: number };
+    /** veh/h per closed edge and window hour: in the closure run, and in the paired run (absent from older runners) */
+    closedEdgeFlow: Record<string, number[]>;
+    exposure?: Record<string, number[]>;
+  };
+}
+
+/** GET /api/scenario/<id>: the job, and once done the result fields beside it. */
+export type ScenarioStatus = {
+  id: string;
+  status: 'queued' | 'running' | 'done' | 'error';
+  cached?: boolean;
+  progress?: number;
+  error?: string;
+} & Partial<ScenarioResult>;
 
 export type ScenarioId = 'bottleneck' | 'spill_finite' | 'spill_long';
 export type Trips = Record<ScenarioId, number[][]>;

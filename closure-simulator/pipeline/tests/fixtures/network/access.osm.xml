@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <!-- row 40-41-42 (41: motor_vehicle=no, psv=yes; nodes 2, 3 join only these ways); loop back via 43, 44, 45 (access=destination); spur 49 (motorcar=no) -->
+  <node id="1" lat="49.59" lon="17.25"/>
+  <node id="2" lat="49.59" lon="17.2513857"/>
+  <node id="3" lat="49.59" lon="17.2527715"/>
+  <node id="4" lat="49.59" lon="17.2541572"/>
+  <node id="5" lat="49.5908983" lon="17.25"/>
+  <node id="6" lat="49.5908983" lon="17.2541572"/>
+  <node id="9" lat="49.5908983" lon="17.255543"/>
+  <way id="40"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/></way>
+  <way id="41"><nd ref="2"/><nd ref="3"/><tag k="highway" v="residential"/><tag k="motor_vehicle" v="no"/><tag k="psv" v="yes"/></way>
+  <way id="42"><nd ref="3"/><nd ref="4"/><tag k="highway" v="residential"/></way>
+  <way id="43"><nd ref="1"/><nd ref="5"/><tag k="highway" v="residential"/></way>
+  <way id="44"><nd ref="5"/><nd ref="6"/><tag k="highway" v="residential"/></way>
+  <way id="45"><nd ref="6"/><nd ref="4"/><tag k="highway" v="residential"/><tag k="access" v="destination"/></way>
+  <way id="49"><nd ref="6"/><nd ref="9"/><tag k="highway" v="residential"/><tag k="motorcar" v="no"/></way>
+</osm>

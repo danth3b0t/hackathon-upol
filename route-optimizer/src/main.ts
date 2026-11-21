@@ -8,6 +8,7 @@ import { geh, modelled, stationEdges, toNetwork, type CityData, type StationJson
 import type { Snapshot, WorkerRequest, WorkerResponse } from './worker';
 import { segmentEdges } from './optimizer';
 import * as viz from './viz';
+import { attachTransit } from './transit';
 import type { Candidate, OptimizerRequest, OptimizerResponse, Phase, PlanResult } from './optimizer.worker';
 
 type ColorMode = 'delay' | 'change';
@@ -62,6 +63,8 @@ let scenario: Snapshot | undefined;
 let mode: 'ue' | 'so' = 'ue';
 let scale = 1;
 let hour = data.meta.peakHour;
+let updateTransit: ReturnType<typeof attachTransit> | undefined;
+const refreshTransit = () => updateTransit?.(hour, [...closedSegments].map(i => data.edges[i].coords));
 let colorMode: ColorMode = 'delay';
 const hourLabel = (h: number) => `${String(h).padStart(2, '0')}:00–${String((h + 1) % 24).padStart(2, '0')}:00`;
 
@@ -217,6 +220,8 @@ map.on('load', () => {
   });
 
   viz.init(map, data);
+  updateTransit = attachTransit(map);
+  refreshTransit();
   solve();
 });
 
@@ -423,6 +428,7 @@ function closuresChanged() {
   const features = [...closedSegments].map((i) => roads.features[i]);
   (map.getSource('closed') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
   renderClosedList();
+  refreshTransit();
   updateHint();
   solve();
 }
@@ -473,7 +479,7 @@ hourInput.addEventListener('input', () => {
   $('#hour-out').textContent = hourLabel(+hourInput.value);
   hourInput.setAttribute('aria-valuetext', hourLabel(+hourInput.value));
 });
-hourInput.addEventListener('change', () => { hour = +hourInput.value; baseline = undefined; render(); solve(); });
+hourInput.addEventListener('change', () => { hour = +hourInput.value; baseline = undefined; refreshTransit(); render(); solve(); });
 const scaleInput = $<HTMLInputElement>('#scale');
 scaleInput.addEventListener('input', () => ($('#scale-out').textContent = Math.round(+scaleInput.value * 100) + ' %'));
 scaleInput.addEventListener('change', () => { scale = +scaleInput.value; baseline = undefined; solve(); });

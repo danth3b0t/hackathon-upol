@@ -1,21 +1,30 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import type { Bottleneck, Replay, Rule, WindowId } from './types';
 import { RULE_LABEL, fmt1, fmtPct, fmtSigned, shortDate } from './format';
-import { MapView } from './MapView';
-import { ProfileChart } from './ProfileChart';
-import { CoverageStrip } from './CoverageStrip';
-import { DayCard } from './DayCard';
-import { About } from './About';
-import { BottleneckView } from './bottleneck/BottleneckView';
 import { useJson } from './useJson';
+import { TrafficView } from './traffic/TrafficView';
+
+// Evidence screens load on first visit, so Doprava does not download deck.gl or Observable Plot.
+const MapView = lazy(() => import('./MapView').then((m) => ({ default: m.MapView })));
+const ProfileChart = lazy(() => import('./ProfileChart').then((m) => ({ default: m.ProfileChart })));
+const CoverageStrip = lazy(() => import('./CoverageStrip').then((m) => ({ default: m.CoverageStrip })));
+const DayCard = lazy(() => import('./DayCard').then((m) => ({ default: m.DayCard })));
+const About = lazy(() => import('./About').then((m) => ({ default: m.About })));
+const BottleneckView = lazy(() => import('./bottleneck/BottleneckView').then((m) => ({ default: m.BottleneckView })));
+const NetworkView = lazy(() => import('./network/NetworkView').then((m) => ({ default: m.NetworkView })));
+const Comparison = lazy(() => import('./Comparison').then((m) => ({ default: m.Comparison })));
 
 const FOCUS_DATE = '2025-11-03';
-type View = 'replay' | 'bottleneck';
+type View = 'traffic' | 'replay' | 'bottleneck' | 'network' | 'comparison';
+// the product screen first; the milestone screens are its inputs ("Podklady")
 const VIEWS: { id: View; label: string; hash: string }[] = [
-  { id: 'replay', label: 'Měření 2025', hash: '' },
+  { id: 'traffic', label: 'Doprava', hash: '#doprava' },
+  { id: 'replay', label: 'Měření 2025', hash: '#mereni' },
   { id: 'bottleneck', label: 'Test zúžení', hash: '#test-zuzeni' },
+  { id: 'comparison', label: 'Model vs. měření', hash: '#porovnani' },
+  { id: 'network', label: 'Síť a senzory', hash: '#sit' },
 ];
-const viewFromHash = (): View => (location.hash === '#test-zuzeni' ? 'bottleneck' : 'replay');
+const viewFromHash = (): View => VIEWS.find((v) => v.hash && v.hash === location.hash)?.id ?? 'traffic';
 
 interface Selection {
   siteId: string;
@@ -26,34 +35,67 @@ interface Selection {
 
 export function App() {
   const [view, setView] = useState<View>(viewFromHash);
+  const app = useRef<HTMLDivElement>(null);
+  // On mobile the keyboard may shrink only the visual (not CSS layout) viewport.
+  useEffect(() => {
+    const screen = window.visualViewport, root = app.current;
+    if (view !== 'traffic' || !screen || !root) return;
+    const fit = () => {
+      if (screen.scale === 1) root.style.setProperty('--planner-height', screen.height + 'px');
+    };
+    fit(); screen.addEventListener('resize', fit);
+    return () => { screen.removeEventListener('resize', fit); root.style.removeProperty('--planner-height'); };
+  }, [view]);
   useEffect(() => {
     const on = () => setView(viewFromHash());
     addEventListener('hashchange', on);
     return () => removeEventListener('hashchange', on);
   }, []);
   const [replay, replayError] = useJson<Replay>('replay.json', view === 'replay');
+  const [sources, setSources] = useState(false);
   const [sim, simError] = useJson<Bottleneck>('bottleneck.json', view === 'bottleneck');
   // the replay selection survives switching views
-  const [selection, setSelection] = useState<Selection>({ siteId: '', windowId: 'am', rule: 'legacy', date: FOCUS_DATE });
+  const [selection, setSelection] = useState<Selection>({ siteId: '', windowId: 'am', rule: 'complete', date: FOCUS_DATE });
   const update = (patch: Partial<Selection>) => setSelection((s) => ({ ...s, ...patch }));
 
-  const error = view === 'replay' ? replayError : simError;
-  if (error) return <p className="boot error">Data nelze načíst ({error}). Spusťte „npm run data“ a „npm run sim“.</p>;
-  if (view === 'replay' ? !replay : !sim) return <p className="boot">Načítám…</p>;
+  const error = view === 'replay' ? replayError : view === 'bottleneck' ? simError : null;
+  const loading = (view === 'replay' && !replay) || (view === 'bottleneck' && !sim);
 
+  const href = (v: (typeof VIEWS)[number]) => v.hash || location.pathname;
+  const inSources = view !== 'traffic';
   const tabs = (
-    <nav className="segmented tabs" aria-label="Pohled">
-      {VIEWS.map((v) => (
-        <a key={v.id} href={v.hash || location.pathname} aria-current={view === v.id ? 'page' : undefined}>
-          {v.label}
-        </a>
-      ))}
+    <nav className="views" aria-label="Pohled">
+      <div className="segmented tabs">
+        <a href={href(VIEWS[0])} aria-current={view === 'traffic' ? 'page' : undefined}>Doprava</a>
+        <a href={href(VIEWS[1])} aria-current={inSources ? 'page' : undefined} aria-expanded={inSources || sources}
+          onClick={(e) => { if (!inSources) { e.preventDefault(); setSources((s) => !s); } }}>Podklady</a>
+      </div>
+      {(inSources || sources) && (
+        <div className="subtabs">
+          {VIEWS.slice(1).map((v) => (
+            <a key={v.id} href={href(v)} aria-current={view === v.id ? 'page' : undefined}>{v.label}</a>
+          ))}
+        </div>
+      )}
     </nav>
   );
 
   return (
-    <div id="app" data-view={view}>
-      {view === 'replay' ? (
+    <div id="app" ref={app} data-view={view}>
+      <TrafficView active={view === 'traffic'} />
+      <Suspense fallback={<p className="boot">Načítám…</p>}>{view === 'traffic' ? null : error ? (
+        <div className="boot error">{tabs}<p>Data nelze načíst ({error}). Spusťte „npm run data“ a „npm run sim“.</p></div>
+      ) : loading ? <p className="boot">Načítám…</p> : view === 'comparison' ? <Comparison tabs={tabs}/> : view === 'network' ? (
+        <NetworkView
+          header={
+            <header className="masthead">
+              {tabs}
+              <p className="eyebrow">Podklady citywide modelu · M3</p>
+              <h1>Síť a senzory</h1>
+            </header>
+          }
+        />
+      ) : view === 'replay' ? (
         <ReplayView data={replay!} sel={{ ...selection, siteId: selection.siteId || replay!.sites[0].id }} update={update} tabs={tabs} />
       ) : (
         <BottleneckView
@@ -61,12 +103,12 @@ export function App() {
           header={
             <header className="masthead">
               {tabs}
-              <p className="eyebrow">Ověření modelu · {sim!.sumo.replace('Eclipse SUMO sumo', 'SUMO')} · mezoskopický LTM</p>
+              <p className="eyebrow">Kontrola výpočetního jádra · syntetická trať · {sim!.sumo.replace('Eclipse SUMO sumo', 'SUMO')} · mezoskopický LTM</p>
               <h1>Test zúžení</h1>
             </header>
           }
         />
-      )}
+      )}</Suspense>
     </div>
   );
 }
@@ -149,6 +191,11 @@ function ReplayView({ data, sel, update: set, tabs }: { data: Replay; sel: Selec
               ? 'Chybějící čtvrthodina = 0.'
               : `Vyřazeno ${legacy.pre.n - r.pre.n} / ${legacy.works.n - r.works.n} dní s neúplným oknem.`}
           </p>
+          {data.works.confounders.filter((c) => c.onSite).map((c) => (
+            <p key={c.what} className="note warn" data-testid="confounder">
+              Základ ovlivněn: {c.what}, {shortDate(c.from)}–{shortDate(c.to)}
+            </p>
+          ))}
           <ProfileChart data={data} siteId={siteId} windowId={windowId} rule={rule} />
         </section>
 

@@ -79,6 +79,18 @@ sections snapped to parallel streets) – every fix is a global rule, but the ho
 halved, all 24 hours. Measured on 17. listopadu: +15–16 % per day, 07–08 flat. Model: +4.5 % per day (right direction,
 ≈ 3.5 × too small) and +8 % at 07–08 (a static model has no capacity ceiling or peak spreading).
 
+## Public transport
+
+The **Veřejná doprava** section lists the platforms within 100 m of any selected closure, with scheduled calls by bus/tram line in the selected hour. Its bundled snapshot uses the civil date 18 November 2026 in Olomouc, including after-midnight calls from earlier service days. The road assignment still uses its representative weekday. Proximity is a screening clue and cannot establish whether a line is blocked or delayed.
+
+The [interactive line X case](public/mhd.html) works offline. It uses the operator's replacement timetable for 10 June 2026 and compares bus passage and capacity under hypothetical second works. The source feed and passenger-level records are not distributed. To refresh the processed timetable summary, download the operator's ZIP and run:
+
+```sh
+python3 scripts/build_transit.py /path/to/dpmo-olomouc-cz.zip 2026-11-18 src/transit/weekday.json
+```
+
+Use a civil date covered by the chosen feed. The builder records the date, feed version and archive hash. [DPMO timetable](https://www.dpmo.cz/informace-pro-cestujici/jizdni-rady/jizdni-rady-gtfs/) · [DPMO usage terms](https://dpmo.cz/doc/en/dpmo-timetable-data-terms-en.pdf)
+
 ## Limitations
 
 - Where people drive inside the city is still a gravity-model estimate constrained by counts, not observed OD.

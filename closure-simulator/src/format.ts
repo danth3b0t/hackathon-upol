@@ -3,10 +3,12 @@ import type { Day, Reason, Rule } from './types';
 const one = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const signed = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' });
 const whole = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+const signedWhole = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0, signDisplay: 'exceptZero' });
 
 export const fmt1 = (x: number) => one.format(x);
 export const fmtSigned = (x: number) => signed.format(x);
 export const fmtInt = (x: number) => whole.format(x);
+export const fmtSignedInt = (x: number) => signedWhole.format(x);
 export const fmtPct = (x: number) => `${signed.format(x)} %`;
 
 export const WEEKDAYS = ['po', 'út', 'st', 'čt', 'pá', 'so', 'ne'];
@@ -21,7 +23,7 @@ export function shortDate(iso: string, year = false) {
 export const dayLabel = (day: Day) => `${WEEKDAYS[day.dow]} ${shortDate(day.date)}`;
 
 export const RULE_LABEL: Record<Rule, string> = {
-  legacy: 'Původní',
+  legacy: 'Chybějící čtvrthodiny jako nuly',
   complete: 'Jen úplná okna',
 };
 

@@ -1,0 +1,29 @@
+{
+  "enclod_profiles": [
+    {"ID": "p1", "NAZEV": "west of the bridge", "geom_lon": 17.265, "geom_lat": 49.585},
+    {"ID": "p2", "NAZEV": "between bridge and Hodolany", "geom_lon": 17.28, "geom_lat": 49.588}
+  ],
+  "enclod_counts": [
+    {"PROFIL_ID": "p1", "ts": "2025-10-01T22:00:00Z"}, {"PROFIL_ID": "p1", "ts": "2026-05-18T21:45:00Z"},
+    {"PROFIL_ID": "p2", "ts": "2025-10-01T22:00:00Z"}, {"PROFIL_ID": "p2", "ts": "2026-05-18T21:45:00Z"}
+  ],
+  "telraam_segments": [
+    {"segment_id": 7, "first_data": "2025-10-22T14:00:00Z",
+     "geometry": "{\"type\": \"MultiLineString\", \"coordinates\": [[[17.254, 49.594], [17.256, 49.594]]]}"}
+  ],
+  "invipo_items": [
+    {"id": "c1", "name": "Hodolany", "operatingStatus": "Active", "position": {"coordinates": [17.288, 49.590]}},
+    {"id": "c2", "name": "West seed", "operatingStatus": "Active", "position": {"coordinates": [17.224, 49.596]}},
+    {"id": "c3", "name": "Far, disabled", "operatingStatus": "Disabled", "position": {"coordinates": [17.20, 49.60]}},
+    {"id": "c4", "name": "Farther, one day missing", "operatingStatus": "Active", "position": {"coordinates": [17.21, 49.58]}},
+    {"id": "c5", "name": "Next to the seed", "operatingStatus": "Active", "position": {"coordinates": [17.230, 49.597]}}
+  ],
+  "invipo_layouts": {
+    "c1": [{"type": "Detector", "name": "DVA11", "no": 1}, {"type": "Detector", "name": "DPA1", "no": 2},
+           {"type": "Detector", "name": "DSA1", "no": 6}],
+    "c2": [{"type": "Detector", "name": "DVB21", "no": 3}],
+    "c4": [{"type": "Detector", "name": "DVA11", "no": 1}],
+    "c5": [{"type": "Detector", "name": "DVC11", "no": 4}, {"type": "Detector", "name": "DTA1", "no": 5}]
+  },
+  "first_week_days": {"c1": 7, "c2": 7, "c4": 6, "c5": 7}
+}

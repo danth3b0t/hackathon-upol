@@ -1,0 +1,65 @@
+{
+ "events": [
+  {
+   "id": "A",
+   "title": "Most: provoz 1+1",
+   "role": "development",
+   "streets": [
+    "Velkomoravská"
+   ],
+   "ndic": [
+    "w1"
+   ],
+   "sources": [],
+   "note": null
+  },
+  {
+   "id": "B",
+   "title": "Hodolany",
+   "role": "heldout",
+   "streets": [
+    "Purkyňova"
+   ],
+   "ndic": [
+    "w2"
+   ],
+   "sources": [],
+   "note": null
+  },
+  {
+   "id": "C",
+   "title": "Náměstí",
+   "role": "sealed",
+   "streets": [
+    "nám. Národních hrdinů"
+   ],
+   "ndic": [
+    "w3"
+   ],
+   "sources": [],
+   "note": null
+  },
+  {
+   "id": "D",
+   "title": "Neředín 31 dní",
+   "role": "confounder",
+   "streets": [],
+   "ndic": [
+    "w4"
+   ],
+   "sources": [],
+   "note": null
+  },
+  {
+   "id": "E",
+   "title": "Neředín 30 dní",
+   "role": "confounder",
+   "streets": [],
+   "ndic": [
+    "w5"
+   ],
+   "sources": [],
+   "note": null
+  }
+ ]
+}

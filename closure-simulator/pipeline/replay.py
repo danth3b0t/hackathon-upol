@@ -52,7 +52,7 @@ PINNED_ROWS_SHA256 = "4de0799e8209f914f66b7135c087af3015c828b551e11a90bf47e540e1
 WORKS = {
     "title": "Výměna mostního závěru na mostě 35-147..1, silnice I/35 (Velkomoravská) u Baumaxu",
     "start": WORKS_START.isoformat(),
-    "plannedEnd": "první polovina prosince 2025",
+    "plannedEnd": "7. 12. 2025 (NDIC 68fb6eba9a796aee3f352169); 16.–19. 12. 2025 samostatná etapa",
     "regime": "1+1 – jeden jízdní pruh v každém směru po volné části vozovky",
     "closedExit": "Ve směru od centra uzavřen sjezd z I/35 k vlakovému nádraží a na Jeremenkovu (rampy u areálu Zory).",
     "detour": "Holická – Wittgensteinova – třída Kosmonautů",
@@ -62,6 +62,22 @@ WORKS = {
                "register": "https://geoportal.rsd.cz/arcgis/rest/services/WMS_objekty/MapServer/2"},
     "approximate": ("Polohu mostního závěru na 678 m dlouhém mostě ani hranice režimu 1+1 ŘSD nezveřejnilo. Úsek je "
                     "zakreslen přibližně jako spojnice počátků mostních objektů 35-147..1 a 35-147..2."),
+    # Other works in the comparison window, from the NDIC event records served by Invipo (read 21 Nov 2026).
+    "events": "https://data-ol.invipo.partners/dataset/dopravni-udalosti",
+    "confounders": [
+        {"what": "Pasteurova, objížďka po 17. listopadu", "from": "2025-10-01", "to": "2025-10-28", "onSite": True,
+         "ndic": ["68dd0fd499c5b2f7c3aeeb4e", "68dd0fd499c5b2f7c3aeeb4f"]},
+        {"what": "Polská, úplná uzavírka", "from": "2025-09-15", "to": "2025-10-21", "onSite": False,
+         "ndic": ["68c40457cc709a60c5d36f4a", "68b1611bcc709a60c5987877"]},
+        {"what": "Jeremenkova, jeden pruh", "from": "2025-09-10", "to": "2025-11-11", "onSite": False,
+         "ndic": ["68a442a0cc709a60c5954365"]},
+        {"what": "Hamerská, odbočovací pruh", "from": "2025-10-14", "to": "2025-11-14", "onSite": False,
+         "ndic": ["68e4b41399c5b2f7c3531057"]},
+        {"what": "Na Bystřičce, úplná uzavírka", "from": "2025-10-20", "to": "2025-11-20", "onSite": False,
+         "ndic": ["68e66c3f99c5b2f7c390f51b"]},
+        {"what": "Rooseveltova, jeden pruh", "from": "2025-10-27", "to": "2025-11-21", "onSite": False,
+         "ndic": ["68f200890552ff1dfb8064e2"]},
+    ],
 }
 
 COUNTS_URL = ("https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/"

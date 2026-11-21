@@ -1,0 +1,12 @@
+.compare-pin,.compare-key i { background:var(--band,#64747b); }
+[data-band=low] { --band:#265a89; }
+[data-band=high] { --band:#9a431c; }
+[data-band=within] { --band:#2a6555; }
+[data-band=unknown] { --band:#636b71; }
+.compare-pin { border-radius:14px; border:2px solid white; color:white; min-width:28px; height:28px; font:600 12px var(--font); cursor:pointer; }
+.compare-pin[aria-pressed=true] { outline:3px solid var(--ink); z-index:1; }
+.compare-key { padding:9px 12px; display:grid; gap:4px; }
+.compare-key i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; }
+.compare-key i:not(:first-child) { margin-left:8px; }
+#compare-site { display:block; width:100%; font:inherit; padding:6px; margin:4px 0 12px; }
+.views .subtabs { flex-wrap:wrap; }

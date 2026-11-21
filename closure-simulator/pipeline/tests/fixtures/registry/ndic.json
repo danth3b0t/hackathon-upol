@@ -1,0 +1,15 @@
+[
+  {"id": "w1", "type": "Closure", "description": "ulice Velkomoravská, most, Od 03.11.2025 Do 07.12.2025", "valid_from": "2025-11-03T05:00:00Z", "valid_to": "2025-12-07T22:59:00Z", "lon": 17.27, "lat": 49.584},
+  {"id": "w1dup", "type": "Roadworks", "description": "ulice Velkomoravská, most, Od 03.11.2025 Do 07.12.2025", "valid_from": "2025-11-03T05:00:00Z", "valid_to": "2025-12-07T22:59:00Z", "lon": 17.27, "lat": 49.584},
+  {"id": "w1near", "type": "Closure", "description": "ulice Velkomoravská, most, Od 03.11.2025 Do 07.12.2025", "valid_from": "2025-11-03T05:00:00Z", "valid_to": "2025-12-07T22:59:00Z", "lon": 17.27001, "lat": 49.584},
+  {"id": "acc", "type": "Accident", "description": "nehoda; 2 havarovaná vozidla", "valid_from": "2025-11-05T07:00:00Z", "valid_to": "2025-11-05T09:00:00Z", "lon": 17.26, "lat": 49.59},
+  {"id": "crash", "type": "Roadworks", "description": "nehoda; 2 havarovaná vozidla; překážka na vozovce", "valid_from": "2025-11-05T07:00:00Z", "valid_to": "2025-11-06T09:00:00Z", "lon": 17.26, "lat": 49.59},
+  {"id": "short", "type": "Closure", "description": "údržba veřejného osvětlení, pravý pruh uzavřen", "valid_from": "2025-11-05T06:00:00Z", "valid_to": "2025-11-05T15:00:00Z", "lon": 17.26, "lat": 49.59},
+  {"id": "day", "type": "Closure", "description": "úplná uzavírka na jeden den", "valid_from": "2025-11-07T23:00:00Z", "valid_to": "2025-11-08T22:59:00Z", "lon": 17.26, "lat": 49.59},
+  {"id": "out", "type": "Closure", "description": "Velká Bystřice, úplná uzavírka", "valid_from": "2025-11-03T05:00:00Z", "valid_to": "2025-12-07T22:59:00Z", "lon": 16.9, "lat": 49.59},
+  {"id": "bad", "type": "Closure", "description": "konec před začátkem", "valid_from": "2026-03-30T22:00:00Z", "valid_to": "2026-03-26T08:58:00Z", "lon": 17.283, "lat": 49.591},
+  {"id": "w2", "type": "Closure", "description": "ulice Purkyňova, úplná uzavírka", "valid_from": "2026-04-05T22:00:00Z", "valid_to": "2026-05-17T21:59:00Z", "lon": 17.287, "lat": 49.592},
+  {"id": "w3", "type": "Closure", "description": "nám. Národních hrdinů, úplná uzavírka", "valid_from": "2026-07-07T06:00:00Z", "valid_to": "2026-08-05T21:59:00Z", "lon": 17.247, "lat": 49.596},
+  {"id": "w4", "type": "Closure", "description": "Neředín, 31 dní", "valid_from": "2026-08-31T22:00:00Z", "valid_to": "2026-10-01T21:59:00Z", "lon": 17.215, "lat": 49.596},
+  {"id": "w5", "type": "Closure", "description": "Neředín, 30 dní", "valid_from": "2026-08-31T22:00:00Z", "valid_to": "2026-09-30T21:59:00Z", "lon": 17.24, "lat": 49.597}
+]

@@ -19,7 +19,7 @@ export function About({ data }: { data: Replay }) {
       <dd>UTC → Europe/Prague. Razítko = začátek čtvrthodiny (poskytovatel neuvádí).</dd>
       <dt>Dny</dt>
       <dd>Pracovní, bez 28. 10. a 17. 11. Práce od {shortDate(works.start)}</dd>
-      <dt>Původní</dt>
+      <dt>Jako nuly</dt>
       <dd>Denní součet ≥ 60 % mediánu. Chybějící čtvrthodina = 0.</dd>
       <dt>Úplná okna</dt>
       <dd>Každá čtvrthodina okna má právě jeden záznam s hodnotou.</dd>
@@ -29,6 +29,11 @@ export function About({ data }: { data: Replay }) {
       <dd>
         <a href={works.notice.url}>ŘSD, {shortDate(works.notice.published, true)}</a> · most {works.bridge.id}, {works.bridge.lengthM} m. Poloha závěru
         nezveřejněna, zákres přibližný.
+      </dd>
+      <dt>Souběh</dt>
+      <dd>
+        {works.confounders.map((c) => `${c.what} (${shortDate(c.from)}–${shortDate(c.to)})`).join('; ')}.{' '}
+        <a href={works.events}>Události NDIC</a>
       </dd>
       <dt>Výklad</dt>
       <dd>Popisné srovnání, ne odhad účinku prací.</dd>

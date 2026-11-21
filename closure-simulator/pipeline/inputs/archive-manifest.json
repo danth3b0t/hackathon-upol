@@ -1,0 +1,278 @@
+{
+  "about": "Public Olomouc traffic feeds archived by pipeline/archive. sha256 = canonical serialisation of each normalised table (header with column names/types, one JSON array per row, rows sorted bytewise, UTC ISO timestamps); for files kept as-is, sha256 of the bytes.",
+  "feeds": {
+    "enclod": {
+      "sources": [
+        "https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/po%C4%8Dty_pr%C5%AFjezd%C5%AF_automobil%C5%AF_dopravn%C3%ADmi_profily_v_Olomouci/FeatureServer/0",
+        "https://gisint.kr-olomoucky.cz/int/rest/services/OpenData/dopravn%C3%AD_profily_v_Olomouci/FeatureServer/0",
+        "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F60609460%2Fb8e4b0f61b20d6d120a55e77e604630a"
+      ],
+      "licence": "NKOD record: no copyright, no database right, no personal data",
+      "attribution": "Olomoucký kraj (EnCLOD dopravní profily)",
+      "requests": 164,
+      "retrieved_at": {
+        "first": "2026-11-21T13:10:43Z",
+        "last": "2026-11-21T13:12:08Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/enclod",
+        "files": 164,
+        "bytes": 6209548
+      },
+      "tables": [
+        {
+          "name": "enclod_counts",
+          "path": "data/work/archive/enclod_counts.parquet",
+          "rows": 318342,
+          "time_column": "ts",
+          "min_utc": "2025-10-01T23:15:00Z",
+          "max_utc": "2026-05-18T23:00:00Z",
+          "sha256": "bd6705412f6cf20ceb96ccb4c56da89740e482c1cb0d93a6cfa100e7f14ad3a5"
+        },
+        {
+          "name": "enclod_profiles",
+          "path": "data/work/archive/enclod_profiles.parquet",
+          "rows": 19,
+          "time_column": null,
+          "min_utc": null,
+          "max_utc": null,
+          "sha256": "a1cc5df08503e6f0c6c3f619bb4dd30aabefbbe666de8175d2e106208ace86d5"
+        }
+      ],
+      "notes": [
+        "160 pages of 2000 ordered by OBJECTID; row total equals the layer's returnCountOnly (318342).",
+        "18 profiles with rows; profiles without rows: Voskovcova.",
+        "Provider does not store zero quarters: an absent quarter is either zero traffic or an outage. Rows = 318342 of 394425 quarters between each profile's first and last row (80.7%).",
+        "Explicit INTENZITA = 0 rows: 0; NULL INTENZITA: 0; duplicate (PROFIL_ID, ts): 0; duplicate OBJECTID: 0; off the 15-min grid: 0.",
+        "ts parsed from TIMESTAMP (explicit +00:00, start of the quarter as in replay.py); CAS (epoch ms) differs from ts in 0 rows.",
+        "Milestone-1 subset (two 17. listopadu sites, Oct-Nov 2025, 10490 rows) reproduces replay.PINNED_ROWS_SHA256.",
+        "VYJEZD is stored negative; class and speed columns do not add up to INTENZITA (research/01, finding 6)."
+      ]
+    },
+    "invipo": {
+      "sources": [
+        "https://data-ol.invipo.partners/api/datasets/v2/traffic-control/items",
+        "https://data-ol.invipo.partners/api/datasets/v2/traffic-control/intersection-layout",
+        "https://data-ol.invipo.partners/api/datasets/v2/traffic-control/reports/aggregated-detector-data",
+        "https://data-ol.invipo.partners/dataset/agregovana-data-dopravnich-detektoru"
+      ],
+      "licence": "ODbL (https://data-ol.invipo.partners/podminky-pouzivani)",
+      "attribution": "statutární město Olomouc (Invipo open data, CROSS eDaptiva controllers)",
+      "requests": 1821,
+      "retrieved_at": {
+        "first": "2026-11-21T13:12:07Z",
+        "last": "2026-11-21T14:04:00Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/invipo",
+        "files": 1821,
+        "bytes": 172038569
+      },
+      "tables": [
+        {
+          "name": "invipo_detector_data",
+          "path": "data/work/archive/invipo_detector_data.parquet",
+          "rows": 19678380,
+          "time_column": "interval_start",
+          "min_utc": "2026-04-01T14:20:00Z",
+          "max_utc": "2026-11-20T22:50:00Z",
+          "sha256": "3fc82e65ee2c15f623425cdbf9416e00ee2bb3fa19ec3559ffa4101b615af99f"
+        },
+        {
+          "name": "invipo_controllers",
+          "path": "data/work/archive/invipo_controllers.parquet",
+          "rows": 52,
+          "time_column": null,
+          "min_utc": null,
+          "max_utc": null,
+          "sha256": "221d46e159ea07bb5a715a76b4ffc9a246392c57cfc72ecd9a728969ec0c545f"
+        },
+        {
+          "name": "invipo_layout",
+          "path": "data/work/archive/invipo_layout.parquet",
+          "rows": 1954,
+          "time_column": null,
+          "min_utc": null,
+          "max_utc": null,
+          "sha256": "9fadfba5b3bd1fe93a8cd020282430ae2a4bbef4ae05dbf94a72689519104f4b"
+        }
+      ],
+      "notes": [
+        "Detector data for Europe/Prague days 2026-04-01..2026-11-20 (234 days) in 7-day windows: 1768 requests (52 controllers incl. disabled ones). Nothing left unfetched.",
+        "46 of 52 controllers have records, 976 detectors (vehicle, tram DT*, pedestrian DP*). Controllers without any record: C112_ELTODO_Brnenská_Hranicni; C113_ELTODO_Hranicni_Cajkovskeho; C117_ELTODO_Kosmo_Jeremenkova; K212_YUNEX_Masarykova_Dukelska_prechod; Pražská x Erenburgova; Pražská x výjezd Green City.",
+        "Controller-days with at least one record: 9195 of 12168; days with any record: 234 of 234.",
+        "The provider mostly does not store zero intervals: an absent interval is zero traffic or an outage. Explicit vehicles_per_hour = 0: 844690 rows; NULL: 0.",
+        "vehicles = vehicles_per_hour / 6 (count per 10 min), NULL when not divisible by 6: 135153 rows (C109_ELTODO_Erenburgova_Na_Trati: remainders [2]; C112_Brnenská_Hranicni: remainders [1, 2, 3, 4, 5]; C113_Hranicni_Cajkovskeho: remainders [1, 2, 3, 4, 5]; C115 Hraniční - I. P. Pavlova: remainders [5]; K212_Masarykova_Dukelska_prechod: remainders [1, 2, 3, 4, 5]). is_valid false: 0; processed differs from original: 0.",
+        "Duplicate (item, detector, interval_start): 0; duplicate record ids: 0; off the 10-min grid or not 10 min long: 22.",
+        "Layouts are in image pixels, not georeferenced; controllers without layout elements: 2. Layout element `no` is the detectorId of the detector data.",
+        "The `to` bound of aggregated-detector-data is inclusive of intervalStart (probe 21 Nov 2026), hence windows end 1 ms before the next local midnight."
+      ]
+    },
+    "events": {
+      "sources": [
+        "https://data-ol.invipo.partners/api/datasets/v2/traffic-events/incidents",
+        "https://data-ol.invipo.partners/dataset/dopravni-udalosti"
+      ],
+      "licence": "ODbL (https://data-ol.invipo.partners/podminky-pouzivani)",
+      "attribution": "statutární město Olomouc (Invipo open data); events from NDIC (Národní dopravní informační centrum)",
+      "requests": 8,
+      "retrieved_at": {
+        "first": "2026-11-21T13:13:04Z",
+        "last": "2026-11-21T13:13:08Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/events",
+        "files": 8,
+        "bytes": 955854
+      },
+      "tables": [
+        {
+          "name": "events",
+          "path": "data/work/archive/events.parquet",
+          "rows": 15709,
+          "time_column": "valid_from",
+          "min_utc": "2022-11-30T23:00:00Z",
+          "max_utc": "2027-01-17T23:00:00Z",
+          "sha256": "18d6cc5cf22b24b05924b0ba0dcf01baeefab4c6e420e7c16453c1fe1c976713"
+        }
+      ],
+      "notes": [
+        "8 pages of 2000 sorted by _id; page 1 reported 15709 records, 15709 served, 15709 distinct ids (0 repeated across pages, latest version kept).",
+        "Exact duplicates (same type, title, description, valid_from, valid_to, lon, lat, source, different id): 1721 rows marked with duplicate_of (the smallest id of 1657 groups), kept in the table. Unique records by type: Accident 5954, Closure 3252, Roadworks 4782.",
+        "No geometry: 0; missing valid_from or valid_to: 0; valid_to before valid_from: 97. Points only; detours exist only in the free-text description.",
+        "updated = provider `timestamp` (last update); the API's from/to filters refer to it, not to validity."
+      ]
+    },
+    "telraam": {
+      "sources": [
+        "https://telraam.net/api/segments/id/{segment}",
+        "https://telraam.net/api/measurements-hour-barchart-pct-up/segments/{segment}/{first}/{last}",
+        "https://telraam.net/api/measurements-24-hour-chart-direction/segments/{segment}/{day}/{day}"
+      ],
+      "licence": "CC BY-NC 4.0 (https://faq.telraam.net/en/category/1/general)",
+      "attribution": "Telraam (telraam.net) and the camera hosts",
+      "requests": 838,
+      "retrieved_at": {
+        "first": "2026-11-21T13:14:15Z",
+        "last": "2026-11-21T13:23:21Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/telraam",
+        "files": 838,
+        "bytes": 502409
+      },
+      "tables": [
+        {
+          "name": "telraam_hourly",
+          "path": "data/work/archive/telraam_hourly.parquet",
+          "rows": 19274,
+          "time_column": "hour_start",
+          "min_utc": "2025-10-22T14:00:00Z",
+          "max_utc": "2026-11-20T22:00:00Z",
+          "sha256": "1f1f3ba99ff0a952f9896260e237598d34321918a39da0775e0234c332f155c5"
+        },
+        {
+          "name": "telraam_segments",
+          "path": "data/work/archive/telraam_segments.parquet",
+          "rows": 3,
+          "time_column": null,
+          "min_utc": null,
+          "max_utc": null,
+          "sha256": "a6ed49edf6b6dd0a6f732a26f2b359a3e68c5fde589f1deca429d0303a2006ea"
+        }
+      ],
+      "notes": [
+        "Per segment (local labels first..last, hours listed, hours with uptime, hours with partial uptime, hours with direction split): 9000009799 2025-10-22 16:00..2026-11-20 23:00: 9464, 9451, 0, 9376; 9000009871 2025-10-30 15:00..2026-11-20 23:00: 9273, 9256, 0, 9113; 9000012407 2026-10-29 15:00..2026-11-20 23:00: 537, 536, 0, 528.",
+        "Hours with uptime 0 have NULL counts (the website reports 0 there). Counts are as published; partial-uptime hours are not scaled. `night` is published apart from the modes (dark hours, mode-specific counts are 0 then); the endpoint does not document it.",
+        "Local labels converted with the segment's time zone; nonexistent (spring) 2 and ambiguous (autumn) 3 labels keep hour_start NULL.",
+        "Direction split (lft/rgt relative to the drawn segment) attached on 793 segment-days; 12 days with direction data were not attached (DST day, fewer than 24 values or totals that do not match the hourly series within 1).",
+        "The documented Telraam API (telraam-api.net) needs a key and was not used."
+      ]
+    },
+    "gtfs": {
+      "sources": [
+        "https://www.dpmo.cz/doc/dpmo-olomouc-cz.zip",
+        "https://www.dpmo.cz/informace-pro-cestujici/jizdni-rady/jizdni-rady-gtfs/"
+      ],
+      "licence": "DPMO terms (https://dpmo.cz/doc/dpmo-podminky-vyuzivani-dat-jizdnich-radu.pdf): free use incl. commercial; no redistribution of the files as a standalone data product without written consent",
+      "attribution": "Zdroj dopravních dat: Dopravní podnik města Olomouce, a.s. – www.dpmo.cz",
+      "requests": 1,
+      "retrieved_at": {
+        "first": "2026-11-21T13:16:58Z",
+        "last": "2026-11-21T13:16:58Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/gtfs",
+        "files": 1,
+        "bytes": 993985
+      },
+      "tables": [],
+      "files": [
+        {
+          "name": "dpmo-olomouc-cz.zip",
+          "path": "data/raw/archive/gtfs/dpmo-olomouc-cz.zip",
+          "bytes": 993985,
+          "sha256": "52da168e0bb4832393a977ab212b88cd0b029d8a5d54b3145eb01a4782079de5",
+          "rows": {
+            "Tarifni_zony.txt": 2,
+            "agency.txt": 1,
+            "calendar.txt": 24,
+            "calendar_dates.txt": 245,
+            "fare_attributes.txt": 0,
+            "fare_rules.txt": 0,
+            "feed_info.txt": 1,
+            "frequencies.txt": 0,
+            "routes.txt": 41,
+            "shapes.txt": 5053,
+            "stop_times.txt": 111459,
+            "stops.txt": 375,
+            "transfers.txt": 0,
+            "trips.txt": 8119
+          }
+        }
+      ],
+      "notes": [
+        "Stored as received, not normalised. feed_info: version 20261015074356, 20261015..20261212; calendar.txt service 20261015..20261212 (local service dates, no UTC instants).",
+        "Only the version current at retrieval. DPMO links no older versions; transit.land refused access (research/01), so the Nov 2025 timetable is not archived."
+      ]
+    },
+    "rsd": {
+      "sources": [
+        "https://geoportal.rsd.cz/arcgis/rest/services/WMS_objekty/MapServer/16",
+        "https://rsd.cz/web/guest/silnice-a-dalnice/scitani-dopravy"
+      ],
+      "licence": "Public ArcGIS map service; no licence stated on the layer",
+      "attribution": "Ředitelství silnic a dálnic ČR, Celostátní sčítání dopravy 2025",
+      "requests": 2,
+      "retrieved_at": {
+        "first": "2026-11-21T13:16:57Z",
+        "last": "2026-11-21T13:16:58Z"
+      },
+      "raw": {
+        "dir": "data/raw/archive/rsd",
+        "files": 2,
+        "bytes": 283770
+      },
+      "tables": [
+        {
+          "name": "rsd_census2025",
+          "path": "data/work/archive/rsd_census2025.parquet",
+          "rows": 112,
+          "time_column": null,
+          "min_utc": null,
+          "max_utc": null,
+          "sha256": "08c0cebd4049447aa2d4a301d047cf54a7f569f195f22dbc98b2dd162aeefe2a"
+        }
+      ],
+      "notes": [
+        "Sections intersecting the WGS84 envelope (17.1205, 49.5077, 17.4377, 49.6889) (Olomouc municipality + ~3 km), one request.",
+        "112 distinct section numbers; road classes PKOD_TR_K: 1,2,3,4; sections without SV (all vehicles/24 h, annual average): 4.",
+        "Counting season 2025, labelled preliminary by ŘSD. Annual average daily traffic, both directions; no timestamps."
+      ]
+    }
+  },
+  "not_archived": {
+    "citiq": "EnCLOD via CITIQ (iot.citiq.cloud) not archived: it throttles for hours after ~12 requests (research/01). It is the only EnCLOD source after 18 May 2026.",
+    "weather": "Not archived in this pass (ČHMÚ Olomouc-Holice, Invipo/OpenWeatherMap)."
+  }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <!-- 3x3 grid (ways 101-106); nodes 41/42, 8 m apart with six arms, stay an unjoined cluster; ways 901-908 form a separate component -->
+  <node id="11" lat="49.59" lon="17.25"/>
+  <node id="12" lat="49.59" lon="17.2527715"/>
+  <node id="13" lat="49.59" lon="17.255543"/>
+  <node id="21" lat="49.5917966" lon="17.25"/>
+  <node id="22" lat="49.5917966" lon="17.2527715"/>
+  <node id="23" lat="49.5917966" lon="17.255543"/>
+  <node id="31" lat="49.5935932" lon="17.25"/>
+  <node id="32" lat="49.5935932" lon="17.2527715"/>
+  <node id="33" lat="49.5935932" lon="17.255543"/>
+  <node id="41" lat="49.5917966" lon="17.2569287"/>
+  <node id="42" lat="49.5917966" lon="17.2570396"/>
+  <node id="43" lat="49.5926949" lon="17.2569287"/>
+  <node id="44" lat="49.5908983" lon="17.2569287"/>
+  <node id="45" lat="49.5917966" lon="17.2583145"/>
+  <node id="46" lat="49.5926949" lon="17.2583145"/>
+  <node id="47" lat="49.5908983" lon="17.2583145"/>
+  <node id="51" lat="49.59" lon="17.2638574"/>
+  <node id="52" lat="49.59" lon="17.2666289"/>
+  <node id="53" lat="49.5917966" lon="17.2666289"/>
+  <node id="54" lat="49.5917966" lon="17.2638574"/>
+  <node id="55" lat="49.5908983" lon="17.2652432"/>
+  <way id="101"><nd ref="11"/><nd ref="12"/><nd ref="13"/><tag k="highway" v="residential"/></way>
+  <way id="102"><nd ref="21"/><nd ref="22"/><nd ref="23"/><tag k="highway" v="residential"/></way>
+  <way id="103"><nd ref="31"/><nd ref="32"/><nd ref="33"/><tag k="highway" v="residential"/></way>
+  <way id="104"><nd ref="11"/><nd ref="21"/><nd ref="31"/><tag k="highway" v="residential"/></way>
+  <way id="105"><nd ref="12"/><nd ref="22"/><nd ref="32"/><tag k="highway" v="residential"/></way>
+  <way id="106"><nd ref="13"/><nd ref="23"/><nd ref="33"/><tag k="highway" v="residential"/></way>
+  <way id="107"><nd ref="23"/><nd ref="41"/><tag k="highway" v="residential"/></way>
+  <way id="108"><nd ref="41"/><nd ref="42"/><tag k="highway" v="residential"/></way>
+  <way id="109"><nd ref="41"/><nd ref="43"/><tag k="highway" v="residential"/></way>
+  <way id="110"><nd ref="41"/><nd ref="44"/><tag k="highway" v="residential"/></way>
+  <way id="111"><nd ref="42"/><nd ref="45"/><tag k="highway" v="residential"/></way>
+  <way id="112"><nd ref="42"/><nd ref="46"/><tag k="highway" v="residential"/></way>
+  <way id="113"><nd ref="42"/><nd ref="47"/><tag k="highway" v="residential"/></way>
+  <way id="901"><nd ref="51"/><nd ref="52"/><tag k="highway" v="residential"/></way>
+  <way id="902"><nd ref="52"/><nd ref="53"/><tag k="highway" v="residential"/></way>
+  <way id="903"><nd ref="53"/><nd ref="54"/><tag k="highway" v="residential"/></way>
+  <way id="904"><nd ref="54"/><nd ref="51"/><tag k="highway" v="residential"/></way>
+  <way id="905"><nd ref="51"/><nd ref="55"/><tag k="highway" v="residential"/></way>
+  <way id="906"><nd ref="52"/><nd ref="55"/><tag k="highway" v="residential"/></way>
+  <way id="907"><nd ref="53"/><nd ref="55"/><tag k="highway" v="residential"/></way>
+  <way id="908"><nd ref="54"/><nd ref="55"/><tag k="highway" v="residential"/></way>
+</osm>

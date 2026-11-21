@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <title>Čtyři odjezdy linky X · Olomouc</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f4ee;
+        --white: #fffefa;
+        --ink: #202823;
+        --muted: #505956;
+        --rule: #cecfc5;
+        --blue: #1949a7;
+        --plum: #632b57;
+        --lilac: #f1e6ee;
+        --rust: #963920;
+        --rust-pale: #f6e8df;
+        --green: #235a44;
+        --green-pale: #e4ede6;
+        --unknown: #ddddcf;
+        font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+        font-size: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      main {
+        width: min(1110px, 100%);
+        margin: auto;
+        padding: clamp(16px, 4vw, 52px);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      legend {
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(2.45rem, 6.4vw, 5.2rem);
+        letter-spacing: -0.065em;
+        font-weight: 750;
+        max-width: 12em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+        letter-spacing: -0.045em;
+      }
+      h3 {
+        font-size: 1.16rem;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 0.18em;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        accent-color: var(--blue);
+      }
+      button,
+      select,
+      summary,
+      label:has(input) {
+        cursor: pointer;
+      }
+      button,
+      select {
+        min-height: 44px;
+      }
+      button {
+        border: 0;
+        border-radius: 5px;
+        background: var(--blue);
+        color: white;
+        font-weight: 700;
+        padding: 0.62em 1.05em;
+      }
+      button:hover {
+        background: #123a8b;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .small {
+        font-size: 0.91rem;
+        color: var(--muted);
+      }
+      .kicker {
+        display: flex;
+        gap: 0.7em;
+        align-items: center;
+        color: var(--plum);
+        font-weight: 750;
+        letter-spacing: 0.095em;
+        text-transform: uppercase;
+        font-size: 0.76rem;
+      }
+      .kicker:before {
+        content: "";
+        width: 1.9rem;
+        height: 4px;
+        background: var(--plum);
+      }
+      header {
+        border-top: 4px solid var(--ink);
+        padding-top: 1.2rem;
+      }
+      header h1 {
+        margin: 0.28em 0 0.17em;
+      }
+      .lead {
+        font-size: clamp(1.03rem, 2vw, 1.28rem);
+        max-width: 49em;
+        line-height: 1.45;
+      }
+      .dateline {
+        margin-top: 1.4rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3em 1.1em;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .dateline strong {
+        color: var(--ink);
+      }
+      .route {
+        margin: 1.35rem 0;
+        background: var(--white);
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--plum);
+        padding: clamp(16px, 3vw, 30px);
+        border-radius: 0 0 8px 8px;
+      }
+      .route-top {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .line-x {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 43px;
+        height: 43px;
+        background: var(--plum);
+        border-radius: 6px;
+        color: white;
+        font-size: 1.6rem;
+        line-height: 1;
+        font-weight: 800;
+      }
+      .route-top h2 {
+        font-size: clamp(1.25rem, 3vw, 1.65rem);
+      }
+      .route-top p {
+        margin-top: 0.15rem;
+      }
+      .stops {
+        list-style: none;
+        padding: 0;
+        margin: 1.6rem 0 1.2rem;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr) 1.06fr;
+      }
+      .stops li {
+        position: relative;
+        padding: 35px 8px 0 0;
+        min-width: 0;
+        font-weight: 700;
+        font-size: 0.93rem;
+        line-height: 1.2;
+      }
+      .stops li:before {
+        content: "";
+        position: absolute;
+        top: 11px;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--plum);
+      }
+      .stops li:last-child:before {
+        display: none;
+      }
+      .stops li:after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 11px;
+        height: 11px;
+        border: 3px solid var(--plum);
+        background: var(--white);
+        border-radius: 100%;
+      }
+      .stops li:first-child:after,
+      .stops li:last-child:after {
+        background: var(--plum);
+      }
+      .stops small {
+        display: block;
+        font-weight: normal;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+      .stops .critical i {
+        display: block;
+        position: absolute;
+        left: 7px;
+        right: -7px;
+        top: 21px;
+        height: 4px;
+        background: repeating-linear-gradient(90deg, var(--rust) 0 5px, transparent 5px 9px);
+      }
+      .route.blocked .critical:before {
+        background: repeating-linear-gradient(90deg, var(--rust) 0 8px, transparent 8px 13px);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5em 1.25em;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .legend span {
+        display: inline-flex;
+        gap: 0.45em;
+        align-items: center;
+      }
+      .legend b {
+        width: 23px;
+        border-top: 4px solid var(--plum);
+      }
+      .legend .rail {
+        border-top: 3px dashed var(--rust);
+      }
+      .route.blocked .legend .bus {
+        border-top: 4px dashed var(--rust);
+      }
+      .rail-note {
+        margin-top: 1rem;
+        border-top: 1px solid var(--rule);
+        padding-top: 0.85rem;
+        font-size: 0.95rem;
+        max-width: none;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        flex-wrap: wrap;
+        margin: 0 0 2.5rem;
+      }
+      .actions p {
+        max-width: 35em;
+      }
+      .panel {
+        border-top: 2px solid var(--ink);
+        padding-top: 1.25rem;
+        margin-top: 2.5rem;
+        scroll-margin: 1rem;
+      }
+      .intro {
+        color: var(--muted);
+        max-width: 51em;
+        margin: 0.5rem 0 1.25rem;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 1rem;
+      }
+      .box {
+        border: 1px solid var(--rule);
+        background: var(--white);
+        border-radius: 6px;
+        padding: clamp(0.9rem, 2vw, 1.35rem);
+      }
+      fieldset {
+        padding: 0;
+        margin: 0;
+        border: 0;
+        min-width: 0;
+      }
+      legend {
+        display: block;
+        font-weight: 700;
+        font-size: 1.08rem;
+        margin-bottom: 0.65rem;
+      }
+      .radios {
+        display: grid;
+        gap: 2px;
+      }
+      .radios label,
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 42px;
+      }
+      .radios label input,
+      .toggle input {
+        width: 17px;
+        height: 17px;
+        flex: none;
+      }
+      .radios label:has(:checked) {
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .box hr {
+        border: 0;
+        border-top: 1px solid var(--rule);
+        margin: 0.8rem 0;
+      }
+      .select-wrap {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .select-wrap label {
+        font-weight: 700;
+      }
+      select {
+        background: var(--white);
+        border: 1px solid #858b81;
+        border-radius: 4px;
+        padding: 0.35em 0.6em;
+        color: var(--ink);
+        max-width: 100%;
+      }
+      .toggle {
+        font-weight: 700;
+      }
+      .controls .small {
+        margin: 0.4em 0;
+      }
+      .input-note {
+        margin: 0.75rem 0 0;
+      }
+      .output-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .comparison {
+        margin: 0.8rem 0 1rem;
+        border: 1px solid var(--rule);
+        background: var(--white);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .summary {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        table-layout: fixed;
+      }
+      .summary th,
+      .summary td {
+        padding: 0.8rem 0.95rem;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: middle;
+      }
+      .summary tr:last-child td,
+      .summary tr:last-child th[scope="row"] {
+        border-bottom: 0;
+      }
+      .summary thead {
+        background: #eaeae1;
+      }
+      .summary thead th {
+        font-size: 0.85rem;
+        color: #3b4640;
+      }
+      .summary th:first-child {
+        width: 45%;
+      }
+      .summary td {
+        font-size: clamp(1rem, 2.6vw, 1.55rem);
+        font-weight: 740;
+        font-variant-numeric: tabular-nums;
+      }
+      .summary td:nth-child(3) {
+        color: var(--plum);
+      }
+      .summary tbody th {
+        font-weight: 650;
+        line-height: 1.25;
+      }
+      .summary small {
+        display: block;
+        font-weight: 400;
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-top: 0.3em;
+      }
+      .explain {
+        border-left: 4px solid var(--plum);
+        padding: 0.65em 1em;
+        background: var(--lilac);
+        margin-bottom: 1.25rem;
+      }
+      .departure {
+        display: grid;
+        grid-template-columns: 0.67fr 1.5fr 1.45fr 0.8fr;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 0.3rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .dep-time {
+        font-size: 1.4rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .departure label,
+      .dep-cap small,
+      .dep-result small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-bottom: 0.15em;
+      }
+      .dep-select {
+        width: 100%;
+        max-width: 190px;
+      }
+      .meter {
+        display: flex;
+        background: #dddcd3;
+        max-width: 11rem;
+        height: 0.45rem;
+        border-radius: 3px;
+        overflow: hidden;
+        margin: 0.38rem 0;
+      }
+      .meter .occupied {
+        background: var(--plum);
+      }
+      .meter .extra {
+        background: var(--green);
+      }
+      .meter.unknown {
+        background: repeating-linear-gradient(135deg, #d4d4c8 0 4px, #ebeae2 4px 8px);
+      }
+      .dep-result strong {
+        font-size: 1.15rem;
+      }
+      .method {
+        margin: 1.65rem 0;
+      }
+      .method summary {
+        font-weight: 700;
+        color: var(--blue);
+        min-height: 44px;
+        line-height: 44px;
+      }
+      .method p + p {
+        margin-top: 0.6em;
+      }
+      .foot {
+        padding: 1.15rem 0 0;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .foot h2 {
+        font-size: 1.12rem;
+        color: var(--ink);
+        margin-bottom: 0.65rem;
+      }
+      .foot p + p {
+        margin-top: 0.45rem;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .controls {
+          grid-template-columns: 1fr;
+        }
+        .stops {
+          display: block;
+          margin: 1.2rem 0;
+        }
+        .stops li {
+          padding: 3px 0 9px 34px;
+          min-height: 33px;
+        }
+        .stops li:before {
+          left: 7px;
+          top: 6px;
+          width: 4px;
+          height: 100%;
+        }
+        .stops li:after {
+          left: 1px;
+          top: 4px;
+        }
+        .stops small {
+          display: inline;
+          margin-left: 0.35rem;
+        }
+        .stops .critical i {
+          top: 11px;
+          bottom: -10px;
+          left: 19px;
+          width: 3px;
+          height: auto;
+          background: repeating-linear-gradient(180deg, var(--rust) 0 4px, transparent 4px 7px);
+        }
+        .route.blocked .critical:before {
+          background: repeating-linear-gradient(180deg, var(--rust) 0 7px, transparent 7px 11px);
+        }
+        .departure {
+          grid-template-columns: 1fr 1.2fr;
+          gap: 0.6em 1em;
+          padding: 1rem 0.2rem;
+        }
+        .dep-select {
+          width: 100%;
+        }
+        .summary th,
+        .summary td {
+          padding: 0.68rem 0.45rem;
+        }
+        .summary th:first-child {
+          width: 40%;
+        }
+        .summary thead th {
+          font-size: 0.75rem;
+        }
+        .summary tbody th {
+          font-size: 0.9rem;
+        }
+        .actions {
+          gap: 0.6rem;
+          margin-bottom: 1.7rem;
+        }
+        .panel {
+          margin-top: 1.7rem;
+        }
+      }
+      @media (max-width: 400px) {
+        .summary thead th {
+          font-size: 0.7rem;
+        }
+        .summary th,
+        .summary td {
+          padding: 0.58rem 0.28rem;
+        }
+        .dateline {
+          display: block;
+        }
+        .dateline span {
+          display: block;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        button,
+        .actions,
+        .method summary {
+          display: none;
+        }
+        .panel,
+        .box,
+        .route,
+        .departure,
+        .comparison {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="kicker">Olomouc · výluka MHD</div>
+        <h1>Čtyři odjezdy linky X</h1>
+        <p class="lead">
+          Při opravě kanalizace na třídě Svobody zůstala silnice průjezdná pro náhradní autobus. Co
+          by pro cestující znamenalo, kdyby na stejném úseku začala další stavba?
+        </p>
+        <div class="dateline">
+          <strong>Středa 10. června 2026</strong><span>Odjezdy 07:15 až před 07:35</span
+          ><span>Směr Hlavní nádraží</span>
+        </div>
+      </header>
+      <figure class="route" id="route">
+        <div class="route-top">
+          <span class="line-x" aria-hidden="true">X</span>
+          <div>
+            <h2>Trasa náhradního autobusu X</h2>
+            <p class="small">6 zastávek · 10 minut podle jízdního řádu</p>
+          </div>
+        </div>
+        <ol class="stops" aria-label="Pořadí zastávek">
+          <li>Náměstí Hrdinů<small>označník E</small></li>
+          <li class="critical"><i aria-hidden="true"></i>Okresní soud</li>
+          <li>Tržnice</li>
+          <li>Envelopa</li>
+          <li>Vejdovského</li>
+          <li>Hlavní nádraží</li>
+        </ol>
+        <figcaption>
+          <div class="legend">
+            <span
+              ><b class="bus" aria-hidden="true"></b
+              ><span id="route-label">Autobus X projede</span></span
+            ><span
+              ><b class="rail" aria-hidden="true"></b>Tramvajová výluka mezi soudem a Tržnicí</span
+            >
+          </div>
+          <p class="rail-note">
+            Podle zveřejněné výluky nahradila tramvaj <strong>U</strong> linky
+            <strong>1 a 7</strong> na trase Nová Ulice – Náměstí Hrdinů – Neředín, krematorium.
+            Linka <strong>3</strong> byla mimo provoz. Autobusu <strong>X</strong> byl průjezd mezi
+            Okresním soudem a Tržnicí povolen.
+          </p>
+        </figcaption>
+      </figure>
+      <div class="actions">
+        <button type="button" id="example">Vyzkoušet obsazenost 57</button>
+        <p class="small">Nastaví 57 cestujících v každém spoji a ochotu přesednout na 50 %.</p>
+      </div>
+      <section class="panel" id="scenario" aria-labelledby="controls-title">
+        <h2 id="controls-title" tabindex="-1">Váš scénář</h2>
+        <p class="intro">
+          Výchozí stav vychází z výlukového jízdního řádu. Druhá stavba, velikost vozů i počty
+          cestujících jsou předpoklady pro srovnání. Obsazenost konkrétních spojů X neznáme.
+        </p>
+        <div class="controls">
+          <div class="box">
+            <fieldset>
+              <legend>Druhá stavba mezi soudem a Tržnicí</legend>
+              <div class="radios">
+                <label
+                  ><input type="radio" name="passage" value="open" checked /> Bez další
+                  stavby</label
+                >
+                <label
+                  ><input type="radio" name="passage" value="blocked" /> Uzavřít úsek i pro autobus
+                  X</label
+                >
+                <label
+                  ><input type="radio" name="passage" value="permit" /> Povolit autobusu X průjezd
+                  stavbou</label
+                >
+              </div>
+            </fieldset>
+            <hr />
+            <label class="toggle"
+              ><input id="upgrade" type="checkbox" /> Nasadit v 07:25 kloubový vůz</label
+            >
+            <p class="small">
+              V modelu má běžný vůz délku 12 m a standard 60 osob. Kloubový vůz má 18 m a standard
+              95 osob.
+            </p>
+          </div>
+          <div class="box">
+            <fieldset>
+              <legend>Kdo by mohl přesednout z auta?</legend>
+              <p>
+                Ke každému odjezdu přiřazujeme deset lidí. Každý by jinak jel sám autem a čas i
+                trasa jeho spoje mu vyhovují.
+              </p>
+              <hr />
+              <div class="select-wrap">
+                <label for="willing">Ochota přesednout</label
+                ><select id="willing">
+                  <option value="0">0 %</option>
+                  <option selected value="50">50 %</option>
+                  <option value="100">100 %</option>
+                </select>
+              </div>
+              <p class="small">
+                Každý může využít pouze svůj odjezd. Volná místa mezi spoji nepřevádíme.
+              </p>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <div class="output-title"><h2 id="result-title">Dopad na čtyři odjezdy</h2></div>
+        <p class="intro">
+          Výchozí stav počítá s průjezdnou linkou X a čtyřmi běžnými vozy. Obě varianty používají
+          stejnou obsazenost i ochotu přesednout.
+        </p>
+        <div class="comparison">
+          <table class="summary">
+            <caption class="sr">
+              Výchozí stav a hypotetický scénář pro čtyři plánované odjezdy
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Ukazatel</th>
+                <th scope="col">Výchozí stav</th>
+                <th scope="col">Váš scénář</th>
+                <th scope="col">Rozdíl</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Odjezdy bez průjezdu<small>Ze čtyř plánovaných spojů X</small></th>
+                <td id="base-block">0/4</td>
+                <td id="case-block">0/4</td>
+                <td id="diff-block">0</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Nahraditelné jízdy autem<small>Horní mez za čtyři odjezdy</small>
+                </th>
+                <td id="base-bound">?</td>
+                <td id="case-bound">?</td>
+                <td id="diff-bound">?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="service" class="explain"></p>
+        <p class="sr" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        <h3>Obsazenost po jednotlivých spojích</h3>
+        <p class="small input-note">
+          Zadejte počet lidí v autobuse na úseku Okresní soud – Tržnice, včetně cestujících
+          převedených z tramvají. Každý řádek ukazuje výsledek vašeho scénáře. Otazník značí
+          chybějící údaj.
+        </p>
+        <div id="departures"></div>
+        <details class="method">
+          <summary>Jak se počítá horní mez?</summary>
+          <p>
+            Pro každý průjezdný spoj odečteme stávající cestující od standardu vozu. Záporný zbytek
+            počítáme jako nulu. Zbývající místa mohou využít lidé ochotní přesednout ze svého auta,
+            nejvýše jeden člověk na místo. Výsledky čtyř spojů sečteme. Předpokládáme, že další úsek
+            ani docházka tyto cesty neomezí.
+          </p>
+          <p>
+            Blokovaný spoj bez schválené objížďky přispěje nulou. Počet 65 ve voze se standardem 60
+            znamená překročení návrhového standardu. Počty cestujících v těchto čtyřech spojích,
+            jejich zpoždění a počet lidí, kteří skutečně přesedli, zde nemáme doložené. Dopad na
+            provoz v celém městě model nevyčísluje.
+          </p>
+        </details>
+        <details class="method">
+          <summary>Kolik lidí využívalo dotčené zastávky?</summary>
+          <p>
+            Průzkum města v roce 2023 uvádí 5 713 nástupů a výstupů u Okresního soudu a 13 191 na
+            Tržnici za průměrný pracovní den. Čísla zahrnují všechny linky, oba směry a celý den.
+            Obsazenost čtyř ranních autobusů z nich určit nelze.
+          </p>
+          <p>Zdroj: tabulka 4 v plánu dopravní obsluhy města uvedeném níže.</p>
+        </details>
+      </section>
+      <footer class="foot">
+        <h2>Zdroje a původ údajů</h2>
+        <p>
+          <a href="https://www.olomouc.eu/aktualni-informace/aktuality/30966"
+            >Statutární město Olomouc · oznámení o výluce</a
+          >
+          uvádí průjezd autobusů a změny tramvajových linek.
+        </p>
+        <p>
+          Jízdní řád a zastávky poskytuje Dopravní podnik města Olomouce, a.s. ·
+          <a href="https://www.dpmo.cz">www.dpmo.cz</a> ·
+          <a href="https://www.dpmo.cz/doc/jr-bus-x-20260508.pdf"
+            >Výlukový jízdní řád linky X (PDF)</a
+          >
+          ·
+          <a href="https://dpmo.cz/doc/en/dpmo-timetable-data-terms-en.pdf"
+            >Podmínky užití jízdních řádů (PDF)</a
+          >.
+        </p>
+        <p>
+          Standard počtu osob podle délky vozu vychází z tabulky 10 v dokumentu
+          <a
+            href="https://kam.olomouc.eu/wp-content/uploads/2025/10/PDO_Olomouc_2026-2030_s-prilohami.pdf"
+            >Plán dopravní obslužnosti Olomouce 2026–2030 (PDF)</a
+          >.
+        </p>
+      </footer>
+      <noscript><p>Pro změny scénáře a výpočet jednotlivých spojů zapněte JavaScript.</p></noscript>
+    </main>
+    <script>
+      "use strict";
+      const times = ["07:15", "07:20", "07:25", "07:30"];
+      const element = (id) => document.getElementById(id);
+      const signed = (value) => (value > 0 ? "+" + value : String(value).replace("-", "−"));
+      const shown = (value) => (value === null ? "?" : String(value));
+      function evaluateTrip(blocked, capacity, load, willing) {
+        if (blocked || willing === 0) return 0;
+        if (load === null) return null;
+        return Math.min(willing, Math.max(0, capacity - load));
+      }
+      function total(values) {
+        return values.includes(null) ? null : values.reduce((sum, value) => sum + value, 0);
+      }
+      function createRows() {
+        for (const [index, time] of times.entries()) {
+          const row = document.createElement("div");
+          row.className = "departure";
+          row.innerHTML =
+            '<div class="dep-time">' +
+            time +
+            "</div>" +
+            '<div><label for="load-' +
+            index +
+            '">Cestujících <span class="sr">ve spoji ' +
+            time +
+            "</span>na úseku</label>" +
+            '<select class="dep-select" id="load-' +
+            index +
+            '"><option value="">Neznámý počet</option>' +
+            [45, 57, 60, 65]
+              .map((n) => '<option value="' + n + '">' + n + " osob</option>")
+              .join("") +
+            "</select></div>" +
+            '<div class="dep-cap"><small id="capacity-' +
+            index +
+            '"></small><div class="meter" aria-hidden="true">' +
+            '<span class="occupied"></span><span class="extra"></span></div><small id="space-' +
+            index +
+            '"></small></div>' +
+            '<div class="dep-result"><small>Nahraditelné jízdy</small><strong id="bound-' +
+            index +
+            '">?</strong></div>';
+          element("departures").appendChild(row);
+        }
+      }
+      function render() {
+        const passage = document.querySelector("[name=passage]:checked").value;
+        const blocked = passage === "blocked";
+        const eligibleDriversPerTrip = 10;
+        const willing = (eligibleDriversPerTrip * Number(element("willing").value)) / 100;
+        const upgraded = element("upgrade").checked;
+        const baseline = [],
+          scenario = [];
+        times.forEach((time, index) => {
+          const selected = element("load-" + index).value;
+          const load = selected === "" ? null : Number(selected);
+          const capacity = upgraded && index === 2 ? 95 : 60;
+          const bound = evaluateTrip(blocked, capacity, load, willing);
+          baseline.push(evaluateTrip(false, 60, load, willing));
+          scenario.push(bound);
+          element("bound-" + index).textContent = shown(bound);
+          element("capacity-" + index).textContent =
+            (capacity === 95 ? "18 m" : "12 m") + " · standard " + capacity + " osob";
+          const free = load === null ? null : Math.max(0, capacity - load);
+          element("space-" + index).textContent = blocked
+            ? "Spoj bez průjezdu"
+            : load === null
+              ? "Rezerva neznámá"
+              : "Volná místa: " + free;
+          const meter = element("capacity-" + index).nextElementSibling;
+          meter.classList.toggle("unknown", load === null && !blocked);
+          meter.firstElementChild.style.width =
+            (load === null || blocked ? 0 : Math.min((load / capacity) * 100, 100)) + "%";
+          meter.lastElementChild.style.width = ((bound || 0) / capacity) * 100 + "%";
+        });
+        const before = total(baseline),
+          after = total(scenario);
+        const delta = before === null || after === null ? "?" : signed(after - before);
+        element("case-block").textContent = blocked ? "4/4" : "0/4";
+        element("diff-block").textContent = blocked ? "+4" : "0";
+        element("base-bound").textContent = shown(before);
+        element("case-bound").textContent = shown(after);
+        element("diff-bound").textContent = delta;
+        element("route").classList.toggle("blocked", blocked);
+        element("route-label").textContent = blocked
+          ? "Scénář: autobus X mezi soudem a Tržnicí neprojede"
+          : passage === "permit"
+            ? "Scénář: povolený průjezd autobusu X"
+            : "Autobus X projede";
+        element("service").textContent = blocked
+          ? "Bez schválené objížďky ztratí všechny čtyři odjezdy přímé spojení přes uzavřený úsek. Ostatní linky ani náhradní trasy zde neposuzujeme."
+          : passage === "permit"
+            ? "Povolený průjezd zachová přímé spojení X přes úsek u všech čtyř odjezdů. Skutečnou dobu zdržení neznáme."
+            : "Všechny čtyři plánované odjezdy mají přímou trasu mezi soudem a Tržnicí. Skutečnou obsazenost ani zpoždění pro tyto spoje neznáme.";
+        element("announcement").textContent =
+          "Ve scénáři jsou bez průjezdu " +
+          (blocked ? "4 spoje" : "0 spojů") +
+          ". Horní mez nahraditelných jízd autem " +
+          (after === null ? "není známá." : "je " + after + ".");
+      }
+      createRows();
+      document.querySelector("main").addEventListener("change", render);
+      element("example").addEventListener("click", () => {
+        times.forEach((time, index) => {
+          element("load-" + index).value = "57";
+        });
+        element("willing").value = "50";
+        render();
+        element("controls-title").focus({ preventScroll: true });
+        element("scenario").scrollIntoView({ block: "start" });
+      });
+      render();
+    </script>
+  </body>
+</html>

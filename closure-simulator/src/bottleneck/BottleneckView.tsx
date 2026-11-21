@@ -139,7 +139,7 @@ export function BottleneckView({ data, header }: { data: Bottleneck; header: Rea
 
         <section className="block" aria-labelledby="h-checks">
           <div className="block-head">
-            <h2 id="h-checks">Ověření</h2>
+            <h2 id="h-checks">Shoda s výpočtem fronty</h2>
             <span className="status" data-state={ok === checks.length ? 'done' : 'error'} data-testid="checks-status">
               {ok} / {checks.length} v toleranci
             </span>

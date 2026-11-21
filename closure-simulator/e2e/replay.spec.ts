@@ -27,19 +27,28 @@ async function shoot(page: Page, path: string) {
 }
 
 test('switch site, window and rule; the display matches the aggregation output', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#mereni');
+  // opens with complete windows only; a missing quarter-hour is not a zero
+  await expectSummary(page, 'JIH', 'am', 'complete');
+  await expect(page.getByTestId('pct-change')).toHaveText('+13,1 %');
+  // the October baseline carried the signed Pasteurova detour
+  await expect(page.getByTestId('confounder')).toHaveText('Základ ovlivněn: Pasteurova, objížďka po 17. listopadu, 1. 10.–28. 10.');
+  const card = page.getByTestId('day-detail');
+  await expect(card.getByTestId('day-status')).toHaveText('neúplné okno');
+  await shoot(page, 'docs/milestone1-replay.png');
+
+  // the legacy rule stays selectable
+  await page.getByRole('radio', { name: 'Chybějící čtvrthodiny jako nuly' }).check();
   await expectSummary(page, 'JIH', 'am', 'legacy');
   // review anchor from the measurement ticket, independent of the pipeline
   await expect(page.getByTestId('pct-change')).toHaveText('+3,7 %');
 
   // the first works day is selected in the coverage strip: counted, yet no record in 07-08
-  const card = page.getByTestId('day-detail');
   await expect(card.getByTestId('day-status')).toHaveText('započten');
   await expect(card.getByTestId('window-row-am').locator('td').first()).toHaveText('0 / 4');
   await expect(card.getByTestId('window-row-mid').locator('td').first()).toHaveText('10 / 12');
   await expect(card.getByTestId('gap')).toHaveText('Chybí 02:00–09:30 · 30 čtvrthodin');
   await expect(card.getByTestId('burst').first()).toContainText('09:30 · 2 285 voz.');
-  await shoot(page, 'docs/milestone1-replay.png');
 
   // click the counter on the map
   await page.getByTestId('map-counter-Sever').click();
@@ -82,7 +91,7 @@ test('zero eligible days show unavailable', async ({ page }) => {
     };
     await route.fulfill({ json: copy });
   });
-  await page.goto('/');
+  await page.goto('/#mereni');
   await page.getByRole('radio', { name: 'Jen úplná okna' }).check();
   await expect(page.getByTestId('works-mean')).toHaveText('nedostupné');
   await expect(page.getByTestId('works-n')).toHaveText('0');
