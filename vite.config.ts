@@ -16,6 +16,9 @@ const ignore = [
   "design-assets/**",
   "design.pen",
   "/*.md",
+  // agent-owned specs and contracts (SPEC.md, CONTRACT.md, …) are prose; don't reformat other agents' docs
+  "apps/**/*.md",
+  "packages/**/*.md",
   "*.txt",
 ];
 
