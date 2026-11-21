@@ -59,7 +59,7 @@
   },
   {
    "id": "heading_error",
-   "label": "Největší odchylka směru přiřazeného senzoru od hrany (°; 221 senzorů, EnCLOD směr neuvádí: 13)",
+   "label": "Největší odchylka směru přiřazeného senzoru od hrany (°; 221 senzorů, EnCLOD směr neuvádí: 11)",
    "value": 29.2,
    "target": "< 30",
    "pass": true
@@ -358,16 +358,13 @@
    "lon": 17.228505,
    "lat": 49.573565,
    "controller": null,
-   "status": "matched",
-   "reason": null,
-   "edges": [
-    "180685119",
-    "180685116"
-   ],
+   "status": "rejected",
+   "reason": "Profil počítá oba směry, ale v síti je v jeho místě jen jednosměrná hrana 4325104#1; protisměr do 10 m chybí.",
+   "edges": [],
    "snap": {
-    "lon": 17.228515,
-    "lat": 49.573553,
-    "distanceM": 1.5,
+    "lon": 17.228604,
+    "lat": 49.573615,
+    "distanceM": 9.1,
     "headingErrorDeg": null
    },
    "coverage": {
@@ -458,16 +455,13 @@
    "lon": 17.228933,
    "lat": 49.573774,
    "controller": null,
-   "status": "matched",
-   "reason": null,
-   "edges": [
-    "180685121",
-    "4325110"
-   ],
+   "status": "rejected",
+   "reason": "Profil počítá oba směry, ale v síti je v jeho místě jen jednosměrná hrana 4325104#5; protisměr do 10 m chybí.",
+   "edges": [],
    "snap": {
-    "lon": 17.22896,
-    "lat": 49.573762,
-    "distanceM": 2.3,
+    "lon": 17.228846,
+    "lat": 49.57374,
+    "distanceM": 7.3,
     "headingErrorDeg": null
    },
    "coverage": {
