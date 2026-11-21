@@ -3,3 +3,7 @@ modernization-research/downloads/
 route-optimizer.bak-*/
 *.zip
 .DS_Store
+
+# Design review exports (re-exportable from pen.dev)
+design-assets/before/
+design-assets/after/
