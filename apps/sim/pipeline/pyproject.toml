@@ -17,3 +17,4 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["sumo: runs netconvert/duaIterate/sumo on fixtures (slow); deselect with -m 'not sumo'"]

@@ -19,6 +19,8 @@ import pytest
 from bottleneck import BIN, run
 from simulate import base, scenario, serve
 
+pytestmark = pytest.mark.sumo
+
 FIX = Path(__file__).resolve().parent / "fixtures" / "simulate"
 HEADWAY_S, QUIET_S, HOURS = 30, 120, 3
 PER_HOUR = (3600 - QUIET_S) // HEADWAY_S  # departures per hour, all on a -> m -> c in the base
