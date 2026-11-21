@@ -1,0 +1,38 @@
+[project]
+name = "planner-api"
+version = "0.1.0"
+description = "Plánovač uzavírek · Olomouc – API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]==0.165.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+    "itsdangerous==2.2.0",
+    "shapely==2.2.0",
+    "httpx==0.28.1",
+    "holidays==0.109",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.6",
+    "ty==0.0.107",
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest]
+testpaths = ["tests"]
+addopts = ["-q"]
