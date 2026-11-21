@@ -15,8 +15,8 @@ Plánovač uzavírek · Olomouc. Updated by the coordinator. Details and evidenc
 |---|---|
 | Monorepo | Repo root, bun workspaces `apps/*`, `packages/*`. `closure-simulator/` stays untouched and excluded from fmt/lint/hooks/workspaces. |
 | Toolchain | vite-plus 1.7.0 (`vp`), bun 1.4.4, Node 26.13.1, a single TypeScript 7.0.2. `vp check` is the only TS gate (no `tsc` in tasks). Hooks via `vp staged`. |
-| Packages | `apps/web` (React), `apps/api` (Python/uv), `packages/map` (MapLibre stage), `packages/api-client` (openapi.json + orval output). No `packages/ui`. |
-| Python | uv, Python 3.12, ruff, ty (pinned beta; pyright fallback), pytest. The simulation pipeline is **copied** from `closure-simulator/pipeline` into `apps/api`. |
+| Packages | `apps/web` (React), `apps/api` (FastAPI, uv project), `apps/sim` (copied simulation pipeline in `apps/sim/pipeline`, its own uv project; the API runs it as a **subprocess CLI**, no imports), `packages/map` (MapLibre stage), `packages/api-client` (openapi.json + orval output). No `packages/ui`. |
+| Python | uv, Python 3.12, ruff, ty (pinned beta; pyright fallback), pytest. The simulation pipeline was copied from `closure-simulator/pipeline` to `apps/sim/pipeline` (commit 14f7d88). |
 | Backend | One FastAPI 0.165 service: domain + SUMO jobs + detours, and it serves the built SPA. SQLite (WAL) + SQLAlchemy 2.1 + Alembic. SSE progress with a polling fallback. Jobs run as child processes with killpg cancel. Server sessions with seeded demo accounts. |
 | Contract | FastAPI `openapi.json` (deterministic export, SSE `itemSchema` normalised) → **orval** 8.48 react-query client. Both committed; CI drift check. snake_case JSON. |
 | Frontend | React 19.3, shadcn 4.23 on **Base UI**, Tailwind 4.3, TanStack Router (typed search params, Zod 4), TanStack Query, react-hook-form + Zod, React Compiler on, lucide, Arimo self-hosted fallback font, `Intl` + date-fns (no Temporal). |
@@ -36,10 +36,12 @@ Plánovač uzavírek · Olomouc. Updated by the coordinator. Details and evidenc
 - D-16: the warning replaces the KPI when lost trips' hours are ≥ 10 % of |Δ| (or extra teleports ≥ 1 % of exposed vehicles).
 - Implementation agents run on pi's default model. Adversarial UI reviewers run on gpt-6.2-astra and gpt-6.2-sol.
 
-## Open (do not build on these until decided)
-- Which other closures count as "in force" in a day's simulation: approved only, or approved + pending. Proposed: approved only.
-- GEH: whether to spend about 1 day on a demand calibration factor, and whether the cars-adjusted figure (×0.85) is the headline.
-- PNG exports of the design.pen frames (the pen.dev MCP export is blocked by the plan limit).
+## Decided 22 Nov 2026 (user: "present in ~10 hours", deadline ≈ 10:30 CET 22 Nov)
+- "In force" closures in a day's simulation = **approved (Schváleno) only**. Pending ones show as conflicts (D-13) and are not simulated.
+- GEH: fix the counter matching. Calibration is allowed only if hard-capped at **2–3 h** of implementation in total, including
+  any speed-up that makes calibration trials cheaper. Headline = cars-adjusted figure (counts × 0.85, assumption stated) next to
+  the raw figure. Sample stays at the deduplicated development counters (no widening to 66 approaches).
+- Design PNG exports are not available (pen.dev plan limit). Work from the design.pen JSON.
 
 ## Ports (the prototype keeps 5173/4173/8765)
 Web dev 5180, preview 4180, API 8780, all overridable by env so parallel worktrees can run at the same time.
