@@ -49,6 +49,20 @@ def test_profile_200_m_from_any_road_is_rejected_with_a_reason(net):
     assert "mimo vozovku" in m["reason"]
 
 
+def test_profile_prefers_the_named_street_and_never_pairs_a_chain_as_opposite():
+    """A named one-way street 8 m south of the profile and a closer unnamed chain u1 -> u2 that bends back on itself
+    (the Kafkova case): the chain is not the cross-section, and the one-way street cannot hold a two-way count."""
+    nodes = {"a": {"x": -50, "y": -8}, "b": {"x": 50, "y": -8},
+             "p": {"x": -30, "y": 2}, "q": {"x": 30, "y": 2}, "r": {"x": -30, "y": 1}}
+    def edge(a, b, name):
+        return {"from": a, "to": b, "name": name, "cls": "residential", "lanes": 1, "priority": 3,
+                "passenger": True, "pts": [(nodes[a]["x"], nodes[a]["y"]), (nodes[b]["x"], nodes[b]["y"])]}
+    net = Net(nodes, {"ab": edge("a", "b", "Kafkova"), "u1": edge("p", "q", None), "u2": edge("q", "r", None)})
+    two = enclod.match_profile(net, 0, 0, "two-way")
+    assert two["edges"] == [] and two["snap"].edge == "ab" and "jednosměrná" in two["reason"]
+    assert enclod.match_profile(net, 0, 0, "one-way")["edges"] == ["ab"]
+
+
 @pytest.mark.parametrize("offset_m, tls", [(25, "C"), (40, None)])
 def test_controller_matches_a_tls_only_within_30_m(net, offset_m, tls):
     item = {"id": "x", "name": "999 Test", "operatingStatus": "Active",
