@@ -99,7 +99,7 @@ def normalise(pieces: list[Piece]) -> list[Piece]:
 
 def stretches(pieces: list[Piece]) -> list[Stretch]:
     """Chain pieces sharing end points into lines. A node joins two pieces only when exactly two pieces meet there
-    (and, for one-way pieces, one arrives and one leaves); a stretch is one-way only if all its pieces are."""
+    (and, if both are one-way, one arrives and one leaves); a stretch is one-way only if all its pieces are."""
     pieces = normalise(pieces)
     ends: dict[Coord, list[int]] = {}
     for i, p in enumerate(pieces):
@@ -113,7 +113,7 @@ def stretches(pieces: list[Piece]) -> list[Stretch]:
         a, b = pieces[ids[0]], pieces[ids[1]]
         if a.oneway and b.oneway:
             return (a.coords[-1] == node) != (b.coords[-1] == node)
-        return not (a.oneway or b.oneway)
+        return True
 
     used = [False] * len(pieces)
     out: list[Stretch] = []
