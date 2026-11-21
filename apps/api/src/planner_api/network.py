@@ -8,12 +8,14 @@ from pathlib import Path
 
 from shapely import LineString, MultiLineString
 
+from .schemas import OwnerCategory
+
 # Local equirectangular metres around Olomouc (same constants as the prototype).
 M_PER_DEG_LON = 72_200.0
 M_PER_DEG_LAT = 111_200.0
 
 OWNER_CATEGORIES = ("stat", "kraj", "mesto", "ucelova", "nezjisteno")
-OWNER_LABELS = {
+OWNER_LABELS: dict[OwnerCategory, str] = {
     "stat": "Stát · ŘSD",
     "kraj": "Kraj · SSOK",
     "mesto": "Město Olomouc",
@@ -29,14 +31,14 @@ class Edge:
     road_class: str
     coords: tuple[tuple[float, float], ...]
     length_m: float
-    owner: str
+    owner: OwnerCategory
 
 
 def osm_way_id(edge_id: str) -> str:
     return edge_id.lstrip("-").split("#")[0]
 
 
-def owner_category(row: dict[str, str]) -> str:
+def owner_category(row: dict[str, str]) -> OwnerCategory:
     road_class = row["road_class"]
     if road_class in ("D", "I"):
         return "stat"
@@ -62,7 +64,7 @@ class Network:
     def load(cls, geojson_path: Path, owners_csv: Path) -> "Network":
         raw = geojson_path.read_bytes()
         with owners_csv.open(newline="", encoding="utf-8") as f:
-            owners = {row["osm_way_id"]: owner_category(row) for row in csv.DictReader(f)}
+            owners: dict[str, OwnerCategory] = {row["osm_way_id"]: owner_category(row) for row in csv.DictReader(f)}
         edges: dict[str, Edge] = {}
         for feature in json.loads(raw)["features"]:
             props = feature["properties"]
@@ -86,8 +88,8 @@ class Network:
     def length(self, edge_ids: list[str]) -> float:
         return round(sum(self.edges[e].length_m for e in edge_ids if e in self.edges), 1)
 
-    def owners(self, edge_ids: list[str]) -> dict[str, float]:
-        out: dict[str, float] = {}
+    def owners(self, edge_ids: list[str]) -> dict[OwnerCategory, float]:
+        out: dict[OwnerCategory, float] = {}
         for e in edge_ids:
             edge = self.edges.get(e)
             if edge:

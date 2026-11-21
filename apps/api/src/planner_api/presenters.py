@@ -13,12 +13,13 @@ from .schemas import (
     Org,
     OwnerShare,
     Permissions,
+    Role,
     SessionUser,
 )
 
 
 def org(o: models.Organization) -> Org:
-    return Org(id=o.id, name=o.name, short=o.short, kind=o.kind, owner_category=o.owner_category)  # type: ignore[arg-type]
+    return Org(id=o.id, name=o.name, short=o.short, kind=o.kind, owner_category=o.owner_category)
 
 
 def initials(name: str) -> str:
@@ -26,16 +27,16 @@ def initials(name: str) -> str:
 
 
 def session_user(u: models.User) -> SessionUser:
-    return SessionUser(id=u.id, name=u.name, initials=initials(u.name), role=u.org.kind, org=org(u.org))  # type: ignore[arg-type]
+    return SessionUser(id=u.id, name=u.name, initials=initials(u.name), role=u.org.kind, org=org(u.org))
 
 
-def actor(role: str, o: models.Organization, u: models.User, viewer: models.User | None) -> Actor:
-    return Actor(role=role, org=org(o), name=u.name if viewer else None)  # type: ignore[arg-type]
+def actor(role: Role, o: models.Organization, u: models.User, viewer: models.User | None) -> Actor:
+    return Actor(role=role, org=org(o), name=u.name if viewer else None)
 
 
 def owner_shares(network: Network, edges: list[str]) -> list[OwnerShare]:
     shares = network.owners(edges)
-    return [OwnerShare(category=c, label=OWNER_LABELS[c], length_m=m) for c, m in shares.items()]  # type: ignore[arg-type]
+    return [OwnerShare(category=c, label=OWNER_LABELS[c], length_m=m) for c, m in shares.items()]
 
 
 def summary(c: models.Closure) -> ClosureSummary:
@@ -43,7 +44,7 @@ def summary(c: models.Closure) -> ClosureSummary:
         id=c.id,
         ref_no=c.ref_no,
         title=c.title,
-        status=c.status,  # type: ignore[arg-type]
+        status=c.status,
         date_from=c.date_from,
         date_to=c.date_to,
         days=c.days,
@@ -66,7 +67,7 @@ def closure(
         id=c.id,
         ref_no=c.ref_no,
         title=c.title,
-        status=c.status,  # type: ignore[arg-type]
+        status=c.status,
         time_label=rules.time_label(c, clock.today()),
         date_from=c.date_from,
         date_to=c.date_to,
@@ -86,7 +87,7 @@ def closure(
         reviewer=org(reviewer) if reviewer else None,
         owners=owner_shares(network, c.edges),
         decision=DecisionOut(
-            result=d.result,  # type: ignore[arg-type]
+            result=d.result,
             decided_on=d.decided_on,
             reference=d.reference,
             comment=d.comment,
@@ -98,7 +99,7 @@ def closure(
         history=[
             HistoryEvent(
                 at=e.at,
-                kind=e.kind,  # type: ignore[arg-type]
+                kind=e.kind,
                 actor=actor(e.actor_role, e.actor_org, e.actor_user, viewer),
                 note=e.note,
             )

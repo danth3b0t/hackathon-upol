@@ -10,6 +10,8 @@ TimeLabel = Literal["planned", "active", "ended"]
 OwnerCategory = Literal["stat", "kraj", "mesto", "ucelova", "nezjisteno"]
 Role = Literal["applicant", "reviewer"]
 DayType = Literal["weekday", "saturday", "sunday"]
+DecisionResult = Literal["approved", "rejected"]
+EventKind = Literal["created", "submitted", "decided", "withdrawn"]
 
 
 class ErrorBody(BaseModel):
@@ -109,7 +111,7 @@ class Actor(BaseModel):
 
 
 class DecisionOut(BaseModel):
-    result: Literal["approved", "rejected"]
+    result: DecisionResult
     decided_on: date
     reference: str | None
     comment: str | None
@@ -119,7 +121,7 @@ class DecisionOut(BaseModel):
 
 class HistoryEvent(BaseModel):
     at: datetime
-    kind: Literal["created", "submitted", "decided", "withdrawn"]
+    kind: EventKind
     actor: Actor
     note: str | None
 
@@ -205,7 +207,7 @@ class SegmentsDescription(BaseModel):
 
 class EdgeOwners(BaseModel):
     net_sha256: str
-    labels: dict[str, str]
+    labels: dict[OwnerCategory, str]
     edges: dict[str, OwnerCategory]
 
 
@@ -252,7 +254,7 @@ class DayState(BaseModel):
 # Impact jobs ------------------------------------------------------------------------------------------------------
 
 JobStatus = Literal["queued", "running", "done", "error", "cancelled"]
-RunStatus = Literal["queued", "running", "done", "error", "cancelled"]
+RunStatus = Literal["queued", "running", "done", "error", "cancelled", "missing"]
 
 
 class ImpactJobCreate(BaseModel):

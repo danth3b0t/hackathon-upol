@@ -12,7 +12,7 @@ from .auth import AuthUser, Db, OptionalUser
 from .closures import load
 from .errors import ApiError, responses
 from .jobs import TERMINAL, Job, JobManager
-from .schemas import DayState, ImpactJob, ImpactJobCreate
+from .schemas import DayState, ImpactJob, ImpactJobCreate, RunStatus
 
 router = APIRouter(prefix="/api", tags=["impact"])
 
@@ -31,8 +31,9 @@ def all_closures(db) -> list[models.Closure]:
 @router.post(
     "/closures/{closure_id}/impact", name="start_impact_job", status_code=202, responses=responses(401, 403, 404, 422)
 )
-def start_impact_job(closure_id: int, body: ImpactJobCreate, db: Db, user: AuthUser, jobs: Jobs) -> ImpactJob:
+async def start_impact_job(closure_id: int, body: ImpactJobCreate, db: Db, user: AuthUser, jobs: Jobs) -> ImpactJob:
     """Start (or reuse cached) per-day runs for a closure. Groups: same day type + same approved closures in force."""
+    # async: the job manager lives on the event loop (DB work here is a few short SQLite reads).
     c = load(db, closure_id, user)
     if not (rules.is_owner(user, c) or rules.is_reviewer(user, c)):
         raise ApiError(403, "forbidden", "Dopad může spočítat jen žadatel nebo posuzovatel.")
@@ -72,14 +73,14 @@ async def stream_impact_job(job_id: str, user: AuthUser, jobs: Jobs) -> AsyncIte
         if dump != last:
             seq += 1
             last = dump
-            yield ServerSentEvent(data=snap, id=str(seq))  # type: ignore[misc]
+            yield ServerSentEvent(data=snap, id=str(seq))
         if snap.status in TERMINAL:
             return
         await jobs.wait_change(1.0)
 
 
 @router.delete("/impact-jobs/{job_id}", name="cancel_impact_job", responses=responses(401, 404))
-def cancel_impact_job(job_id: str, user: AuthUser, jobs: Jobs) -> ImpactJob:
+async def cancel_impact_job(job_id: str, user: AuthUser, jobs: Jobs) -> ImpactJob:
     job = get_job(job_id, jobs, user)
     jobs.cancel(job)
     return jobs.snapshot(job)
@@ -89,7 +90,10 @@ def cancel_impact_job(job_id: str, user: AuthUser, jobs: Jobs) -> ImpactJob:
     "/impact-runs/{key}",
     name="get_impact_run",
     response_class=FileResponse,
-    responses={200: {"content": {"application/json": {}}, "description": "simulation result (apps/sim/CONTRACT.md)"}, **responses(404)},
+    responses={
+        200: {"content": {"application/json": {}}, "description": "simulation result (apps/sim/CONTRACT.md)"},
+        **responses(404),
+    },
 )
 def get_impact_run(key: str, jobs: Jobs) -> FileResponse:
     if not key.isalnum() or len(key) > 64:
@@ -114,20 +118,21 @@ def get_day_state(
     forced = days.in_force(all_closures(db), on)
     dtype = days.day_type(on)
     key = days.run_key(dtype, None, forced) if forced else None
-    run_status = None
+    run_status: RunStatus | None = None
     if key:
         run = jobs.runs.get(key)
-        run_status = run.status if run else ("done" if jobs.result_path(key).exists() else "missing")
-        if run_status == "cancelled":
-            run_status = "missing"
+        if run and run.status != "cancelled":
+            run_status = run.status
+        else:
+            run_status = "done" if jobs.result_path(key).exists() else "missing"
     return DayState(
         date=on,
         hour=hour,
-        day_type=dtype,  # type: ignore[arg-type]
+        day_type=dtype,
         holiday=days.holiday_name(on),
         closures_in_force=[presenters.summary(c) for c in forced],
         closures_at_hour=[c.id for c in forced if c.hour_from <= hour < c.hour_to],
         snapshot="scenario" if forced else "base",
         run_key=key,
-        run_status=run_status,  # type: ignore[arg-type]
+        run_status=run_status,
     )

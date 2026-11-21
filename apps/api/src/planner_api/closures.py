@@ -2,6 +2,7 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
+from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -93,7 +94,11 @@ def list_closures(
         if user is None:
             raise ApiError(401, "unauthenticated", "Pro tuto akci se přihlaste.")
         q = q.where(models.Closure.reviewer_org_id == user.org_id)
-    wanted = set(status) if status else ({"draft", "pending", "approved", "rejected", "withdrawn"} if mine else {"pending", "approved", "draft"})
+    wanted = (
+        set(status)
+        if status
+        else ({"draft", "pending", "approved", "rejected", "withdrawn"} if mine else {"pending", "approved", "draft"})
+    )
     rows = [c for c in db.scalars(q.order_by(models.Closure.date_from, models.Closure.id)) if rules.visible(user, c)]
     counts = ClosureCounts()
     for c in rows:
@@ -155,8 +160,10 @@ def update_closure(closure_id: int, body: ClosureUpdate, db: Db, user: AuthUser,
     schedule = {k: changes.get(k, getattr(c, k)) for k in ("date_from", "date_to", "days", "hour_from", "hour_to")}
     try:
         checked = Schedule(**schedule)
-    except ValueError as e:
-        raise ApiError(422, "validation_error", f"Neplatné údaje: {e.errors()[0]['msg'].removeprefix('Value error, ')}") from e  # type: ignore[attr-defined]
+    except ValidationError as e:
+        raise ApiError(
+            422, "validation_error", f"Neplatné údaje: {e.errors()[0]['msg'].removeprefix('Value error, ')}"
+        ) from e
     for k, v in checked.model_dump().items():
         setattr(c, k, v)
     if "title" in changes and changes["title"] is not None:
@@ -171,7 +178,9 @@ def update_closure(closure_id: int, body: ClosureUpdate, db: Db, user: AuthUser,
     return out(c, user, network, db)
 
 
-@router.delete("/closures/{closure_id}", name="delete_closure", status_code=204, responses=responses(401, 403, 404, 409))
+@router.delete(
+    "/closures/{closure_id}", name="delete_closure", status_code=204, responses=responses(401, 403, 404, 409)
+)
 def delete_closure(closure_id: int, db: Db, user: AuthUser) -> Response:
     db.delete(editable(db, closure_id, user))
     db.commit()
@@ -208,7 +217,12 @@ def submit_closure(closure_id: int, body: NoteBody, request: Request, db: Db, us
 def decide_closure(closure_id: int, body: DecisionBody, db: Db, user: AuthUser, network: Net) -> Closure:
     c = load(db, closure_id, user)
     if c.decision is not None:
-        raise ApiError(409, "already_decided", "Rozhodnutí už bylo zaznamenáno.", closure=out(c, user, network, db).model_dump(mode="json"))
+        raise ApiError(
+            409,
+            "already_decided",
+            "Rozhodnutí už bylo zaznamenáno.",
+            closure=out(c, user, network, db).model_dump(mode="json"),
+        )
     if rules.is_reviewer(user, c):
         role = "reviewer"
         decided_on = body.decided_on or clock.today()
@@ -226,11 +240,12 @@ def decide_closure(closure_id: int, body: DecisionBody, db: Db, user: AuthUser, 
     if decided_on > clock.today():
         raise ApiError(422, "decided_on_future", "Datum rozhodnutí nemůže být v budoucnosti.")
     now = clock.now()
+    comment = (body.comment or "").strip() or None
     c.decision = models.Decision(
         result=body.result,
         decided_on=decided_on,
         reference=(body.reference or "").strip() or None,
-        comment=(body.comment or "").strip() or None,
+        comment=comment,
         recorded_by_user_id=user.id,
         recorded_by_org_id=user.org_id,
         recorded_role=role,
@@ -239,7 +254,7 @@ def decide_closure(closure_id: int, body: DecisionBody, db: Db, user: AuthUser, 
     c.status = body.result
     c.revision += 1
     c.updated_at = now
-    add_event(c, user, "decided", role, c.decision.comment)
+    add_event(c, user, "decided", role, comment)
     db.commit()
     db.refresh(c)
     return out(c, user, network, db)
@@ -282,7 +297,7 @@ def get_edge_owners(network: Net, response: Response) -> EdgeOwners:
     return EdgeOwners(
         net_sha256=network.sha256,
         labels=OWNER_LABELS,
-        edges={e.id: e.owner for e in network.edges.values()},  # type: ignore[misc]
+        edges={e.id: e.owner for e in network.edges.values()},
     )
 
 
@@ -317,4 +332,3 @@ def find_conflicts(body: ConflictQuery, request: Request, db: Db, network: Net) 
             continue
         found.append(Conflict(closure=presenters.summary(c), distance_m=dist, overlap_days=days, first_overlap=first))
     return sorted(found, key=lambda x: (x.first_overlap, x.distance_m))
-

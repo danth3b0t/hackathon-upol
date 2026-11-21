@@ -1,13 +1,14 @@
 """Simulation runners. A run is one child process (its own session, so cancel kills the whole tree)."""
 
 import asyncio
+import contextlib
 import json
 import os
 import signal
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 Progress = Callable[[str | None, float], None]
 
@@ -17,13 +18,15 @@ class RunError(Exception):
 
 
 class Runner(Protocol):
-    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> None:
-        """Compute the run and write its result JSON to `out`. Raise RunError on failure; cancellable."""
+    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> bool:
+        """Compute the run and write its result JSON to `out`; return True on an engine cache hit.
+
+        Raise RunError (Czech message) on failure. Must be cancellable."""
         ...
 
 
 class SubprocessRunner:
-    """`uv run python -m simulate run --spec <file> --progress jsonl` per apps/sim/CONTRACT.md."""
+    """`uv run python -m simulate run --spec <file> --progress jsonl` per apps/sim/CONTRACT.md §1–3."""
 
     def __init__(self, sim_dir: Path, term_grace_s: float = 5.0):
         self.sim_dir = sim_dir
@@ -32,10 +35,10 @@ class SubprocessRunner:
     def command(self, spec_path: Path) -> list[str]:
         return ["uv", "run", "python", "-m", "simulate", "run", "--spec", str(spec_path), "--progress", "jsonl"]
 
-    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> None:
+    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> bool:
         with tempfile.TemporaryDirectory(prefix=f"run-{key}-") as tmp:
             spec_path = Path(tmp) / "spec.json"
-            spec_path.write_text(json.dumps({**spec, "key": key}))
+            spec_path.write_text(json.dumps(spec))
             proc = await asyncio.create_subprocess_exec(
                 *self.command(spec_path),
                 cwd=self.sim_dir,
@@ -45,7 +48,7 @@ class SubprocessRunner:
                 start_new_session=True,
             )
             try:
-                result_path = await self._read(proc, on_progress)
+                result_path, cached = await self._read(proc, on_progress)
             except asyncio.CancelledError:
                 await self.kill(proc)
                 raise
@@ -53,30 +56,32 @@ class SubprocessRunner:
             tmp_out = out.with_suffix(".tmp")
             tmp_out.write_bytes(Path(result_path).read_bytes())
             tmp_out.replace(out)
+            return cached
 
-    async def _read(self, proc: asyncio.subprocess.Process, on_progress: Progress) -> str:
+    async def _read(self, proc: asyncio.subprocess.Process, on_progress: Progress) -> tuple[str, bool]:
         assert proc.stdout and proc.stderr
         result: str | None = None
+        cached = False
         error: str | None = None
         async for raw in proc.stdout:
             try:
                 ev = json.loads(raw)
             except ValueError:
                 continue
-            kind = ev.get("event") or ev.get("type")
+            kind = ev.get("event")
             if kind == "progress":
                 on_progress(ev.get("stage"), float(ev.get("progress", 0.0)))
             elif kind == "done":
-                result = ev.get("result") or ev.get("result_path") or ev.get("path")
+                result, cached = ev.get("path"), bool(ev.get("cached"))
             elif kind == "error":
-                error = ev.get("message") or ev.get("error") or "Výpočet selhal."
+                error = ev.get("message") or "Simulace selhala."
         stderr = (await proc.stderr.read()).decode(errors="replace")[-2000:]
         code = await proc.wait()
         if error:
             raise RunError(error)
         if code != 0 or not result:
             raise RunError(f"Simulace skončila chybou (kód {code}). {stderr.strip()[-300:]}".strip())
-        return result
+        return result, cached
 
     async def kill(self, proc: asyncio.subprocess.Process) -> None:
         if proc.returncode is not None:
@@ -88,10 +93,8 @@ class SubprocessRunner:
         try:
             await asyncio.wait_for(proc.wait(), self.term_grace_s)
         except TimeoutError:
-            try:
+            with contextlib.suppress(ProcessLookupError):
                 os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
             await proc.wait()
 
 
@@ -103,25 +106,43 @@ class FakeRunner:
         self.fail_keys = fail_keys or set()
         self.started: list[str] = []
 
-    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> None:
+    async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> bool:
         self.started.append(key)
-        for i, stage in enumerate(("preparing", "simulating", "reducing")):
-            on_progress(stage, i / 3)
+        for i, stage in enumerate(("prepare", "control", "subject", "reduce")):
+            on_progress(stage, i / 4)
             await asyncio.sleep(self.step_s)
         if key in self.fail_keys:
             raise RunError("Simulace selhala (testovací běh).")
-        subject = [c for c in spec["closures"] if c["subject"]]
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            json.dumps(
-                {
-                    "fake": True,
-                    "key": key,
-                    "day_type": spec["day_type"],
-                    "closures": spec["closures"],
-                    "kpi": {"veh_hours": 1000.0},
-                    "delta": {"veh_hours": 40.0 * len(subject), "unfinished": 0, "affected": 0},
-                    "warnings": [],
-                }
+        subject = spec.get("subject")
+        result: dict[str, Any] = {
+            "key": key,
+            "kind": "closure" if subject else "day",
+            "fake": True,
+            "meta": {"calibrated": False, "dayType": spec["day_type"], "hours": list(range(24))},
+            "closures": {"subject": subject, "background": spec["background"]},
+            "edges": [],
+            "flow": [],
+            "speed": [],
+            "freeSpeed": [],
+            "kpi": {"vehHours": [0.0] * 24, "trips": 0, "unfinished": 0},
+        }
+        report: dict[str, Any] = {
+            "vehicles": 0,
+            "inserted": 0,
+            "departOnClosed": 0,
+            "noDetour": 0,
+            "teleports": {"run": 0},
+        }
+        result["report"] = report
+        if subject:
+            result["delta"] = {"vehHours": 40.0, "flow": [], "affected": [], "streets": []}
+            report.update(
+                lost=0,
+                lostVehH=0.0,
+                teleports={"run": 0, "control": 0, "extra": 0},
+                exposure={"hours": [], "byEdge": {}, "vehicles": 100},
+                flags={"lostTrips": False, "noExposure": False},
             )
-        )
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result))
+        return False

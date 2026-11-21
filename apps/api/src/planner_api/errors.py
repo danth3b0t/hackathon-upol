@@ -24,7 +24,7 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def _validation(_req: Request, exc: RequestValidationError):
         errors = [{"loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
-        first = errors[0]["msg"].removeprefix("Value error, ") if errors else ""
+        first = str(errors[0]["msg"]).removeprefix("Value error, ") if errors else ""
         return JSONResponse(
             {"detail": f"Neplatné údaje: {first}", "code": "validation_error", "errors": errors}, status_code=422
         )

@@ -9,8 +9,8 @@ from datetime import date
 from pathlib import Path
 
 from .days import Group
-from .runner import Runner, RunError
-from .schemas import ImpactGroup, ImpactJob
+from .runner import RunError, Runner
+from .schemas import ImpactGroup, ImpactJob, JobStatus, RunStatus
 
 TERMINAL = ("done", "error", "cancelled")
 
@@ -19,7 +19,7 @@ TERMINAL = ("done", "error", "cancelled")
 class Run:
     key: str
     spec: dict
-    status: str = "queued"
+    status: RunStatus = "queued"
     stage: str | None = None
     progress: float = 0.0
     error: str | None = None
@@ -82,14 +82,14 @@ class JobManager:
     async def _execute(self, run: Run) -> None:
         try:
             async with self.slots:
-                run.status, run.stage, run.progress = "running", "preparing", 0.0
+                run.status, run.stage, run.progress = "running", "prepare", 0.0
                 self._touch()
 
                 def progress(stage: str | None, value: float) -> None:
                     run.stage, run.progress = stage or run.stage, max(0.0, min(1.0, value))
                     self._touch()
 
-                await self.runner.run(run.key, run.spec, self.result_path(run.key), progress)
+                run.cached = await self.runner.run(run.key, run.spec, self.result_path(run.key), progress)
             run.status, run.progress, run.stage = "done", 1.0, None
         except asyncio.CancelledError:
             run.status, run.stage = "cancelled", None
@@ -104,7 +104,10 @@ class JobManager:
     def cancel(self, job: Job) -> None:
         job.cancelled = True
         in_use = {
-            g.key for other in self.jobs.values() if other is not job and self.status(other) not in TERMINAL for g in other.groups
+            g.key
+            for other in self.jobs.values()
+            if other is not job and self.status(other) not in TERMINAL
+            for g in other.groups
         }
         for g in job.groups:
             run = self.runs.get(g.key)
@@ -112,7 +115,7 @@ class JobManager:
                 run.task.cancel()
         self._touch()
 
-    def status(self, job: Job) -> str:
+    def status(self, job: Job) -> JobStatus:
         states = [self.run_state(g.key).status for g in job.groups]
         if job.cancelled and any(s != "done" for s in states):
             return "cancelled"
@@ -129,10 +132,10 @@ class JobManager:
             groups.append(
                 ImpactGroup(
                     key=g.key,
-                    day_type=g.day_type,  # type: ignore[arg-type]
+                    day_type=g.day_type,
                     dates=g.dates,
                     other_closure_ids=g.other_ids,
-                    status=run.status,  # type: ignore[arg-type]
+                    status=run.status,
                     stage=run.stage,
                     progress=run.progress,
                     cached=run.cached,
@@ -150,7 +153,7 @@ class JobManager:
             closure_id=job.closure_id,
             revision=job.revision,
             focus_date=job.focus_date,
-            status=status,  # type: ignore[arg-type]
+            status=status,
             progress=round(sum(g.progress for g in groups) / len(groups), 3) if groups else 1.0,
             elapsed_s=round((job.finished or time.monotonic()) - job.started, 1),
             groups_done=done,

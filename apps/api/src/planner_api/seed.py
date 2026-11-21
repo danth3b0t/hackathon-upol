@@ -1,6 +1,7 @@
 """Demo organisations, users and closures matching design.pen (fictional names, VZOR reference numbers)."""
 
 from datetime import date, datetime
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -36,7 +37,7 @@ ALL_DAYS = [1, 2, 3, 4, 5, 6, 7]
 WORKDAYS = [1, 2, 3, 4, 5]
 
 # Edges picked from network.geojson by street name; owners come from the closure-authority CSV.
-CLOSURES = [
+CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Oprava povrchu vozovky – Holická",
         "contact": "martin-cerny",

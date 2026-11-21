@@ -5,6 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .clock import PRAGUE
 from .db import Base
+from .schemas import ClosureStatus, DecisionResult, EventKind, OwnerCategory, Role
 
 
 class PragueDateTime(TypeDecorator):
@@ -27,8 +28,8 @@ class Organization(Base):
     id: Mapped[str] = mapped_column(String, primary_key=True)
     name: Mapped[str]
     short: Mapped[str]
-    kind: Mapped[str]  # applicant | reviewer
-    owner_category: Mapped[str | None]  # stat | kraj | mesto for reviewers
+    kind: Mapped[Role]
+    owner_category: Mapped[OwnerCategory | None]  # stat | kraj | mesto for reviewers
 
 
 class User(Base):
@@ -47,7 +48,7 @@ class Closure(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     ref_no: Mapped[str | None] = mapped_column(unique=True)
     title: Mapped[str]
-    status: Mapped[str]  # draft | pending | approved | rejected | withdrawn
+    status: Mapped[ClosureStatus]
     applicant_org_id: Mapped[str] = mapped_column(ForeignKey("organization.id"))
     contact_user_id: Mapped[str] = mapped_column(ForeignKey("user.id"))
     reviewer_org_id: Mapped[str | None] = mapped_column(ForeignKey("organization.id"))
@@ -79,10 +80,10 @@ class ClosureEvent(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     closure_id: Mapped[int] = mapped_column(ForeignKey("closure.id", ondelete="CASCADE"))
     at: Mapped[datetime] = mapped_column(PragueDateTime)
-    kind: Mapped[str]  # created | submitted | decided | withdrawn
+    kind: Mapped[EventKind]
     actor_user_id: Mapped[str] = mapped_column(ForeignKey("user.id"))
     actor_org_id: Mapped[str] = mapped_column(ForeignKey("organization.id"))
-    actor_role: Mapped[str]  # applicant | reviewer
+    actor_role: Mapped[Role]
     note: Mapped[str | None]
     actor_user: Mapped[User] = relationship(lazy="joined")
     actor_org: Mapped[Organization] = relationship(lazy="joined")
@@ -91,13 +92,13 @@ class ClosureEvent(Base):
 class Decision(Base):
     __tablename__ = "decision"
     closure_id: Mapped[int] = mapped_column(ForeignKey("closure.id", ondelete="CASCADE"), primary_key=True)
-    result: Mapped[str]  # approved | rejected
+    result: Mapped[DecisionResult]
     decided_on: Mapped[date]
     reference: Mapped[str | None]
     comment: Mapped[str | None]
     recorded_by_user_id: Mapped[str] = mapped_column(ForeignKey("user.id"))
     recorded_by_org_id: Mapped[str] = mapped_column(ForeignKey("organization.id"))
-    recorded_role: Mapped[str]
+    recorded_role: Mapped[Role]
     recorded_at: Mapped[datetime] = mapped_column(PragueDateTime)
     recorded_by_user: Mapped[User] = relationship(lazy="joined")
     recorded_by_org: Mapped[Organization] = relationship(lazy="joined")

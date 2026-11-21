@@ -1,4 +1,5 @@
 import importlib
+import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -41,7 +42,9 @@ def make_runner(settings: Settings) -> Runner:
     return SubprocessRunner(settings.sim_dir)
 
 
-def create_app(settings: Settings | None = None, runner: Runner | None = None, network: Network | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, runner: Runner | None = None, network: Network | None = None
+) -> FastAPI:
     settings = settings or get_settings()
     if settings.demo_login and settings.env not in ("demo", "dev", "test"):
         raise RuntimeError("PLANNER_DEMO_LOGIN=1 is only allowed with PLANNER_ENV=demo|dev|test")
@@ -55,6 +58,8 @@ def create_app(settings: Settings | None = None, runner: Runner | None = None, n
         if settings.seed_demo:
             with app.state.sessionmaker() as db:
                 seed(db, app.state.network)
+        # Our run index is per process; the engine's own namespaced cache makes repeat runs cheap cache hits.
+        shutil.rmtree(settings.cache_dir / "runs", ignore_errors=True)
         app.state.jobs = JobManager(runner or make_runner(settings), settings.cache_dir, settings.impact_slots)
         yield
         await app.state.jobs.shutdown()

@@ -9,6 +9,7 @@ from functools import lru_cache
 import holidays
 
 from . import models, rules
+from .schemas import DayType
 
 CACHE_NS = "planner-v1"
 
@@ -22,7 +23,7 @@ def holiday_name(d: date) -> str | None:
     return _cz(d.year).get(d)
 
 
-def day_type(d: date) -> str:
+def day_type(d: date) -> DayType:
     """weekday | saturday | sunday; Czech public holidays count as Sunday."""
     if holiday_name(d) or d.isoweekday() == 7:
         return "sunday"
@@ -33,17 +34,30 @@ def canon(c: models.Closure) -> dict:
     return {"edges": sorted(c.edges), "window": [c.hour_from, c.hour_to]}
 
 
-def run_key(dtype: str, subject: models.Closure | None, others: list[models.Closure]) -> str:
-    payload = [CACHE_NS, dtype, canon(subject) if subject else None, sorted(json.dumps(canon(o), sort_keys=True) for o in others)]
+def run_key(dtype: DayType, subject: models.Closure | None, others: list[models.Closure]) -> str:
+    payload = [
+        CACHE_NS,
+        dtype,
+        canon(subject) if subject else None,
+        sorted(json.dumps(canon(o), sort_keys=True) for o in others),
+    ]
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def run_spec(dtype: str, subject: models.Closure | None, others: list[models.Closure]) -> dict:
-    """Simulation spec (see apps/sim/CONTRACT.md): all closures of the day, the subject flagged."""
-    closures = [{"id": o.id, **canon(o), "subject": False} for o in sorted(others, key=lambda o: o.id)]
-    if subject:
-        closures.append({"id": subject.id, **canon(subject), "subject": True})
-    return {"day_type": dtype, "closures": closures}
+SIM_DAY_TYPES = {"weekday": "wd", "saturday": "sat", "sunday": "sun"}
+
+
+def sim_closure(c: models.Closure) -> dict:
+    return {"id": f"c-{c.id}", "edges": sorted(c.edges), "window": [c.hour_from * 3600, c.hour_to * 3600]}
+
+
+def run_spec(dtype: DayType, subject: models.Closure | None, others: list[models.Closure]) -> dict:
+    """Simulation spec per apps/sim/CONTRACT.md §2."""
+    return {
+        "day_type": SIM_DAY_TYPES[dtype],
+        "subject": sim_closure(subject) if subject else None,
+        "background": [sim_closure(o) for o in sorted(others, key=lambda o: o.id)],
+    }
 
 
 def in_force(all_closures: list[models.Closure], d: date, exclude_id: int | None = None) -> list[models.Closure]:
@@ -54,7 +68,7 @@ def in_force(all_closures: list[models.Closure], d: date, exclude_id: int | None
 @dataclass
 class Group:
     key: str
-    day_type: str
+    day_type: DayType
     spec: dict
     dates: list[date] = field(default_factory=list)
     other_ids: list[int] = field(default_factory=list)
@@ -69,7 +83,9 @@ def groups_for(subject: models.Closure, all_closures: list[models.Closure], focu
         key = run_key(dtype, subject, others)
         g = by_key.get(key)
         if g is None:
-            g = by_key[key] = Group(key, dtype, run_spec(dtype, subject, others), other_ids=sorted(o.id for o in others))
+            g = by_key[key] = Group(
+                key, dtype, run_spec(dtype, subject, others), other_ids=sorted(o.id for o in others)
+            )
         g.dates.append(d)
     groups = list(by_key.values())
     groups.sort(key=lambda g: (focus not in g.dates if focus else True, g.dates[0]))

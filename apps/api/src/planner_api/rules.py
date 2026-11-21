@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from . import models
 from .network import Network
+from .schemas import OwnerCategory, TimeLabel
 
 ACTIVE_STATUSES = ("pending", "approved")
 
@@ -32,7 +33,7 @@ def can_decide(user: models.User | None, c: models.Closure) -> bool:
     return c.status == "pending" and (is_owner(user, c) or is_reviewer(user, c))
 
 
-def reviewer_category(network: Network, edges: list[str]) -> str:
+def reviewer_category(network: Network, edges: list[str]) -> OwnerCategory:
     """Owner category whose organisation reviews a closure on these edges.
 
     HOLD (user decision pending): no routing or blocking by road owner yet. Every closure goes to the city
@@ -42,7 +43,7 @@ def reviewer_category(network: Network, edges: list[str]) -> str:
     return "mesto"
 
 
-def time_label(c: models.Closure, today: date) -> str | None:
+def time_label(c: models.Closure, today: date) -> TimeLabel | None:
     if c.status != "approved":
         return None
     if today < c.date_from:
