@@ -110,6 +110,61 @@ export interface Source {
   unit: string;
 }
 
+export interface Check {
+  id: 'peak' | 'clearMin' | 'vehHours' | 'storageMax' | 'fullMin' | 'bnRatePerMin' | 'upstreamPeak';
+  engine: number;
+  reference: number;
+  tolerance: number;
+  relation: '±' | '<';
+  ok: boolean;
+}
+
+/** [seconds, vehicles] change points */
+export type Steps = [number, number][];
+
+export interface QueueResult {
+  series: Steps;
+  peak: number;
+  clearMin: number;
+  vehHours: number;
+}
+
+export interface Scenario {
+  command: string;
+  freeFlowS: Record<string, number>;
+  maxDepartDelayS: number;
+  vehiclesArrived: number;
+  edges: { id: string; startM: number; lengthM: number; storage: number; servicePerMin: number | null }[];
+  endS: number;
+  bottleneck: QueueResult;
+  total?: QueueResult;
+  storage?: { series: Steps; max: number; capacity: number; fullMin: number | null };
+  bnRatePerMin?: number;
+  checks: Check[];
+}
+
+export type ScenarioId = 'bottleneck' | 'spill_finite' | 'spill_long';
+export type Trips = Record<ScenarioId, number[][]>;
+
+export interface Bottleneck {
+  sumo: string;
+  setup: {
+    arrivalsPerMin: number;
+    arrivalMin: number;
+    vehicles: number;
+    servicePerMin: number;
+    exitServicePerMin: number;
+    stepS: number;
+    speedMs: number;
+    vehLengthWithGapM: number;
+    seed: number;
+    model: string;
+  };
+  reference: Record<'bottleneck' | 'total', QueueResult>;
+  route: { coordinates: [number, number][]; m: number[]; bridgeDistanceM: number; attribution: string; source: string; retrieved: string };
+  scenarios: Record<ScenarioId, Scenario>;
+}
+
 export interface Replay {
   sites: Site[];
   windows: TimeWindow[];

@@ -1,19 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
-import type { StyleSpecification } from 'maplibre-gl';
-import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Replay, Rule, WindowId } from './types';
 import { fmtPct } from './format';
-
-// MapLibre locates its worker relative to its own module, which Vite relocates; point it at the bundled worker.
-maplibregl.setWorkerUrl(maplibreWorkerUrl);
-
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-const FALLBACK_STYLE: StyleSpecification = {
-  version: 8,
-  sources: {},
-  layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#eef0f3' } }],
-};
+import { createMap } from './basemap';
 
 interface Props {
   data: Replay;
@@ -34,29 +23,12 @@ export function MapView({ data, selected, onSelect, windowId, rule }: Props) {
   useEffect(() => {
     let map: maplibregl.Map | undefined;
     let cancelled = false;
+    const { bridge } = data.works;
     (async () => {
-      let style = FALLBACK_STYLE;
-      try {
-        const r = await fetch(STYLE_URL, { signal: AbortSignal.timeout(5000) });
-        if (!r.ok) throw new Error(String(r.status));
-        style = await r.json();
-      } catch {
-        setBasemapOff(true);
-      }
-      if (cancelled || !container.current) return;
-      const { bridge } = data.works;
-      const pts = [...data.sites.map((s) => [s.lon, s.lat] as [number, number]), bridge.start, bridge.end];
-      const bounds = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
-      map = new maplibregl.Map({
-        container: container.current,
-        style,
-        bounds,
-        // keep the features clear of the floating panel on wide screens
-        fitBoundsOptions: { padding: { top: 90, bottom: 90, left: 90, right: window.innerWidth > 820 ? 500 : 90 }, maxZoom: 15 },
-        attributionControl: false,
-      });
-      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
-      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+      const created = await createMap(container.current!, [...data.sites.map((s) => [s.lon, s.lat] as [number, number]), bridge.start, bridge.end]);
+      map = created.map;
+      setBasemapOff(created.basemapOff);
+      if (cancelled) return map.remove();
       map.on('load', () => {
         map!.addSource('works', {
           type: 'geojson',
@@ -64,7 +36,6 @@ export function MapView({ data, selected, onSelect, windowId, rule }: Props) {
         });
         map!.addLayer({ id: 'works-casing', type: 'line', source: 'works', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 11 } });
         map!.addLayer({ id: 'works', type: 'line', source: 'works', paint: { 'line-color': '#955600', 'line-width': 6, 'line-dasharray': [1, 0.7] } });
-        map!.once('idle', () => container.current?.setAttribute('data-idle', 'true'));
       });
 
       const label = document.createElement('div');

@@ -5,6 +5,7 @@ description = "Raw EnCLOD quarter-hours -> replay aggregates for the closure sim
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=1.4",
+    "eclipse-sumo==1.28.0",
     "truststore>=0.10",
 ]
 

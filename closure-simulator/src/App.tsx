@@ -1,34 +1,78 @@
-import { useEffect, useState } from 'react';
-import type { Replay, Rule, WindowId } from './types';
+import { type ReactNode, useEffect, useState } from 'react';
+import type { Bottleneck, Replay, Rule, WindowId } from './types';
 import { RULE_LABEL, fmt1, fmtPct, fmtSigned, shortDate } from './format';
 import { MapView } from './MapView';
 import { ProfileChart } from './ProfileChart';
 import { CoverageStrip } from './CoverageStrip';
 import { DayCard } from './DayCard';
 import { About } from './About';
+import { BottleneckView } from './bottleneck/BottleneckView';
+import { useJson } from './useJson';
 
 const FOCUS_DATE = '2025-11-03';
+type View = 'replay' | 'bottleneck';
+const VIEWS: { id: View; label: string; hash: string }[] = [
+  { id: 'replay', label: 'Měření 2025', hash: '' },
+  { id: 'bottleneck', label: 'Test zúžení', hash: '#test-zuzeni' },
+];
+const viewFromHash = (): View => (location.hash === '#test-zuzeni' ? 'bottleneck' : 'replay');
+
+interface Selection {
+  siteId: string;
+  windowId: WindowId;
+  rule: Rule;
+  date: string;
+}
 
 export function App() {
-  const [data, setData] = useState<Replay | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [siteId, setSiteId] = useState<string | null>(null);
-  const [windowId, setWindowId] = useState<WindowId>('am');
-  const [rule, setRule] = useState<Rule>('legacy');
-  const [date, setDate] = useState(FOCUS_DATE);
-
+  const [view, setView] = useState<View>(viewFromHash);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/replay.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((d: Replay) => {
-        setData(d);
-        setSiteId(d.sites[0].id);
-      })
-      .catch((e: Error) => setError(e.message));
+    const on = () => setView(viewFromHash());
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
   }, []);
+  const [replay, replayError] = useJson<Replay>('replay.json', view === 'replay');
+  const [sim, simError] = useJson<Bottleneck>('bottleneck.json', view === 'bottleneck');
+  // the replay selection survives switching views
+  const [selection, setSelection] = useState<Selection>({ siteId: '', windowId: 'am', rule: 'legacy', date: FOCUS_DATE });
+  const update = (patch: Partial<Selection>) => setSelection((s) => ({ ...s, ...patch }));
 
-  if (error) return <p className="boot error">Data nelze načíst ({error}). Spusťte „npm run data“.</p>;
-  if (!data || !siteId) return <p className="boot">Načítám…</p>;
+  const error = view === 'replay' ? replayError : simError;
+  if (error) return <p className="boot error">Data nelze načíst ({error}). Spusťte „npm run data“ a „npm run sim“.</p>;
+  if (view === 'replay' ? !replay : !sim) return <p className="boot">Načítám…</p>;
+
+  const tabs = (
+    <nav className="segmented tabs" aria-label="Pohled">
+      {VIEWS.map((v) => (
+        <a key={v.id} href={v.hash || location.pathname} aria-current={view === v.id ? 'page' : undefined}>
+          {v.label}
+        </a>
+      ))}
+    </nav>
+  );
+
+  return (
+    <div id="app" data-view={view}>
+      {view === 'replay' ? (
+        <ReplayView data={replay!} sel={{ ...selection, siteId: selection.siteId || replay!.sites[0].id }} update={update} tabs={tabs} />
+      ) : (
+        <BottleneckView
+          data={sim!}
+          header={
+            <header className="masthead">
+              {tabs}
+              <p className="eyebrow">Ověření modelu · {sim!.sumo.replace('Eclipse SUMO sumo', 'SUMO')} · mezoskopický LTM</p>
+              <h1>Test zúžení</h1>
+            </header>
+          }
+        />
+      )}
+    </div>
+  );
+}
+
+function ReplayView({ data, sel, update: set, tabs }: { data: Replay; sel: Selection; update: (p: Partial<Selection>) => void; tabs: ReactNode }) {
+  const { siteId, windowId, rule, date } = sel;
   const site = data.sites.find((s) => s.id === siteId)!;
   const r = data.summary[siteId][windowId][rule];
   const w = data.windows.find((x) => x.id === windowId)!;
@@ -37,13 +81,13 @@ export function App() {
   const pctClass = r.pct === null ? '' : r.pct > 0 ? 'up' : 'down';
 
   return (
-    <div id="app">
+    <>
       <main id="stage">
-        <MapView data={data} selected={siteId} onSelect={setSiteId} windowId={windowId} rule={rule} />
+        <MapView data={data} selected={siteId} onSelect={(id) => set({ siteId: id })} windowId={windowId} rule={rule} />
       </main>
-
       <aside id="panel" aria-label="Ovládání">
         <header className="masthead">
+          {tabs}
           <p className="eyebrow">Olomouc · Velkomoravská 1+1 · od {shortDate(data.works.start, true)}</p>
           <h1>Provoz na 17. listopadu</h1>
         </header>
@@ -53,7 +97,7 @@ export function App() {
           <div className="segmented" role="radiogroup" aria-labelledby="l-site">
             {data.sites.map((s) => (
               <label key={s.id} data-testid={`station-${s.short}`}>
-                <input type="radio" name="site" checked={s.id === siteId} onChange={() => setSiteId(s.id)} />
+                <input type="radio" name="site" checked={s.id === siteId} onChange={() => set({ siteId: s.id })} />
                 <span>{s.short}</span>
               </label>
             ))}
@@ -62,7 +106,7 @@ export function App() {
           <div className="segmented" role="radiogroup" aria-labelledby="l-window">
             {data.windows.map((x) => (
               <label key={x.id}>
-                <input type="radio" name="window" checked={windowId === x.id} onChange={() => setWindowId(x.id)} />
+                <input type="radio" name="window" checked={windowId === x.id} onChange={() => set({ windowId: x.id })} />
                 <span>{x.label}</span>
               </label>
             ))}
@@ -71,7 +115,7 @@ export function App() {
           <div className="segmented" role="radiogroup" aria-labelledby="l-rule">
             {(['legacy', 'complete'] as const).map((x) => (
               <label key={x}>
-                <input type="radio" name="rule" checked={rule === x} onChange={() => setRule(x)} />
+                <input type="radio" name="rule" checked={rule === x} onChange={() => set({ rule: x })} />
                 <span>{RULE_LABEL[x]}</span>
               </label>
             ))}
@@ -113,7 +157,7 @@ export function App() {
             <h2 id="h-cov">Úplnost měření</h2>
             <span className="meta">den × čtvrthodina</span>
           </div>
-          <CoverageStrip data={data} site={site} windowId={windowId} rule={rule} selected={date} onSelect={setDate} />
+          <CoverageStrip data={data} site={site} windowId={windowId} rule={rule} selected={date} onSelect={(d) => set({ date: d })} />
           <DayCard data={data} site={site} windowId={windowId} rule={rule} date={date} />
         </section>
 
@@ -122,6 +166,6 @@ export function App() {
           <About data={data} />
         </details>
       </aside>
-    </div>
+    </>
   );
 }
