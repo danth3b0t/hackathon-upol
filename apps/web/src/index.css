@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/arimo";
+
+/*
+ * Design tokens from design.pen "variables" (00 Tokens). Light theme only.
+ * Spacing 4/8/12/16/24/32/48 = Tailwind's default 4 px scale (1/2/3/4/6/8/12).
+ * Type scale: text-xs 12 · text-sm 14 · text-2xl 24 (KPI).
+ * MapLibre can't read CSS variables: map colours are mirrored in a TS module that must stay equal to these.
+ */
+:root {
+  color-scheme: light;
+
+  /* shadcn semantic tokens */
+  --radius: 8px;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #d0151a;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f7f7f7;
+  --muted-foreground: #5e5e5e;
+  --accent: #f0f0f0;
+  --accent-foreground: #1a1a1a;
+  --destructive: #d0151a;
+  --border: #e3e3e3;
+  --input: #858585;
+  --ring: #27318a;
+
+  /* brand (#F41E1F only for logo, 4 px bar, tab indicator, ≥ 24 px; never in map data) */
+  --brand-red: #f41e1f;
+  --brand-grey: #a2a2a2;
+  --brand-grey-dark: #737373;
+  --brand-blue: #27318a;
+  --red-700: #d0151a;
+  --surface-subtle: #f7f7f7;
+  --surface-tint: #f0f0f0;
+  --divider: #e3e3e3;
+  --border-strong: #858585;
+  --text-2: #5e5e5e;
+  --text-2-on-white: #737373;
+  --link: #27318a;
+
+  /* closure status */
+  --status-draft: #4a4a4a;
+  --status-draft-bg: #efefef;
+  --status-pending: #8a5a00;
+  --status-pending-bg: #fff4d6;
+  --status-approved: #1e6b3a;
+  --status-approved-bg: #e3f2e8;
+  --status-rejected: #b3141a;
+  --status-rejected-bg: #fde8e8;
+  --status-withdrawn: #5e5e5e;
+  --status-withdrawn-bg: #f0f0f0;
+
+  /* traffic level, green → red */
+  --traffic-1: #2e9a4b;
+  --traffic-2: #b35f00;
+  --traffic-3: #9c2f22;
+  --traffic-4: #561010;
+
+  /* closure impact (change view) */
+  --impact-less-strong: #1d5a9e;
+  --impact-less-mild: #3f86c6;
+  --impact-zero: #bdbdbd;
+  --impact-more-mild: #c2620a;
+  --impact-more-strong: #8a3b00;
+
+  --closure-draft: #000000;
+  --closure-planned: #1a1a1a;
+  --detour: #3c3c3b;
+
+  /* road owners */
+  --owner-stat: #0072b2;
+  --owner-kraj: #00876a;
+  --owner-mesto: #b86e00;
+  --owner-other: #737373;
+
+  /* basemap */
+  --map-land: #f4f4f2;
+  --map-water: #dce6ee;
+  --map-road: #ffffff;
+  --map-label: #5e5e5e;
+  --map-building: #e6e6e3;
+}
+
+@theme inline {
+  --font-sans: Helvetica, Arial, "Arimo Variable", ui-sans-serif, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-red: var(--brand-red);
+  --color-brand-grey: var(--brand-grey);
+  --color-brand-grey-dark: var(--brand-grey-dark);
+  --color-brand-blue: var(--brand-blue);
+  --color-red-700: var(--red-700);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-tint: var(--surface-tint);
+  --color-divider: var(--divider);
+  --color-border-strong: var(--border-strong);
+  --color-text-2: var(--text-2);
+  --color-text-2-on-white: var(--text-2-on-white);
+  --color-link: var(--link);
+
+  --color-status-draft: var(--status-draft);
+  --color-status-draft-bg: var(--status-draft-bg);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-approved: var(--status-approved);
+  --color-status-approved-bg: var(--status-approved-bg);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-rejected-bg: var(--status-rejected-bg);
+  --color-status-withdrawn: var(--status-withdrawn);
+  --color-status-withdrawn-bg: var(--status-withdrawn-bg);
+
+  --color-traffic-1: var(--traffic-1);
+  --color-traffic-2: var(--traffic-2);
+  --color-traffic-3: var(--traffic-3);
+  --color-traffic-4: var(--traffic-4);
+
+  --color-impact-less-strong: var(--impact-less-strong);
+  --color-impact-less-mild: var(--impact-less-mild);
+  --color-impact-zero: var(--impact-zero);
+  --color-impact-more-mild: var(--impact-more-mild);
+  --color-impact-more-strong: var(--impact-more-strong);
+
+  --color-closure-draft: var(--closure-draft);
+  --color-closure-planned: var(--closure-planned);
+  --color-detour: var(--detour);
+
+  --color-owner-stat: var(--owner-stat);
+  --color-owner-kraj: var(--owner-kraj);
+  --color-owner-mesto: var(--owner-mesto);
+  --color-owner-other: var(--owner-other);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;
+  --radius-full: 999px;
+
+  --shadow-float: 0 4px 16px #0000001f;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    position: relative; /* iOS: Base UI Drawer overlay */
+    font-variant-numeric: tabular-nums;
+  }
+  /* Focus ring for everything, including non-shadcn elements: 2 px #27318A + 2 px offset. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
