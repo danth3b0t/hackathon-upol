@@ -4,8 +4,18 @@ const NBSP = "\u00A0";
 const MINUS = "\u2212";
 const WEEKDAYS = ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"] as const;
 const MONTHS = [
-  "leden", "únor", "březen", "duben", "květen", "červen",
-  "červenec", "srpen", "září", "říjen", "listopad", "prosinec",
+  "leden",
+  "únor",
+  "březen",
+  "duben",
+  "květen",
+  "červen",
+  "červenec",
+  "srpen",
+  "září",
+  "říjen",
+  "listopad",
+  "prosinec",
 ] as const;
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -22,7 +32,8 @@ export function parseIsoDate(iso: string): Day {
   if (!m) throw new RangeError(`Neplatné datum: ${iso}`);
   const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const d = new Date(Date.UTC(year, month - 1, day));
-  if (d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) throw new RangeError(`Neplatné datum: ${iso}`);
+  if (d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day)
+    throw new RangeError(`Neplatné datum: ${iso}`);
   return { year, month, day, weekday: d.getUTCDay() };
 }
 
@@ -76,7 +87,8 @@ export function formatMonth(iso: string): string {
 }
 
 function checkHour(hour: number, max: number): void {
-  if (!Number.isInteger(hour) || hour < 0 || hour > max) throw new RangeError(`Neplatná hodina: ${hour}`);
+  if (!Number.isInteger(hour) || hour < 0 || hour > max)
+    throw new RangeError(`Neplatná hodina: ${hour}`);
 }
 
 /** 7 → "7:00" (0–24) */
@@ -98,7 +110,10 @@ const numberFormats = new Map<number, Intl.NumberFormat>();
 function numberFormat(fractionDigits: number): Intl.NumberFormat {
   let f = numberFormats.get(fractionDigits);
   if (!f) {
-    f = new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits });
+    f = new Intl.NumberFormat("cs-CZ", {
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
+    });
     numberFormats.set(fractionDigits, f);
   }
   return f;
@@ -136,7 +151,10 @@ export function formatElapsed(totalSeconds: number): string {
 }
 
 /** Czech plural: plural(2, ["úsek", "úseky", "úseků"]) → "2 úseky". */
-export function plural(n: number, forms: readonly [one: string, few: string, many: string]): string {
+export function plural(
+  n: number,
+  forms: readonly [one: string, few: string, many: string],
+): string {
   const form = n === 1 ? forms[0] : n >= 2 && n <= 4 ? forms[1] : forms[2];
   return `${formatNumber(n)} ${form}`;
 }

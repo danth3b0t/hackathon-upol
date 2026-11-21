@@ -25,8 +25,12 @@ describe("dates", () => {
   });
   it("formats ranges with the year once and across years", () => {
     expect(formatDateRange("2027-05-03", "2027-05-28")).toBe(`${n("3. 5.")} – ${n("28. 5. 2027")}`);
-    expect(formatDateRange("2027-05-03", "2027-05-28", false)).toBe(`${n("3. 5.")} – ${n("28. 5.")}`);
-    expect(formatDateRange("2026-12-28", "2027-01-03")).toBe(`${n("28. 12. 2026")} – ${n("3. 1. 2027")}`);
+    expect(formatDateRange("2027-05-03", "2027-05-28", false)).toBe(
+      `${n("3. 5.")} – ${n("28. 5.")}`,
+    );
+    expect(formatDateRange("2026-12-28", "2027-01-03")).toBe(
+      `${n("28. 12. 2026")} – ${n("3. 1. 2027")}`,
+    );
   });
   it("formats week ranges inside and across months", () => {
     expect(formatWeekRange("2027-05-03", "2027-05-09")).toBe(`3. – ${n("9. 5. 2027")}`);
@@ -87,11 +91,20 @@ describe("misc", () => {
   it("picks Czech plural forms", () => {
     const f = ["úsek", "úseky", "úseků"] as const;
     expect([0, 1, 2, 4, 5, 22].map((k) => plural(k, f))).toEqual([
-      "0 úseků", "1 úsek", "2 úseky", "4 úseky", "5 úseků", "22 úseků",
+      "0 úseků",
+      "1 úsek",
+      "2 úseky",
+      "4 úseky",
+      "5 úseků",
+      "22 úseků",
     ]);
   });
   it("sorts ch after h and searches without diacritics", () => {
-    expect(["Chválkovická", "Hodolanská", "Ivana"].sort(compareCs)).toEqual(["Hodolanská", "Chválkovická", "Ivana"]);
+    expect(["Chválkovická", "Hodolanská", "Ivana"].sort(compareCs)).toEqual([
+      "Hodolanská",
+      "Chválkovická",
+      "Ivana",
+    ]);
     expect(searchKey("Křižkovského")).toBe("krizkovskeho");
   });
 });
