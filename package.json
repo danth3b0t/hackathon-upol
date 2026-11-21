@@ -1,0 +1,41 @@
+{
+  "name": "uzavirky",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepare": "vp config",
+    "dev": "vp run --parallel --filter @uzavirky/web --filter @uzavirky/api dev",
+    "check": "vp check && vp run --filter @uzavirky/* check",
+    "test": "vp run --filter @uzavirky/* test",
+    "build": "vp run @uzavirky/web#build",
+    "e2e": "vp run @uzavirky/web#e2e"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "overrides": {
+    "vite": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.4",
+      "onFail": "download"
+    }
+  },
+  "catalog": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0",
+    "typescript": "7.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@tanstack/react-query": "5.108.2"
+  }
+}

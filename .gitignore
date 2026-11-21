@@ -9,8 +9,15 @@ design-assets/before/
 design-assets/after/
 
 # MVP monorepo: large regenerable simulation artefacts (shared by all worktrees via symlink to the main checkout)
-apps/sim/data/
+apps/sim/data
 apps/sim/pipeline/.venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# JS workspace
+node_modules/
+dist/
+.vite-hooks/_/
+apps/web/test-results/
+apps/web/playwright-report/
