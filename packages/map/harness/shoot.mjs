@@ -1,0 +1,26 @@
+// Screenshots of the harness for visual checks: node harness/shoot.mjs [outDir]
+import { chromium } from '@playwright/test';
+const out = process.argv[2] ?? '/tmp/mapagent-shots';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const logs = [];
+page.on('console', m => logs.push(m.type() + ' ' + m.text()));
+page.on('pageerror', e => logs.push('pageerror ' + e.message));
+await page.goto('http://127.0.0.1:5182/');
+await page.waitForSelector('#map[data-idle=true]', { timeout: 60000 });
+await page.screenshot({ path: out + '/city.png' });
+const map = () => document.querySelector('#map').__map;
+await page.evaluate(m => { const map = document.querySelector('#map').__map; map.jumpTo({ center: [17.2585, 49.5935], zoom: 16 }); }, null);
+await page.waitForFunction(() => new Promise(r => document.querySelector('#map').__map.once('idle', () => r(true))));
+await page.mouse.move(720, 500);
+await page.mouse.click(720, 500);
+await page.waitForTimeout(500);
+await page.screenshot({ path: out + '/street.png' });
+console.log('card', await page.locator('[data-testid=segment-card]').textContent().catch(() => null));
+console.log('readout', await page.locator('#map-readout').textContent());
+console.log('attribution', await page.locator('.maplibregl-ctrl-attrib').textContent());
+await page.locator('input[type=radio]').nth(1).check();
+await page.waitForTimeout(400);
+await page.screenshot({ path: out + '/change.png' });
+console.log(logs.join('\n'));
+await browser.close();
