@@ -9,10 +9,13 @@
     "preview": "vite preview",
     "data": "PYTHONHASHSEED=0 uv run scripts/build_data.py",
     "calibrate": "node scripts/calibrate.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "detours": "node detours/server.ts",
+    "detours:compute": "node detours/cli.ts"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.6",
     "graphology-types": "^0.24.8",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
