@@ -3,7 +3,7 @@
 You are one of several expert agents building the MVP of **Plánovač uzavírek · Olomouc**, a Czech road-closure planner:
 a full-screen map of modelled traffic, a closure wizard, impact simulation (SUMO), detours (Valhalla) and the
 applicant/reviewer status flow. Each agent works in its own git worktree and branch. A coordinator (not you) merges
-branches into `main` and relays messages between agents.
+branches into the integration branch **`dan/core`** (not `main`) and relays messages between agents.
 
 **Deadline.** The live presentation is at about **10:30 CET on 22 Nov 2026**. At **06:00 CET** there is a feature freeze
 and adversarial UI reviews start. After that only fixes go in. Work in small vertical slices that are demoable early.
@@ -58,9 +58,9 @@ and expect to resolve conflicts on rebase.
 
 ## Merge protocol
 - Commit early and often on your branch, with lowercase imperative messages.
-- When a milestone is done and checks pass: `git rebase main` (resolve conflicts, keeping both sides' intent), rerun checks,
-  then end your turn with one line: `READY TO MERGE: <milestone> — <what to verify>`. **Do not merge into main yourself**;
+- When a milestone is done and checks pass: `git rebase dan/core` (resolve conflicts, keeping both sides' intent), rerun checks,
+  then end your turn with one line: `READY TO MERGE: <milestone> — <what to verify>`. **Do not merge into dan/core or main yourself**;
   the coordinator merges sequentially and then tells you to continue.
-- When the coordinator says main moved and is relevant to you: `git rebase main`.
+- When the coordinator says dan/core moved and is relevant to you: `git rebase dan/core`.
 - If you are blocked on another agent, say `BLOCKED: <what you need from whom>` and continue with anything not blocked.
 - Use subagents freely for research or parallel sub-tasks inside your own scope.
