@@ -1,0 +1,31 @@
+{
+  "name": "closure-simulator",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "data": "uv run --project pipeline python pipeline/replay.py --raw ../route-optimizer/scripts/.cache/enclod_autumn2025.json",
+    "data:fetch": "uv run --project pipeline python pipeline/fetch_enclod.py && uv run --project pipeline python pipeline/replay.py --raw data/raw/enclod_17listopadu_2025-10_11.json",
+    "test:data": "uv run --project pipeline pytest -q pipeline",
+    "test:e2e": "playwright test",
+    "test": "npm run test:data && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@observablehq/plot": "^0.6.19",
+    "maplibre-gl": "^6.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.8"
+  }
+}
