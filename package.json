@@ -13,9 +13,12 @@
     "check": "vp check && vp run --filter @uzavirky/* check",
     "test": "vp run --filter @uzavirky/* test",
     "build": "vp run @uzavirky/web#build",
-    "e2e": "vp run @uzavirky/web#e2e"
+    "e2e": "vp run @uzavirky/web#e2e",
+    "start": "vp run @uzavirky/api#serve",
+    "demo:prewarm": "node scripts/demo-prewarm.ts"
   },
   "devDependencies": {
+    "@types/node": "^24.19.2",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"
