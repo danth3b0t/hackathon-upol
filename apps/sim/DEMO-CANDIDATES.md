@@ -17,6 +17,12 @@ background closures, paired control `15aee8d014fdc3f9`. Modelový odhad. Same se
   1 % of |Δ|), 16 extra teleports (0.1 % of exposure). The calibrated demand gives about 5× the delay of the old base.
 - Wolkerova (one block) gives +946 veh·h without a warning. Holická +470. Jeremenkova now trips D-16 (189 lost trips).
 - **Tylova still has zero traffic** on the calibrated base, so the D-16b "no exposure" output stays correct.
+- **Weekday background closures gridlock on the calibrated base.** Seeded Holická (4 edges, 0–24 h) alone: 3,893
+  teleports, Δ +36,836 veh·h. Seeded Velkomoravská (0–24 h) alone: 6,636 teleports, +67,316 veh·h, and 8–15 min per run.
+  So Hodolanská's weekday groups (with Holická 3.–7. 5. or Velkomoravská 10.–28. 5. in the background) read Δ −36,329 /
+  −9,505 veh·h. Since engine CACHE_VERSION 5 they show the D-16 warning (|extra teleports| ≥ 1 % of exposure) instead
+  of the KPI. Weekend groups are clean: Sat +54.4, Sun +49.8, holiday 8. 5. +47.8 veh·h. The result keys in this table
+  are from CACHE_VERSION 4; the numbers are unchanged.
 - The rows below are from the uncalibrated base `aaf7bb610496`; keep them only as history.
 
 ---
