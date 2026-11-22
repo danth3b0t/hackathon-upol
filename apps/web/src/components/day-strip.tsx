@@ -61,8 +61,9 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
         {week.map((d) => {
           const day = byDate.get(d);
           const others = marks.get(d)?.names.length ?? 0;
-          const label =
-            `${formatWeekday(d)} ${formatDayMonth(d)}` +
+          // Visible "Po 3." + hidden rest, so the accessible name starts with the visible text.
+          const extra =
+            ` ${parseIsoDate(d).month}.` +
             (day ? "" : " · mimo termín") +
             (day?.status === "unavailable" ? " · bez podkladů modelu" : "") +
             (others
@@ -73,7 +74,6 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
               key={d}
               value={d}
               disabled={!day}
-              aria-label={label}
               data-testid="impact-day"
               data-date={d}
               data-state={day ? (STATE[day.status] ?? "missing") : "outside"}
@@ -83,8 +83,10 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
                 !day && "border-divider bg-surface-subtle text-text-2 line-through opacity-100!",
               )}
             >
-              <span className="text-xs font-normal">{formatWeekday(d)}</span>
-              <span className="text-sm font-bold">{parseIsoDate(d).day}.</span>
+              <span className="text-xs font-normal">{formatWeekday(d)}</span>{" "}
+              <span className="text-sm font-bold">
+                {parseIsoDate(d).day}.<span className="sr-only">{extra}</span>
+              </span>
               <span
                 aria-hidden
                 className={cn("size-[5px] rounded-full bg-current", !others && "invisible")}

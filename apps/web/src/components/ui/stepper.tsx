@@ -692,9 +692,6 @@ function StepperTrigger(props: ButtonProps) {
   const stepCount = steps.size;
 
   const triggerId = getId(context.rootId, "trigger", itemValue);
-  const contentId = getId(context.rootId, "content", itemValue);
-  const titleId = getId(context.rootId, "title", itemValue);
-  const descriptionId = getId(context.rootId, "description", itemValue);
 
   const isDisabled = disabled || stepState?.disabled || context.disabled;
   const isActive = value === itemValue;
@@ -917,12 +914,13 @@ function StepperTrigger(props: ButtonProps) {
           id: triggerId,
           role: "tab",
           type: "button",
-          "aria-controls": contentId,
+          // patched: no aria-controls — this app renders no StepperContent panels (axe aria-valid-attr-value)
           "aria-current": isActive ? "step" : undefined,
-          "aria-describedby": `${titleId} ${descriptionId}`,
-          "aria-posinset": stepPosition,
+          // patched: no aria-describedby — titles are the name and descriptions are not rendered
+          // patched: steps register after the first render (Map mutated in place), so the index can be -1
+          "aria-posinset": stepIndex >= 0 ? stepPosition : undefined,
+          "aria-setsize": stepIndex >= 0 ? stepCount : undefined,
           "aria-selected": isActive,
-          "aria-setsize": stepCount,
           disabled: isDisabled,
           tabIndex: isTabStop ? 0 : -1,
           className: cn(

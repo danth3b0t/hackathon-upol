@@ -78,9 +78,11 @@ export function ProfileButton() {
         render={
           <Button variant="ghost" size="icon" className="rounded-full" data-testid="user-menu" />
         }
-        aria-label={`${user.name} · ${user.org.name}`}
       >
-        <Avatar className="size-8 border border-border-strong">
+        <span className="sr-only">
+          {user.name} · {user.org.name}
+        </span>
+        <Avatar aria-hidden className="size-8 border border-border-strong">
           <AvatarFallback className="bg-surface-tint text-xs font-medium text-foreground">
             {user.initials}
           </AvatarFallback>

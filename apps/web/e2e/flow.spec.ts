@@ -2,21 +2,101 @@ import { impactJobSequence, mockApi } from "./api-mocks.ts";
 import { expect, expectNoSeriousA11yViolations, LIVE_API, test } from "./fixtures.ts";
 
 // Main applicant flow: search → select → step 2 → compute → result. Uses ids from e2e/TESTIDS.md.
-// FIXME until the wizard lands (web) and its fixtures exist; enable with E2E_FLOWS=1.
-const READY = process.env.E2E_FLOWS === "1";
+const org = (id: string, name: string, kind: string) => ({
+  id,
+  name,
+  short: name,
+  kind,
+  owner_category: kind === "reviewer" ? "mesto" : null,
+});
+const APPLICANT = org("stavby-hana", "Stavby Haná s.r.o.", "applicant");
+const REVIEWER = org("mesto-olomouc", "Statutární město Olomouc", "reviewer");
+const CLOSURE = {
+  id: 101,
+  ref_no: null,
+  title: "Rekonstrukce vodovodu – Tylova",
+  status: "draft",
+  time_label: "planned",
+  date_from: "2027-05-03",
+  date_to: "2027-05-28",
+  days: [1, 2, 3, 4, 5, 6, 7],
+  hour_from: 7,
+  hour_to: 18,
+  edges: ["1354186687"],
+  length_m: 44.8,
+  net_sha256: "x",
+  network_changed: false,
+  revision: 1,
+  applicant: {
+    org: APPLICANT,
+    contact: { name: "Jana Dvořáková", email: null, phone: null },
+    contact_locked: false,
+  },
+  reviewer: REVIEWER,
+  owners: [{ category: "mesto", label: "Město Olomouc", length_m: 44.8 }],
+  decision: null,
+  history: [],
+  can: { edit: true, submit: true, withdraw: false, delete: true, decide: false },
+  created_at: "2027-04-12T08:00:00+02:00",
+  updated_at: "2027-04-12T08:00:00+02:00",
+};
+const DAY = {
+  date: "2027-05-03",
+  day_type: "weekday",
+  holiday: null,
+  key: "run1",
+  other_closure_ids: [],
+  status: "done",
+  error: null,
+  result_url: "/api/impact-runs/run1",
+  summary: {
+    calibrated: false,
+    veh_hours_delta: 412,
+    lost: 0,
+    lost_veh_h: 0,
+    depart_on_closed: 0,
+    no_detour: 0,
+    teleports_extra: 0,
+    exposure_vehicles: 900,
+    lost_trips: false,
+    no_exposure: false,
+    streets: [{ name: "Švermova", d_flow: 140 }],
+  },
+};
 
-test("applicant plans a closure and sees the modelled impact", async ({ page }) => {
-  test.fixme(!READY, "wizard not integrated yet; run with E2E_FLOWS=1");
-  if (!LIVE_API) {
-    await mockApi(page, {
-      "POST closures": { id: 101 },
-      "POST closures/101/impact": impactJobSequence(101),
-      "impact-jobs/job-1": impactJobSequence(101),
-    });
-  }
+test("applicant plans a closure and sees the modelled impact", async ({ page, isMobile }) => {
+  test.skip(LIVE_API, "uses API fixtures (applicant session, fixed closure id)");
+  await mockApi(page, {
+    session: {
+      user: {
+        id: "jana-dvorakova",
+        name: "Jana Dvořáková",
+        initials: "JD",
+        role: "applicant",
+        org: APPLICANT,
+      },
+      today: "2027-04-12",
+      demo_login: true,
+    },
+    "closures?*": { items: [], counts: {} },
+    "POST segments/describe": {
+      length_m: 44.8,
+      owners: CLOSURE.owners,
+      reviewer: REVIEWER,
+      unknown_edges: [],
+      net_sha256: "x",
+    },
+    "POST closures": (route) => route.fulfill({ status: 201, json: CLOSURE }),
+    "closures/101": CLOSURE,
+    "POST closures/101/impact": impactJobSequence(101),
+    "impact-jobs/job-1": impactJobSequence(101),
+    "closures/101/impact/days": [DAY],
+  });
   await page.goto("/");
   await expect(page.getByTestId("map-ready")).toHaveAttribute("data-ready", "true");
 
+  // Phone: the plan panel lives in the bottom sheet, opened from its peek height.
+  if (isMobile) await page.getByRole("button", { name: "Zvětšit panel" }).click();
   await page.getByTestId("street-search").fill("Tylova");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
@@ -31,6 +111,7 @@ test("applicant plans a closure and sees the modelled impact", async ({ page }) 
   await expect(
     result.getByRole("heading", { name: /Dopad uzavírky · modelový odhad/ }),
   ).toBeVisible();
-  await expect(page.getByTestId("kpi-delay").or(page.getByTestId("impact-warning"))).toBeVisible();
+  await expect(page.getByTestId("kpi-delay")).toContainText("+412");
+  await expect(page.getByTestId("submit-closure")).toBeEnabled();
   await expectNoSeriousA11yViolations(page);
 });

@@ -17,7 +17,7 @@ import { Alert, AlertDescription, AlertTitle } from "#components/ui/alert";
 import { Button } from "#components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "#components/ui/collapsible";
 import { Progress } from "#components/ui/progress";
-import { Tabs, TabsList, TabsTrigger } from "#components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "#components/ui/toggle-group";
 import { unwrap, useClosure, useImpactDays, useImpactJob } from "#lib/api";
 import {
   formatDateRange,
@@ -198,23 +198,27 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
             ? "Výpočet dokončen."
             : ""}
       </p>
-      <Tabs value={view} onValueChange={(v) => set({ view: v as typeof view })}>
-        <TabsList className="h-11 w-full rounded-lg bg-surface-tint p-1">
-          {[
-            ["celkovy", "Celkový provoz"],
-            ["zmena", "Změna"],
-            ["objizdky", "Objížďky"],
-          ].map(([v, l]) => (
-            <TabsTrigger
-              key={v}
-              value={v}
-              className="h-9 font-normal text-foreground data-active:bg-foreground! data-active:font-bold data-active:text-white!"
-            >
-              {l}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <ToggleGroup
+        aria-label="Zobrazení výsledku"
+        value={[view]}
+        onValueChange={(v) => v[0] && set({ view: v[0] as typeof view })}
+        spacing={0}
+        className="h-11 w-full rounded-lg bg-surface-tint p-1"
+      >
+        {[
+          ["celkovy", "Celkový provoz"],
+          ["zmena", "Změna"],
+          ["objizdky", "Objížďky"],
+        ].map(([v, l]) => (
+          <ToggleGroupItem
+            key={v}
+            value={v!}
+            className="h-9 min-h-9 flex-1 rounded-md! text-sm font-normal text-foreground data-[pressed]:bg-foreground data-[pressed]:font-bold data-[pressed]:text-white"
+          >
+            {l}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
       {days.isError ? (
         <p className="text-sm text-text-2">
           Návrh se nepodařilo načíst. Rozpracované návrhy vidí jen přihlášený žadatel.
