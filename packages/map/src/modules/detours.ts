@@ -1,5 +1,5 @@
 import type { ExpressionSpecification as Expr, GeoJSONSource, Map as MlMap } from "maplibre-gl";
-import { midpoint } from "../geometry";
+import { along } from "../geometry";
 import { arrow, circle } from "../images";
 import type { MapModule } from "../module";
 import { TOKENS } from "../tokens";
@@ -14,8 +14,10 @@ export interface DetourRoute {
   route: number;
   category: DetourCategory;
   coords: [number, number][];
-  /** Readout text, e.g. "Objížďka 1 · směr západ · přes tř. Svobody, Vančurova · +0,3 km". */
+  /** Readout text, e.g. "Objížďka 1 – Osobní vozidla · směr západ · přes tř. Svobody · +0,3 km · +1 min". */
   label: string;
+  /** Map label of the highlighted route, e.g. "+0,3 km · +1 min". */
+  summary?: string;
 }
 
 /** Subset of the /api/detours result (detour-requirements.md §4) the map draws. */
@@ -38,27 +40,49 @@ export interface DetourResultLike {
 }
 
 const km = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const int = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 0 });
+const signed = (n: number, f: Intl.NumberFormat) => (n < 0 ? "−" : "+") + f.format(Math.abs(n));
 
-/** The routes of one category, numbered by leg (1-based), so a leg keeps its number across categories. */
+/** Panel order of the categories; a route's number is its category's position (1 osobní, 2 nákladní, 3 MHD). */
+export const DETOUR_CATEGORIES: { id: DetourCategory; label: string }[] = [
+  { id: "car", label: "Osobní vozidla" },
+  { id: "truck", label: "Nákladní vozidla nad 3,5\u00A0t" },
+  { id: "mhd", label: "Autobusy MHD" },
+];
+
+/**
+ * Routes of one category ("category|leg" keys). The number is the category's position in DETOUR_CATEGORIES,
+ * the same as the panel cards. Pass 'leg' to draw only the direction shown in the panel (cards show one leg).
+ */
 export function detourRoutes(
   result: DetourResultLike | null | undefined,
   category: DetourCategory,
+  leg?: number,
 ): DetourRoute[] {
-  return (result?.legs ?? []).flatMap((leg, i) => {
-    const r = leg.results[category];
+  const number = DETOUR_CATEGORIES.findIndex((c) => c.id === category) + 1;
+  const name = DETOUR_CATEGORIES[number - 1]?.label ?? category;
+  return (result?.legs ?? []).flatMap((l, i) => {
+    if (leg != null && i !== leg) return [];
+    const r = l.results[category];
     if (r?.status !== "ok" || !r.detour || r.detour.coords.length < 2) return [];
-    const parts = ["Objížďka " + (i + 1)];
-    if (leg.direction) parts.push("směr " + leg.direction);
+    const summary = [
+      r.deltaKm != null ? signed(r.deltaKm, km) + "\u00A0km" : null,
+      r.deltaMin != null ? signed(Math.round(r.deltaMin), int) + "\u00A0min" : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const parts = ["Objížďka " + number + " – " + name];
+    if (l.direction) parts.push("směr " + l.direction);
     if (r.detour.via?.length) parts.push("přes " + r.detour.via.join(", "));
-    if (r.deltaKm != null)
-      parts.push((r.deltaKm >= 0 ? "+" : "−") + km.format(Math.abs(r.deltaKm)) + "\u00A0km");
+    if (summary) parts.push(summary);
     return [
       {
         key: category + "|" + i,
-        route: i + 1,
+        route: number,
         category,
         coords: r.detour.coords,
         label: parts.join(" · "),
+        summary,
       },
     ];
   });
@@ -98,6 +122,8 @@ export function detoursModule(): MapModule<DetoursState> {
       map.setFeatureState({ source: "detours", id: shown }, { hover: false });
     if (next) map.setFeatureState({ source: "detours", id: next }, { hover: true });
     shown = next;
+    // The highlighted route's distance and time as a dark label at its badge.
+    map.setFilter("detour-label", ["==", ["get", "key"], next ?? ""]);
   };
   return {
     id: "detours",
@@ -166,6 +192,26 @@ export function detoursModule(): MapModule<DetoursState> {
           "text-color": TOKENS.white,
         },
       },
+      {
+        id: "detour-label",
+        type: "symbol",
+        source: "detour-badges",
+        metadata: { slot: "top" },
+        filter: ["==", ["get", "key"], ""],
+        layout: {
+          "text-field": ["get", "summary"],
+          "text-font": ["Arimo"],
+          "text-size": 14,
+          "text-offset": [0, 1.6],
+          "text-anchor": "top",
+          "text-allow-overlap": true,
+        },
+        paint: {
+          "text-color": TOKENS.white,
+          "text-halo-color": TOKENS.detour,
+          "text-halo-width": 1.5,
+        },
+      },
     ],
     hitLayers: [
       { layer: "detours-hit", priority: 2, identify: (f) => ({ id: String(f.properties.key) }) },
@@ -196,8 +242,12 @@ export function detoursModule(): MapModule<DetoursState> {
           type: "FeatureCollection",
           features: s.routes.map((r) => ({
             type: "Feature" as const,
-            properties: { key: r.key, route: r.route },
-            geometry: { type: "Point" as const, coordinates: midpoint(r.coords) },
+            properties: { key: r.key, route: r.route, summary: r.summary ?? "" },
+            // Routes of several categories often coincide: spread their badges along the line by number.
+            geometry: {
+              type: "Point" as const,
+              coordinates: along(r.coords, 0.25 + 0.25 * ((r.route - 1) % 3)),
+            },
           })),
         });
       }

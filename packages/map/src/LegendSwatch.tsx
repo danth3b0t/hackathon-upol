@@ -5,7 +5,7 @@ import type { LegendRow } from "./legend";
  * 32×12 line sample drawn like the map layer: draft = dashed black with white casing, planned = hatched,
  * detour = dark grey line with a numbered badge. Decorative: the row's text names it.
  */
-export function LegendSwatch({ kind }: { kind: LegendRow["kind"] }) {
+export function LegendSwatch({ kind, route = 1 }: { kind: LegendRow["kind"]; route?: number }) {
   const common = {
     width: 32,
     height: 12,
@@ -93,7 +93,7 @@ export function LegendSwatch({ kind }: { kind: LegendRow["kind"] }) {
         fill={TOKENS.white}
         fontFamily="Arimo, sans-serif"
       >
-        1
+        {route}
       </text>
     </svg>
   );

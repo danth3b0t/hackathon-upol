@@ -32,7 +32,7 @@ export { fmtInt, readingColor, readingText, trafficModule } from "./modules/traf
 export type { CardDirection, SegmentCard, TrafficMode, TrafficState } from "./modules/traffic";
 export { draftModule } from "./modules/draft";
 export type { DraftState } from "./modules/draft";
-export { legendFor } from "./legend";
+export { detoursLegend, legendFor } from "./legend";
 export { LegendSwatch } from "./LegendSwatch";
 export type { Legend, LegendMode, LegendRow } from "./legend";
 export {
@@ -46,7 +46,7 @@ export {
 export { ATTRIBUTION } from "./basemap";
 export { plannedModule } from "./modules/planned";
 export type { PlannedCard, PlannedClosure, PlannedState } from "./modules/planned";
-export { detourRoutes, detoursModule } from "./modules/detours";
+export { DETOUR_CATEGORIES, detourRoutes, detoursModule } from "./modules/detours";
 export type {
   DetourCategory,
   DetourResultLike,

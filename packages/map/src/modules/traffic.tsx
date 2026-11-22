@@ -37,6 +37,8 @@ export interface TrafficState {
   focus?: string | null;
   /** Dims the lines (e.g. under detours, design D-15). */
   muted?: boolean;
+  /** Hides the lines and their hover/click (Objížďky view: routes only). The roads source stays loaded. */
+  hidden?: boolean;
 }
 
 /** One direction row of the segment card. */
@@ -260,6 +262,16 @@ export function trafficModule(network: Network, index: NetworkIndex): MapModule<
         old?.forEach((_, id) => {
           if (!s.readings.has(id)) map.removeFeatureState({ source: "roads", id });
         });
+      }
+      if (s.hidden !== prev?.hidden) {
+        for (const layer of [
+          "traffic",
+          "traffic-minor",
+          "traffic-hit",
+          "traffic-hit-minor",
+          "road-focus",
+        ])
+          map.setLayoutProperty(layer, "visibility", s.hidden ? "none" : "visible");
       }
       if (s.mode !== prev?.mode || s.muted !== prev?.muted) {
         for (const layer of ["traffic", "traffic-minor"]) {
