@@ -168,7 +168,12 @@ function ClosureList({ role, q }: { role: Role | null; q: ReturnType<typeof useM
                     {role === "reviewer"
                       ? c.applicant.org.name
                       : (c.reviewer?.name ?? "posuzovatel neurčen")}
-                    {c.ref_no && ` · ${c.ref_no}`}
+                    {c.ref_no && (
+                      <>
+                        {" · "}
+                        <span className="whitespace-nowrap">{c.ref_no}</span>
+                      </>
+                    )}
                   </span>
                   <span className="flex flex-wrap gap-1">
                     <StatusBadge status={c.status} />
