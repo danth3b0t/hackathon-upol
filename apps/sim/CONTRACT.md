@@ -181,3 +181,14 @@ never reused.
   not inserted (`noDetour`); already under way when a window opens → rerouted in the simulation.
 - The paired control is the background-only day state with the identical vehicles, weights and seed; the subject
   run starts from the control's prepared routes, so a subject nobody uses gives `delta` exactly 0.
+
+## 8. Measured runtime (M5 Pro, weekday base `aaf7bb610496`, one process)
+
+| Run | Wall |
+|---|---|
+| Day state, no closures | 29 s |
+| Havlíčkova (20 edges) 7:00–18:00, control cached | 60 s |
+| Same with one background closure, control not cached (both legs in parallel) | 68 s |
+
+Cache hits answer in about 1 s (they hash the base snapshot on load). Results are about 3 MB; a day state's prepared routes
+add about 2–25 MB in `day-<key>/`. Pre-warm the approved day states so closure runs hit their control.

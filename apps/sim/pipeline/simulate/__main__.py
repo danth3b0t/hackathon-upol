@@ -2,23 +2,27 @@
 
   base   network snapshot + demand (data/work/demand/ prior, else a flagged placeholder) + DUA
          -> data/work/sim/base/, public/data/traffic/base.json
-  run    closure of edges for a window of hours, with a paired base run (common random numbers)
+  run    --spec FILE: full-day day-run (apps/sim/CONTRACT.md), JSON lines on stdout
+         --closed/--window: prototype closure of edges for a window of hours (paired base run)
          -> data/work/sim/cache/<namespace>/<id>.json
   serve  local API on 127.0.0.1:8765 (POST /api/scenario, GET /api/scenario/<id>), proxied by Vite as /api
 
 Usage (from closure-simulator/):
   uv run --directory pipeline python -m simulate base [--max-iterations N]
+  uv run --directory pipeline python -m simulate run --spec SPEC.json --progress jsonl [--cache-dir D] [--base-root D]
   uv run --directory pipeline python -m simulate run --closed EDGE[,EDGE...] --window FROM TO
   uv run --directory pipeline python -m simulate serve [--port 8765] [--base-dir PATH] [--cache-dir PATH]
 """
 import argparse
 import json
+import signal
 import sys
+import traceback
 from pathlib import Path
 
 from . import DEMAND, GEOJSON, NET, OUT, WORK
 from . import base as base_mod
-from . import scenario, serve
+from . import dayrun, scenario, serve
 
 BASE = WORK / "base"
 
@@ -37,7 +41,43 @@ def cmd_base(args):
     print(f"wrote {OUT / 'base.json'}")
 
 
+def emit(event):
+    sys.stdout.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
+    sys.stdout.flush()
+
+
+def on_signal(signum, frame):
+    dayrun.terminate_children()
+    raise SystemExit(128 + signum)  # unwinds: scratch removed, nothing partial published
+
+
+def cmd_spec(args):
+    signal.signal(signal.SIGTERM, on_signal)
+    signal.signal(signal.SIGINT, on_signal)
+    try:
+        raw = sys.stdin.read() if args.spec == "-" else Path(args.spec).read_text()
+        try:
+            spec = json.loads(raw)
+        except ValueError:
+            raise scenario.Invalid("Specifikace není platný JSON.") from None
+        dayrun.execute(spec, base_root=args.base_root, cache_root=args.cache_dir, emit=emit)
+    except scenario.Invalid as e:
+        emit({"event": "error", "code": "invalid_spec", "message": str(e)})
+        sys.exit(2)
+    except dayrun.MissingBase as e:
+        emit({"event": "error", "code": "missing_base", "message": str(e)})
+        sys.exit(2)
+    except Exception as e:
+        traceback.print_exc()
+        emit({"event": "error", "code": "engine", "message": f"Simulace selhala ({type(e).__name__})."})
+        sys.exit(1)
+
+
 def cmd_run(args):
+    if args.spec is not None:
+        return cmd_spec(args)
+    if args.closed is None or args.window is None:
+        sys.exit("run: give --spec FILE, or --closed and --window")
     base = base_mod.load(BASE)
     try:
         closed, window = scenario.validate({"closed": args.closed.split(","), "window": args.window}, base)
@@ -69,8 +109,12 @@ def main(argv=None):
     b = sub.add_parser("base")
     b.add_argument("--max-iterations", type=int, default=base_mod.MAX_ITERATIONS)
     r = sub.add_parser("run")
-    r.add_argument("--closed", required=True, help="comma-separated SUMO edge ids")
-    r.add_argument("--window", required=True, nargs=2, type=int, metavar=("FROM", "TO"), help="hours, e.g. 6 10")
+    r.add_argument("--spec", help="day-run spec JSON file ('-' = stdin), see apps/sim/CONTRACT.md")
+    r.add_argument("--progress", choices=["jsonl"], default="jsonl", help="event format on stdout")
+    r.add_argument("--base-root", type=Path, default=WORK, help="directory holding base-<day type>/ snapshots")
+    r.add_argument("--cache-dir", type=Path, default=WORK / "cache", help="results and paired controls")
+    r.add_argument("--closed", help="prototype: comma-separated SUMO edge ids")
+    r.add_argument("--window", nargs=2, type=int, metavar=("FROM", "TO"), help="hours, e.g. 6 10")
     s = sub.add_parser("serve")
     s.add_argument("--base-dir", type=Path, default=BASE, help="immutable base snapshot")
     s.add_argument("--cache-dir", type=Path, help="results, paired controls and scratch (default: beside base dir)")
