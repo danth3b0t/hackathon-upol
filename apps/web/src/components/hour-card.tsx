@@ -107,7 +107,10 @@ export function HourCard({ className }: { className?: string }) {
   const { stale } = useResultBinding();
   const resultStep = step === 3 && !!closure && seg.length > 0 && !stale;
   const days = useImpactDays(resultStep ? Number(closure) : undefined);
-  const cls = cn("flex w-[360px] flex-col gap-2 rounded-lg bg-white p-4 shadow-float", className);
+  const cls = cn(
+    "flex w-[360px] min-w-0 flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
+    className,
+  );
   if (resultStep && days.data && days.data.length > 0) {
     return (
       <section aria-label="Den a hodina" className={cls}>
