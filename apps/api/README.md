@@ -31,7 +31,7 @@ The SPA is served with an `index.html` fallback for deep links. `/assets/*` gets
 | `PLANNER_DEMO_LOGIN` | `0` (`1` in `dev`/`start` tasks) | enables `GET /api/demo-users` and `POST /api/session` |
 | `PLANNER_SESSION_SECRET` | dev value | signs the session cookie. **Set it** anywhere outside a laptop demo. |
 | `PLANNER_DEMO_TODAY` | `2027-04-12` | the app's "today" (time labels, decisions). Set it empty to use the real date (Europe/Prague). |
-| `PLANNER_DB_PATH` | `apps/api/var/app.db` | SQLite (WAL), migrated with Alembic on startup. Delete it to re-seed. |
+| `PLANNER_DB_PATH` | `apps/api/var/app.db` | SQLite (WAL), migrated with Alembic on startup. Seeds go only into an empty DB: `vp run @uzavirky/api#reset-db` (API stopped) to re-seed. |
 | `PLANNER_SEED_DEMO` | `1` | seed the demo organisations, users and closures into an empty DB |
 | `PLANNER_CACHE_DIR` | `apps/api/var/cache` | per-process copies of run results (cleared on start; the engine's own cache makes repeats about 1 s) |
 | `PLANNER_SIM_RUNNER` | `subprocess` | `subprocess` = real SUMO via `uv run python -m simulate run`; `fake` = synthetic results for UI work |
@@ -60,9 +60,9 @@ All names, companies and contacts are fictional. Reference numbers use the `VZOR
 
 | id | Title · applicant | Status | Dates · days · window | Reviewer |
 |---|---|---|---|---|
-| 1 | Oprava povrchu vozovky – Holická · Cesty Bystřice | approved (reviewer) · VZOR-2027/0121 | 19. 4. – 7. 5. · Po–Ne · nepřetržitě | SSOK |
-| 2 | Výměna kabelového vedení – Velkomoravská · Kabelové sítě Morava | approved (reviewer) · VZOR-2027/0188 | 10. 5. – 2. 6. · Po–Ne · nepřetržitě | ŘSD |
-| 3 | Oprava chodníku a obrubníků – Palackého · Městská údržba Olomouc | approved (applicant, MMOL/OD/0790/2027) · VZOR-2027/0156 | 14. 6. – 30. 6. · Po–Pá · 8–16 | Město |
+| 1 | Oprava povrchu vozovky – Holická · Cesty Bystřice | approved (reviewer) · VZOR-2027/0121 | 19. 4. – 7. 5. · Po–Ne · 7–18 | SSOK |
+| 2 | Výměna kabelového vedení – Velkomoravská · Kabelové sítě Morava | approved (reviewer) · VZOR-2027/0188 | 10. 5. – 2. 6. · Po–Ne · 7–18 | ŘSD |
+| 3 | Oprava chodníku a obrubníků – Palackého · Městská údržba Olomouc | approved (applicant, MMOL/OD/0790/2027) · VZOR-2027/0156 | 14. 6. – 30. 6. · Po–Pá · 9–15 | Město |
 | 4 | Rekonstrukce plynovodu – Jeremenkova · Plyn Hanácko | pending · VZOR-2027/0161 | 1. 7. – 15. 8. · Po–Pá · 7–17 | Město |
 | 5 | Oprava kanalizace – Jeremenkova · Kanalizace Hodolany | pending · VZOR-2027/0139 (D-13 conflict, about 327 m) | 10. 5. – 21. 5. · Po–Pá · 7–18 | Město |
 | 6 | Oprava vodovodu – Hodolanská · Stavby Haná | **draft**. Its first submit gets VZOR-2027/0142. | 3. 5. – 28. 5. · Po–Ne · 7–18 | ŘSD on submit (class I road) |

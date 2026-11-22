@@ -147,7 +147,9 @@ def test_conflicts_need_time_and_distance_overlap(client):
     found = client.post("/api/conflicts", json={**q, "days": [1, 2, 3, 4, 5]}).json()
     assert [c["closure"]["title"] for c in found] == ["Oprava chodníku a obrubníků – Palackého"]
     assert found[0]["distance_m"] == 0 and found[0]["overlap_days"] == 5 and found[0]["first_overlap"] == "2027-06-21"
-    assert client.post("/api/conflicts", json={**q, "days": [1], "hour_from": 16, "hour_to": 18}).json() == []
+    # Palackého works 9–15: a window starting at 15 doesn't overlap, one starting at 14 does
+    assert client.post("/api/conflicts", json={**q, "days": [1], "hour_from": 15, "hour_to": 18}).json() == []
+    assert len(client.post("/api/conflicts", json={**q, "days": [1], "hour_from": 14, "hour_to": 18}).json()) == 1
     far = client.post("/api/conflicts", json={**q, "days": [1, 2, 3, 4, 5], "edges": HODOLANSKA}).json()
     assert far == []  # Hodolanská is ~2.3 km from Palackého
 

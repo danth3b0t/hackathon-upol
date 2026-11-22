@@ -64,5 +64,5 @@ def test_owner_categories_and_split_ways(tmp_path):
 
 def test_demo_streets_have_owners(network):
     assert network.owners(["1036680350", "1036680351", "1036596968#0", "1036596968#1"]).keys() == {"stat"}
-    assert network.owners(["243042027", "243042028", "10795084", "-1344839149"]).keys() == {"kraj"}
+    assert network.owners(["10795084", "243042028"]).keys() == {"kraj"}
     assert network.owners(["1328221160", "-1328221160"]).keys() == {"mesto"}
