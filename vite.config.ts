@@ -24,7 +24,7 @@ const ignore = [
 
 export default defineConfig({
   staged: {
-    "{apps,packages}/**/*.{ts,tsx,js,json,css,md}": "vp check --fix",
+    "{apps,packages,scripts}/**/*.{ts,tsx,js,json,css,md}": "vp check --fix",
     "apps/api/**/*.py": [
       "uv run --project apps/api ruff check --fix",
       "uv run --project apps/api ruff format",

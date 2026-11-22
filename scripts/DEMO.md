@@ -16,7 +16,7 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    `ln -sfn /Users/danth3b0t/projects/hackathon-upol/apps/sim/data apps/sim/data`.
    Check the base snapshots exist: `ls apps/sim/data/work/sim` → `base-wd` (or `base`), `base-sat`, `base-sun`.
    A missing snapshot makes every run of that day type fail with `missing_base`.
-3. **Offline basemap** (14 MB, gitignored, must end up in `apps/web/public/tiles/` *before* the build):
+3. **Offline basemap** (14 MB, gitignored, must end up in `apps/web/public/tiles/` _before_ the build):
    ```sh
    TILES_FROM=/Users/danth3b0t/projects/hackathon-upol/packages/map/tiles/olomouc.pmtiles \
      vp run @uzavirky/map#tiles:fetch $PWD/apps/web/public/tiles/olomouc.pmtiles
@@ -32,7 +32,7 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    closures on first start). Delete it to reset the demo state.
 5. **Pre-warm** in a second terminal:
    ```sh
-   vp run demo:prewarm -- --dates 2027-04-12,2027-04-17,2027-04-18 --timeout 2400
+   vp run demo:prewarm --dates 2027-04-12,2027-04-17,2027-04-18 --timeout 2400
    ```
    - Starts one impact job per demo closure (every day-type group, ≈ 50 s each, 3 in parallel) and fetches the
      detours (Valhalla public server, ≥ 1.1 s per call, ≈ 20 s per new closure). The `--dates` warm the day-state
@@ -48,7 +48,7 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    checkout have them too. Do not commit results containing `"status": "error"`.
 7. **Walk the demo once** at http://127.0.0.1:8780 at 1440×1000 and on a phone-sized window: D-01 map →
    search "Tylova" → select → Termín → Spočítat dopad (must be instant from cache) → result → objížďky →
-   share → reviewer decision. Note any closure that is *not* instant, then rerun prewarm for it
+   share → reviewer decision. Note any closure that is _not_ instant, then rerun prewarm for it
    (`--closures <id>`).
 
 ## T − 15 min: offline checklist
@@ -71,8 +71,8 @@ Turn Wi-Fi off, reload the browser with an empty cache (DevTools → Network →
 - Keep the `vp run start` terminal visible on a second screen. A new, uncached closure takes ≈ 50 s per day type.
   Say so, or show a pre-warmed closure.
 - The model is uncalibrated: say "modelový odhad", never "live" or "real traffic".
-- If the API dies: `vp run start` again (≈ 5 s; the build is skipped only if you run `vp run @uzavirky/api#serve`
-  without rebuilding, which also works when `apps/web/dist` is current).
+- If the API dies, run `vp run start` again (rebuild + start takes a few seconds). Results and detours are on disk,
+  so nothing has to be recomputed.
 
 ## Spare
 
