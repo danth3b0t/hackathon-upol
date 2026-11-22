@@ -35,15 +35,36 @@ describe("sectionChain", () => {
   });
 
   test("takes the other carriageway of a divided road", () => {
-    // Velkomoravská is a dual carriageway between Schweitzerova and Rooseveltova (directions > 15 m apart).
-    const ids = named("Velkomoravská").filter((id) => !id.startsWith("-"));
-    const longest = ids.sort((a, b) => edgeLength(b) - edgeLength(a))[0];
-    const group = topology.groupEdges(topology.sectionChain(longest)!.edges);
+    // Velkomoravská between Schweitzerova and Rooseveltova is a dual carriageway (directions > 15 m apart);
+    // 111446269 is the 400 m eastbound edge in its middle.
+    const group = topology.groupEdges(topology.sectionChain("111446269")!.edges);
     expect(group).toHaveLength(1);
     expect(group[0].directions).toBe("both");
+    expect([group[0].from, group[0].to].sort()).toEqual(["Rooseveltova", "Schweitzerova"]);
     const back = group[0].backward.reduce((s, e) => s + edgeLength(e), 0);
     expect(back / group[0].lengthM).toBeGreaterThan(0.9);
     expect(back / group[0].lengthM).toBeLessThan(1.2);
+  });
+
+  test("ends main-road sections at interchanges of tertiary or higher class", () => {
+    // East of Švýcarské nábřeží Velkomoravská has grade-separated interchanges (Holická, Tovární): long
+    // secondary_link ramps join it. A section must not contain a joint where such a ramp starts or ends.
+    const metres = (a: number[], b: number[]) =>
+      Math.hypot((a[0] - b[0]) * 72200, (a[1] - b[1]) * 111200);
+    const rampEnds = network.features
+      .filter(
+        (r) =>
+          r.properties.passenger &&
+          ["secondary_link", "primary_link"].includes(r.properties.class) &&
+          edgeLength(r.properties.id) >= 100,
+      )
+      .flatMap((r) => [r.geometry.coordinates[0], r.geometry.coordinates.at(-1)!]);
+    const byId = new Map(network.features.map((r) => [r.properties.id, r]));
+    for (const id of ["1354093896#1", "40803387", "996675572"]) {
+      const { forward } = topology.sectionChain(id)!;
+      for (const joint of forward.slice(1).map((e) => byId.get(e)!.geometry.coordinates[0]))
+        expect(Math.min(...rampEnds.map((p) => metres(p, joint)))).toBeGreaterThan(1);
+    }
   });
 
   test("stops at a divided-road junction whose crossing street meets at a nearby node", () => {

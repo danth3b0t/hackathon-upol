@@ -19,6 +19,16 @@ const RANK: Record<string, number> = {
   service: 0,
 };
 const rank = (r: Road) => RANK[r.properties.class] ?? 0;
+/** Ramps at least this long are interchange ramps (they end a section); shorter links are slip lanes of a junction. */
+const RAMP_M = 100;
+/**
+ * A crossing street ends a section: same or higher class, or any street of tertiary class or higher (an at-grade
+ * crossing, or an interchange ramp of that class), so main-road sections do not run across major junctions.
+ */
+const endsSection = (crossing: Road, road: Road) =>
+  rank(crossing) >= rank(road) ||
+  (rank(crossing) >= RANK.tertiary &&
+    (!crossing.properties.class.endsWith("_link") || length(crossing) >= RAMP_M));
 /** Local metres per degree in Olomouc. */
 const MX = 72200,
   MY = 111200;
@@ -248,7 +258,7 @@ export function buildTopology(network: Network) {
             (dist(nodePos.get(n)!, beyond) > dist(nodePos.get(n)!, here) &&
               dist(nodePos.get(n)!, behind) > dist(nodePos.get(n)!, here))) &&
           atNode(n).some(
-            (c) => !own.has(c) && !sameStreet(r, roads.get(c)!) && rank(roads.get(c)!) >= rank(r),
+            (c) => !own.has(c) && !sameStreet(r, roads.get(c)!) && endsSection(roads.get(c)!, r),
           ),
       );
       if (crossing) return null;
