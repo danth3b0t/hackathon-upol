@@ -403,3 +403,74 @@ def test_cancel_stops_the_run_and_leaves_no_scratch_or_result(built, tmp_path):
     ns = next((tmp_path / "cache").iterdir())
     assert [str(p) for p in (ns / "tmp").rglob("*")] == []
     assert not [f for f in ns.iterdir() if f.suffix == ".json"]
+
+
+
+# --- detour snapping ----------------------------------------------------------------------------------------------
+
+NODES = {"n0": (0, 0), "n1": (500, 0), "n2": (1000, 0), "n3": (1500, 0), "n4": (750, 300)}
+EDGES = {"a": ("n0", "n1"), "c": ("n2", "n3"), "d1": ("n1", "n4"), "d2": ("n4", "n2"), "m": ("n1", "n2"),
+         "t": ("n0", "n3")}
+
+
+def lonlat(node):
+    from sensors.net import Net
+    plane = Net({}, {})
+    x, y = NODES[node]
+    return list(plane.lonlat(x, y))
+
+
+@pytest.fixture(scope="module")
+def geo(tmp_path_factory):
+    features = [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": [lonlat(a), lonlat(b)]},
+                 "properties": {"id": e, "name": n, "passenger": e != "t"}}
+                for e, (a, b), n in ((e, EDGES[e], f["properties"]["name"]) for f in json.loads(
+                    (FIX / "network.geojson").read_text())["features"] for e in [f["properties"]["id"]])]
+    path = tmp_path_factory.mktemp("geo") / "network.geojson"
+    path.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    return path
+
+
+def snap_cli(built, tmp_path, geo, body):
+    f = tmp_path / "coords.json"
+    f.write_text(json.dumps(body))
+    p = subprocess.run([sys.executable, "-m", "simulate", "snap", "--coords", str(f), "--base-root", str(built[0]),
+                        "--cache-dir", str(tmp_path / "cache"), "--geojson", str(geo)],
+                       cwd=PIPELINE, capture_output=True, timeout=60)
+    lines = p.stdout.decode().splitlines()
+    assert len(lines) == 1, p.stderr.decode()
+    return p.returncode, json.loads(lines[0])
+
+
+def test_detour_snaps_to_its_directed_edges_and_reports_the_largest_increase(built, tmp_path, geo):
+    res, _ = day_run(built, tmp_path / "cache", subject={"edges": ["m"], "window": [3600, 7200]})
+    code, out = snap_cli(built, tmp_path, geo, {"day_type": "wd", "coords": [lonlat("n1"), lonlat("n4"), lonlat("n2")],
+                                                 "result_key": res["key"]})
+    assert code == 0
+    assert [e["id"] for e in out["edges"]] == ["d1", "d2"] and out["matched_share"] == 1.0
+    assert out["edges"][0]["name"] == "Objízdná" and out["edges"][0]["length_m"] == pytest.approx(390.5, abs=1)
+    assert out["max_delta_flow"]["value"] == PER_HOUR and out["max_delta_flow"]["hour"] == 1
+    # the same street driven the other way matches nothing: no edge runs n2 -> n4 -> n1
+    code, back = snap_cli(built, tmp_path, geo, {"day_type": "wd", "coords": [lonlat("n2"), lonlat("n4"), lonlat("n1")],
+                                                  "result_key": res["key"]})
+    assert (code, back) == (0, {"edges": [], "matched_share": 0.0, "max_delta_flow": None})
+    # mostly off the network: edges listed, but no "+N voz/h"
+    far = [lonlat("n1"), lonlat("n4"), list(Net_far())]
+    code, part = snap_cli(built, tmp_path, geo, {"day_type": "wd", "coords": far, "result_key": res["key"]})
+    assert part["edges"][0]["id"] == "d1" and part["matched_share"] < 0.8 and part["max_delta_flow"] is None
+
+
+def Net_far():
+    from sensors.net import Net
+    return Net({}, {}).lonlat(750, 5000)
+
+
+@pytest.mark.parametrize("body, message", [
+    ({"day_type": "wd", "coords": [[17.25, 49.59]]}, "Pole coords"),
+    ({"day_type": "wd", "coords": [[17.25, 49.59], [17.26, "x"]]}, "Pole coords"),
+    ({"day_type": "wd", "coords": [[17.25, 49.59], [17.26, 49.59]], "hours": [24]}, "Pole hours"),
+    ({"day_type": "wd", "coords": [[17.25, 49.59], [17.26, 49.59]], "result_key": "0" * 16}, "Výsledek simulace nenalezen"),
+])
+def test_snap_rejects_bad_input_in_czech(built, tmp_path, geo, body, message):
+    code, out = snap_cli(built, tmp_path, geo, body)
+    assert code == 2 and out["event"] == "error" and out["message"].startswith(message)

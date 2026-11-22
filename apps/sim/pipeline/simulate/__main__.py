@@ -23,6 +23,7 @@ from pathlib import Path
 from . import DEMAND, GEOJSON, NET, OUT, WORK
 from . import base as base_mod
 from . import dayrun, scenario, serve
+from . import snap as snap_mod
 
 BASE = WORK / "base"
 
@@ -73,6 +74,26 @@ def cmd_spec(args):
         sys.exit(1)
 
 
+def cmd_snap(args):
+    try:
+        raw = sys.stdin.read() if args.coords == "-" else Path(args.coords).read_text()
+        try:
+            spec = json.loads(raw)
+        except ValueError:
+            raise snap_mod.Invalid("Vstup není platný JSON.") from None
+        emit(snap_mod.run(spec, args.base_root, args.cache_dir, args.geojson))
+    except (snap_mod.Invalid, scenario.Invalid) as e:
+        emit({"event": "error", "code": "invalid_spec", "message": str(e)})
+        sys.exit(2)
+    except dayrun.MissingBase as e:
+        emit({"event": "error", "code": "missing_base", "message": str(e)})
+        sys.exit(2)
+    except Exception as e:
+        traceback.print_exc()
+        emit({"event": "error", "code": "engine", "message": f"Přiřazení objízdky k síti selhalo ({type(e).__name__})."})
+        sys.exit(1)
+
+
 def cmd_run(args):
     if args.spec is not None:
         return cmd_spec(args)
@@ -115,12 +136,17 @@ def main(argv=None):
     r.add_argument("--cache-dir", type=Path, default=WORK / "cache", help="results and paired controls")
     r.add_argument("--closed", help="prototype: comma-separated SUMO edge ids")
     r.add_argument("--window", nargs=2, type=int, metavar=("FROM", "TO"), help="hours, e.g. 6 10")
+    n = sub.add_parser("snap")
+    n.add_argument("--coords", required=True, help="JSON file ('-' = stdin): {day_type, coords, result_key?, hours?}")
+    n.add_argument("--base-root", type=Path, default=WORK)
+    n.add_argument("--cache-dir", type=Path, default=WORK / "cache")
+    n.add_argument("--geojson", type=Path, default=GEOJSON)
     s = sub.add_parser("serve")
     s.add_argument("--base-dir", type=Path, default=BASE, help="immutable base snapshot")
     s.add_argument("--cache-dir", type=Path, help="results, paired controls and scratch (default: beside base dir)")
     s.add_argument("--port", type=int, default=8765)
     args = ap.parse_args(argv)
-    {"base": cmd_base, "run": cmd_run, "serve": cmd_serve}[args.cmd](args)
+    {"base": cmd_base, "run": cmd_run, "snap": cmd_snap, "serve": cmd_serve}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -153,7 +153,10 @@ Output: exactly one JSON line on stdout (exit 0), or an `error` event (exit 2):
   "matched_share": 0.93,
   "max_delta_flow": { "edge": "4571361", "name": "Wolkerova", "hour": 7, "value": 140 } }
 ```
-Directed snapping: samples every 10 m, ≤ 15 m from an edge, heading difference ≤ 30°. `max_delta_flow` is the
+Directed snapping: samples every 10 m, ≤ 15 m from an edge, heading difference ≤ 30° (at a turn a sample may stay
+on the edge just driven); an edge counts only when ≥ min(20 m, half its length) of the polyline matched it, so
+parallel ramps and crossings are left out. `edges` lists the matched edges in travel order. A `result_key` of a day
+state (no subject) is an `invalid_spec` error. About 0.4 s per call; unmatched geometry never fails the call. `max_delta_flow` is the
 largest positive `delta.flow` on the matched edges over `hours`; it is `null` without `result_key`, when nothing
 increased, or when `matched_share < 0.8` (then the UI hides "+N voz/h"). The value is **cars only** (label it so).
 
