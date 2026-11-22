@@ -1,5 +1,34 @@
 # Demo draft-closure candidates
 
+## Final seeds for engine CACHE_VERSION 6 (night signals off 23–05), 22 Nov 2026 04:20
+
+Engine frozen at `4989406`. With signals off at night, seeded **Palackého** (both edges, 8–16) **gridlocks** weekdays
+(4,285 teleports, about 5 min per run), so it is shortened too. All three approved background closures:
+
+| Closure | Edges | Hours | Weekday day state: teleports | Own assessment (weekday) |
+|---|---|---|---|---|
+| Oprava povrchu vozovky – Holická | `["10795084", "243042028"]` | (7, 18) | 4 | +16.4 veh·h, 30 lost, D-16 |
+| Výměna kabelového vedení – Velkomoravská | `["4258713#2"]` | (7, 18) | 2 | −1.3 veh·h, 9 lost, D-16 |
+| Oprava chodníku a obrubníků – Palackého | `["1417870030", "1417870032"]` (unchanged) | **(9, 15)** | 3 | +35.2 veh·h, 12 lost, D-16 (3.8 h vs 3.5 h) |
+
+The three closures barely change traffic on their own. Their D-16 warning comes from 9–30 trips that start on the
+closed edge, against a tiny Δ.
+Palackého variants tested (weekday day state, v6): `1417870030` 8–16: 0 teleports, Δ −4; `1417870032` 8–16:
+1 teleport, Δ −17; both edges 9–15: 3 teleports, Δ +14 veh·h (chosen).
+
+**Draft Hodolanská (7–18) on v6**, all without a warning:
+
+| Day type | Background | Δ veh·h | Lost trips | Extra teleports | Runtime |
+|---|---|---|---|---|---|
+| Weekday (3.–7. 5.) | Holická | +427.8 | 14 | 18 | 66 s |
+| Weekday (10.–28. 5.) | Velkomoravská | +173.1 | 14 | 11 | 66 s |
+| Saturday | Velkomoravská | +55.3 | 8 | 3 | 42 s |
+| Sunday | Velkomoravská | +54.4 | 11 | 0 | 34 s |
+| Sunday / holiday 8. 5. | – | +43.0 | 10 | 0 | 34 s |
+
+Every group of the six seeded closures (with the seeds above) and every day state of their terms is pre-warmed in the
+engine cache: 25 specs, 494 s with three workers, then Palackého again. The tables further down are history (v4/v5).
+
 ## Approved background closures that do not gridlock the calibrated weekday base (22 Nov 2026 03:45)
 
 Weekday base `3f4694fdfde4`, engine CACHE_VERSION 5. Each variant was run as a weekday day state (background only);
