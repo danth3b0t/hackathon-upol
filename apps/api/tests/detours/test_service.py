@@ -104,9 +104,9 @@ def test_http_contract(fake, monkeypatch):
     assert c.get("/api/detours/xyz").status_code == 400
 
 
-def test_app_serves_committed_cache(client):
+def test_app_serves_committed_cache(client, closures):
     # Tylova from the spec, committed in apps/api/detour-cache (offline demo fallback)
-    r = client.get("/api/detours/3e4df88b111b1cfd")
+    r = client.get(f"/api/detours/{key(closures['tylova'])}")
     assert r.status_code == 200
     body = r.json()
     assert body["cached"] is True and body["legs"][0]["direction"] == "západ"
