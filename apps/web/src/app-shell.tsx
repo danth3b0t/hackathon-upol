@@ -17,6 +17,7 @@ import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
 import { type SegmentCard, useMapCard } from "@uzavirky/map";
 import { useEffect } from "react";
 import { ClosuresTab } from "./features/lifecycle/closures-tab";
+import { PhoneClosures, PhoneClosuresEntry } from "./features/lifecycle/phone-closures";
 import { PlanPanel } from "./plan/plan-panel";
 import { PodkladyPanel } from "./podklady/podklady-panel";
 import { PeriodCard } from "./planner/period-card";
@@ -62,12 +63,16 @@ function DesktopLayout() {
 }
 
 function PhoneLayout() {
-  const { mode, seg, step } = useAppSearch();
+  const { mode, seg, step, tab, detail } = useAppSearch();
   const [snap, setSnap] = usePhoneSnap();
+  const closures = tab === "uzavirky";
   const card = useMapCard<SegmentCard>();
   const result = useResultView();
-  const title =
-    mode === "planovane"
+  const title = closures
+    ? detail != null
+      ? "Detail uzavírky"
+      : "Uzavírky"
+    : mode === "planovane"
       ? "Uzavírky v období"
       : card?.pinned && card.card?.kind === "segment"
         ? "Úsek ulice · klepnutím vybráno"
@@ -81,6 +86,10 @@ function PhoneLayout() {
   useEffect(() => {
     if (pinned && snap === "120px") setSnap("420px");
   }, [pinned, snap, setSnap]);
+  // Lists and the closure detail (P-10) need the full sheet.
+  useEffect(() => {
+    if (closures) setSnap("780px");
+  }, [closures, detail, setSnap]);
   return (
     <>
       <MapArea>
@@ -91,7 +100,9 @@ function PhoneLayout() {
         Plánovač uzavírek · Olomouc
       </h1>
       <PhoneSheet title={title} snap={snap} onSnap={setSnap}>
-        {snap === "120px" ? (
+        {closures ? (
+          <PhoneClosures />
+        ) : snap === "120px" ? (
           <HourStepper />
         ) : (
           <div className="flex flex-col gap-4">
@@ -102,6 +113,7 @@ function PhoneLayout() {
             )}
             {mode !== "planovane" && (result.active ? <HourStepper /> : <DatePicker />)}
             <PlanPanel />
+            {mode === "doprava" && seg.length === 0 && <PhoneClosuresEntry />}
             {mode === "doprava" && (
               <MapLegend
                 mode={result.mode}
