@@ -401,5 +401,5 @@ def test_cancel_stops_the_run_and_leaves_no_scratch_or_result(built, tmp_path):
     os.killpg(p.pid, signal.SIGTERM)
     assert p.wait(timeout=30) == 128 + signal.SIGTERM
     ns = next((tmp_path / "cache").iterdir())
-    assert list((ns / "tmp").iterdir()) == []
+    assert [str(p) for p in (ns / "tmp").rglob("*")] == []
     assert not [f for f in ns.iterdir() if f.suffix == ".json"]

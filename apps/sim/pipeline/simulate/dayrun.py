@@ -26,6 +26,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import uuid
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -545,8 +546,10 @@ def execute(spec, base_root=WORK, cache_root=None, emit=print):
     base_files = sorted(routes_dir.glob("h??.rou.xml"))
     vtypes = routes_dir / "vtypes.xml"
     timings = {}
-    with tempfile.TemporaryDirectory(dir=cache / "tmp", prefix="run-") as scratch:
-        d = Path(scratch)
+    # named before it exists, so a cancel at any moment finds and removes it
+    d = cache / "tmp" / f"run-{os.getpid()}-{uuid.uuid4().hex[:8]}"
+    try:
+        d.mkdir()
         weight_files = split_weights(base, (0, 24), cache)
         lock = FileLock(cache / f"{ckey}.lock")
         lock.__enter__()
@@ -609,6 +612,8 @@ def execute(spec, base_root=WORK, cache_root=None, emit=print):
             result = closure_result(base, ns, skey, ckey, subject, background, sr, control, n, *lost_counts, t0,
                                     timings)
             atomic_json(cache / f"{skey}.json", result)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     progress.report("reduce", 1.0, force=True)
     emit(done)
     return done
