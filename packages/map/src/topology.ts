@@ -30,6 +30,26 @@ const length = (r: Road) =>
 const NODE_M = 3;
 /** An edge running the opposite way with both ends within this distance is the other direction of the road. */
 const TWIN_M = 15;
+/** The other carriageway of a divided road: same street, opposite way, mostly within this distance of the run. */
+const CARRIAGEWAY_M = 40;
+
+/** Distance in metres from a point to a polyline, and the polyline's direction (unit-free) at the nearest segment. */
+function nearest(p: GeoJSON.Position, line: GeoJSON.Position[]) {
+  let best = Infinity,
+    dir: [number, number] = [0, 0];
+  for (let i = 1; i < line.length; i++) {
+    const ax = line[i - 1][0] * MX,
+      ay = line[i - 1][1] * MY,
+      bx = line[i][0] * MX - ax,
+      by = line[i][1] * MY - ay,
+      px = p[0] * MX - ax,
+      py = p[1] * MY - ay;
+    const t = Math.max(0, Math.min(1, (px * bx + py * by) / (bx * bx + by * by || 1)));
+    const d = Math.hypot(px - t * bx, py - t * by);
+    if (d < best) [best, dir] = [d, [bx, by]];
+  }
+  return { d: best, dir };
+}
 
 /** One group of selected edges: a connected run of one street, in one or both directions. */
 export interface EdgeGroup {
@@ -37,11 +57,11 @@ export interface EdgeGroup {
   street: string;
   /** Edges in travel order of the group's main direction. */
   forward: string[];
-  /** Selected edges of the opposite direction (twins of forward edges). */
+  /** Selected edges of the opposite direction (twins of forward edges, or the other carriageway of a divided road). */
   backward: string[];
   /** All selected edges of the group. */
   edges: string[];
-  /** "both": every forward edge has its twin selected; "partial": some do; "one": one direction only. */
+  /** "both": the opposite direction is selected along (≥ 90 % of) the run; "partial": in part; "one": not at all. */
   directions: "both" | "partial" | "one";
   /** Cross-street names at the start and end of the forward run (the most important other street there), or null. */
   from: string | null;
@@ -147,6 +167,37 @@ export function buildTopology(network: Network) {
     return found;
   }
 
+  const byName = new Map<string, string[]>();
+  for (const [id, r] of roads) {
+    const n = r.properties.name;
+    if (!n) continue;
+    if (!byName.has(n)) byName.set(n, []);
+    byName.get(n)!.push(id);
+  }
+  /**
+   * Edges of the other carriageway of a divided (named) road along a run: same name, no id/geometric twin, running the
+   * opposite way, with at least 3/4 of their points within CARRIAGEWAY_M of the run. Optionally limited to 'within'.
+   */
+  function carriageway(run: string[], within?: Set<string>) {
+    const first = roads.get(run[0])!;
+    const name = first.properties.name;
+    if (!name) return [];
+    const line = run.flatMap((e) => roads.get(e)!.geometry.coordinates);
+    const own = new Set(run);
+    const out: string[] = [];
+    for (const c of byName.get(name) ?? []) {
+      if (own.has(c) || (within && !within.has(c)) || twinOf(c)) continue;
+      const cc = roads.get(c)!.geometry.coordinates;
+      const near = cc.map((q) => nearest(q, line));
+      if (near.filter((n) => n.d <= CARRIAGEWAY_M).length < 0.75 * cc.length) continue;
+      const vx = (cc[cc.length - 1][0] - cc[0][0]) * MX,
+        vy = (cc[cc.length - 1][1] - cc[0][1]) * MY;
+      const { dir } = near[Math.floor(near.length / 2)];
+      if (vx * dir[0] + vy * dir[1] < 0) out.push(c);
+    }
+    return out;
+  }
+
   /** Same street: equal names; unnamed roads match unnamed roads of the same class. */
   const sameStreet = (a: Road, b: Road) =>
     a.properties.name
@@ -214,6 +265,9 @@ export function buildTopology(network: Network) {
       .map(twinOf)
       .filter((t): t is string => !!t)
       .reverse();
+    // Divided roads: the other carriageway has no twins; take its edges running alongside this run.
+    if (forward.some((e) => !twinOf(e)))
+      for (const c of carriageway(forward)) if (!backward.includes(c)) backward.push(c);
     return { forward, backward, edges: [...forward, ...backward] };
   }
 
@@ -261,6 +315,14 @@ export function buildTopology(network: Network) {
           remaining.delete(t);
         }
       }
+      if (forward.some((e) => !twinOf(e)))
+        for (const c of carriageway(forward, remaining)) {
+          backward.push(c);
+          remaining.delete(c);
+        }
+      const metres = (ids: string[]) => ids.reduce((s, e) => s + length(roads.get(e)!), 0);
+      const forwardM = metres(forward),
+        backwardM = metres(backward);
       const first = roads.get(forward[0])!,
         last = roads.get(forward[forward.length - 1])!;
       groups.push({
@@ -268,11 +330,12 @@ export function buildTopology(network: Network) {
         forward,
         backward,
         edges: [...forward, ...backward],
+        // By length: divided carriageways do not pair edge by edge.
         directions:
-          backward.length === 0 ? "one" : backward.length === forward.length ? "both" : "partial",
+          backward.length === 0 ? "one" : backwardM >= 0.9 * forwardM ? "both" : "partial",
         from: crossName(from.get(forward[0]), first),
         to: crossName(to.get(forward[forward.length - 1]), last),
-        lengthM: Math.round(forward.reduce((s, e) => s + length(roads.get(e)!), 0)),
+        lengthM: Math.round(forwardM),
       });
     }
     return groups;
