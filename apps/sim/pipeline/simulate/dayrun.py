@@ -39,7 +39,7 @@ from .scenario import Invalid, affected, atomic_json
 from .scenario import weights as split_weights
 
 # Bump on semantic changes to preparation, simulation, reduction or stored formats.
-CACHE_VERSION = 4
+CACHE_VERSION = 5
 DAY_S = 86400
 DRAIN_H = 1
 END_S = DAY_S + DRAIN_H * 3600
@@ -453,6 +453,14 @@ class FileLock:
 
 # --- results -------------------------------------------------------------------------------------------------------
 
+def flags(lost, lost_h, delta_h, extra_teleports, exposed):
+    """D-16 (the warning replaces the KPI) and D-16b. Teleports count in either direction: when the subject breaks
+    up a jam of the control (fewer teleports), the delta is noise just as much as when it causes one."""
+    return {"lostTrips": (lost > 0 and lost_h >= LOST_VEH_H_SHARE * abs(delta_h))
+            or (extra_teleports != 0 and abs(extra_teleports) >= EXTRA_TELEPORT_SHARE * exposed),
+            "noExposure": exposed == 0}
+
+
 def _described(c):
     return {**c, "hours": window_hours(c)}
 
@@ -505,9 +513,7 @@ def closure_result(base, ns, skey, ckey, subject, background, r, control, n, dro
         "teleports": {"run": r["teleports"], "control": control["teleports"], "extra": extra},
         "exposure": {"hours": hours, "byEdge": exposure, "vehicles": exposed},
         "closedEdgeFlow": {e: [r["flow"][index[e]][h] for h in hours] for e in subject["edges"]},
-        "flags": {"lostTrips": (len(lost) > 0 and lost_h >= LOST_VEH_H_SHARE * abs(delta_h))
-                  or (extra > 0 and extra >= EXTRA_TELEPORT_SHARE * exposed),
-                  "noExposure": exposed == 0},
+        "flags": flags(len(lost), lost_h, delta_h, extra, exposed),
         "thresholds": {"lostVehHShare": LOST_VEH_H_SHARE, "extraTeleportShare": EXTRA_TELEPORT_SHARE},
         "runtimeS": round(time.perf_counter() - t0, 1), "timings": timings}
     return out

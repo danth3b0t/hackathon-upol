@@ -474,3 +474,17 @@ def Net_far():
 def test_snap_rejects_bad_input_in_czech(built, tmp_path, geo, body, message):
     code, out = snap_cli(built, tmp_path, geo, body)
     assert code == 2 and out["event"] == "error" and out["message"].startswith(message)
+
+
+
+@pytest.mark.parametrize("lost, lost_h, delta_h, extra, exposed, expected", [
+    (0, 0.0, 100.0, 0, 1000, {"lostTrips": False, "noExposure": False}),
+    (5, 9.9, 100.0, 0, 1000, {"lostTrips": False, "noExposure": False}),
+    (5, 10.0, -100.0, 0, 1000, {"lostTrips": True, "noExposure": False}),  # 10 % of |Δ|, also for a "saving"
+    (0, 0.0, 100.0, 9, 1000, {"lostTrips": False, "noExposure": False}),
+    (0, 0.0, 100.0, 10, 1000, {"lostTrips": True, "noExposure": False}),
+    (0, 0.0, -36329.4, -3867, 16305, {"lostTrips": True, "noExposure": False}),  # subject dissolves a control jam
+    (0, 0.0, 0.0, 0, 0, {"lostTrips": False, "noExposure": True}),
+])
+def test_warning_thresholds(lost, lost_h, delta_h, extra, exposed, expected):
+    assert dayrun.flags(lost, lost_h, delta_h, extra, exposed) == expected

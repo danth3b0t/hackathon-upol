@@ -90,7 +90,7 @@ The result keeps the `base.json` shape for **all 24 hours**, so the map can show
   "kind": "closure",                    // "closure" (subject given) | "day" (day state, background only)
   "meta": { "sumo": "1.28.0", "model": "meso-ltm DUA", "demand": "prior", "calibrated": false,
             "hours": [0, …, 23], "runId": "aaf7bb610496", "netSha256": "…",
-            "dayType": "wd", "namespace": "…", "cacheVersion": 4, "controlKey": "0b1e…" },
+            "dayType": "wd", "namespace": "…", "cacheVersion": 5, "controlKey": "0b1e…" },
   "closures": { "subject": { "id": "c-42", "edges": […], "window": [25200, 64800], "hours": [7, …, 17] },
                 "background": [ { "id": "c-17", "edges": […], "window": [0, 86400], "hours": [0, …, 23] } ] },
   "edges": ["…"],                       // edge ids
@@ -127,7 +127,8 @@ The result keeps the `base.json` shape for **all 24 hours**, so the map can show
 
 - **Window hours** of a closure: every hour its window touches, `floor(from_s/3600) … ceil(to_s/3600) − 1`.
 - **D-16 `flags.lostTrips`** (warning replaces the KPI): `lostVehH ≥ 0.10 · |delta.vehHours|` (with `lost > 0`)
-  **or** `teleports.extra ≥ 0.01 · exposure.vehicles` (with `teleports.extra > 0`). The counts are always present.
+  **or** `|teleports.extra| ≥ 0.01 · exposure.vehicles` (with `teleports.extra ≠ 0`; fewer teleports than the control
+  means the subject broke up a jam of the control, which is just as much noise). The counts are always present.
 - **D-16b `flags.noExposure`**: `exposure.vehicles == 0` — "V tomto okně model neukazuje žádný provoz na uzavřených
   úsecích."
 - `exposure.vehicles` sums veh/h over edges and hours, so a vehicle crossing two closed edges counts twice.
