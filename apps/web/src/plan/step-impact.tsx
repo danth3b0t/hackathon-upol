@@ -4,14 +4,11 @@ import {
   type ImpactJob,
   startImpactJob,
 } from "@uzavirky/api-client";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { submitClosure } from "@uzavirky/api-client";
-import { type Status, StatusBadge } from "#components/status-badge";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ChevronDownIcon,
   PencilIcon,
   RotateCwIcon,
-  SendIcon,
   TriangleAlertIcon,
   InfoIcon,
 } from "lucide-react";
@@ -32,6 +29,7 @@ import {
 } from "#lib/format";
 import { useReducedMotion } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { LifecycleActions } from "../features/lifecycle/lifecycle-actions";
 import { DetourList } from "./detour-list";
 import { forgetJob, recallJob, rememberJob } from "./jobs";
 
@@ -176,10 +174,6 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
     if (document.activeElement === document.body) heading.current?.focus();
   }, [justFinished, closureId, qc]);
   const c = closure.data;
-  const submit = useMutation({
-    mutationFn: () => unwrap(submitClosure(closureId, {})),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["/api/closures"] }),
-  });
   return (
     <section
       data-testid="impact-result"
@@ -253,27 +247,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
         </Collapsible>
       )}
       <div className="flex flex-col gap-2 pt-2">
-        {c?.status === "draft" || !c ? (
-          <Button
-            data-testid="submit-closure"
-            disabled={!c?.can.submit || submit.isPending}
-            onClick={() => submit.mutate()}
-          >
-            <SendIcon aria-hidden />
-            {submit.isPending ? "Odesílá se…" : "Uložit a sdílet s posuzovatelem"}
-          </Button>
-        ) : (
-          <p role="status" data-testid="submitted" className="flex items-center gap-2 text-sm">
-            <StatusBadge status={c.status as Status} />
-            {c.status === "pending" && `Odesláno posuzovateli ${c.reviewer?.name ?? ""}`.trim()}
-          </p>
-        )}
-        {submit.isError && (
-          <p role="alert" className="text-sm text-status-rejected">
-            Odeslání se nepodařilo:{" "}
-            {submit.error instanceof Error ? submit.error.message : "zkuste to znovu"}.
-          </p>
-        )}
+        <LifecycleActions closure={c} days={days.data} />
         {c?.can.edit && (
           <Button variant="tertiary" onClick={() => set({ step: 2 })}>
             <PencilIcon aria-hidden />
@@ -292,7 +266,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
   );
 }
 
-function DayStatus({ day, loading }: { day: ImpactDay | undefined; loading: boolean }) {
+export function DayStatus({ day, loading }: { day: ImpactDay | undefined; loading: boolean }) {
   if (loading) return <p className="text-sm text-text-2">Načítáme výsledek…</p>;
   if (!day) return <p className="text-sm text-text-2">V termínu není žádný den uzavírky.</p>;
   if (day.status === "done") return null;
@@ -316,7 +290,7 @@ function DayStatus({ day, loading }: { day: ImpactDay | undefined; loading: bool
   );
 }
 
-function Kpi({ summary: s }: { summary: NonNullable<ImpactDay["summary"]> }) {
+export function Kpi({ summary: s }: { summary: NonNullable<ImpactDay["summary"]> }) {
   if (s.no_exposure)
     return (
       <div
