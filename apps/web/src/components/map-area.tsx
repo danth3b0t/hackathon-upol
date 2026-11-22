@@ -18,6 +18,7 @@ import { type ReactNode, useMemo } from "react";
 import { useIsPhone } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { setDetourHighlight, useDetourHighlight, useMapData, usePreview } from "../map/map-data";
+import { reliableReadings, shortEdges } from "../map/reliable";
 import { useResultView } from "../map/result-view";
 
 const OLOMOUC: [number, number][] = [
@@ -84,11 +85,13 @@ export function MapArea({ children }: { children?: ReactNode }) {
   const result = useResultView();
   const highlight = useDetourHighlight();
   const detours = useMemo(() => detoursModule(), []);
+  const short = useMemo(() => (network ? shortEdges(network) : new Set<string>()), [network]);
   const readings = useMemo(() => {
     const src = result.run ?? base;
     if (!src) return new Map();
-    return hourReadings(src, hour, result.mode === "change" ? result.run?.delta : null);
-  }, [base, hour, result.run, result.mode]);
+    if (result.mode === "change") return hourReadings(src, hour, result.run?.delta);
+    return reliableReadings(hourReadings(src, hour, null), short);
+  }, [base, hour, result.run, result.mode, short]);
   const selected = useMemo(() => new Set(seg), [seg]);
   const modules = useMemo(
     () =>
