@@ -144,7 +144,12 @@ class FakeRunner:
         }
         result["report"] = report
         if subject:
-            result["delta"] = {"vehHours": 40.0, "flow": [], "affected": [], "streets": []}
+            result["delta"] = {
+                "vehHours": 40.0,
+                "flow": [],
+                "affected": [],
+                "streets": [{"name": "Švermova", "edge": "1368631674", "dFlow": 140}],
+            }
             report.update(
                 lost=0,
                 lostVehH=0.0,

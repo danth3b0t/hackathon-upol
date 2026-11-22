@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from . import auth, closures, errors, impact
-from .db import Base, make_engine
+from .db import make_engine, migrate
 from .jobs import JobManager
 from .network import Network
 from .runner import FakeRunner, Runner, SubprocessRunner
@@ -66,7 +66,7 @@ def create_app(
     async def lifespan(app: FastAPI):
         app.state.network = network or Network.load(settings.network_path, settings.owners_csv)
         engine = make_engine(settings.db_path)
-        Base.metadata.create_all(engine)  # M2: alembic
+        migrate(engine)
         app.state.sessionmaker = sessionmaker(engine, expire_on_commit=False)
         if settings.seed_demo:
             with app.state.sessionmaker() as db:

@@ -34,6 +34,10 @@ def test_tylova_day_groups_and_results(client, runner):
     ]
     done = wait_done(client, job["id"])
     assert done["status"] == "done" and done["groups_done"] == 5
+    summary = done["groups"][0]["summary"]
+    assert summary["veh_hours_delta"] == 40.0 and summary["calibrated"] is False
+    assert summary["streets"] == [{"name": "Švermova", "d_flow": 140}]
+    assert summary["lost_trips"] is False and summary["exposure_vehicles"] == 100
     assert runner.started[0] == job["groups"][0]["key"]  # focus date first
     spec_holiday = client.get(done["groups"][2]["result_url"])
     assert spec_holiday.status_code == 200
@@ -93,3 +97,16 @@ def test_day_state(client):
     assert hol["day_type"] == "sunday" and hol["holiday"] and hol["snapshot"] == "base" and hol["run_key"] is None
     pal = client.get("/api/day-state", params={"date": "2027-06-14", "hour": 16}).json()
     assert pal["closures_at_hour"] == [] and len(pal["closures_in_force"]) == 1
+
+
+def test_day_run_for_approved_closures_in_force(client):
+    started = client.post("/api/day-runs", json={"date": "2027-05-03"})
+    assert started.status_code == 202 and started.json()["run_status"] in ("queued", "running")
+    end = time.monotonic() + 5
+    while (s := client.get("/api/day-state", params={"date": "2027-05-03"}).json())["run_status"] != "done":
+        assert time.monotonic() < end
+        time.sleep(0.02)
+    res = client.get(s["result_url"]).json()
+    assert res["kind"] == "day" and len(res["closures"]["background"]) == 1
+    # nothing in force → plain base, nothing to run
+    assert client.post("/api/day-runs", json={"date": "2027-05-08"}).json()["snapshot"] == "base"

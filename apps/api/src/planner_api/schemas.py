@@ -239,6 +239,10 @@ class Conflict(BaseModel):
 # Day state --------------------------------------------------------------------------------------------------------
 
 
+class DayRunCreate(BaseModel):
+    date: date
+
+
 class DayState(BaseModel):
     date: date
     hour: int
@@ -249,6 +253,8 @@ class DayState(BaseModel):
     snapshot: Literal["base", "scenario"]
     run_key: str | None = Field(description="impact-run key of the scenario run; null for the base snapshot")
     run_status: Literal["done", "missing", "running", "queued", "error"] | None
+    run_error: str | None = None
+    result_url: str | None = None
 
 
 # Impact jobs ------------------------------------------------------------------------------------------------------
@@ -259,6 +265,27 @@ RunStatus = Literal["queued", "running", "done", "error", "cancelled", "missing"
 
 class ImpactJobCreate(BaseModel):
     focus_date: date | None = None
+
+
+class StreetChange(BaseModel):
+    name: str
+    d_flow: float = Field(description="mean Δ veh/h over the closure's window hours (cars only)")
+
+
+class ImpactSummary(BaseModel):
+    """Headline numbers of a run (modelový odhad, uncalibrated, cars only); full result at result_url."""
+
+    calibrated: bool
+    veh_hours_delta: float | None = Field(description="Zdržení navíc (voz·h); null for a day state")
+    lost: int
+    lost_veh_h: float
+    depart_on_closed: int
+    no_detour: int
+    teleports_extra: int
+    exposure_vehicles: float | None
+    lost_trips: bool = Field(description="D-16: show the warning instead of the KPI")
+    no_exposure: bool = Field(description="D-16b: no modelled traffic on the closed segments in the window")
+    streets: list[StreetChange]
 
 
 class ImpactGroup(BaseModel):
@@ -272,6 +299,7 @@ class ImpactGroup(BaseModel):
     cached: bool
     error: str | None
     result_url: str | None
+    summary: ImpactSummary | None
 
 
 class ImpactJob(BaseModel):
