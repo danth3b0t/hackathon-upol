@@ -1,3 +1,4 @@
+import json
 from collections.abc import AsyncIterable
 from datetime import date
 from typing import Annotated
@@ -12,7 +13,16 @@ from .auth import AuthUser, Db, OptionalUser
 from .closures import load
 from .errors import ApiError, responses
 from .jobs import TERMINAL, Job, JobManager
-from .schemas import DayRunCreate, DayState, ImpactDay, ImpactJob, ImpactJobCreate, RunStatus
+from .schemas import (
+    DayRunCreate,
+    DayState,
+    DetourLoad,
+    DetourLoadQuery,
+    ImpactDay,
+    ImpactJob,
+    ImpactJobCreate,
+    RunStatus,
+)
 
 router = APIRouter(prefix="/api", tags=["impact"])
 
@@ -167,6 +177,20 @@ def day_state(db, jobs: JobManager, on: date, hour: int) -> DayState:
         run_error=run.error if run else None,
         result_url=f"/api/impact-runs/{key}" if status == "done" else None,
     )
+
+
+@router.post(
+    "/impact-runs/{key}/detour-load",
+    name="get_detour_load",
+    responses=responses(404, 422, 502, 504),
+)
+async def get_detour_load(key: str, body: DetourLoadQuery, request: Request, jobs: Jobs) -> DetourLoad:
+    """Busiest street on a detour route ("nejvíce zatížená ulice +N voz/h") for one impact result (one day group)."""
+    path = jobs.result_path(key) if key.isalnum() and len(key) <= 64 else None
+    if path is None or not path.exists():
+        raise ApiError(404, "not_found", "Výsledek výpočtu nebyl nalezen.")
+    result = json.loads(path.read_bytes())
+    return await request.app.state.snapper.load(result, body)
 
 
 @router.get("/day-state", name="get_day_state", tags=["map"], responses=responses(422))

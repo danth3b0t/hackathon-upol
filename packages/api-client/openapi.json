@@ -64,6 +64,42 @@
         "title": "Applicant",
         "type": "object"
       },
+      "BusiestStreet": {
+        "properties": {
+          "d_flow": {
+            "description": "largest Δ veh/h on the route (cars only, modelový odhad)",
+            "title": "D Flow",
+            "type": "number"
+          },
+          "edge": {
+            "title": "Edge",
+            "type": "string"
+          },
+          "hour": {
+            "title": "Hour",
+            "type": "integer"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "required": [
+          "name",
+          "edge",
+          "hour",
+          "d_flow"
+        ],
+        "title": "BusiestStreet",
+        "type": "object"
+      },
       "Closure": {
         "properties": {
           "applicant": {
@@ -1043,6 +1079,83 @@
         "title": "DetourKey",
         "type": "object"
       },
+      "DetourLoad": {
+        "properties": {
+          "busiest_street": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BusiestStreet"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when nothing increased or the route matched < 80 % (UI hides '+N voz/h')"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/SnappedEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "matched_share": {
+            "title": "Matched Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "matched_share",
+          "edges",
+          "busiest_street"
+        ],
+        "title": "DetourLoad",
+        "type": "object"
+      },
+      "DetourLoadQuery": {
+        "properties": {
+          "coords": {
+            "description": "detour.coords, [lon, lat]",
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "maxItems": 5000,
+            "minItems": 2,
+            "title": "Coords",
+            "type": "array"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "default: the closure's window hours",
+            "title": "Hours"
+          }
+        },
+        "required": [
+          "coords"
+        ],
+        "title": "DetourLoadQuery",
+        "type": "object"
+      },
       "DetourRequest": {
         "properties": {
           "closure": {
@@ -1948,6 +2061,36 @@
           "org"
         ],
         "title": "SessionUser",
+        "type": "object"
+      },
+      "SnappedEdge": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "length_m": {
+            "title": "Length M",
+            "type": "number"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "length_m"
+        ],
+        "title": "SnappedEdge",
         "type": "object"
       },
       "StreetChange": {
@@ -3553,6 +3696,89 @@
           }
         },
         "summary": "Get Impact Run",
+        "tags": [
+          "impact"
+        ]
+      }
+    },
+    "/api/impact-runs/{key}/detour-load": {
+      "post": {
+        "description": "Busiest street on a detour route (\"nejvíce zatížená ulice +N voz/h\") for one impact result (one day group).",
+        "operationId": "get_detour_load",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetourLoadQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetourLoad"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "summary": "Get Detour Load",
         "tags": [
           "impact"
         ]

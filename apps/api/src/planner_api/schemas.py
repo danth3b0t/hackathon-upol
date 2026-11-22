@@ -326,3 +326,38 @@ class ImpactJob(BaseModel):
     groups_total: int
     error: str | None
     groups: list[ImpactGroup]
+
+
+# Detour load (D-15 "nejvíce zatížená ulice +N voz/h") ---------------------------------------------------------------
+
+
+class DetourLoadQuery(BaseModel):
+    coords: list[tuple[float, float]] = Field(min_length=2, max_length=5000, description="detour.coords, [lon, lat]")
+    hours: list[int] | None = Field(default=None, description="default: the closure's window hours")
+
+    @model_validator(mode="after")
+    def _check(self):
+        if self.hours is not None and (not self.hours or any(h < 0 or h > 23 for h in self.hours)):
+            raise ValueError("Hodiny musí být z rozsahu 0–23.")
+        return self
+
+
+class SnappedEdge(BaseModel):
+    id: str
+    name: str | None
+    length_m: float
+
+
+class BusiestStreet(BaseModel):
+    name: str | None
+    edge: str
+    hour: int
+    d_flow: float = Field(description="largest Δ veh/h on the route (cars only, modelový odhad)")
+
+
+class DetourLoad(BaseModel):
+    matched_share: float
+    edges: list[SnappedEdge]
+    busiest_street: BusiestStreet | None = Field(
+        description="null when nothing increased or the route matched < 80 % (UI hides '+N voz/h')"
+    )
