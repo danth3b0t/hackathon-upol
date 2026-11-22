@@ -2,6 +2,7 @@ import type { ImpactDay } from "@uzavirky/api-client";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "#components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "#components/ui/toggle-group";
+import { useClosure } from "#lib/api";
 import { alsoActiveLine, useClosuresAround } from "#lib/closures";
 import { addDays, eachDay, startOfWeek } from "#lib/dates";
 import { formatDayMonth, formatWeekRange, formatWeekday, plural } from "#lib/format";
@@ -21,6 +22,7 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
   const monday = startOfWeek(byDate.has(date) ? date : (first ?? date));
   const week = eachDay(monday, addDays(monday, 6));
   const { items, marks } = useClosuresAround(date, closureId);
+  const term = useClosure(closureId).data;
   const line = alsoActiveLine(`${formatWeekday(date)} ${formatDayMonth(date)}`, items, date);
   const go = (delta: number) => {
     const target = eachDay(addDays(monday, delta), addDays(monday, delta + 6)).find((d) =>
@@ -62,9 +64,11 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
           const day = byDate.get(d);
           const others = marks.get(d)?.names.length ?? 0;
           // Visible "Po 3." + hidden rest, so the accessible name starts with the visible text.
+          // An unticked weekday inside the term is not "outside the term".
+          const inTerm = term ? d >= term.date_from && d <= term.date_to : false;
           const extra =
             ` ${parseIsoDate(d).month}.` +
-            (day ? "" : " · mimo termín") +
+            (day ? "" : inTerm ? " · mimo dny uzavírky" : " · mimo termín") +
             (day?.status === "unavailable" ? " · bez podkladů modelu" : "") +
             (others
               ? ` · ${plural(others, ["jiná uzavírka", "jiné uzavírky", "jiných uzavírek"])}`
