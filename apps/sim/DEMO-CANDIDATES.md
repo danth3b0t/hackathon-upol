@@ -1,5 +1,33 @@
 # Demo draft-closure candidates
 
+## Approved background closures that do not gridlock the calibrated weekday base (22 Nov 2026 03:45)
+
+Weekday base `3f4694fdfde4`, engine CACHE_VERSION 5. Each variant was run as a weekday day state (background only);
+runs over 240 s were stopped as gridlock. The no-closure weekday day state has 1 teleport and 36,359.0 veh·h.
+
+| Variant | Edges | Daily window | Runtime | Teleports | Trips not run | Δ veh·h vs no closure (all vehicles) |
+|---|---|---|---|---|---|---|
+| Holická, seeded (4 edges, both directions) | `-1344839149 10795084 243042027 243042028` | 0–24 | 141 s | 3,893 | – | +23,608 |
+| Holická, one direction through the junction | `10795084 243042028` | 9–15 | 66 s | 0 | 43 | +10.0 |
+| Holická, one edge | `10795084` | 9–15 | 66 s | 0 | 43 | +10.0 |
+| **Holická, one direction through the junction (chosen)** | `10795084 243042028` | **7–18** | 70 s | 2 | 30 | +20.0 |
+| Velkomoravská, seeded (3 edges) | `4258713#2 4261242#1 4261242#2` | 0–24 | 513 s | 6,636 | – | +42,598 |
+| Velkomoravská `4261242#1 4261242#2` | | 9–15 | > 240 s | gridlock | | |
+| Velkomoravská `4261242#1` | | 9–15 | 61 s | 7 | 7 | +70.4 |
+| Velkomoravská `4261242#1` | | 7–18 | > 240 s | gridlock | | |
+| Velkomoravská `4258713#2` | | 9–15 | 60 s | 0 | 14 | +15.9 |
+| **Velkomoravská `4258713#2` (chosen)** | `4258713#2` | **7–18** | 56 s | 2 | 9 | +12.5 |
+| **Palackého, as seeded (kept)** | `1417870030 1417870032` | 8–16, Mon–Fri | 61 s | 2 (control 1) | 4 | +1.6 (closure run) |
+
+Chosen seeds:
+- **Holická:** `["10795084", "243042028"]`, hours (7, 18). One direction through the junction, 165 m.
+- **Velkomoravská:** `["4258713#2"]`, hours (7, 18). One direction, 147 m, two lanes. The other carriageway (`4261242#1`) gridlocks at 7–18.
+- **Palackého:** unchanged, `["1417870030", "1417870032"]`, hours (8, 16).
+
+Dates and day masks stay as they are. Check with the draft (Hodolanská 7–18, weekday): with the new Holická in the
+background Δ +447.0 veh·h (14 lost trips, +24 teleports, no warning), key `2f30f9f762df4c87`; with the new
+Velkomoravská +179.8 veh·h (14 lost, +8 teleports, no warning), key `c3bc519cd32c459e`. About 60 s per run.
+
 ## Re-check on the calibrated weekday base `3f4694fdfde4` (22 Nov 2026 02:20)
 
 Calibrated weekday base `base-wd/` (internal trips ×2, 245,758 trips, 0 teleports). Weekday, 7:00–18:00, no
