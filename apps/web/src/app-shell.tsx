@@ -62,7 +62,7 @@ function DesktopLayout() {
           // Below xl the hour card (taller with the day strip) takes the bottom left; the legend goes top left.
           className={
             mode === "planovane"
-              ? "absolute bottom-4 left-[4.75rem] xl:bottom-[172px] xl:left-4"
+              ? "absolute bottom-[36px] left-[4.75rem] xl:bottom-[172px] xl:left-4"
               : "absolute top-[5.25rem] left-4 xl:top-auto xl:bottom-[172px]"
           }
         />
