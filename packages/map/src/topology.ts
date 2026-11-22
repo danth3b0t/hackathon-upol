@@ -30,6 +30,11 @@ const length = (r: Road) =>
 const NODE_M = 3;
 /** An edge running the opposite way with both ends within this distance is the other direction of the road. */
 const TWIN_M = 15;
+/**
+ * A junction is every node within this distance: big (divided-road) junctions are several SUMO nodes, and a crossing
+ * street may touch the walked node only with a lower-class piece while its main part meets a few metres away.
+ */
+const JUNCTION_M = 20;
 /** The other carriageway of a divided road: same street, opposite way, mostly within this distance of the run. */
 const CARRIAGEWAY_M = 40;
 
@@ -129,11 +134,12 @@ export function buildTopology(network: Network) {
   }
   const nodesNear = (p: GeoJSON.Position, radius = TWIN_M) => {
     const [x, y] = cellOf(p, TWIN_M),
+      k = Math.ceil(radius / TWIN_M),
       out: number[] = [];
-    for (let dx = -1; dx <= 1; dx++)
-      for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -k; dx <= k; dx++)
+      for (let dy = -k; dy <= k; dy++) {
         for (const n of nodeGrid.get(x + dx + ":" + (y + dy)) ?? [])
-          if (dist(p, nodePos.get(n)!) <= TWIN_M) out.push(n);
+          if (dist(p, nodePos.get(n)!) <= radius) out.push(n);
       }
     return out;
   };
@@ -176,7 +182,7 @@ export function buildTopology(network: Network) {
   }
   /**
    * Edges of the other carriageway of a divided (named) road along a run: same name, no id/geometric twin, running the
-   * opposite way, with at least 3/4 of their points within CARRIAGEWAY_M of the run. Optionally limited to 'within'.
+   * opposite way, with both ends and at least 3/4 of their points within CARRIAGEWAY_M of the run. Optionally limited to 'within'.
    */
   function carriageway(run: string[], within?: Set<string>) {
     const first = roads.get(run[0])!;
@@ -189,7 +195,9 @@ export function buildTopology(network: Network) {
       if (own.has(c) || (within && !within.has(c)) || twinOf(c)) continue;
       const cc = roads.get(c)!.geometry.coordinates;
       const near = cc.map((q) => nearest(q, line));
+      // Mostly alongside, and both ends too: an edge reaching past the run's end junction is not part of the section.
       if (near.filter((n) => n.d <= CARRIAGEWAY_M).length < 0.75 * cc.length) continue;
+      if (near[0].d > CARRIAGEWAY_M || near[near.length - 1].d > CARRIAGEWAY_M) continue;
       const vx = (cc[cc.length - 1][0] - cc[0][0]) * MX,
         vy = (cc[cc.length - 1][1] - cc[0][1]) * MY;
       const { dir } = near[Math.floor(near.length / 2)];
@@ -229,8 +237,19 @@ export function buildTopology(network: Network) {
     const next = same[0];
     if (stopAtJunctions) {
       const own = new Set([id, back, next, twinOf(next)]);
-      const crossing = atNode(node).some(
-        (c) => !own.has(c) && !sameStreet(r, roads.get(c)!) && rank(roads.get(c)!) >= rank(r),
+      const here = nodePos.get(node)!,
+        behind = nodePos.get((forward ? from : to).get(id)!)!,
+        beyond = nodePos.get((forward ? to : from).get(next)!)!;
+      // A crossing at a nearby node counts unless it lies along the current edge (already passed) or the next one
+      // (a stub inside the junction: the walk takes the stub and stops at the crossing's own node).
+      const crossing = nodesNear(here, JUNCTION_M).some(
+        (n) =>
+          (n === node ||
+            (dist(nodePos.get(n)!, beyond) > dist(nodePos.get(n)!, here) &&
+              dist(nodePos.get(n)!, behind) > dist(nodePos.get(n)!, here))) &&
+          atNode(n).some(
+            (c) => !own.has(c) && !sameStreet(r, roads.get(c)!) && rank(roads.get(c)!) >= rank(r),
+          ),
       );
       if (crossing) return null;
     }

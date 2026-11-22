@@ -46,6 +46,22 @@ describe("sectionChain", () => {
     expect(back / group[0].lengthM).toBeLessThan(1.2);
   });
 
+  test("stops at a divided-road junction whose crossing street meets at a nearby node", () => {
+    // At Rooseveltova the crossing street touches Velkomoravská's node with a lower-class piece; its main part
+    // meets 12 m away. No section may run through that junction.
+    const metres = (a: number[], b: number[]) =>
+      Math.hypot((a[0] - b[0]) * 72200, (a[1] - b[1]) * 111200);
+    const crossEnds = network.features
+      .filter((r) => r.properties.passenger && r.properties.name === "Rooseveltova")
+      .flatMap((r) => [r.geometry.coordinates[0], r.geometry.coordinates.at(-1)!]);
+    const byId = new Map(network.features.map((r) => [r.properties.id, r]));
+    for (const id of named("Velkomoravská")) {
+      const { forward } = topology.sectionChain(id)!;
+      for (const joint of forward.slice(1).map((e) => byId.get(e)!.geometry.coordinates[0]))
+        expect(Math.min(...crossEnds.map((p) => metres(p, joint)))).toBeGreaterThan(40);
+    }
+  });
+
   test("returns null for an unknown edge", () => {
     expect(topology.sectionChain("není-v-síti")).toBeNull();
   });
