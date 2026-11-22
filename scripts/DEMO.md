@@ -53,19 +53,23 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
 
 ## Performance budgets (`E2E_PERF=1 vp run e2e`, phone 390×844, 4× CPU, 10 Mbit/s, 90 ms)
 
-| Metric                                    | Budget      | Last measured (a45260b) |
-| ----------------------------------------- | ----------- | ----------------------- |
-| First control interactive                 | 2,5 s       | 1,2 s                   |
-| Map hit-testable                          | 3,5 s       | 2,4 s                   |
-| Hour switch (median)                      | 80 ms       | 71 ms                   |
-| Initial JS (entry + modulepreloads, gzip) | **560 KiB** | 624 KiB ✗               |
+| Metric                                            | Budget           | Last measured |
+| ------------------------------------------------- | ---------------- | ------------- |
+| First control interactive                         | 2,5 s            | 0,8 s         |
+| Map hit-testable (incl. MapLibre + data download) | 3,5 s            | 2,1 s         |
+| Hour switch (median)                              | 80 ms            | 59 ms         |
+| Initial JS (entry + modulepreloads, gzip)         | **420 KiB**      | 335 KiB       |
+| MapLibre + pmtiles + basemap style (lazy, gzip)   | — (in map-ready) | ≈ 315 KiB     |
 
-Why 560 and not the prototype's 420: the budget has to fit MapLibre + pmtiles + basemap style (≈ 295 KiB gzip,
-fixed, needed for the first paint), React (≈ 66), and what the MVP's first screen really needs and the prototype did
-not have: Base UI primitives, TanStack Router + Query and zod (≈ 100), plus the app shell and map package (≈ 60).
-That is ≈ 520 KiB; 40 KiB is headroom. The current 624 KiB still contains the secondary screens (wizard steps 2–3
-with react-hook-form and the calendar, Uzavírky, Podklady). Those must be loaded lazily (web, via the coordinator).
-Over budget means a slower first load on a phone, not a broken demo. The demo laptop loads from localhost.
+Why 420 still holds: MapLibre (≈ 300 KiB gzip) would not fit next to the MVP's React + Base UI + router + query + zod
+(≈ 335 KiB) on the first load. Since the map package loads MapLibre and the basemap style as dynamic imports, they
+are no longer startup JS. Their cost shows up in the map-ready time instead, which has its own 3,5 s budget. Keep
+`apps/web/vite.config.ts` free of chunk groups that match maplibre-gl/pmtiles/@protomaps or all of node_modules.
+Such a group is modulepreloaded again (+300 KiB at startup).
+
+Data: `network.geojson` + hourly base are ≈ 6,7 MB raw. The build writes `.br`/`.gz` copies, and both `vp preview`
+and the production API (patch via api) serve them: `network.geojson` is 4,1 MB → 233 KB brotli. Without that, map-ready is ≈ 5–6 s
+on the throttled phone.
 
 ## T − 15 min: offline checklist
 

@@ -17,21 +17,16 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Long-lived vendor chunks: they change far less often than the app and download in parallel with it
-        // (the entry modulepreloads them). This does not reduce the bytes needed for first paint; lazy routes do.
+        // MapLibre, pmtiles and the basemap style are dynamic imports in @uzavirky/map, and rolldown's default
+        // splitting keeps them out of the initial load. Do NOT add a group that matches them, or a catch-all
+        // node_modules "vendor" group: a group chunk that also holds a statically imported module (maplibre-gl.css,
+        // any shared dep) is modulepreloaded at startup again. Only React (static anyway) gets a long-lived chunk.
         codeSplitting: {
           groups: [
             {
-              name: "maplibre",
-              test: /node_modules[\\/](?:\.bun[\\/][^\\/]+[\\/]node_modules[\\/])?(maplibre-gl|pmtiles|@protomaps)[\\/]/,
-              priority: 20,
-            },
-            {
               name: "react",
-              test: /node_modules[\\/](?:\.bun[\\/][^\\/]+[\\/]node_modules[\\/])?(react|react-dom|scheduler)[\\/]/,
-              priority: 15,
+              test: /node_modules[\\/](?:\.bun[\\/][^\\/]+[\\/]node_modules[\\/])?(react|react-dom|scheduler)[\\/].*\.m?js$/,
             },
-            { name: "vendor", test: /node_modules[\\/]/, priority: 10 },
           ],
         },
       },
