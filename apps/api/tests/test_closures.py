@@ -62,19 +62,19 @@ def test_lifecycle_submit_decide_withdraw(client):
     sub = client.post(f"/api/closures/{cid}/submit", json={"note": "Podklady zaslány."}).json()
     assert sub["status"] == "pending"
     assert sub["ref_no"] == "VZOR-2027/0142"
-    assert sub["reviewer"]["name"] == "Statutární město Olomouc"
+    assert sub["reviewer"]["name"] == "Ředitelství silnic a dálnic"  # Hodolanská is a class I road (Stát)
+    assert sub["multi_owner"] is False
     assert client.patch(f"/api/closures/{cid}", json={"revision": sub["revision"], "title": "X"}).status_code == 409
 
-    login(client, "lucie-horakova")  # SSOK is not the reviewer of this closure
-    assert client.post(f"/api/closures/{cid}/decision", json={"result": "approved"}).status_code == 403
+    for other in ("petr-novak", "lucie-horakova"):  # not the reviewer of this closure
+        login(client, other)
+        assert client.post(f"/api/closures/{cid}/decision", json={"result": "approved"}).status_code == 403
+        queue = client.get("/api/closures", params={"reviewer": "me", "status": "pending"}).json()["items"]
+        assert cid not in [c["id"] for c in queue]
 
-    login(client, "petr-novak")
+    login(client, "tomas-kriz")
     queue = client.get("/api/closures", params={"reviewer": "me", "status": "pending"}).json()["items"]
-    assert {c["title"] for c in queue} == {
-        "Rekonstrukce plynovodu – Jeremenkova",
-        "Oprava kanalizace – Jeremenkova",
-        tylova["title"],
-    }
+    assert [c["title"] for c in queue] == [tylova["title"]]
     dec = client.post(
         f"/api/closures/{cid}/decision",
         # provenance fields in the body are ignored
@@ -85,7 +85,7 @@ def test_lifecycle_submit_decide_withdraw(client):
     assert body["status"] == "approved"
     assert body["time_label"] == "planned"
     assert body["decision"]["recorded_by"]["role"] == "reviewer"
-    assert body["decision"]["recorded_by"]["org"]["id"] == "mesto-olomouc"
+    assert body["decision"]["recorded_by"]["org"]["id"] == "rsd"
     assert body["decision"]["decided_on"] == "2027-04-12"
     assert [e["kind"] for e in body["history"]] == ["created", "submitted", "decided"]
 
@@ -163,3 +163,50 @@ def test_demo_draft_conflicts_with_pending_jeremenkova(client):
     assert 300 < found[0]["distance_m"] < 350
     assert found[0]["overlap_days"] == 10 and found[0]["first_overlap"] == "2027-05-10"
     assert client.post("/api/conflicts", json={**q, "days": [6, 7]}).json() == []
+
+
+def test_seeded_reviewers_follow_road_owner(client):
+    reviewers = {c["title"]: c["reviewer"]["short"] for c in client.get("/api/closures").json()["items"]}
+    assert reviewers == {
+        "Oprava povrchu vozovky – Holická": "SSOK",
+        "Výměna kabelového vedení – Velkomoravská": "ŘSD",
+        "Oprava chodníku a obrubníků – Palackého": "Město Olomouc",
+        "Oprava kanalizace – Jeremenkova": "Město Olomouc",
+        "Rekonstrukce plynovodu – Jeremenkova": "Město Olomouc",
+    }
+
+
+def test_describe_segments_reviewer_and_multi_owner(client, network):
+    def describe(edges):
+        return client.post("/api/segments/describe", json={"edges": edges}).json()
+
+    by_owner: dict[str, str] = {}
+    for e in network.edges.values():
+        by_owner.setdefault(e.owner, e.id)
+    stat, kraj, mesto, unknown = by_owner["stat"], by_owner["kraj"], by_owner["mesto"], by_owner["nezjisteno"]
+    assert describe([kraj, unknown])["reviewer"]["short"] == "SSOK"  # unknown owner ignored
+    assert describe([stat])["reviewer"]["short"] == "ŘSD"
+    assert describe([unknown])["reviewer"]["short"] == "Město Olomouc"
+    multi = describe([stat, mesto, unknown])
+    assert multi["multi_owner"] is True and multi["reviewer"]["short"] == "Město Olomouc"
+    assert describe([mesto, unknown])["multi_owner"] is False
+
+
+def test_multi_owner_closure_is_not_blocked(client, network):
+    by_owner: dict[str, str] = {}
+    for e in network.edges.values():
+        if e.road_class != "tram":
+            by_owner.setdefault(e.owner, e.id)
+    login(client, "jana-dvorakova")
+    body = {
+        "title": "Test – více vlastníků",
+        "edges": [by_owner["kraj"], by_owner["stat"]],
+        "date_from": "2027-06-01",
+        "date_to": "2027-06-02",
+        "hour_from": 8,
+        "hour_to": 16,
+    }
+    cid = client.post("/api/closures", json=body).json()["id"]
+    sub = client.post(f"/api/closures/{cid}/submit", json={})
+    assert sub.status_code == 200 and sub.json()["multi_owner"] is True
+    assert sub.json()["reviewer"]["short"] == "Město Olomouc"

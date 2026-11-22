@@ -65,7 +65,7 @@ All names, companies and contacts are fictional. Reference numbers use the `VZOR
 | 3 | Oprava chodníku a obrubníků – Palackého · Městská údržba Olomouc | approved (applicant, MMOL/OD/0790/2027) · VZOR-2027/0156 | 14. 6. – 30. 6. · Po–Pá · 8–16 | Město |
 | 4 | Rekonstrukce plynovodu – Jeremenkova · Plyn Hanácko | pending · VZOR-2027/0161 | 1. 7. – 15. 8. · Po–Pá · 7–17 | Město |
 | 5 | Oprava kanalizace – Jeremenkova · Kanalizace Hodolany | pending · VZOR-2027/0139 (D-13 conflict, about 327 m) | 10. 5. – 21. 5. · Po–Pá · 7–18 | Město |
-| 6 | Oprava vodovodu – Hodolanská · Stavby Haná | **draft**. Its first submit gets VZOR-2027/0142. | 3. 5. – 28. 5. · Po–Ne · 7–18 | Město |
+| 6 | Oprava vodovodu – Hodolanská · Stavby Haná | **draft**. Its first submit gets VZOR-2027/0142. | 3. 5. – 28. 5. · Po–Ne · 7–18 | ŘSD on submit (class I road) |
 
 SUMO edges are in `src/planner_api/seed.py`. The demo draft is row 3 of `apps/sim/DEMO-CANDIDATES.md`.
 
@@ -78,9 +78,12 @@ SUMO edges are in `src/planner_api/seed.py`. The demo draft is row 3 of `apps/si
   - The first decision wins; a second one gets 409.
   - An applicant recording a decision needs a č. j. and a date that isn't in the future.
 - **Edits.** `PATCH` needs `revision` in the body or `If-Match`; a stale revision gets 409.
-- **Road owners.** Owner per segment is data only (Stát · ŘSD / Kraj · SSOK / Město Olomouc / Účelová ·
-  jiný vlastník / Vlastník nezjištěn). Routing by owner and the multi-owner submit block are **on hold**:
-  `rules.reviewer_category()` currently sends every closure to Statutární město Olomouc.
+- **Road owners → reviewer** (`rules.reviewer_category()`). If the segments have one known owner, its reviewer gets the
+  closure: Město → Statutární město Olomouc, Kraj → SSOK, Stát → ŘSD.
+  - Segments without a reviewing owner (Vlastník nezjištěn, Účelová · jiný vlastník) are ignored.
+  - If no segment has a known owner, the closure goes to the city.
+  - Several known owners: on **hold**. The closure goes to the city and `multi_owner: true` is set, so the UI can show
+    "Úseky patří více vlastníkům". Submit is not blocked.
 - **Time labels.** Approved closures get `planned`, `active` or `ended` against the app's "today".
 - **Impact.** The dates of a closure (its range and days of the week) are grouped by day type (weekday, Saturday, or Sunday,
   with Czech public holidays counted as Sunday) and by the set of **approved** closures in force on that date. Pending

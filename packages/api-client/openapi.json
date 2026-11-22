@@ -170,6 +170,11 @@
             "title": "Length M",
             "type": "number"
           },
+          "multi_owner": {
+            "description": "several owners with a reviewer; the reviewer falls back to the city",
+            "title": "Multi Owner",
+            "type": "boolean"
+          },
           "net_sha256": {
             "title": "Net Sha256",
             "type": "string"
@@ -268,6 +273,7 @@
           "applicant",
           "reviewer",
           "owners",
+          "multi_owner",
           "decision",
           "history",
           "can",
@@ -1965,6 +1971,11 @@
             "title": "Length M",
             "type": "number"
           },
+          "multi_owner": {
+            "description": "UI: 'Úseky patří více vlastníkům' (submit is not blocked)",
+            "title": "Multi Owner",
+            "type": "boolean"
+          },
           "net_sha256": {
             "title": "Net Sha256",
             "type": "string"
@@ -1991,6 +2002,7 @@
           "length_m",
           "owners",
           "reviewer",
+          "multi_owner",
           "unknown_edges",
           "net_sha256"
         ],

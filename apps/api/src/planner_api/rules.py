@@ -33,14 +33,27 @@ def can_decide(user: models.User | None, c: models.Closure) -> bool:
     return c.status == "pending" and (is_owner(user, c) or is_reviewer(user, c))
 
 
+# Owner categories that have a reviewer organisation (Město → Statutární město Olomouc, Kraj → SSOK, Stát → ŘSD).
+REVIEWING_OWNERS: tuple[OwnerCategory, ...] = ("mesto", "kraj", "stat")
+FALLBACK_REVIEWER: OwnerCategory = "mesto"
+
+
+def multi_owner(network: Network, edges: list[str]) -> bool:
+    """The segments belong to more than one owner that has a reviewer ("Úseky patří více vlastníkům")."""
+    return len(set(network.owners(edges)) & set(REVIEWING_OWNERS)) > 1
+
+
 def reviewer_category(network: Network, edges: list[str]) -> OwnerCategory:
     """Owner category whose organisation reviews a closure on these edges.
 
-    HOLD (user decision pending): no routing or blocking by road owner yet. Every closure goes to the city
-    (Magistrát is the permit office for local roads). Owner per segment stays data only (`Network.owners`).
-    This is the single place to add owner-based routing and the multi-owner submit block later.
+    One known owner → its reviewer. Segments with no reviewing owner (Vlastník nezjištěn, Účelová · jiný vlastník)
+    are ignored when a known owner exists; none known → the city. Several known owners: HOLD (user decision pending)
+    → the city, flagged by `multi_owner`; submit is not blocked.
     """
-    return "mesto"
+    known = set(network.owners(edges)) & set(REVIEWING_OWNERS)
+    if len(known) == 1:
+        return known.pop()
+    return FALLBACK_REVIEWER
 
 
 def time_label(c: models.Closure, today: date) -> TimeLabel | None:
