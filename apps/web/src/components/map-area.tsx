@@ -29,15 +29,26 @@ const OLOMOUC: [number, number][] = [
 export function useToggleSection() {
   const { seg } = useAppSearch();
   const set = useSetSearch();
-  return (section: string) => {
-    const next = seg.includes(section) ? seg.filter((s) => s !== section) : [...seg, section];
+  /** Toggles a section, or with 'sections' the whole chain around it (removed when the clicked one is selected). */
+  return (section: string, sections: string[] = [section]) => {
+    const next = seg.includes(section)
+      ? seg.filter((s) => !sections.includes(s))
+      : [...seg, ...sections.filter((s) => !seg.includes(s))];
     set({ seg: next, step: 1, tab: "plan", mode: "doprava" });
   };
 }
 
 /** The shared MapLibre stage with traffic and draft layers; overlays are children. */
 export function MapArea({ children }: { children?: ReactNode }) {
-  const { network, index, base } = useMapData();
+  const { network, index, base, topo } = useMapData();
+  // A map click selects the section chain between cross streets (both directions); hover previews it.
+  const expand = useMemo(
+    () =>
+      topo && index
+        ? (s: string) => [...new Set((topo.sectionChain(s)?.edges ?? [s]).map(index.sectionId))]
+        : undefined,
+    [topo, index],
+  );
   const { hour, seg, mode } = useAppSearch();
   const phone = useIsPhone();
   const toggle = useToggleSection();
@@ -88,8 +99,9 @@ export function MapArea({ children }: { children?: ReactNode }) {
               mode: result.mode,
               muted: result.detoursOnly || planning,
               selected,
-              onSection: mode === "doprava" ? toggle : undefined,
+              onSection: mode === "doprava" ? (s: string) => toggle(s, expand?.(s)) : undefined,
               focus,
+              expand,
             }),
             entry(draft, { sections: selected }),
             ...(planned
@@ -112,6 +124,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
       selected,
       mode,
       focus,
+      expand,
       result.mode,
       result.detoursOnly,
       result.routes,
