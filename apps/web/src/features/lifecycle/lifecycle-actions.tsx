@@ -9,6 +9,7 @@ import { type Closure, unwrap } from "#lib/api";
 import { formatDateRange, formatWindow } from "#lib/format";
 import { useSetSearch } from "#lib/search";
 import { formatDays, SHARE_BLOCK_TEXT, shareBlock } from "./lifecycle";
+import { MultiOwnerNote } from "./reviewer-note";
 import { WithdrawAction } from "./withdraw";
 
 /** "3. 5. – 28. 5. 2027 · denně · 7:00–18:00" */
@@ -63,6 +64,7 @@ function DraftActions({ closure: c, days }: { closure: Closure; days: ImpactDay[
         </p>
       )}
       {c.reviewer && <p className="text-xs text-text-2">Posuzovatel: {c.reviewer.name}</p>}
+      <MultiOwnerNote closure={c} />
       {submit.isError && (
         <p role="alert" className="text-sm text-status-rejected">
           Sdílení se nepodařilo:{" "}
@@ -136,6 +138,7 @@ function Shared({ closure: c }: { closure: Closure }) {
           </>
         )}
       </dl>
+      <MultiOwnerNote closure={c} />
       <p className="flex gap-2 text-sm">
         <FileTextIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
         Podklady zašlete posuzovateli datovou schránkou nebo e-mailem – aplikace je neodesílá.

@@ -19,6 +19,7 @@ import { DayStatus, Kpi, pickDay } from "../../plan/step-impact";
 import { useMyClosures } from "./closures-tab";
 import { ApplicantDecision, DecisionRecord, ReviewerDecision } from "./decision";
 import { dayOf, eventLabel, formatDays, matchesFilter, provenance, type Role } from "./lifecycle";
+import { MultiOwnerNote } from "./reviewer-note";
 import { WithdrawAction } from "./withdraw";
 
 /** Closure detail in the Uzavírky tab: reviewer D-10, applicant D-12 (and pending / rejected / withdrawn). */
@@ -150,7 +151,14 @@ function Facts({ closure: c }: { closure: Closure }) {
     ["Žadatel", c.applicant.org.name],
   ];
   if (c.ref_no) rows.push(["Číslo žádosti", c.ref_no]);
-  if (c.reviewer) rows.push(["Posuzovatel", c.reviewer.name]);
+  if (c.reviewer)
+    rows.push([
+      "Posuzovatel",
+      <>
+        {c.reviewer.name}
+        <MultiOwnerNote closure={c} />
+      </>,
+    ]);
   if (c.decision?.reference) rows.push(["Č. j. rozhodnutí", c.decision.reference]);
   return (
     <div className="flex flex-col gap-2">

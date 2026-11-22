@@ -55,7 +55,7 @@ const DAY = {
   },
 };
 
-function server() {
+function server(extra: Record<string, unknown> = {}) {
   let who: keyof typeof USERS = "applicant";
   const decisionBodies: unknown[] = [];
   const c: Record<string, any> = {
@@ -92,6 +92,7 @@ function server() {
     ],
     created_at: "2027-04-12T08:00:00+02:00",
     updated_at: "2027-04-12T08:00:00+02:00",
+    ...extra,
   };
   const view = () => {
     const owner = who === "applicant";
@@ -183,6 +184,7 @@ test("applicant shares, reviewer approves, applicant sees who recorded the decis
   await expect(shared.getByTestId("ref-no")).toHaveText("VZOR-2027/0142");
   await expect(shared).toContainText("Statutární město Olomouc");
   await expect(shared).toContainText("datovou schránkou nebo e-mailem");
+  await expect(shared.getByTestId("multi-owner-note")).toHaveCount(0);
   await expect(page.getByText("Uzavírka je sdílena s posuzovatelem")).toBeVisible();
 
   // 2 · Reviewer: K posouzení → detail → Schváleno with č. j. and comment → confirm (D-09, D-10).
@@ -228,4 +230,20 @@ test("applicant shares, reviewer approves, applicant sees who recorded the decis
   await expect(detail.getByRole("button", { name: "Zaznamenat rozhodnutí" })).toHaveCount(0);
   await expect(detail.getByTestId("withdraw-closure")).toBeVisible();
   await expectNoSeriousA11yViolations(page);
+});
+
+test("sections of several road owners show a neutral note next to the fallback reviewer", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(LIVE_API, "uses the stateful API mock");
+  test.skip(isMobile, "the Uzavírky tab is desktop-only so far");
+  await server({ multi_owner: true }).install(page);
+  const seg = encodeURIComponent(JSON.stringify([EDGE]));
+  await page.goto(`/?tab=plan&closure=%22101%22&seg=${seg}&step=3&date=2027-05-03`);
+  const actions = page.getByTestId("draft-actions");
+  await expect(actions).toContainText("Posuzovatel: Statutární město Olomouc");
+  await expect(actions.getByTestId("multi-owner-note")).toHaveText("Úseky patří více vlastníkům");
+  // A neutral note, not a block: sharing stays available.
+  await expect(page.getByRole("button", { name: "Uložit a sdílet s posuzovatelem" })).toBeEnabled();
 });
