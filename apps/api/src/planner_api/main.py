@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import sessionmaker
@@ -24,12 +25,41 @@ mimetypes.add_type("application/geo+json", ".geojson")
 mimetypes.add_type("application/vnd.pmtiles", ".pmtiles")
 
 
+# The web build writes .br/.gz copies next to these (apps/web/precompressed.ts); never for .pmtiles (range requests).
+PRECOMPRESSED = (".js", ".css", ".html", ".svg", ".json", ".geojson")
+
+
 class SpaStaticFiles(StaticFiles):
-    """Built SPA: real files as is, any other non-API path falls back to index.html (client-side routing)."""
+    """Built SPA: real files as is (precompressed copy when the client accepts it); extension-less non-API paths fall
+    back to index.html (client-side routing)."""
+
+    def precompressed(self, path: str, scope) -> FileResponse | None:
+        if not path.endswith(PRECOMPRESSED):
+            return None
+        accept = dict(scope.get("headers") or []).get(b"accept-encoding", b"").decode("latin-1")
+        tokens = set()
+        for part in accept.split(","):
+            name, _, params = part.partition(";")
+            if params.replace(" ", "").lower() not in ("q=0", "q=0.0", "q=0.00", "q=0.000"):  # q=0 = refused
+                tokens.add(name.strip().lower())
+        for encoding, suffix in (("br", ".br"), ("gzip", ".gz")):
+            if encoding not in tokens:
+                continue
+            full, stat = self.lookup_path(path + suffix)
+            if stat is None:
+                continue
+            media = mimetypes.guess_type(path)[0] or "application/octet-stream"
+            return FileResponse(
+                full,
+                stat_result=stat,
+                media_type=media,
+                headers={"Content-Encoding": encoding, "Vary": "Accept-Encoding"},
+            )
+        return None
 
     async def get_response(self, path: str, scope):
         try:
-            response = await super().get_response(path, scope)
+            response = self.precompressed(path, scope) or await super().get_response(path, scope)
             if path.startswith("assets/") and response.status_code == 200:
                 # Vite emits content-hashed file names under assets/
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
@@ -37,7 +67,9 @@ class SpaStaticFiles(StaticFiles):
                 response.headers["Cache-Control"] = "no-cache"
             return response
         except StarletteHTTPException as e:
-            if e.status_code != 404 or path == "api" or path.startswith("api/"):
+            # Only client-side routes fall back: extension-less paths outside /api. A missing file
+            # (e.g. tiles/olomouc.pmtiles, data/x.json, assets/old-hash.js) stays a 404.
+            if e.status_code != 404 or path == "api" or path.startswith("api/") or "." in path.rsplit("/", 1)[-1]:
                 raise
             return await super().get_response("index.html", scope)
 
