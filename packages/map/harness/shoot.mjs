@@ -72,6 +72,16 @@ await page.evaluate(() =>
 );
 await page.waitForTimeout(1500);
 await page.screenshot({ path: out + "/detours.png" });
+await page.locator("input[name=only]").check();
+await page.evaluate(() => {
+  const map = document.querySelector("#map").__map;
+  const f = map.queryRenderedFeatures({ layers: ["detours-hit"] })[0];
+  if (f) map.setFeatureState({ source: "detours", id: f.properties.key }, { hover: true });
+  if (f) map.setFilter("detour-label", ["==", ["get", "key"], f.properties.key]);
+});
+await page.waitForTimeout(800);
+await page.screenshot({ path: out + "/detours-only.png" });
+await page.locator("input[name=only]").uncheck();
 await page.locator("input[name=geh]").check();
 await page.evaluate(() =>
   document.querySelector("#map").__map.jumpTo({ center: [17.26, 49.59], zoom: 13 }),

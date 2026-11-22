@@ -7,7 +7,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
-import * as maplibregl from "maplibre-gl";
+import type * as maplibregl from "maplibre-gl";
 import type {
   CameraOptions,
   GeoJSONSource,
@@ -25,6 +25,11 @@ import {
   slotMarker,
 } from "./basemap";
 import { type Described, type Entry, type HitLayer, type Pick, pickAt } from "./module";
+
+// MapLibre is most of the map's weight: it loads as its own chunk, fetched in parallel with the app from the start.
+let maplibreLoad: Promise<typeof import("./maplibre")> | null = null;
+const loadMaplibre = () => (maplibreLoad ??= import("./maplibre"));
+if (typeof window !== "undefined") void loadMaplibre();
 
 /** A screen's use of the shared map. */
 export interface StageView {
@@ -122,14 +127,20 @@ class Stage {
     el.dataset.ready = "false";
     el.dataset.idle = "false";
     const fit = { padding: this.padding(), maxZoom: 15 };
-    if (!this.map) this.create(view, fit);
-    else {
+    if (!this.map) {
+      void this.create();
+      return;
+    } else {
       // Detached, the map measured itself as 0×0.
       this.map.resize();
       const camera = this.cameras.get(view.id);
       if (camera) this.map.jumpTo(camera);
       else this.map.fitBounds(bounds(view.bounds), { ...fit, duration: 0 });
     }
+    this.applyView(view);
+  }
+
+  private applyView(view: StageView) {
     if (!this.map) return;
     if (view.doubleClickZoom === false) this.map.doubleClickZoom.disable();
     else this.map.doubleClickZoom.enable();
@@ -171,7 +182,27 @@ class Stage {
     });
   }
 
-  private create(view: StageView, fit: { padding: PaddingOptions; maxZoom: number }) {
+  private creating = false;
+  private async create() {
+    if (this.creating) return;
+    this.creating = true;
+    let maplibregl: typeof import("maplibre-gl");
+    try {
+      ({ maplibregl } = await loadMaplibre());
+    } catch {
+      this.creating = false;
+      maplibreLoad = null;
+      this.error = "Mapu se nepodařilo načíst";
+      this.notify();
+      return;
+    }
+    // The screen may have changed (or left) while MapLibre loaded: build for the one attached now.
+    const view = this.view;
+    if (!view || !this.element.isConnected) {
+      this.creating = false;
+      return;
+    }
+    const fit = { padding: this.padding(), maxZoom: 15 };
     let map: maplibregl.Map;
     try {
       map = new maplibregl.Map({
@@ -190,6 +221,7 @@ class Stage {
       return;
     }
     this.map = map;
+    this.applyView(view);
     (this.element as HTMLDivElement & { __map?: maplibregl.Map }).__map = map;
     this.element.append(this.readoutElement);
     // Responsive (not compact): the OpenStreetMap credit stays visible (OSMF attribution guideline).

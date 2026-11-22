@@ -1,15 +1,12 @@
-import * as maplibregl from "maplibre-gl";
-import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
-import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import { Protocol } from "pmtiles";
-import { type Flavor, layers as basemapLayers, namedFlavor } from "@protomaps/basemaps";
+import type {
+  LayerSpecification,
+  LngLatBoundsLike,
+  Map as MlMap,
+  StyleSpecification,
+} from "maplibre-gl";
 import arimoLatin from "@fontsource/arimo/files/arimo-latin-400-normal.woff2?url";
 import arimoLatinExt from "@fontsource/arimo/files/arimo-latin-ext-400-normal.woff2?url";
 import { TOKENS } from "./tokens";
-
-// MapLibre locates its worker relative to its own module, which Vite relocates; point it at the bundled worker.
-maplibregl.setWorkerUrl(maplibreWorkerUrl);
-maplibregl.addProtocol("pmtiles", new Protocol().tile);
 
 /**
  * Empty markers that keep the stack in the design's order (dev notes "Pořadí vrstev mapy"): basemap fills,
@@ -37,7 +34,7 @@ const marker = (id: string): LayerSpecification => ({
 export const ATTRIBUTION =
   '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© přispěvatelé OpenStreetMap</a>';
 
-const absolute = (url: string) => new URL(url, location.href).href;
+export const absolute = (url: string) => new URL(url, location.href).href;
 
 /**
  * The style the map starts with: land colour and slot markers only, so operational layers never wait for tiles.
@@ -71,86 +68,13 @@ export const CZECH_CONTROLS: Record<string, string> = {
   "Popup.Close": "Zavřít",
 };
 
-const muted = "#EDEEE9",
-  neutral = "#EFEFED",
-  casing = "#E2E2DF";
-const FLAVOR: Flavor = {
-  ...namedFlavor("light"),
-  background: TOKENS.land,
-  earth: TOKENS.land,
-  water: TOKENS.water,
-  buildings: TOKENS.building,
-  park_a: muted,
-  park_b: muted,
-  wood_a: muted,
-  wood_b: muted,
-  scrub_a: "#EFF0EC",
-  scrub_b: "#EFF0EC",
-  zoo: muted,
-  industrial: neutral,
-  aerodrome: neutral,
-  military: neutral,
-  hospital: "#F1F0EE",
-  school: "#F1F0EE",
-  pedestrian: "#F7F7F5",
-  sand: "#F1F0EC",
-  beach: "#F1F0EC",
-  glacier: "#F7F7F7",
-  runway: "#E8E8E6",
-  pier: TOKENS.land,
-  other: TOKENS.road,
-  minor_service: TOKENS.road,
-  minor_a: TOKENS.road,
-  minor_b: TOKENS.road,
-  link: TOKENS.road,
-  major: TOKENS.road,
-  highway: TOKENS.road,
-  minor_casing: "#E9E9E6",
-  minor_service_casing: "#E9E9E6",
-  link_casing: casing,
-  major_casing_early: casing,
-  major_casing_late: casing,
-  highway_casing_early: "#DCDCD9",
-  highway_casing_late: "#DCDCD9",
-  roads_label_minor: TOKENS.label,
-  roads_label_major: TOKENS.label,
-  roads_label_minor_halo: TOKENS.white,
-  roads_label_major_halo: TOKENS.white,
-  city_label: TOKENS.label,
-  subplace_label: TOKENS.label,
-  state_label: "#737373",
-  country_label: "#737373",
-  address_label: "#737373",
-  ocean_label: "#737373",
-};
-// Icon layers would need a sprite; the planner does not use points of interest or route shields.
-const DROP = new Set(["pois", "roads_shields", "roads_oneway"]);
-
-/** The basemap source and layers (Protomaps schema, Czech names, design colours). */
-export function basemapParts(tilesUrl: string) {
-  const source = {
-    type: "vector" as const,
-    url: "pmtiles://" + absolute(tilesUrl),
-    attribution: ATTRIBUTION,
-  };
-  const layers = basemapLayers("basemap", FLAVOR, { lang: "cs" })
-    .filter((l) => !DROP.has(l.id))
-    .map((l) => {
-      const copy = { ...l, id: "basemap:" + l.id } as LayerSpecification;
-      if (copy.type === "symbol") {
-        const { "icon-image": _icon, ...layout } = copy.layout ?? {};
-        copy.layout = { ...layout, "text-font": ["Arimo"] };
-      }
-      return copy;
-    });
-  return { source, layers };
-}
-
 /**
  * Adds the basemap around the slot markers. Resolves false when the tile archive cannot be read
  * (the map then stays plain, design D-20).
  */
-export async function installBasemap(map: maplibregl.Map, tilesUrl: string) {
+export async function installBasemap(map: MlMap, tilesUrl: string) {
+  // The Protomaps style and the PMTiles reader are not needed for first paint: loaded with the tile check.
+  const style = import("./basemap-style");
   try {
     const head = await fetch(absolute(tilesUrl), {
       headers: { Range: "bytes=0-126" },
@@ -160,13 +84,27 @@ export async function installBasemap(map: maplibregl.Map, tilesUrl: string) {
   } catch {
     return false;
   }
-  const { source, layers } = basemapParts(tilesUrl);
+  let parts;
+  try {
+    parts = (await style).basemapParts(tilesUrl);
+  } catch {
+    return false;
+  }
+  const { source, layers } = parts;
   map.addSource("basemap", source);
   for (const layer of layers)
     map.addLayer(layer, layer.type === "symbol" ? SLOT.top : SLOT.overlays);
   return true;
 }
 
-export function bounds(points: [number, number][]) {
-  return points.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(points[0], points[0]));
+export function bounds(points: [number, number][]): LngLatBoundsLike {
+  let [w, s] = points[0],
+    [e, n] = points[0];
+  for (const [x, y] of points) {
+    w = Math.min(w, x);
+    e = Math.max(e, x);
+    s = Math.min(s, y);
+    n = Math.max(n, y);
+  }
+  return [w, s, e, n];
 }

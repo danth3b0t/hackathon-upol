@@ -17,6 +17,8 @@ import {
   useProjected,
   plannedModule,
   LegendSwatch,
+  DETOUR_CATEGORIES,
+  detoursLegend,
   detoursModule,
   detourRoutes,
   gehModule,
@@ -88,6 +90,7 @@ function App() {
     detours: true,
     geh: false,
     buildings: false,
+    only: false,
   });
   const [detourResult, setDetourResult] = useState<DetourResultLike | null>(null);
   const [geh, setGeh] = useState<GehCounter[]>([]);
@@ -104,7 +107,10 @@ function App() {
   const detours_ = useMemo(() => detoursModule(), []);
   const geh_ = useMemo(() => gehModule(), []);
   const buildings_ = useMemo(() => buildingsModule(), []);
-  const routes = useMemo(() => detourRoutes(detourResult, "car"), [detourResult]);
+  const routes = useMemo(
+    () => DETOUR_CATEGORIES.flatMap((c) => detourRoutes(detourResult, c.id, 0)),
+    [detourResult],
+  );
   const closures = useMemo<PlannedClosure[]>(() => {
     const idx = index0(network);
     if (!idx) return [];
@@ -155,7 +161,7 @@ function App() {
   const modules =
     traffic_ && draft
       ? [
-          entry(traffic_, { readings, mode, selected, onSection: toggle }),
+          entry(traffic_, { readings, mode, selected, onSection: toggle, hidden: extra.only }),
           entry(draft, { sections: selected }),
           ...(extra.planned && planned_ ? [entry(planned_, { closures, date: "2027-05-10" })] : []),
           ...(extra.detours
@@ -165,11 +171,16 @@ function App() {
           entry(buildings_, { enabled: extra.buildings }),
         ]
       : [];
-  const legend = legendFor(mode, {
-    draft: selected.size > 0,
-    planned: extra.planned,
-    detours: extra.detours && routes.length > 0,
-  });
+  const legend = extra.only
+    ? detoursLegend(
+        routes.map((r) => ({ route: r.route, label: DETOUR_CATEGORIES[r.route - 1].label })),
+        { draft: selected.size > 0 },
+      )
+    : legendFor(mode, {
+        draft: selected.size > 0,
+        planned: extra.planned,
+        detours: extra.detours && routes.length > 0,
+      });
   return (
     <div id="stage">
       <MapStage view={VIEW} modules={modules}>
@@ -195,7 +206,7 @@ function App() {
             Změna
           </label>
           <span>Vybráno úseků: {selected.size}</span>
-          {(["planned", "detours", "geh", "buildings"] as const).map((k) => (
+          {(["planned", "detours", "geh", "buildings", "only"] as const).map((k) => (
             <label key={k}>
               <input
                 type="checkbox"
@@ -232,7 +243,7 @@ function App() {
           )}
           {legend.rows.map((r) => (
             <div className="row" key={r.label}>
-              <LegendSwatch kind={r.kind} />
+              <LegendSwatch kind={r.kind} route={r.route} />
               {r.label}
             </div>
           ))}
