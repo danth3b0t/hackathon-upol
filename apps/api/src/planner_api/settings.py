@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     network_path: Path = REPO_ROOT / "apps" / "sim" / "public" / "data" / "network.geojson"
     owners_csv: Path = API_ROOT / "data" / "closure-authority-olomouc.csv"
     sim_dir: Path = REPO_ROOT / "apps" / "sim" / "pipeline"
-    # "subprocess" runs the simulation CLI; "fake" returns a synthetic result (dev/tests until the CLI lands)
+    # "subprocess" runs the simulation CLI; "fake" returns a synthetic result (UI work without SUMO)
     sim_runner: str = "subprocess"
     impact_slots: int = 3
     web_dist: Path | None = REPO_ROOT / "apps" / "web" / "dist"  # served at / when it exists (production build)

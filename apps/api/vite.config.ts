@@ -17,7 +17,7 @@ export default defineConfig({
       // Production mode: the API serves the built SPA (apps/web/dist) on API_PORT, no reload.
       serve: {
         command: guard(
-          'PLANNER_WEB_DIST="$(cd ../web/dist && pwd)" exec uv run uvicorn --factory planner_api.main:app --host "${API_HOST:-127.0.0.1}" --port "${API_PORT:-8780}"',
+          'PLANNER_ENV="${PLANNER_ENV:-demo}" PLANNER_DEMO_LOGIN="${PLANNER_DEMO_LOGIN:-1}" PLANNER_WEB_DIST="$(cd ../web/dist && pwd)" exec uv run uvicorn --factory planner_api.main:app --host "${API_HOST:-127.0.0.1}" --port "${API_PORT:-8780}"',
         ),
         dependsOn: ["@uzavirky/web#build"],
         cache: false,
