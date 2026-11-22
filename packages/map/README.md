@@ -75,7 +75,8 @@ and `<LegendSwatch kind={row.kind} route={row.route} />`. Hovering a route (map 
 
 - `topo.sectionChain(edgeId)` → `{ forward, backward, edges } | null`: the section around an edge – consecutive edges of
   the same street (unnamed roads: same class) connected end to end, up to a junction with another street of the same
-  or higher class (meeting within 20 m – big junctions are several SUMO nodes), a fork, or the street's end. `forward` is ordered in the given edge's travel direction; `backward`
+  or higher class or of class tertiary or higher (incl. interchange ramps ≥ 100 m; meeting within 20 m – big
+  junctions are several SUMO nodes), a fork, or the street's end. `forward` is ordered in the given edge's travel direction; `backward`
   holds the opposite directions (id twin `-id`/`id`, else an edge running back between the same ends within 15 m).
   Use it for a map click (select the section) and for "Uzavřít navazující úseky" (chain of each neighbouring section).
 - `topo.groupEdges(edgeIds)` → `EdgeGroup[]`: the selection grouped into connected runs of one street:
