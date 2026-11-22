@@ -11,27 +11,32 @@ Ranking: results without a D-16/D-16b warning first, then by Δ veh·h.
 
 | # | Street | Section (cross streets at the ends) | Length | SUMO edges | Exposure | Δ veh·h | Lost (h) | +Teleports | Flags | Top 3 affected streets (Δ veh/h, window mean) | Result key |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Wolkerova | Havlíčkova, Marie Pospíšilové → Havlíčkova, Marie Pospíšilové | 160 m | `1418051981#0 1418072716` | 9059 | +278.5 | 58 (10.9) | 0 | – | Albertova +269; Štítného +239; Hněvotínská +186 | `0016803cfc10dff4` |
+| 1 | Wolkerova (jeden blok) | blok u křižovatky Havlíčkova / Marie Pospíšilové | 80 m | `1418051981#0 1418072716` | 9059 | +278.5 | 58 (10.9) | 0 | – | Albertova +269; Štítného +239; Hněvotínská +186 | `0016803cfc10dff4` |
 | 2 | Holická | Přichystalova → – | 157 m | `-1470123652#0 -1530810897 -243043808 243043810 1470123652#0 1378725603 243043808` | 29502 | +234.5 | 55 (11.4) | 9 | – | Tovární +299; Přerovská +295; Sladkovského −277 | `1123e0896a7bcf39` |
 | 3 | Hodolanská | Divišova, Dr. Milady Horákové → Farského, Rejskova | 382 m | `1036680350 1036680351 1036596968#0 1036596968#1` | 14126 | +65.2 | 12 (2.4) | 4 | – | Lipenská −259; Dr. Milady Horákové −200; Tovární +196 | `252a4502e4316e1e` |
 | 4 | Jeremenkova | Pasteurova, Černá cesta → Dr. Milady Horákové | 313 m | `-1328221160 -1581273136#1 1328221160 1581273136#1` | 3227 | +37.8 | 16 (3.4) | 3 | – | tř. Kosmonautů −68; Smetanova −53; Pasteurova +43 | `dcc020fbab734594` |
-| 5 | Havlíčkova | Vídeňská, tř. Spojenců → Marie Pospíšilové, Wolkerova | 283 m | `1418051979#1 1418051983 1418051980 1441982931` | 16746 | +463.0 | 3397 (445.7) | 89 | D-16 | Wolkerova −252; Brněnská −154; 17. listopadu −151 | `83d54200db2d1013` |
-| 6 | Velkomoravská | – → – | 222 m | `4258713#0 4258713#2 4261242#1` | 11643 | +124.0 | 63 (13.5) | 5 | D-16 | Wolkerova +274; tř. Svobody +241; Brněnská −214 | `3e6b269be4c7954f` |
-| 7 | Palackého | Hynaisova → Hynaisova | 202 m | `1417870038 1417870034 1431125355 1431125354 1430970425` | 12461 | +89.8 | 2198 (278.6) | 36 | D-16 | Litovelská −350; tř. Míru −243; Hynaisova −236 | `01c5e296b8f72a7a` |
-| 8 | Dobrovského | Jiřího z Poděbrad, Komenského → Dlouhá | 369 m | `-284271078 22818862#1` | 9258 | +81.1 | 73 (17.6) | 6 | D-16 | Hanáckého pluku +297; Koželužská +297; Pekární +297 | `87d01c9d4336aec6` |
-| 9 | 17. listopadu | – → Šmeralova | 234 m | `1422016591 -4480582#1 4480582#1` | 10086 | +68.1 | 63 (16.9) | 4 | D-16 | Husova −214; tř. Kosmonautů +155; Polská −133 | `ab4648ccd6659d7e` |
-| 10 | Polská | tř. Svobody → Rooseveltova | 213 m | `328368280#0 1546216664 1546216663 1546216662 1358398110#0 -1546216665 -1546216663 -1546216662 -1358398110#0` | 35556 | +48.8 | 1490 (196.0) | 4 | D-16 | tř. Svobody −206; Rooseveltova −204; Schweitzerova −163 | `e7a76073d88a6783` |
-| 11 | Masarykova třída | Blahoslavova → Dr. Milady Horákové | 198 m | `1418063837 1418063819#1 1418063819#4 1418063824#3 1418063877#1` | 4278 | +11.9 | 267 (4.2) | 3 | D-16 | Dr. Milady Horákové −94; Komenského +88; Pasteurova +88 | `41881cff065b9e2c` |
-| 12 | tř. Svobody | Barvířská, Bezručova → Havlíčkova, Pavelčákova | 173 m | `167475599#1 167475599#2 1420831456 255426877#0 1354184851#0` | 10585 | +7.5 | 22 (5.7) | 2 | D-16 | nám. Národních hrdinů −145; Krapkova +143; Havlíčkova −107 | `e9ca92081895f350` |
-| 13 | tř. Kosmonautů | – → 17. listopadu, Wittgensteinova | 220 m | `8073607 1422016600 1422016582 1434615390` | 3929 | −17.1 | 279 (47.0) | 4 | D-16 | Tovární +88; Vejdovského +86; Wittgensteinova +81 | `3443b5fc69727255` |
+| 5 | Wolkerova | Eduarda Hamburgera → Havlíčkova, Marie Pospíšilové | 266 m | `1418051982#2 1418072716 1418051981#0` | 13023 | +829.8 | 1184 (167.1) | 66 | D-16 | Albertova +270; Štítného +238; Hněvotínská +182 | `77de1bac4dc3fbde` |
+| 6 | Havlíčkova | Vídeňská, tř. Spojenců → Marie Pospíšilové, Wolkerova | 283 m | `1418051979#1 1418051983 1418051980 1441982931` | 16746 | +463.0 | 3397 (445.7) | 89 | D-16 | Wolkerova −252; Brněnská −154; 17. listopadu −151 | `83d54200db2d1013` |
+| 7 | Velkomoravská | – → – | 222 m | `4258713#0 4258713#2 4261242#1` | 11643 | +124.0 | 63 (13.5) | 5 | D-16 | Wolkerova +274; tř. Svobody +241; Brněnská −214 | `3e6b269be4c7954f` |
+| 8 | Palackého | – → Hynaisova | 253 m | `1417870032 1417870034 1431125355 1431125354 1430970425 1417870038` | 13006 | +89.8 | 2198 (278.6) | 36 | D-16 | Litovelská −350; tř. Míru −243; Hynaisova −236 | `5bf8b0dd57da75f4` |
+| 9 | Dobrovského | Jiřího z Poděbrad, Komenského → Dlouhá | 369 m | `-284271078 22818862#1` | 9258 | +81.1 | 73 (17.6) | 6 | D-16 | Hanáckého pluku +297; Koželužská +297; Pekární +297 | `87d01c9d4336aec6` |
+| 10 | 17. listopadu | – → Šmeralova | 234 m | `1422016591 -4480582#1 4480582#1` | 10086 | +68.1 | 63 (16.9) | 4 | D-16 | Husova −214; tř. Kosmonautů +155; Polská −133 | `ab4648ccd6659d7e` |
+| 11 | Polská | tř. Svobody → Rooseveltova | 213 m | `328368280#0 1546216664 1546216663 1546216662 1358398110#0 -1546216665 -1546216663 -1546216662 -1358398110#0` | 35556 | +48.8 | 1490 (196.0) | 4 | D-16 | tř. Svobody −206; Rooseveltova −204; Schweitzerova −163 | `e7a76073d88a6783` |
+| 12 | Masarykova třída | Blahoslavova → Dr. Milady Horákové | 198 m | `1418063837 1418063819#1 1418063819#4 1418063824#3 1418063877#1` | 4278 | +11.9 | 267 (4.2) | 3 | D-16 | Dr. Milady Horákové −94; Komenského +88; Pasteurova +88 | `41881cff065b9e2c` |
+| 13 | tř. Svobody | Barvířská, Bezručova → Havlíčkova, Pavelčákova | 173 m | `167475599#1 167475599#2 1420831456 255426877#0 1354184851#0` | 10585 | +7.5 | 22 (5.7) | 2 | D-16 | nám. Národních hrdinů −145; Krapkova +143; Havlíčkova −107 | `e9ca92081895f350` |
+| 14 | tř. Kosmonautů | – → 17. listopadu, Wittgensteinova | 220 m | `8073607 1422016600 1422016582 1434615390` | 3929 | −17.1 | 279 (47.0) | 4 | D-16 | Tovární +88; Vejdovského +86; Wittgensteinova +81 | `3443b5fc69727255` |
 
 ## Recommendation
 
-1. **Wolkerova** (row 1): +278.5 veh·h, no warning, a believable story (traffic shifts to Albertova, Štítného and
-   Hněvotínská), only 160 m. Use it as the demo draft. It does not overlap any seeded closure.
-2. **Hodolanská** (row 3): +65.2 veh·h, clean, if a smaller impact is wanted.
-3. Holická (row 2) has a larger impact but is the approved background closure of the D-07 story; Jeremenkova (row 4)
-   is already the pending seed closure.
+Lengths are measured in one direction; both directions are closed unless the edge list shows otherwise.
+
+1. **Hodolanská** (row 3), 382 m from Divišova/Dr. Milady Horákové to Farského/Rejskova: +65.2 veh·h, no warning,
+   12 lost trips. It meets the 100–400 m brief and overlaps no seeded closure. **Recommended demo draft.**
+2. **Wolkerova, one block** (row 1), about 80 m by direction at the Havlíčkova/Marie Pospíšilové junction: +278.5
+   veh·h, no warning, and a vivid shift to Albertova, Štítného and Hněvotínská. Shorter than 100 m, so the closure
+   reads as a junction block. Pick it if a stronger number matters more.
+3. Holická (row 2) is already the approved background closure of the D-07 story, and Jeremenkova (row 4) is the
+   pending seed. A longer Wolkerova section (row 5, 266 m) trips D-16 (1,184 lost trips).
 
 Runtime: 70–95 s per day-run with three in parallel (control cached).
 
