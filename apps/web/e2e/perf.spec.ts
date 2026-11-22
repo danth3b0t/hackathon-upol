@@ -3,8 +3,8 @@ import { gzipSync } from "node:zlib";
 import { expect, test } from "./fixtures.ts";
 
 // Ported from closure-simulator/e2e/perf.spec.ts with the prototype's budgets (slow phone, fresh profile).
-// FIXME until packages/map lands: it needs a hit-testable "roads" layer on the map exposed as #map.__map,
-// a street search input and the hour slider (#sim-hour, data-testid="hour"). Adjust selectors to the real UI then.
+// Uses the map package's test hooks (#map.__map, layer "traffic-hit", feature state on source "roads") and the
+// phone hour stepper ("Další hodina"). "main JS" = entry + every chunk it modulepreloads.
 const BUDGET = { searchReadyMs: 2500, pickReadyMs: 3500, hourSwitchMs: 80, mainJsGzipKb: 420 };
 const MAP_READY = process.env.E2E_PERF === "1";
 
@@ -18,10 +18,10 @@ type MlMap = {
 type Base = { edges: string[]; flow: number[][] };
 
 const base = JSON.parse(
-  readFileSync(new URL("../public/data/traffic/base.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../public/data/traffic/base-wd.json", import.meta.url), "utf8"),
 ) as Base;
 const hours = [8, 9, 10, 11, 12];
-// The busiest edge at 07:00 whose flow differs in every switched hour: the map must show the new hour.
+// Default date (Po 3. 5. 2027) = weekday base. The busiest edge at 07:00 whose flow differs in every switched hour: the map must show the new hour.
 const sample = base.edges
   .map((id, i) => ({ id, flow: base.flow[i]! }))
   .filter((e) => hours.every((h) => e.flow[h] !== e.flow[h - 1]))
@@ -55,7 +55,8 @@ test("planner meets its load and hour-switch budgets on a throttled phone", asyn
   await page.goto("/");
   const searchReady = (await (
     await page.waitForFunction(
-      () => !!document.querySelector("input[type=search]") && performance.now(),
+      // Phone: the collapsed sheet's first control (the street search lives in the expanded sheet).
+      () => !!document.querySelector('button[aria-label="Další hodina"]') && performance.now(),
       null,
       { polling: "raf", timeout: 60_000 },
     )
@@ -66,8 +67,8 @@ test("planner meets its load and hour-switch budgets on a throttled phone", asyn
         const map = (document.querySelector("#map") as (HTMLElement & { __map?: MlMap }) | null)
           ?.__map;
         return (
-          !!map?.getLayer("roads-hit") &&
-          map.queryRenderedFeatures({ layers: ["roads-hit"] }).length > 0 &&
+          !!map?.getLayer("traffic-hit") &&
+          map.queryRenderedFeatures({ layers: ["traffic-hit"] }).length > 0 &&
           performance.now()
         );
       },
@@ -77,19 +78,18 @@ test("planner meets its load and hour-switch budgets on a throttled phone", asyn
   ).jsonValue()) as number;
 
   const switches: number[] = [];
-  const slider = page.getByRole("slider");
-  await slider.focus();
+  const next = page.getByRole("button", { name: "Další hodina" });
   for (const h of hours) {
     const measured = page.evaluate(
       ({ edge, flow }) =>
         new Promise<number>((resolve) => {
           const map = (document.querySelector("#map") as HTMLElement & { __map: MlMap }).__map;
-          const input = document.querySelector("#sim-hour")!;
-          input.addEventListener(
-            "keydown",
+          const button = document.querySelector('button[aria-label="Další hodina"]')!;
+          button.addEventListener(
+            "click",
             () => {
               const t0 = performance.now();
-              // From the key press until the map has drawn a frame with the new hour's state.
+              // From the click until the map has drawn a frame with the new hour's state.
               const poll = () =>
                 map.getFeatureState({ source: "roads", id: edge }).flow === flow
                   ? map.once("render", () => resolve(performance.now() - t0))
@@ -101,21 +101,28 @@ test("planner meets its load and hour-switch budgets on a throttled phone", asyn
         }),
       { edge: sample.id, flow: sample.flow[h]! },
     );
-    await slider.press("ArrowRight");
+    await next.click();
     switches.push(await measured);
   }
-  await expect(page.getByTestId("hour")).toHaveText("12:00–13:00");
+  await expect(page).toHaveURL(/[?&]hour=12(&|$)/);
 
   const html = readFileSync("dist/index.html", "utf8");
-  const main = "dist" + html.match(/<script type="module" crossorigin src="([^"]+)"/)![1];
+  // Initial JS = the entry plus every chunk it modulepreloads (vendor chunks split out still load at startup).
+  const initial = [
+    ...html.matchAll(
+      /<(?:script type="module"|link rel="modulepreload") crossorigin (?:src|href)="([^"]+\.js)"/g,
+    ),
+  ].map((m) => "dist" + m[1]);
+  const size = (f: (file: string) => number) =>
+    Math.round(initial.reduce((n, file) => n + f(file), 0) / 1024);
   const sorted = [...switches].sort((a, b) => a - b);
   const metrics = {
     searchReadyMs: Math.round(searchReady),
     pickReadyMs: Math.round(pickReady),
     hourSwitchMs: Math.round(sorted[Math.floor(sorted.length / 2)]!),
     hourSwitchMaxMs: Math.round(sorted.at(-1)!),
-    mainJsKb: Math.round(statSync(main).size / 1024),
-    mainJsGzipKb: Math.round(gzipSync(readFileSync(main)).length / 1024),
+    mainJsKb: size((file) => statSync(file).size),
+    mainJsGzipKb: size((file) => gzipSync(readFileSync(file)).length),
   };
   console.log("perf", JSON.stringify(metrics));
   await testInfo.attach("metrics", {
