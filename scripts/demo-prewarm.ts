@@ -164,13 +164,21 @@ async function detourFor(c: Closure): Promise<boolean> {
   return errors.length === 0;
 }
 
-const detours = values["skip-detours"]
-  ? Promise.resolve([])
-  : (async () => {
-      const ok: boolean[] = [];
-      for (const c of visible.values()) ok.push(await detourFor(c));
-      return ok;
-    })();
+// The API keeps a 503 placeholder at /api/detours/status until the detours router is mounted.
+const detoursUp =
+  values["skip-detours"] || (await anon.call("GET", "/api/detours/status")).status !== 503;
+if (!detoursUp) {
+  failed++;
+  console.error("detours: not available in this API (GET /api/detours/status → 503); skipped");
+}
+const detours =
+  values["skip-detours"] || !detoursUp
+    ? Promise.resolve([])
+    : (async () => {
+        const ok: boolean[] = [];
+        for (const c of visible.values()) ok.push(await detourFor(c));
+        return ok;
+      })();
 
 for (const { s, job } of started.values()) {
   const end = await waitFor(s, job);
