@@ -223,7 +223,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
         <DayStatus day={day} loading={days.isLoading} />
       )}
       {s && <Kpi summary={s} />}
-      <DetourList />
+      <DetourList runKey={day?.status === "done" ? day.key : null} />
       {view !== "objizdky" && s && s.streets.length > 0 && (
         <Collapsible data-testid="top-changes" className="border-b border-divider">
           <CollapsibleTrigger className="flex h-11 w-full items-center justify-between text-sm font-bold">
