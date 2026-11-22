@@ -21,6 +21,7 @@ import {
   formatSigned,
   formatWindow,
   withUnit,
+  plural,
 } from "#lib/format";
 import { useReducedMotion } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
@@ -178,7 +179,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
         value={[view]}
         onValueChange={(v) => v[0] && set({ view: v[0] as typeof view })}
         spacing={0}
-        className="h-11 w-full rounded-lg bg-surface-tint p-1"
+        className="h-[52px] w-full rounded-lg bg-surface-tint p-1"
       >
         {[
           ["celkovy", "Celkový provoz"],
@@ -188,7 +189,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
           <ToggleGroupItem
             key={v}
             value={v!}
-            className="h-9 min-h-9 flex-1 rounded-md! text-sm font-normal text-foreground data-[pressed]:bg-foreground data-[pressed]:font-bold data-[pressed]:text-white"
+            className="h-11 min-h-11 flex-1 rounded-md! text-sm font-normal text-foreground data-[pressed]:bg-foreground data-[pressed]:font-bold data-[pressed]:text-white"
           >
             {l}
           </ToggleGroupItem>
@@ -289,7 +290,8 @@ export function Kpi({ summary: s }: { summary: NonNullable<ImpactDay["summary"]>
         className="flex gap-2 rounded-lg border border-status-pending bg-status-pending-bg p-3 text-sm font-bold text-status-pending"
       >
         <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-        {s.lost} cest nezačalo – součet času nelze vykládat jako úsporu
+        {plural(s.lost, ["cesta nezačala", "cesty nezačaly", "cest nezačalo"])} – součet času nelze
+        vykládat jako úsporu
       </div>
     );
   if (s.veh_hours_delta == null) return null;

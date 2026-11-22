@@ -37,7 +37,17 @@ export function DatePicker({ excludeId }: { excludeId?: number }) {
         <span>{formatDateWithWeekday(date)}</span>
         {open ? <ChevronUpIcon aria-hidden /> : <ChevronDownIcon aria-hidden />}
       </PopoverTrigger>
-      <PopoverContent side="top" align="start" className="w-auto p-2">
+      <PopoverContent
+        side="top"
+        align="start"
+        className="w-auto p-2"
+        // Focus starts on the selected day, not the month navigation.
+        initialFocus={() =>
+          document.querySelector<HTMLElement>(
+            "[data-slot=popover-content] button[data-selected-single=true]",
+          )
+        }
+      >
         <DateCalendar
           value={date}
           marks={marks}

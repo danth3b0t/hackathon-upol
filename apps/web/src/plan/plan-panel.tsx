@@ -20,7 +20,9 @@ export function PlanPanel() {
     return (
       <>
         <StreetSearch />
-        <p className="text-sm text-text-2">Klikněte na úsek v mapě nebo vyhledejte ulici.</p>
+        <p className="text-sm text-text-2">
+          Vyberte úseky v mapě nebo vyhledáním a porovnejte modelový dopad uzavírky na dopravu.
+        </p>
       </>
     );
   }
