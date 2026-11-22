@@ -9,9 +9,11 @@ export type DayStateRunStatus = typeof DayStateRunStatus[keyof typeof DayStateRu
 
 
 export const DayStateRunStatus = {
-  done: 'done',
-  missing: 'missing',
-  running: 'running',
   queued: 'queued',
+  running: 'running',
+  done: 'done',
   error: 'error',
+  cancelled: 'cancelled',
+  missing: 'missing',
+  unavailable: 'unavailable',
 } as const;

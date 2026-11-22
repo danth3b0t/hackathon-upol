@@ -15,4 +15,5 @@ export const ImpactGroupStatus = {
   error: 'error',
   cancelled: 'cancelled',
   missing: 'missing',
+  unavailable: 'unavailable',
 } as const;
