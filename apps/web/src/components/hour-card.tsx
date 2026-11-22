@@ -18,7 +18,7 @@ import { DateCalendar } from "./date-calendar";
 const TICKS = [0, 6, 12, 18, 23];
 
 /** Date button + calendar popover (design D-01b). */
-export function DatePicker({ excludeId }: { excludeId?: string }) {
+export function DatePicker({ excludeId }: { excludeId?: number }) {
   const { date } = useAppSearch();
   const set = useSetSearch();
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export function DatePicker({ excludeId }: { excludeId?: string }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Button variant="secondary" className="gap-2 px-3" />}
+        render={<Button variant="secondary" className="gap-2 px-3" data-testid="date-button" />}
         aria-label={`Den: ${formatDateWithWeekday(date)}. Změnit den`}
       >
         <CalendarIcon aria-hidden />
@@ -70,6 +70,7 @@ export function HourSlider({ label = "Hodina" }: { label?: string }) {
         onValueChange={(v) => set({ hour: Array.isArray(v) ? v[0] : v }, { replace: true })}
         getAriaValueText={(_, v) => formatHour(v)}
         thumbLabels={[label]}
+        thumbTestId="hour-slider"
         className="h-7"
       />
       <div aria-hidden className="relative h-4 text-xs text-text-2-on-white">
@@ -100,7 +101,7 @@ export function HourCard({ className }: { className?: string }) {
     >
       <div className="flex items-center justify-between">
         <DatePicker />
-        <output className="text-sm font-bold" aria-live="off">
+        <output className="text-sm font-bold" aria-live="off" data-testid="hour">
           {formatHour(hour)}
         </output>
       </div>

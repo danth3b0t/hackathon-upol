@@ -9,12 +9,14 @@ function Slider({
   max = 100,
   getAriaValueText,
   thumbLabels,
+  thumbTestId,
   ...props
 }: SliderPrimitive.Root.Props & {
   /** Forwarded to every thumb (Base UI reads it on the Thumb, not the Root). */
   getAriaValueText?: SliderPrimitive.Thumb.Props["getAriaValueText"];
   /** Accessible name per thumb, e.g. ["Začátek období", "Konec období"]. */
   thumbLabels?: string[];
+  thumbTestId?: string;
 }) {
   const _values = Array.isArray(value)
     ? value
@@ -50,6 +52,7 @@ function Slider({
             index={index}
             getAriaValueText={getAriaValueText}
             aria-label={thumbLabels?.[index]}
+            data-testid={thumbTestId}
             className="relative block size-5 shrink-0 rounded-full border-2 border-foreground bg-white ring-ring transition-[color,box-shadow] select-none after:absolute after:-inset-3 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
           />
         ))}

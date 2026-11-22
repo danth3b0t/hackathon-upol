@@ -3,7 +3,7 @@ import type { ClosureSummary } from "./api";
 import { activeOn, alsoActiveLine, shortName } from "./closures";
 
 const holicka: ClosureSummary = {
-  id: "a",
+  id: 1,
   title: "Oprava povrchu vozovky – Holická",
   status: "approved",
   date_from: "2027-04-19",

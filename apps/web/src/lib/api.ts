@@ -23,7 +23,7 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
 export type ClosureStatus = "draft" | "pending" | "approved" | "rejected" | "withdrawn";
 
 export interface ClosureSummary {
-  id: string;
+  id: number;
   title: string;
   status: ClosureStatus;
   date_from: string;

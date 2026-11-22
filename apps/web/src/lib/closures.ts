@@ -30,7 +30,7 @@ export function alsoActiveLine(
  * Approved closures (the ones in force in the model) around a date, and per-day marks for the calendar.
  * excludeId leaves out the closure being planned.
  */
-export function useClosuresAround(date: string, excludeId?: string) {
+export function useClosuresAround(date: string, excludeId?: number) {
   const from = addDays(date, -45);
   const to = addDays(date, 45);
   const q = useClosures(from, to, "approved");
