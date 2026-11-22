@@ -47,7 +47,11 @@ export function PlannerList() {
 
   return (
     <>
-      <Button variant="tertiary" className="self-start" onClick={() => set({ mode: "doprava" })}>
+      <Button
+        variant="tertiary"
+        className="h-auto min-h-11 self-start text-left whitespace-normal"
+        onClick={() => set({ mode: "doprava" })}
+      >
         <CalendarIcon aria-hidden />
         Provoz v konkrétní den
       </Button>

@@ -188,11 +188,18 @@ export function continuations(
   if (!first || !last) return [];
   const name = first.properties.name;
   const tips = [ends(first)[0], ends(last)[1]];
-  for (const road of index.byId.values()) {
-    if (!name || norm(road.properties.name) !== norm(name)) continue;
-    if (g.edges.includes(road.properties.id)) continue;
-    if (ends(road).some((p) => tips.some((t) => d2(p, t) <= TOUCH2)))
-      add(topo.sectionChain(road.properties.id)?.edges);
+  if (!name) return [];
+  // One neighbouring chain per end and click, so the selection grows predictably.
+  for (const tip of tips) {
+    for (const road of index.byId.values()) {
+      if (norm(road.properties.name) !== norm(name)) continue;
+      if (g.edges.includes(road.properties.id) || selected.has(index.sectionId(road.properties.id)))
+        continue;
+      if (ends(road).some((p) => d2(p, tip) <= TOUCH2)) {
+        add(topo.sectionChain(road.properties.id)?.edges);
+        break;
+      }
+    }
   }
   return [...out];
 }

@@ -37,7 +37,7 @@ export function WizardSteps({
       data-testid="wizard-stepper"
       aria-label="Kroky návrhu"
     >
-      <StepperList className="flex gap-2">
+      <StepperList className="flex flex-wrap gap-x-2">
         {STEPS.map(({ step, title }) => {
           const done = step < current;
           return (

@@ -62,18 +62,18 @@ function DesktopLayout() {
           // Below xl the hour card (taller with the day strip) takes the bottom left; the legend goes top left.
           className={
             mode === "planovane"
-              ? "absolute bottom-[172px] left-4"
-              : "absolute top-[84px] left-4 xl:top-auto xl:bottom-[172px]"
+              ? "absolute bottom-4 left-[4.75rem] xl:bottom-[172px] xl:left-4"
+              : "absolute top-[5.25rem] left-4 xl:top-auto xl:bottom-[172px]"
           }
         />
         <MapControls className="absolute bottom-12 left-4" />
       </MapArea>
       <ModeSwitch className="absolute top-4 left-4" />
       {mode === "planovane" ? (
-        <PeriodCard className="absolute top-[84px] left-4 xl:left-[200px]" />
+        <PeriodCard className="absolute top-[5.25rem] left-4 xl:left-[200px]" />
       ) : (
         // Left of the panel also at 1024 px: next to the zoom buttons, clear of the legend above.
-        <HourCard className="absolute bottom-10 left-[76px] max-w-[calc(100vw-488px)] xl:bottom-4 xl:left-[440px]" />
+        <HourCard className="absolute bottom-10 left-[4.75rem] max-w-[calc(100vw-412px-5.75rem)] xl:bottom-4 xl:left-[440px]" />
       )}
       <DesktopPanel content={TAB_CONTENT} />
     </>

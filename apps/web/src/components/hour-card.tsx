@@ -86,11 +86,15 @@ export function HourSlider({ label = "Hodina" }: { label?: string }) {
         thumbTestId="hour-slider"
         className="h-7"
       />
-      <div aria-hidden className="relative h-4 text-xs text-text-2-on-white">
+      {/* Container query in rem: with large text only 0:00 / 12:00 / 23:00 stay, so labels never overlap. */}
+      <div aria-hidden className="@container relative h-4 text-xs text-text-2-on-white">
         {TICKS.map((t) => (
           <span
             key={t}
-            className="absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full"
+            className={cn(
+              "absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full",
+              (t === 6 || t === 18) && "@max-[19rem]:hidden",
+            )}
             style={{ left: `${(t / 23) * 100}%` }}
           >
             {formatHour(t)}
@@ -108,7 +112,7 @@ export function HourCard({ className }: { className?: string }) {
   const resultStep = step === 3 && !!closure && seg.length > 0 && !stale;
   const days = useImpactDays(resultStep ? Number(closure) : undefined);
   const cls = cn(
-    "flex w-[360px] min-w-0 flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
+    "flex w-[22.5rem] min-w-0 flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
     className,
   );
   if (resultStep && days.data && days.data.length > 0) {
@@ -127,7 +131,7 @@ export function HourCard({ className }: { className?: string }) {
   }
   return (
     <section aria-label="Den a hodina" className={cls}>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <DatePicker />
         <output className="text-sm font-bold" aria-live="off" data-testid="hour">
           {formatHour(hour)}
