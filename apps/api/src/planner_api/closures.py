@@ -1,7 +1,7 @@
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal, get_args
 
-from fastapi import APIRouter, Depends, Query, Request, Response
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -76,11 +76,18 @@ def list_closures(
     network: Net,
     date_from: Annotated[date | None, Query(alias="from")] = None,
     date_to: Annotated[date | None, Query(alias="to")] = None,
-    status: Annotated[list[ClosureStatus] | None, Query()] = None,
+    status: Annotated[
+        list[str] | None, Query(description="repeat or comma-separate: draft, pending, approved, rejected, withdrawn")
+    ] = None,
     mine: bool = False,
     review: Annotated[bool, Query(description="only closures assigned to my organisation as reviewer")] = False,
+    reviewer: Annotated[Literal["me"] | None, Query(description="reviewer=me is the same as review=true")] = None,
 ) -> ClosureList:
     """Planner list. Default statuses: pending + approved, plus own drafts when signed in."""
+    statuses = {s.strip() for part in status or [] for s in part.split(",") if s.strip()}
+    if statuses - set(get_args(ClosureStatus)):
+        raise ApiError(422, "validation_error", "Neplatný stav uzavírky ve filtru.")
+    review = review or reviewer == "me"
     q = select(models.Closure)
     if date_from:
         q = q.where(models.Closure.date_to >= date_from)
@@ -94,10 +101,8 @@ def list_closures(
         if user is None:
             raise ApiError(401, "unauthenticated", "Pro tuto akci se přihlaste.")
         q = q.where(models.Closure.reviewer_org_id == user.org_id)
-    wanted = (
-        set(status)
-        if status
-        else ({"draft", "pending", "approved", "rejected", "withdrawn"} if mine else {"pending", "approved", "draft"})
+    wanted = statuses or (
+        {"draft", "pending", "approved", "rejected", "withdrawn"} if mine else {"pending", "approved", "draft"}
     )
     rows = [c for c in db.scalars(q.order_by(models.Closure.date_from, models.Closure.id)) if rules.visible(user, c)]
     counts = ClosureCounts()
@@ -150,9 +155,24 @@ def editable(db: Session, closure_id: int, user: models.User) -> models.Closure:
 
 
 @router.patch("/closures/{closure_id}", name="update_closure", responses=responses(401, 403, 404, 409, 422))
-def update_closure(closure_id: int, body: ClosureUpdate, db: Db, user: AuthUser, network: Net) -> Closure:
+def update_closure(
+    closure_id: int,
+    body: ClosureUpdate,
+    db: Db,
+    user: AuthUser,
+    network: Net,
+    if_match: Annotated[str | None, Header(description="revision, alternative to body.revision")] = None,
+) -> Closure:
     c = editable(db, closure_id, user)
-    if body.revision != c.revision:
+    revision = body.revision
+    if revision is None and if_match is not None:
+        tag = if_match.strip().removeprefix("W/").strip('"')
+        if not tag.isdigit():
+            raise ApiError(422, "validation_error", "Neplatná hlavička If-Match.")
+        revision = int(tag)
+    if revision is None:
+        raise ApiError(428, "revision_required", "Chybí revize uzavírky (revision nebo If-Match).")
+    if revision != c.revision:
         raise ApiError(409, "stale_revision", "Uzavírku mezitím upravil někdo jiný. Načtěte ji znovu.")
     changes = body.model_dump(exclude_unset=True, exclude={"revision"})
     if "edges" in changes:

@@ -19,6 +19,9 @@ def draft(client, **over):
 
 
 def test_anonymous_sees_no_drafts_and_no_contacts(client):
+    approved = client.get("/api/closures", params={"status": "approved,rejected"}).json()["items"]
+    assert {c["status"] for c in approved} == {"approved"} and len(approved) == 3
+    assert client.get("/api/closures", params={"status": "nope"}).status_code == 422
     data = client.get("/api/closures").json()
     assert {c["status"] for c in data["items"]} == {"pending", "approved"}
     assert data["counts"]["draft"] == 0
@@ -50,6 +53,11 @@ def test_lifecycle_submit_decide_withdraw(client):
     assert ok.status_code == 200 and ok.json()["hour_to"] == 17 and ok.json()["revision"] == tylova["revision"] + 1
     bad = client.patch(f"/api/closures/{cid}", json={"revision": tylova["revision"] + 1, "hour_from": 17})
     assert bad.status_code == 422
+    assert client.patch(f"/api/closures/{cid}", json={"title": "X"}).status_code == 428
+    header = client.patch(f"/api/closures/{cid}", json={"title": "X"}, headers={"If-Match": '"1"'})
+    assert header.status_code == 409
+    header = client.patch(f"/api/closures/{cid}", json={"hour_to": 18}, headers={"If-Match": '"2"'})
+    assert header.status_code == 200 and header.json()["revision"] == 3
 
     sub = client.post(f"/api/closures/{cid}/submit", json={"note": "Podklady zaslány."}).json()
     assert sub["status"] == "pending"
@@ -61,7 +69,8 @@ def test_lifecycle_submit_decide_withdraw(client):
     assert client.post(f"/api/closures/{cid}/decision", json={"result": "approved"}).status_code == 403
 
     login(client, "petr-novak")
-    assert client.get("/api/closures", params={"review": True, "status": "pending"}).json()["items"][0]["id"] == cid
+    queue = client.get("/api/closures", params={"reviewer": "me", "status": "pending"}).json()["items"]
+    assert {c["title"] for c in queue} == {"Rekonstrukce plynovodu – Jeremenkova", tylova["title"]}
     dec = client.post(
         f"/api/closures/{cid}/decision",
         # provenance fields in the body are ignored

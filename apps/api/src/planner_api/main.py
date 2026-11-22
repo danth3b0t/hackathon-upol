@@ -1,10 +1,9 @@
-import importlib
 import mimetypes
 import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import APIRouter, FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
@@ -12,7 +11,7 @@ from sqlalchemy.orm import sessionmaker
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import auth, closures, errors, impact
+from . import auth, closures, detours, errors, impact
 from .db import make_engine, migrate
 from .jobs import JobManager
 from .network import Network
@@ -44,19 +43,6 @@ class SpaStaticFiles(StaticFiles):
 
 def route_id(route: APIRoute) -> str:
     return route.name
-
-
-def detours_router() -> APIRouter:
-    """The detours agent's router (planner_api.detours.router) or a placeholder until it lands."""
-    try:
-        module = importlib.import_module("planner_api.detours")
-    except ModuleNotFoundError as e:
-        if e.name not in ("planner_api.detours",):
-            raise
-        from .detours_placeholder import router
-
-        return router
-    return module.router
 
 
 def make_runner(settings: Settings) -> Runner:
@@ -107,7 +93,7 @@ def create_app(
     app.include_router(auth.router)
     app.include_router(closures.router)
     app.include_router(impact.router)
-    app.include_router(detours_router())
+    app.include_router(detours.router)
 
     @app.get("/api/health", name="health", tags=["meta"])
     def health() -> dict[str, str]:
