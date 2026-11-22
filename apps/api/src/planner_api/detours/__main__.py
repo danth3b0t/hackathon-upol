@@ -3,6 +3,7 @@
   python -m planner_api.detours fill closures.json [--recompute]
       closures.json: [{"name", "edges": [...]} | {"name", "closure": {...}}]
   python -m planner_api.detours fill --edges 23344208,1354186687
+  python -m planner_api.detours fill --seed                         # the API's demo closures (planner_api.seed)
   python -m planner_api.detours key --edges ...
 
 Valhalla calls go through the same cross-process gate (file lock + shared last-call time) as the API server, so running
@@ -22,6 +23,10 @@ from .valhalla import Valhalla
 
 
 def _items(args) -> list[dict]:
+    if args.seed:
+        from ..seed import CLOSURES
+
+        return [{"name": c["title"], "edges": c["edges"]} for c in CLOSURES]
     if args.edges:
         return [{"name": ",".join(args.edges), "edges": args.edges}]
     return json.loads(Path(args.file).read_text())
@@ -39,11 +44,12 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument("file", nargs="?")
         p.add_argument("--edges", type=lambda s: [e for e in s.split(",") if e])
+        p.add_argument("--seed", action="store_true", help="the API's seeded demo closures")
         if name == "fill":
             p.add_argument("--recompute", action="store_true")
     args = ap.parse_args(argv)
-    if not args.file and not args.edges:
-        ap.error("give a closures file or --edges")
+    if not args.file and not args.edges and not args.seed:
+        ap.error("give a closures file, --edges or --seed")
     router = Valhalla() if args.cmd == "fill" else None
     failed = 0
     for item in _items(args):

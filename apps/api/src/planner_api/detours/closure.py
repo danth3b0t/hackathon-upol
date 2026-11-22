@@ -4,9 +4,9 @@ import hashlib
 import math
 from dataclasses import dataclass
 
-from .geo import Coord
+from .geo import Coord, along, cumulative, dist, length
 
-PROFILE_VERSION = 2
+PROFILE_VERSION = 3
 MAX_PIECES = 200
 MAX_COORDS = 5000
 MAX_STRETCHES = 8
@@ -84,20 +84,30 @@ def key(pieces: list[Piece], profile_version: int = PROFILE_VERSION) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
 
+def _same_road(a: Piece, b: Piece) -> bool:
+    """Same end points (either order), length within 10 % and midpoints within 5 m: one road, maybe other direction.
+    Opposite SUMO edges can map to slightly different OSM node lists, so exact equality is too strict."""
+    if {a.coords[0], a.coords[-1]} != {b.coords[0], b.coords[-1]}:
+        return False
+    la, lb = length(list(a.coords)), length(list(b.coords))
+    if abs(la - lb) > 0.1 * max(la, lb):
+        return False
+    ca, cb = cumulative(list(a.coords)), cumulative(list(b.coords))
+    return dist(along(list(a.coords), ca, la / 2)[0], along(list(b.coords), cb, lb / 2)[0]) <= 5
+
+
 def normalise(pieces: list[Piece]) -> list[Piece]:
     """Drop duplicate pieces; a piece sent in both directions (directed copies) becomes one two-way piece."""
-    out: dict[tuple, Piece] = {}
+    out: list[Piece] = []
     for p in pieces:
-        fwd, rev = p.coords, p.coords[::-1]
-        canon = min(fwd, rev)
-        prev = out.get(canon)
-        if prev is None:
-            out[canon] = p
-        elif not prev.oneway:
+        i = next((i for i, q in enumerate(out) if _same_road(p, q)), None)
+        if i is None:
+            out.append(p)
             continue
-        elif not p.oneway or prev.coords != p.coords:
-            out[canon] = Piece(prev.coords, prev.name or p.name, False)
-    return list(out.values())
+        q = out[i]
+        if q.oneway and (not p.oneway or p.coords[0] != q.coords[0]):
+            out[i] = Piece(q.coords, q.name or p.name, False)
+    return out
 
 
 def stretches(pieces: list[Piece]) -> list[Stretch]:

@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from . import config
-from .closure import PROFILE_VERSION, Piece, Stretch, key, stretches
+from .closure import PROFILE_VERSION, Piece, Stretch, key, normalise, stretches
 from .geo import Coord, Near, along, bearing, compass, cumulative, decode_polyline, length, offset, runs_within
 from .valhalla import NoRoute, RouterError, Valhalla
 
@@ -24,33 +24,50 @@ LEAK_END_ALLOWANCE_M = 8.0
 LEAK_WARN_M = 15.0
 
 
-def exclusion_squares(pieces: list[Piece]) -> list[list[list[float]]]:
-    """Spec squares (half-side min(2 m, len/4), one per ~50 m at (k+0.5)/n), plus one at the middle of every
-    vertex-to-vertex segment not already covered. Valhalla splits graph edges only at OSM nodes, so this hits every
-    graph edge of the piece (a driveway node 11 m into Dobnerova otherwise left a stub open for a U-turn)."""
-    polys = []
-    for p in pieces:
-        line = list(p.coords)
-        cum = cumulative(line)
+def _square(line: list[Coord], cum: list[float], s: float, half: float) -> list[list[float]]:
+    (lon, lat), _ = along(line, cum, s)
+    dlat = half / 110_574.0
+    dlon = half / (111_320.0 * math.cos(math.radians(lat)))
+    ring = [
+        (lon - dlon, lat - dlat),
+        (lon + dlon, lat - dlat),
+        (lon + dlon, lat + dlat),
+        (lon - dlon, lat + dlat),
+        (lon - dlon, lat - dlat),
+    ]
+    return [[round(x, 7), round(y, 7)] for x, y in ring]
+
+
+def exclusion_squares(pieces: list[Piece], budget: int | None = None) -> list[list[list[float]]]:
+    """4 × 4 m squares (half-side min(2 m, len/4)) within the server's polygon budget, in priority order:
+
+    1. spec squares, one per ~50 m at (k+0.5)/n (sampled evenly if there are more than the budget);
+    2. one in the first and last vertex-to-vertex segment of each piece without one: Valhalla splits graph edges at
+       every OSM node, and a driveway node 11 m into Dobnerova left a stub open for a U-turn;
+    3. one in every other uncovered segment, longest first.
+    """
+    budget = config.EXCLUDE_MAX_SQUARES if budget is None else budget
+    spec: list[tuple[int, float, float]] = []  # (piece, s, half)
+    ends: list[tuple[int, float, float]] = []
+    rest: list[tuple[float, int, float, float]] = []
+    lines = [list(p.coords) for p in pieces]
+    cums = [cumulative(line) for line in lines]
+    for i, cum in enumerate(cums):
         total = cum[-1]
         n = max(1, math.floor(total / 50))
-        centres = [(total * (k + 0.5) / n, min(2.0, total / 4)) for k in range(n)]
-        for a, b in itertools.pairwise(cum):
-            if b - a > 0 and not any(a <= s <= b for s, _ in centres):
-                centres.append(((a + b) / 2, min(2.0, (b - a) / 4)))
-        for s, half in sorted(centres):
-            (lon, lat), _ = along(line, cum, s)
-            dlat = half / 110_574.0
-            dlon = half / (111_320.0 * math.cos(math.radians(lat)))
-            ring = [
-                (lon - dlon, lat - dlat),
-                (lon + dlon, lat - dlat),
-                (lon + dlon, lat + dlat),
-                (lon - dlon, lat + dlat),
-                (lon - dlon, lat - dlat),
-            ]
-            polys.append([[round(x, 7), round(y, 7)] for x, y in ring])
-    return polys
+        mine = [total * (k + 0.5) / n for k in range(n)]
+        spec += [(i, s, min(2.0, total / 4)) for s in mine]
+        segs = [(a, b) for a, b in itertools.pairwise(cum) if b > a and not any(a <= s <= b for s in mine)]
+        for a, b in segs:
+            item = (i, (a + b) / 2, min(2.0, (b - a) / 4))
+            if a == 0 or b == total:
+                ends.append(item)
+            else:
+                rest.append((b - a, *item))
+    if len(spec) > budget:
+        spec = [spec[round(k * (len(spec) - 1) / max(budget - 1, 1))] for k in range(budget)]
+    chosen = spec + ends + [r[1:] for r in sorted(rest, reverse=True)]
+    return [_square(lines[i], cums[i], s, half) for i, s, half in chosen[:budget]]
 
 
 def _loc(c: Coord, heading: float | None = None, kind: str = "break") -> dict:
@@ -113,6 +130,7 @@ class Directed:
         self.stretch = stretch
         self.len = length(line)
         self.near_line = Near([line])
+        self.near_all = Near([list(p.coords) for p in all_pieces])
         inner = trimmed(all_pieces)
         self.near_closure = Near(inner) if inner else None
 
@@ -140,6 +158,10 @@ def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names:
     s0, s1 = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
     if s1 - s0 < MIN_RUN_SHARE * d.len:
         return {"status": "not-allowed"}, None
+    # widen to the whole contiguous closed section, so the detour ends are not on another closed piece
+    for r0, r1 in runs_within(route, d.near_all, NEAR_M):
+        if r0 <= s1 and r1 >= s0:
+            s0, s1 = min(s0, r0), max(s1, r1)
     rcum = cumulative(route)
     for out_m in END_OFFSETS_M:
         a, ha = along(route, rcum, s0 - out_m)
@@ -151,14 +173,22 @@ def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names:
             continue
         except RouterError as e:
             return {"status": "error", "message": str(e)}, None
+        dshape = _shape(detour)
+        leak = leak_m(dshape, d.near_closure)
+        if leak > LEAK_WARN_M:
+            # Valhalla does not apply exclusions to the edge a location snaps to; move the ends further out
+            log.warning(
+                "detour leak %.0f m along the closure (%s, %s, ends %d m out)",
+                leak,
+                cat,
+                d.stretch.pieces[0].name,
+                out_m,
+            )
+            continue
         try:
             base = router.route(ends, cat)
         except (NoRoute, RouterError) as e:
             return {"status": "error", "message": f"výchozí trasa: {e}"}, None
-        dshape = _shape(detour)
-        leak = leak_m(dshape, d.near_closure)
-        if leak > LEAK_WARN_M:
-            log.warning("detour leak %.0f m along the closure (%s, %s)", leak, cat, d.stretch.pieces[0].name)
         dkm, dmin = _summary(detour)
         bkm, bmin = _summary(base)
         result = {
@@ -184,7 +214,7 @@ def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names:
 
 def compute(pieces: list[Piece], router: Valhalla, progress=None) -> dict:
     """Full result (spec §4 output). progress(done_calls) is called after each category."""
-    polys = exclusion_squares(pieces)
+    polys = exclusion_squares(normalise(pieces))
     closed_names = {p.name for p in pieces if p.name}
     legs = []
     for st in stretches(pieces):
