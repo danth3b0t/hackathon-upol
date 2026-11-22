@@ -7,8 +7,10 @@ import { ToggleGroup, ToggleGroupItem } from "#components/ui/toggle-group";
 import { type Closure, useClosures, useSession } from "#lib/api";
 import { formatDateRange } from "#lib/format";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { useMapData } from "../../map/map-data";
 import { ClosureDetail } from "./closure-detail";
-import { FILTERS, type ListFilter, matchesFilter, type Role } from "./lifecycle";
+import { fitClosure } from "./map-focus";
+import { closureDay, FILTERS, type ListFilter, matchesFilter, type Role } from "./lifecycle";
 
 const ALL_STATUSES = ["draft", "pending", "approved", "rejected", "withdrawn"];
 
@@ -37,8 +39,9 @@ export function ClosuresTab() {
 function ClosureList({ role, q }: { role: Role | null; q: ReturnType<typeof useMyClosures>["q"] }) {
   const [filter, setFilter] = useState<ListFilter | null>(null);
   const set = useSetSearch();
+  const { index } = useMapData();
   const heading = useRef<HTMLHeadingElement>(null);
-  const { tab } = useAppSearch();
+  const { tab, date, hour } = useAppSearch();
   // Coming back from a detail: put focus on the list heading instead of losing it.
   useEffect(() => {
     if (tab === "uzavirky" && document.activeElement === document.body) heading.current?.focus();
@@ -58,18 +61,25 @@ function ClosureList({ role, q }: { role: Role | null; q: ReturnType<typeof useM
   const shown = items
     .filter((c) => matchesFilter(c, active))
     .sort((a, b) => a.date_from.localeCompare(b.date_from) || a.id - b.id);
-  const open = (c: Closure) =>
-    c.status === "draft"
-      ? set({
-          tab: "plan",
-          mode: "doprava",
-          closure: String(c.id),
-          seg: c.edges,
-          step: 3,
-          date: c.date_from,
-          view: "zmena",
-        })
-      : set({ detail: c.id });
+  const open = (c: Closure) => {
+    if (c.status !== "draft")
+      // Show a day and hour the closure applies to (day strip, KPI and map follow the URL).
+      return set({
+        detail: c.id,
+        date: closureDay(c, date),
+        ...(hour < c.hour_from || hour >= c.hour_to ? { hour: c.hour_from } : {}),
+      });
+    if (index) fitClosure(index, c.edges);
+    set({
+      tab: "plan",
+      mode: "doprava",
+      closure: String(c.id),
+      seg: c.edges,
+      step: 3,
+      date: c.date_from,
+      view: "zmena",
+    });
+  };
   return (
     <>
       <h2 ref={heading} tabIndex={-1} className="text-sm font-bold outline-none">

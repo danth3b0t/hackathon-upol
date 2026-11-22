@@ -18,6 +18,7 @@ import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
 import { type SegmentCard, useMapCard } from "@uzavirky/map";
 import { useEffect } from "react";
 import { ClosuresTab } from "./features/lifecycle/closures-tab";
+import { useDetailSections } from "./features/lifecycle/map-focus";
 import { PhoneClosures, PhoneClosuresEntry } from "./features/lifecycle/phone-closures";
 import { PlanPanel } from "./plan/plan-panel";
 import { PodkladyPanel } from "./podklady/podklady-panel";
@@ -36,6 +37,7 @@ const TAB_CONTENT: Record<Tab, ReactNode> = {
 function DesktopLayout() {
   const { mode, seg } = useAppSearch();
   const result = useResultView();
+  const detailSections = useDetailSections();
   return (
     <>
       <MapArea>
@@ -44,7 +46,7 @@ function DesktopLayout() {
         <MapLegend
           mode={mode === "planovane" ? "planned" : result.mode}
           present={{
-            draft: seg.length > 0,
+            draft: seg.length > 0 || detailSections != null,
             planned: !result.active,
             detours: result.routes.length > 0,
           }}

@@ -20,6 +20,7 @@ import { useAppSearch, useSetSearch } from "#lib/search";
 import { setDetourHighlight, useDetourHighlight, useMapData, usePreview } from "../map/map-data";
 import { reliableReadings, shortEdges } from "../map/reliable";
 import { useResultView } from "../map/result-view";
+import { useDetailSections } from "../features/lifecycle/map-focus";
 
 const OLOMOUC: [number, number][] = [
   [17.2, 49.56],
@@ -93,6 +94,12 @@ export function MapArea({ children }: { children?: ReactNode }) {
     return reliableReadings(hourReadings(src, hour, null), short);
   }, [base, hour, result.run, result.mode, short]);
   const selected = useMemo(() => new Set(seg), [seg]);
+  // The closure open in the Uzavírky detail is drawn like the draft (features/lifecycle).
+  const detailSections = useDetailSections();
+  const drawn = useMemo(
+    () => (detailSections ? new Set(detailSections) : selected),
+    [detailSections, selected],
+  );
   const modules = useMemo(
     () =>
       traffic && draft
@@ -106,7 +113,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
               focus,
               expand,
             }),
-            entry(draft, { sections: selected }),
+            entry(draft, { sections: drawn }),
             ...(planned
               ? [entry(planned, { closures: plannedClosures, date: planning ? null : date })]
               : []),
@@ -125,6 +132,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
       date,
       readings,
       selected,
+      drawn,
       mode,
       focus,
       expand,
