@@ -4,10 +4,13 @@ import { useMemo } from "react";
 import { unwrap } from "#lib/api";
 import { lineLength } from "#lib/geo";
 import { useAppSearch } from "#lib/search";
+import type { Road } from "@uzavirky/map";
 import { useMapData } from "../map/map-data";
+import { chains } from "./chain";
 
 export interface SelectedSection {
   section: string;
+  roads: Road[];
   street: string;
   extent: string | null;
   /** "oba směry" or "směr …" */
@@ -29,6 +32,7 @@ export function useSelection() {
       return [
         {
           section,
+          roads,
           street: road.properties.name ?? "Silnice bez názvu",
           extent: index.extent(road),
           direction: roads.length === 2 ? "oba směry" : index.direction(road),
@@ -47,25 +51,15 @@ export function useSelection() {
     retry: false,
   });
   const totalM = sections.reduce((a, s) => a + s.lengthM, 0);
+  const groups = useMemo(() => (index ? chains(index, sections) : []), [index, sections]);
   const owners = describe.data?.owners ?? [];
   return {
     sections,
+    groups,
     edges,
     totalM,
     describe,
     mixedOwners: owners.length > 1,
     reviewer: describe.data?.reviewer ?? null,
   };
-}
-
-/** Rows grouped by street + direction, in selection order. */
-export function groupSections(sections: SelectedSection[]) {
-  const groups = new Map<string, { street: string; direction: string; rows: SelectedSection[] }>();
-  for (const s of sections) {
-    const key = s.street + "|" + s.direction;
-    const g = groups.get(key) ?? { street: s.street, direction: s.direction, rows: [] };
-    g.rows.push(s);
-    groups.set(key, g);
-  }
-  return [...groups.values()];
 }

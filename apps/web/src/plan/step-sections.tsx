@@ -1,4 +1,4 @@
-import { ArrowRightIcon, MapPinIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, MapPinIcon, PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { prefetchDetours } from "#lib/api";
 import { Alert, AlertDescription } from "#components/ui/alert";
@@ -7,7 +7,7 @@ import { formatLength } from "#lib/geo";
 import { plural } from "#lib/format";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { setPreview } from "../map/map-data";
-import { groupSections, useSelection } from "./selection";
+import { useSelection } from "./selection";
 
 const USEK = ["úsek", "úseky", "úseků"] as const;
 
@@ -15,7 +15,7 @@ const USEK = ["úsek", "úseky", "úseků"] as const;
 export function StepSections() {
   const { seg } = useAppSearch();
   const set = useSetSearch();
-  const { sections, edges, totalM, mixedOwners, reviewer, describe } = useSelection();
+  const { sections, groups, edges, totalM, mixedOwners, reviewer, describe } = useSelection();
   // Eager detour prefetch: 1.5 s after the selection stops changing (server dedupes, drops superseded drafts).
   const edgeKey = edges.join(",");
   useEffect(() => {
@@ -45,46 +45,70 @@ export function StepSections() {
         <h2 id="sel-title" className="text-sm font-bold">
           Vybrané úseky · <span data-testid="selected-length">{formatLength(totalM)}</span>
         </h2>
-        {groupSections(sections).map((g) => (
-          <div key={g.street + g.direction} className="flex flex-col gap-1">
-            <p className="flex items-center gap-2 py-2 text-xs font-bold">
-              <MapPinIcon aria-hidden className="size-4" />
-              {g.street} · {g.direction} · {plural(g.rows.length, USEK)}
-            </p>
-            <ul className="flex flex-col gap-1">
-              {g.rows.map((s) => {
-                const i = flat++;
-                return (
-                  <li
-                    key={s.section}
-                    data-testid="selected-segment"
-                    data-edge-id={s.edges[0]}
-                    onMouseEnter={() => setPreview(s.section)}
-                    onMouseLeave={() => setPreview(null)}
-                    className="flex items-center gap-2 rounded-lg border border-divider bg-white py-1 pl-3 hover:bg-surface-subtle"
-                  >
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="text-sm font-bold">{s.street}</span>
-                      {s.extent && <span className="text-xs text-text-2">{s.extent}</span>}
-                    </div>
-                    <span className="text-xs">{formatLength(s.lengthM)}</span>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      data-remove
-                      aria-label={`Odebrat úsek ${s.street}${s.extent ? " " + s.extent : ""}`}
-                      onFocus={() => setPreview(s.section)}
-                      onBlur={() => setPreview(null)}
-                      onClick={() => remove(s.section, i)}
+        {groups.map((g) => {
+          const lengthM = g.rows.reduce((a, r) => a + r.lengthM, 0);
+          const title = [g.street, g.extent, g.direction, formatLength(lengthM)]
+            .filter(Boolean)
+            .join(" · ");
+          return (
+            <div
+              key={g.rows[0]!.section}
+              className="flex flex-col gap-1"
+              data-testid="section-group"
+            >
+              <div className="flex items-start gap-2 py-2">
+                <MapPinIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+                <p className="flex-1 text-xs">
+                  <span className="font-bold">{title}</span>
+                  <span className="text-text-2"> · {plural(g.rows.length, USEK)}</span>
+                </p>
+              </div>
+              <ul className="flex flex-col gap-1">
+                {g.rows.map((s, n) => {
+                  const i = flat++;
+                  return (
+                    <li
+                      key={s.section}
+                      data-testid="selected-segment"
+                      data-edge-id={s.edges[0]}
+                      onMouseEnter={() => setPreview(s.section)}
+                      onMouseLeave={() => setPreview(null)}
+                      className="flex items-center gap-2 rounded-lg border border-divider bg-white py-1 pl-3 hover:bg-surface-subtle"
                     >
-                      <XIcon aria-hidden />
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+                      <span className="min-w-0 flex-1 text-sm">
+                        {g.rowExtent.get(s) ?? (g.rows.length > 1 ? `${n + 1}. úsek` : s.street)}
+                      </span>
+                      <span className="text-xs">{formatLength(s.lengthM)}</span>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        data-remove
+                        aria-label={`Odebrat úsek ${s.street}${s.extent ? " " + s.extent : ""}`}
+                        onFocus={() => setPreview(s.section)}
+                        onBlur={() => setPreview(null)}
+                        onClick={() => remove(s.section, i)}
+                      >
+                        <XIcon aria-hidden />
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {g.next.length > 0 && (
+                <Button
+                  variant="tertiary"
+                  className="self-start"
+                  data-testid="extend-chain"
+                  aria-label={`Uzavřít navazující úseky – ${g.street}`}
+                  onClick={() => set({ seg: [...seg, ...g.next.filter((n) => !seg.includes(n))] })}
+                >
+                  <PlusIcon aria-hidden />
+                  Uzavřít navazující úseky
+                </Button>
+              )}
+            </div>
+          );
+        })}
       </section>
       {mixedOwners ? (
         <Alert
