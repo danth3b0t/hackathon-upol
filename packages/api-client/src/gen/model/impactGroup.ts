@@ -6,6 +6,7 @@
  */
 import type { ImpactGroupDayType } from './impactGroupDayType';
 import type { ImpactGroupStatus } from './impactGroupStatus';
+import type { ImpactSummary } from './impactSummary';
 
 export interface ImpactGroup {
   cached: boolean;
@@ -18,4 +19,5 @@ export interface ImpactGroup {
   result_url: string | null;
   stage: string | null;
   status: ImpactGroupStatus;
+  summary: ImpactSummary | null;
 }

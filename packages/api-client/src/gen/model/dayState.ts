@@ -18,6 +18,8 @@ export interface DayState {
   day_type: DayStateDayType;
   holiday: string | null;
   hour: number;
+  result_url?: string | null;
+  run_error?: string | null;
   /** impact-run key of the scenario run; null for the base snapshot */
   run_key: string | null;
   run_status: DayStateRunStatus;

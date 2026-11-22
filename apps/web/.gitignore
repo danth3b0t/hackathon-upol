@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+shot.local.mjs
+public/tiles/
+flow.local.mjs

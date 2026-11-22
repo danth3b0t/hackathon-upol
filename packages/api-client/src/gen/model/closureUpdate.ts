@@ -6,7 +6,7 @@
  */
 
 /**
- * Partial update of a draft. `revision` must match the stored one (optimistic locking).
+ * Partial update of a draft. `revision` (or the If-Match header) must match the stored one.
  */
 export interface ClosureUpdate {
   date_from?: string | null;
@@ -15,6 +15,6 @@ export interface ClosureUpdate {
   edges?: string[] | null;
   hour_from?: number | null;
   hour_to?: number | null;
-  revision: number;
+  revision?: number | null;
   title?: string | null;
 }

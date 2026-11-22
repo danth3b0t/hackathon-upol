@@ -24,12 +24,17 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  DayRunCreate,
   DayState,
+  DetourLoad,
+  DetourLoadQuery,
   ErrorBody,
   GetDayStateParams,
   HTTPValidationError,
+  ImpactDay,
   ImpactJob,
-  ImpactJobCreate
+  ImpactJobCreate,
+  ListImpactDaysParams
 } from '../model';
 
 
@@ -188,6 +193,266 @@ export const useStartImpactJob = <TError = ErrorBody,
       > => {
       return useMutation(getStartImpactJobMutationOptions(options), queryClient);
     }
+    export type listImpactDaysResponse200 = {
+  data: ImpactDay[]
+  status: 200
+}
+
+export type listImpactDaysResponse404 = {
+  data: ErrorBody
+  status: 404
+}
+
+export type listImpactDaysResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type listImpactDaysResponseSuccess = (listImpactDaysResponse200) & {
+  headers: Headers;
+};
+export type listImpactDaysResponseError = (listImpactDaysResponse404 | listImpactDaysResponse422) & {
+  headers: Headers;
+};
+
+export type listImpactDaysResponse = (listImpactDaysResponseSuccess | listImpactDaysResponseError)
+
+export const getListImpactDaysUrl = (closureId: number,
+    params?: ListImpactDaysParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/closures/${closureId}/impact/days?${stringifiedParams}` : `/api/closures/${closureId}/impact/days`
+}
+
+/**
+ * Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).
+ * @summary List Impact Days
+ */
+export const listImpactDays = async (closureId: number,
+    params?: ListImpactDaysParams, options?: RequestInit): Promise<listImpactDaysResponse> => {
+
+  const res = await fetch(getListImpactDaysUrl(closureId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listImpactDaysResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listImpactDaysResponse
+}
+
+
+
+
+
+export const getListImpactDaysQueryKey = (closureId: number,
+    params?: ListImpactDaysParams,) => {
+    return [
+    `/api/closures/${closureId}/impact/days`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListImpactDaysQueryOptions = <TData = Awaited<ReturnType<typeof listImpactDays>>, TError = ErrorBody | HTTPValidationError>(closureId: number,
+    params?: ListImpactDaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListImpactDaysQueryKey(closureId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listImpactDays>>> = ({ signal }) => listImpactDays(closureId,params, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: closureId !== null && closureId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListImpactDaysQueryResult = NonNullable<Awaited<ReturnType<typeof listImpactDays>>>
+export type ListImpactDaysQueryError = ErrorBody | HTTPValidationError
+
+
+/**
+ * Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).
+ * @summary List Impact Days
+ */
+export function useListImpactDays<TData = Awaited<ReturnType<typeof listImpactDays>>, TError = ErrorBody | HTTPValidationError>(
+ closureId: number,
+    params: undefined |  ListImpactDaysParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listImpactDays>>,
+          TError,
+          Awaited<ReturnType<typeof listImpactDays>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).
+ * @summary List Impact Days
+ */
+export function useListImpactDays<TData = Awaited<ReturnType<typeof listImpactDays>>, TError = ErrorBody | HTTPValidationError>(
+ closureId: number,
+    params?: ListImpactDaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listImpactDays>>,
+          TError,
+          Awaited<ReturnType<typeof listImpactDays>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).
+ * @summary List Impact Days
+ */
+export function useListImpactDays<TData = Awaited<ReturnType<typeof listImpactDays>>, TError = ErrorBody | HTTPValidationError>(
+ closureId: number,
+    params?: ListImpactDaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).
+ * @summary List Impact Days
+ */
+export function useListImpactDays<TData = Awaited<ReturnType<typeof listImpactDays>>, TError = ErrorBody | HTTPValidationError>(
+ closureId: number,
+    params?: ListImpactDaysParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listImpactDays>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListImpactDaysQueryOptions(closureId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type startDayRunResponse202 = {
+  data: DayState
+  status: 202
+}
+
+export type startDayRunResponse422 = {
+  data: ErrorBody
+  status: 422
+}
+
+export type startDayRunResponseSuccess = (startDayRunResponse202) & {
+  headers: Headers;
+};
+export type startDayRunResponseError = (startDayRunResponse422) & {
+  headers: Headers;
+};
+
+export type startDayRunResponse = (startDayRunResponseSuccess | startDayRunResponseError)
+
+export const getStartDayRunUrl = () => {
+
+
+
+
+  return `/api/day-runs`
+}
+
+/**
+ * Compute the day state (approved closures in force) for a date; no-op when cached or running.
+ * @summary Start Day Run
+ */
+export const startDayRun = async (dayRunCreate: DayRunCreate, options?: RequestInit): Promise<startDayRunResponse> => {
+
+  const res = await fetch(getStartDayRunUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(dayRunCreate)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: startDayRunResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as startDayRunResponse
+}
+
+
+
+
+
+export const getStartDayRunMutationKey = () => ['startDayRun'] as const;
+
+export const getStartDayRunMutationOptions = <TError = ErrorBody,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDayRun>>, TError,StartDayRunMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof startDayRun>>, TError,StartDayRunMutationVariables, TContext> => {
+
+const mutationKey = getStartDayRunMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startDayRun>>, StartDayRunMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  startDayRun(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartDayRunMutationResult = NonNullable<Awaited<ReturnType<typeof startDayRun>>>
+    export type StartDayRunMutationBody = DayRunCreate
+    export type StartDayRunMutationError = ErrorBody
+    export type StartDayRunMutationVariables = {data: DayRunCreate}
+
+    /**
+ * Compute the day state (approved closures in force) for a date; no-op when cached or running.
+ * @summary Start Day Run
+ */
+export const useStartDayRun = <TError = ErrorBody,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDayRun>>, TError,StartDayRunMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startDayRun>>,
+        TError,
+        StartDayRunMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStartDayRunMutationOptions(options), queryClient);
+    }
     export type getDayStateResponse200 = {
   data: DayState
   status: 200
@@ -224,6 +489,8 @@ export const getGetDayStateUrl = (params: GetDayStateParams,) => {
 
 /**
  * Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+ *
+ * snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).
  * @summary Get Day State
  */
 export const getDayState = async (params: GetDayStateParams, options?: RequestInit): Promise<getDayStateResponse> => {
@@ -279,6 +546,8 @@ export type GetDayStateQueryError = ErrorBody
 
 /**
  * Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+ *
+ * snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).
  * @summary Get Day State
  */
 export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, TError = ErrorBody>(
@@ -293,6 +562,8 @@ export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, 
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+ *
+ * snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).
  * @summary Get Day State
  */
 export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, TError = ErrorBody>(
@@ -307,6 +578,8 @@ export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, 
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+ *
+ * snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).
  * @summary Get Day State
  */
 export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, TError = ErrorBody>(
@@ -315,6 +588,8 @@ export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, 
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+ *
+ * snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).
  * @summary Get Day State
  */
 export function useGetDayState<TData = Awaited<ReturnType<typeof getDayState>>, TError = ErrorBody>(
@@ -843,3 +1118,120 @@ export function useGetImpactRun<TData = Awaited<ReturnType<typeof getImpactRun>>
 
 
 
+export type getDetourLoadResponse200 = {
+  data: DetourLoad
+  status: 200
+}
+
+export type getDetourLoadResponse404 = {
+  data: ErrorBody
+  status: 404
+}
+
+export type getDetourLoadResponse422 = {
+  data: ErrorBody
+  status: 422
+}
+
+export type getDetourLoadResponse502 = {
+  data: ErrorBody
+  status: 502
+}
+
+export type getDetourLoadResponse504 = {
+  data: ErrorBody
+  status: 504
+}
+
+export type getDetourLoadResponseSuccess = (getDetourLoadResponse200) & {
+  headers: Headers;
+};
+export type getDetourLoadResponseError = (getDetourLoadResponse404 | getDetourLoadResponse422 | getDetourLoadResponse502 | getDetourLoadResponse504) & {
+  headers: Headers;
+};
+
+export type getDetourLoadResponse = (getDetourLoadResponseSuccess | getDetourLoadResponseError)
+
+export const getGetDetourLoadUrl = (key: string,) => {
+
+
+
+
+  return `/api/impact-runs/${key}/detour-load`
+}
+
+/**
+ * Busiest street on a detour route ("nejvíce zatížená ulice +N voz/h") for one impact result (one day group).
+ * @summary Get Detour Load
+ */
+export const getDetourLoad = async (key: string,
+    detourLoadQuery: DetourLoadQuery, options?: RequestInit): Promise<getDetourLoadResponse> => {
+
+  const res = await fetch(getGetDetourLoadUrl(key),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(detourLoadQuery)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getDetourLoadResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getDetourLoadResponse
+}
+
+
+
+
+
+export const getGetDetourLoadMutationKey = () => ['getDetourLoad'] as const;
+
+export const getGetDetourLoadMutationOptions = <TError = ErrorBody,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof getDetourLoad>>, TError,GetDetourLoadMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof getDetourLoad>>, TError,GetDetourLoadMutationVariables, TContext> => {
+
+const mutationKey = getGetDetourLoadMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof getDetourLoad>>, GetDetourLoadMutationVariables> = (props) => {
+          const {key,data} = props ?? {};
+
+          return  getDetourLoad(key,data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GetDetourLoadMutationResult = NonNullable<Awaited<ReturnType<typeof getDetourLoad>>>
+    export type GetDetourLoadMutationBody = DetourLoadQuery
+    export type GetDetourLoadMutationError = ErrorBody
+    export type GetDetourLoadMutationVariables = {key: string;data: DetourLoadQuery}
+
+    /**
+ * Busiest street on a detour route ("nejvíce zatížená ulice +N voz/h") for one impact result (one day group).
+ * @summary Get Detour Load
+ */
+export const useGetDetourLoad = <TError = ErrorBody,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof getDetourLoad>>, TError,GetDetourLoadMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof getDetourLoad>>,
+        TError,
+        GetDetourLoadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getGetDetourLoadMutationOptions(options), queryClient);
+    }

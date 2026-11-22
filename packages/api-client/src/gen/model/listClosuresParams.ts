@@ -8,8 +8,11 @@
 export type ListClosuresParams = {
   from?: string | null;
   to?: string | null;
-  status?: ('draft' | 'pending' | 'approved' | 'rejected' | 'withdrawn')[] | null;
+  /** repeat or comma-separate: draft, pending, approved, rejected, withdrawn */
+  status?: string[] | null;
   mine?: boolean;
   /** only closures assigned to my organisation as reviewer */
   review?: boolean;
+  /** reviewer=me is the same as review=true */
+  reviewer?: 'me' | null;
 };

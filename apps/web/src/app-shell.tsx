@@ -1,39 +1,136 @@
-// Empty layout scaffold: full-screen map region, 380 px floating panel (desktop), bottom sheet (phone).
-export function AppShell() {
+import type { ReactNode } from "react";
+import { DatePicker, HourCard, HourStepper } from "#components/hour-card";
+import { MapArea } from "#components/map-area";
+import { ModeSwitch } from "#components/mode-switch";
+import { DesktopPanel, type Tab } from "#components/panel";
+import { PhoneSheet, usePhoneSnap } from "#components/phone-sheet";
+import { Toaster } from "#components/ui/toast";
+import { TooltipProvider } from "#components/ui/tooltip";
+import { useIsPhone } from "#lib/media";
+import { useAppSearch } from "#lib/search";
+import { MapLegend } from "./map/legend";
+import { MapControls } from "./map/map-controls";
+import { MapDataProvider } from "./map/map-data";
+import { MapNotices } from "./map/map-notices";
+import { useResultView } from "./map/result-view";
+import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
+import { type SegmentCard, useMapCard } from "@uzavirky/map";
+import { useEffect } from "react";
+import { PlanPanel } from "./plan/plan-panel";
+import { PodkladyPanel } from "./podklady/podklady-panel";
+import { PeriodCard } from "./planner/period-card";
+
+function PlanTab() {
+  return <PlanPanel />;
+}
+
+const TAB_CONTENT: Record<Tab, ReactNode> = {
+  plan: <PlanTab />,
+  uzavirky: <p className="text-sm text-text-2">Moje uzavírky</p>,
+  podklady: <PodkladyPanel />,
+};
+
+function DesktopLayout() {
+  const { mode, seg } = useAppSearch();
+  const result = useResultView();
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[var(--map-land)]">
-      <main
-        id="mapa"
-        aria-label="Mapa dopravy"
-        className="absolute inset-0"
-        data-testid="map-region"
-      />
+    <>
+      <MapArea>
+        <FloatingSegmentCard />
+        <MapNotices />
+        <MapLegend
+          mode={mode === "planovane" ? "planned" : result.mode}
+          present={{
+            draft: seg.length > 0,
+            planned: !result.active,
+            detours: result.routes.length > 0,
+          }}
+          className="absolute bottom-[172px] left-4"
+        />
+        <MapControls className="absolute bottom-12 left-4" />
+      </MapArea>
+      <ModeSwitch className="absolute top-4 left-4" />
+      {mode === "planovane" ? (
+        <PeriodCard className="absolute top-[84px] left-4 xl:left-[200px]" />
+      ) : (
+        <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
+      )}
+      <DesktopPanel content={TAB_CONTENT} />
+    </>
+  );
+}
 
-      <aside
-        aria-labelledby="app-title"
-        className="absolute top-4 bottom-4 left-4 hidden w-[380px] flex-col rounded-lg bg-card shadow-float md:flex"
-        data-testid="panel"
-      >
-        <header className="flex items-center gap-3 border-b border-divider p-4">
-          <span aria-hidden="true" className="h-6 w-1 rounded-sm bg-brand-red" />
-          <h1 id="app-title" className="text-base font-bold">
-            Plánovač uzavírek · Olomouc
-          </h1>
-        </header>
-      </aside>
+function PhoneLayout() {
+  const { mode, seg, step } = useAppSearch();
+  const [snap, setSnap] = usePhoneSnap();
+  const card = useMapCard<SegmentCard>();
+  const result = useResultView();
+  const title =
+    mode === "planovane"
+      ? "Uzavírky v období"
+      : card?.pinned && card.card?.kind === "segment"
+        ? "Úsek ulice · klepnutím vybráno"
+        : seg.length === 0
+          ? "Provoz"
+          : step === 3
+            ? "Dopad uzavírky · modelový odhad"
+            : "Návrh uzavírky";
+  // A tapped section opens the sheet at half; the map stays usable.
+  const pinned = card?.pinned ? card.lngLat.toString() : null;
+  useEffect(() => {
+    if (pinned && snap === "120px") setSnap("420px");
+  }, [pinned, snap, setSnap]);
+  return (
+    <>
+      <MapArea>
+        <MapNotices />
+      </MapArea>
+      <ModeSwitch phone className="absolute inset-x-0 top-3" />
+      <h1 id="app-title" className="sr-only">
+        Plánovač uzavírek · Olomouc
+      </h1>
+      <PhoneSheet title={title} snap={snap} onSnap={setSnap}>
+        {snap === "120px" ? (
+          <HourStepper />
+        ) : (
+          <div className="flex flex-col gap-4">
+            {card?.pinned && card.card?.kind === "segment" && (
+              <div className="rounded-lg border border-divider p-3" data-testid="segment-card">
+                <SegmentCardBody card={card.card} />
+              </div>
+            )}
+            {mode !== "planovane" && (result.active ? <HourStepper /> : <DatePicker />)}
+            <PlanPanel />
+            {mode === "doprava" && (
+              <MapLegend
+                mode={result.mode}
+                present={{ draft: seg.length > 0, detours: result.routes.length > 0 }}
+                className="w-full p-0 shadow-none"
+              />
+            )}
+          </div>
+        )}
+      </PhoneSheet>
+    </>
+  );
+}
 
-      <section
-        aria-labelledby="app-title-phone"
-        className="absolute inset-x-0 bottom-0 flex h-[420px] flex-col rounded-t-lg bg-card shadow-float md:hidden"
-        data-testid="bottom-sheet"
-      >
-        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-brand-grey" />
-        <header className="p-4">
-          <h1 id="app-title-phone" className="text-base font-bold">
-            Plánovač uzavírek · Olomouc
-          </h1>
-        </header>
-      </section>
-    </div>
+/** Full-screen map with floating controls; desktop panel on the right, bottom sheet on the phone. */
+export function AppShell() {
+  const phone = useIsPhone();
+  return (
+    <TooltipProvider>
+      <Toaster>
+        <div className="relative h-dvh w-full overflow-hidden">
+          <a
+            href="#panel"
+            className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-bold focus:not-sr-only focus:absolute focus:top-4 focus:right-4"
+          >
+            Přejít na panel
+          </a>
+          <MapDataProvider>{phone ? <PhoneLayout /> : <DesktopLayout />}</MapDataProvider>
+        </div>
+      </Toaster>
+    </TooltipProvider>
   );
 }
