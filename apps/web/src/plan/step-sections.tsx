@@ -5,6 +5,7 @@ import { Alert, AlertDescription } from "#components/ui/alert";
 import { Button } from "#components/ui/button";
 import { formatLength } from "#lib/geo";
 import { plural } from "#lib/format";
+import { useReducedMotion } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { setPreview } from "../map/map-data";
 import { useSelection } from "./selection";
@@ -33,6 +34,18 @@ export function StepSections() {
       buttons?.[Math.min(i, buttons.length - 1)]?.focus();
     });
   };
+  // A section added from the map or search: bring its group into view in the panel.
+  const prevSeg = useRef(seg);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const added = seg.find((s) => !prevSeg.current.includes(s));
+    prevSeg.current = seg;
+    if (!added) return;
+    const row = list.current?.querySelector(`[data-section="${CSS.escape(added)}"]`);
+    row
+      ?.closest("[data-testid=section-group]")
+      ?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [seg, groups, reduce]);
   let flat = 0;
   return (
     <>
@@ -68,6 +81,7 @@ export function StepSections() {
                   return (
                     <li
                       key={s.section}
+                      data-section={s.section}
                       data-testid="selected-segment"
                       data-edge-id={s.edges[0]}
                       onMouseEnter={() => setPreview(s.section)}
