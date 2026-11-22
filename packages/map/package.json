@@ -1,0 +1,37 @@
+{
+  "name": "@uzavirky/map",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "tiles:fetch": "sh scripts/tiles-fetch.sh",
+    "shots": "node harness/shoot.mjs"
+  },
+  "dependencies": {
+    "@fontsource/arimo": "5.3.0",
+    "@protomaps/basemaps": "5.7.2",
+    "maplibre-gl": "6.19.0",
+    "pmtiles": "4.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}
