@@ -83,6 +83,9 @@ and `<LegendSwatch kind={row.kind} route={row.route} />`. Hovering a route (map 
   most important other named streets at the run's ends (within 15 m), null when there is none; `lengthM` is one
   direction (the forward run) also for both-direction groups. Unknown ids are ignored. Dual carriageways whose
   directions are more than 15 m apart come out "partial".
+- Map click = section chain: give the traffic module `expand: (s) => [...new Set((topo.sectionChain(s)?.edges ?? [s]).map(index.sectionId))]`
+  (memoised) so hover/focus highlight the whole chain, and in `onSection(s)` add or remove `expand(s)` (remove when `s`
+  is already selected). The harness does exactly this.
 - `topo.twinOf(edgeId)` → the opposite direction or null.
 
 ### M2 layers

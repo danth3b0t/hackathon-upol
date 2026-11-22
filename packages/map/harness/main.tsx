@@ -10,6 +10,7 @@ import {
   entry,
   hourReadings,
   indexNetwork,
+  buildTopology,
   legendFor,
   trafficModule,
   useMapCard,
@@ -52,7 +53,7 @@ const VIEW = {
 function Card() {
   const card = useMapCard<SegmentCard>();
   const at = useProjected(card?.lngLat);
-  if (!card?.card || !at) return null;
+  if (!card?.card || !at || card.card.kind !== "segment") return null;
   const c = card.card;
   return (
     <div
@@ -152,16 +153,34 @@ function App() {
     () => (traffic ? hourReadings(traffic, hour, delta) : new Map()),
     [traffic, hour, delta],
   );
+  const topo = useMemo(() => network && buildTopology(network), [network]);
+  // A click selects (or, when already selected, removes) the whole section chain, as the web app does.
+  const expand = useMemo(
+    () =>
+      topo && index
+        ? (s: string) => [...new Set((topo.sectionChain(s)?.edges ?? [s]).map(index.sectionId))]
+        : undefined,
+    [topo, index],
+  );
   const toggle = (s: string) =>
     setSelected((prev) => {
       const n = new Set(prev);
-      if (!n.delete(s)) n.add(s);
+      const chain = expand?.(s) ?? [s];
+      if (prev.has(s)) chain.forEach((c) => n.delete(c));
+      else chain.forEach((c) => n.add(c));
       return n;
     });
   const modules =
     traffic_ && draft
       ? [
-          entry(traffic_, { readings, mode, selected, onSection: toggle, hidden: extra.only }),
+          entry(traffic_, {
+            readings,
+            mode,
+            selected,
+            onSection: toggle,
+            expand,
+            hidden: extra.only,
+          }),
           entry(draft, { sections: selected }),
           ...(extra.planned && planned_ ? [entry(planned_, { closures, date: "2027-05-10" })] : []),
           ...(extra.detours

@@ -35,6 +35,11 @@ export interface TrafficState {
   onSection?: (section: string) => void;
   /** Section highlighted from the panel (search preview, list hover). */
   focus?: string | null;
+  /**
+   * Sections a click on 'section' selects, for the hover/focus highlight (e.g. its sectionChain mapped to section
+   * ids), so the highlight previews the click. Default: the section alone.
+   */
+  expand?: (section: string) => string[];
   /** Dims the lines (e.g. under detours, design D-15). */
   muted?: boolean;
   /** Hides the lines and their hover/click (Objížďky view: routes only). The roads source stays loaded. */
@@ -180,12 +185,17 @@ export function readingColor(r: EdgeReading | undefined, mode: TrafficMode): str
  */
 export function trafficModule(network: Network, index: NetworkIndex): MapModule<TrafficState> {
   let highlighted = "";
-  const highlight = (map: MlMap, section: string | null | undefined) => {
-    const key = section ?? "";
+  const highlight = (
+    map: MlMap,
+    section: string | null | undefined,
+    expand?: (section: string) => string[],
+  ) => {
+    const sections = section ? (expand?.(section) ?? [section]) : [];
+    const key = sections.join(",");
     if (key === highlighted) return;
     highlighted = key;
     void (map.getSource("road-focus") as GeoJSONSource | undefined)?.setData(
-      collection(section ? index.section(section) : []),
+      collection(sections.flatMap((s) => index.section(s))),
     );
   };
   const lineLayer = (id: string, filter: FilterSpecification, minzoom?: number) => ({
@@ -285,9 +295,9 @@ export function trafficModule(network: Network, index: NetworkIndex): MapModule<
           map.setPaintProperty(layer, "line-opacity", s.muted ? 0.35 : 1);
         }
       }
-      if (s.focus !== prev?.focus) highlight(map, s.focus);
+      if (s.focus !== prev?.focus || s.expand !== prev?.expand) highlight(map, s.focus, s.expand);
     },
-    hover: (map, pick, s) => highlight(map, pick ? pick.group : s.focus),
+    hover: (map, pick, s) => highlight(map, pick ? pick.group : s.focus, s.expand),
     describe(pick, s) {
       const edges = index.section(pick.group);
       const road = edges[0];
