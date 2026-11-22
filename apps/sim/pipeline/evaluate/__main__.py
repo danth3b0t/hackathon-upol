@@ -151,6 +151,7 @@ def main(argv=None):
     p.add_argument("command", choices=["geh"])
     p.add_argument("--traffic", default=str(PUBLIC / "traffic" / "base.json"))
     p.add_argument("--compare", help="an earlier base.json whose headline is kept beside this one")
+    p.add_argument("--validation", help="validation.json from python -m evaluate.validate -> meta.validation")
     p.add_argument("--out", nargs="+", default=[str(PUBLIC / "geh.json"), str(WEB_PUBLIC / "geh.json")])
     a = p.parse_args(argv)
     result = evaluate(load(a.traffic))
@@ -158,6 +159,8 @@ def main(argv=None):
         before = evaluate(load(a.compare))
         result["meta"]["comparison"] = {"runId": before["meta"]["runId"], "fit": before["meta"]["fit"],
                                         "headline": {k: headline(before, k) for k in ("car", "raw")}}
+    if a.validation:
+        result["meta"]["validation"] = load(a.validation)
     text = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
     for o in map(Path, a.out):
         o.parent.mkdir(parents=True, exist_ok=True)
