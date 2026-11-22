@@ -25,6 +25,7 @@ interface GehFile {
     comparison?: { fit: string; headline: { car: GehLine; raw: GehLine } };
     validation?: {
       splits: {
+        split: string;
         holdoutB: {
           counters: number;
           dua: { uncalibrated: { car: { lt5Pct: number } }; x2: { car: { lt5Pct: number } } };
@@ -58,12 +59,11 @@ export function PodkladyPanel() {
   const { meta, summary, counters } = q.data;
   const car = summary.find((s) => s.scope === "all" && s.adjust === "car");
   const raw = summary.find((s) => s.scope === "all" && s.adjust === "raw");
-  const holdout = meta.validation?.splits.map((s) => s.holdoutB) ?? [];
-  const range = (vs: number[], unit = "\u00A0%", digits = 1) => {
-    const [lo, hi] = [Math.min(...vs), Math.max(...vs)];
-    const f = (v: number) => formatNumber(v, digits);
-    return lo === hi ? f(lo) + unit : `${f(lo)}–${f(hi)}${unit}`;
-  };
+  const splits = meta.validation?.splits ?? [];
+  // Main figure: alternate-site halves (comparable sizes); the by-source splits are too uneven (8 vs 25).
+  const alternate = splits.filter((s) => s.split.startsWith("alternate-sites"));
+  const bySource = splits.filter((s) => !s.split.startsWith("alternate-sites"));
+  const sourceCounters = bySource.map((s) => s.holdoutB.counters);
   const scored = counters
     .filter((c) => c.status === "scored")
     .sort((a, b) => (b.daytimeMedianGehCar ?? 0) - (a.daytimeMedianGehCar ?? 0));
@@ -115,20 +115,21 @@ export function PodkladyPanel() {
               data {pct(meta.comparison.headline.raw.lt5Pct)}.
             </p>
           )}
-          {holdout.length > 0 && (
+          {alternate.length > 0 && (
             <p className="text-xs text-text-2" data-testid="geh-validation">
-              Ověření na nepoužitých sčítačích: osobní auta{" "}
-              {range(holdout.map((h) => h.dua.x2.car.lt5Pct))} hodin s GEH &lt; 5 (před úpravou
-              poptávky {range(holdout.map((h) => h.dua.uncalibrated.car.lt5Pct))}), {holdout.length}{" "}
-              rozdělení po{" "}
-              {range(
-                holdout.map((h) => h.counters),
-                "",
-                0,
-              )}{" "}
-              sčítačích. Jde o stejný typ dne a stejné období jako úprava, ne o ověření na skutečné
-              uzavírce. Skupiny sčítačů jsou malé a úprava ×2 byla předtím zvolena na všech
-              sčítačích.
+              Ověření na nepoužitých sčítačích (osobní auta, hodiny s GEH &lt; 5, před → po úpravě
+              poptávky): střídavě rozdělené lokality{" "}
+              {alternate
+                .map(
+                  ({ holdoutB: h }) =>
+                    `${formatNumber(h.dua.uncalibrated.car.lt5Pct, 1)} → ${pct(h.dua.x2.car.lt5Pct)} (${h.counters} sčítačů)`,
+                )
+                .join(" a ")}
+              .
+              {bySource.length > 0 &&
+                ` Další rozdělení podle zdroje se liší (${formatNumber(Math.min(...sourceCounters))}–${formatNumber(Math.max(...sourceCounters))} sčítačů).`}{" "}
+              Jde o stejný typ dne a stejné období jako úprava, ne o ověření na skutečné uzavírce.
+              Skupiny sčítačů jsou malé a úprava ×2 byla předtím zvolena na všech sčítačích.
             </p>
           )}
           <p className="text-xs text-text-2">

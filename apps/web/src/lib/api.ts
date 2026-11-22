@@ -163,6 +163,7 @@ export function useDetours(edges: string[], enabled = true) {
       if (r.status === 200) return { kind: "result", result: r.data as DetourResult };
       if (r.status === 202) {
         const job = r.data as DetourJob;
+        if (!job.key) return { kind: "pending", job };
         const g = await getDetours(job.key, { signal });
         if (g.status === 200) return { kind: "result", result: g.data as DetourResult };
         if (g.status === 202) return { kind: "pending", job: g.data as DetourJob };
