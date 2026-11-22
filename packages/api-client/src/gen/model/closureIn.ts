@@ -4,5 +4,8 @@
  * Plánovač uzavírek · Olomouc API
  * OpenAPI spec version: 0.1.0
  */
+import type { Segment } from './segment';
 
-export type GetDetoursStatus200 = { [key: string]: unknown };
+export interface ClosureIn {
+  segments: Segment[];
+}

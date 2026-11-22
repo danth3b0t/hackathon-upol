@@ -1,6 +1,7 @@
 import hashlib
 
 import pytest
+
 from planner_api.detours.closure import InvalidClosure, Piece, key, parse, stretches
 from planner_api.detours.method import exclusion_squares
 

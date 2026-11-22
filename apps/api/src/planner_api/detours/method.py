@@ -5,6 +5,7 @@ import itertools
 import logging
 import math
 from datetime import UTC, datetime
+from typing import Any
 
 from . import config
 from .closure import PROFILE_VERSION, Piece, Stretch, key, stretches
@@ -188,7 +189,7 @@ def compute(pieces: list[Piece], router: Valhalla, progress=None) -> dict:
     legs = []
     for st in stretches(pieces):
         lines = [st.line] if st.oneway else [st.line, st.line[::-1]]
-        dlegs = []
+        dlegs: list[dict[str, Any]] = []
         for line in lines:
             d = Directed(line, st, pieces)
             results, ends = {}, None

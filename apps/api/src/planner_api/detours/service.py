@@ -186,7 +186,7 @@ class DetourService:
                     self._cv.wait(30)
                     self._gc()
                     job = self._next()
-                if self._stop:
+                if self._stop or job is None:
                     return
             self.run(job)
 

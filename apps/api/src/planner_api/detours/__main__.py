@@ -1,6 +1,7 @@
 """Fill the detour cache without the UI.
 
-  python -m planner_api.detours fill closures.json [--recompute]   # [{"name", "edges": [...]} | {"name", "closure": {...}}]
+  python -m planner_api.detours fill closures.json [--recompute]
+      closures.json: [{"name", "edges": [...]} | {"name", "closure": {...}}]
   python -m planner_api.detours fill --edges 23344208,1354186687
   python -m planner_api.detours key --edges ...
 
@@ -54,6 +55,7 @@ def main(argv=None) -> int:
         if not args.recompute and cache.get(k):
             print(f"{k} {item.get('name', '')}: cached")
             continue
+        assert router is not None
         res = compute(pieces, router)
         stored = cache.put(res)
         failed += not stored

@@ -1,6 +1,7 @@
 """Spec §8 acceptance tests against the public Valhalla server (≈ 90 s, gated). Run: DETOUR_LIVE=1 pytest -m live."""
 
 import pytest
+
 from planner_api.detours import edges
 from planner_api.detours.method import compute
 

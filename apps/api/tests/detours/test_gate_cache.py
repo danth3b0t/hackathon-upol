@@ -4,6 +4,7 @@ import time
 
 import httpx
 import pytest
+
 from planner_api.detours import cache
 from planner_api.detours.closure import PROFILE_VERSION
 from planner_api.detours.valhalla import Gate, NoRoute, RouterError, Valhalla
@@ -75,7 +76,8 @@ def test_cache_never_stores_errors(tmp_path):
     assert not cache.put(_result("error"), tmp_path)
     assert cache.get("0123456789abcdef", tmp_path) is None
     assert cache.put(_result("cut-off"), tmp_path)
-    assert cache.get("0123456789abcdef", tmp_path)["cached"] is True
+    hit = cache.get("0123456789abcdef", tmp_path)
+    assert hit is not None and hit["cached"] is True
 
 
 def test_cache_rejects_path_tricks(tmp_path):

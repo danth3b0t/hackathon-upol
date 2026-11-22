@@ -341,6 +341,22 @@
         "title": "ClosureCreate",
         "type": "object"
       },
+      "ClosureIn": {
+        "properties": {
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "segments"
+        ],
+        "title": "ClosureIn",
+        "type": "object"
+      },
       "ClosureList": {
         "properties": {
           "counts": {
@@ -911,6 +927,169 @@
         "title": "DemoUser",
         "type": "object"
       },
+      "DetourJob": {
+        "properties": {
+          "callsDone": {
+            "title": "Callsdone",
+            "type": "integer"
+          },
+          "callsTotal": {
+            "title": "Callstotal",
+            "type": "integer"
+          },
+          "etaS": {
+            "title": "Etas",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "pendingCalls": {
+            "title": "Pendingcalls",
+            "type": "integer"
+          },
+          "queuePosition": {
+            "title": "Queueposition",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "error",
+              "dropped"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "callsDone",
+          "callsTotal",
+          "queuePosition",
+          "pendingCalls",
+          "etaS"
+        ],
+        "title": "DetourJob",
+        "type": "object"
+      },
+      "DetourKey": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "DetourKey",
+        "type": "object"
+      },
+      "DetourRequest": {
+        "properties": {
+          "closure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClosureIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edges": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "SUMO edge ids; alternative to closure (OSM geometry is looked up)",
+            "title": "Edges"
+          },
+          "priority": {
+            "default": "draft",
+            "enum": [
+              "waiting",
+              "draft",
+              "backfill"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "recompute": {
+            "default": false,
+            "title": "Recompute",
+            "type": "boolean"
+          }
+        },
+        "title": "DetourRequest",
+        "type": "object"
+      },
+      "DetourResult": {
+        "properties": {
+          "attribution": {
+            "title": "Attribution",
+            "type": "string"
+          },
+          "cached": {
+            "title": "Cached",
+            "type": "boolean"
+          },
+          "computedAt": {
+            "title": "Computedat",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "legs": {
+            "description": "detour-requirements.md §4 legs (road, direction, results, …)",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Legs",
+            "type": "array"
+          },
+          "profileVersion": {
+            "title": "Profileversion",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "cached",
+          "computedAt",
+          "profileVersion",
+          "legs",
+          "attribution"
+        ],
+        "title": "DetourResult",
+        "type": "object"
+      },
       "EdgeOwners": {
         "properties": {
           "edges": {
@@ -1375,6 +1554,42 @@
           "decide"
         ],
         "title": "Permissions",
+        "type": "object"
+      },
+      "Segment": {
+        "properties": {
+          "coords": {
+            "description": "WGS84 [lon, lat] points in travel direction (one-way pieces)",
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Coords",
+            "type": "array"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "oneway": {
+            "default": false,
+            "title": "Oneway",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "coords"
+        ],
+        "title": "Segment",
         "type": "object"
       },
       "SegmentsBody": {
@@ -2435,23 +2650,42 @@
         ]
       }
     },
-    "/api/detours/status": {
-      "get": {
-        "operationId": "get_detours_status",
+    "/api/detours": {
+      "post": {
+        "description": "200 + result when cached; otherwise 202 + job status.",
+        "operationId": "submit_detours",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetourRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "title": "Response Get Detours Status",
-                  "type": "object"
+                  "$ref": "#/components/schemas/DetourResult"
                 }
               }
             },
             "description": "Successful Response"
           },
-          "503": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetourJob"
+                }
+              }
+            },
+            "description": "queued or running; poll GET /api/detours/{key}"
+          },
+          "400": {
             "content": {
               "application/json": {
                 "schema": {
@@ -2459,10 +2693,165 @@
                 }
               }
             },
-            "description": "Service Unavailable"
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
           }
         },
-        "summary": "Get Detours Status",
+        "summary": "Submit Detours",
+        "tags": [
+          "detours"
+        ]
+      }
+    },
+    "/api/detours/key": {
+      "post": {
+        "description": "Closure key without starting anything (lets the web app look the result up).",
+        "operationId": "get_detours_key",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetourRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetourKey"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Detours Key",
+        "tags": [
+          "detours"
+        ]
+      }
+    },
+    "/api/detours/{key}": {
+      "get": {
+        "description": "Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.",
+        "operationId": "get_detours",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetourResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetourJob"
+                }
+              }
+            },
+            "description": "still computing"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        },
+        "summary": "Get Detours",
         "tags": [
           "detours"
         ]

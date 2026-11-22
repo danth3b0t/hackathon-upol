@@ -55,9 +55,10 @@ def _osm() -> tuple[dict[str, Coord], dict[str, list[str]], dict[str, list[str]]
     with gzip.open(OSM) as f:
         for _, el in ET.iterparse(f):
             if el.tag == "node":
-                nodes[el.get("id")] = (float(el.get("lon")), float(el.get("lat")))
+                a = el.attrib
+                nodes[a["id"]] = (float(a["lon"]), float(a["lat"]))
             elif el.tag == "way":
-                ways[el.get("id")] = [r for n in el.iter("nd") if (r := n.get("ref")) in nodes]
+                ways[el.attrib["id"]] = [r for n in el.iter("nd") if (r := n.get("ref")) in nodes]
                 el.clear()
     ends: dict[str, list[str]] = {}
     for wid, nds in ways.items():
