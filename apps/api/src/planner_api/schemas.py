@@ -162,6 +162,7 @@ class Closure(BaseModel):
     applicant: Applicant
     reviewer: Org | None = Field(description="assigned at submit; for drafts the reviewer the edges would get")
     owners: list[OwnerShare]
+    multi_owner: bool = Field(description="several owners with a reviewer; the reviewer falls back to the city")
     decision: DecisionOut | None
     history: list[HistoryEvent]
     can: Permissions
@@ -204,6 +205,7 @@ class SegmentsDescription(BaseModel):
     length_m: float
     owners: list[OwnerShare]
     reviewer: Org
+    multi_owner: bool = Field(description="UI: 'Úseky patří více vlastníkům' (submit is not blocked)")
     unknown_edges: list[str]
     net_sha256: str
 

@@ -6,6 +6,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from . import rules
 from .clock import PRAGUE
 from .models import Closure, ClosureEvent, Decision, Organization, RefSequence, User
 from .network import Network
@@ -50,7 +51,6 @@ CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Oprava povrchu vozovky – Holická",
         "contact": "martin-cerny",
-        "reviewer": "ssok",
         "edges": ["243042027", "243042028", "10795084", "-1344839149"],
         "date_from": date(2027, 4, 19),
         "date_to": date(2027, 5, 7),
@@ -64,7 +64,6 @@ CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Výměna kabelového vedení – Velkomoravská",
         "contact": "eva-markova",
-        "reviewer": "rsd",
         "edges": ["4258713#2", "4261242#2", "4261242#1"],
         "date_from": date(2027, 5, 10),
         "date_to": date(2027, 6, 2),
@@ -78,7 +77,6 @@ CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Oprava chodníku a obrubníků – Palackého",
         "contact": "karel-svoboda",
-        "reviewer": "mesto-olomouc",
         "edges": ["1417870030", "1417870032"],
         "date_from": date(2027, 6, 14),
         "date_to": date(2027, 6, 30),
@@ -99,7 +97,6 @@ CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Rekonstrukce plynovodu – Jeremenkova",
         "contact": "pavla-kralova",
-        "reviewer": "mesto-olomouc",
         "edges": ["1328221160", "-1328221160", "1581273136#1", "-1581273136#1"],
         "date_from": date(2027, 7, 1),
         "date_to": date(2027, 8, 15),
@@ -114,7 +111,6 @@ CLOSURES: list[dict[str, Any]] = [
         # D-13: pending, overlaps the demo draft on Po–Pá 10.–21. 5., about 330 m away (sim candidate row 4 edges).
         "title": "Oprava kanalizace – Jeremenkova",
         "contact": "ondrej-blaha",
-        "reviewer": "mesto-olomouc",
         "edges": ["-1328221160", "-1581273136#1", "1328221160", "1581273136#1"],
         "date_from": date(2027, 5, 10),
         "date_to": date(2027, 5, 21),
@@ -129,7 +125,6 @@ CLOSURES: list[dict[str, Any]] = [
         # Demo draft (apps/sim/DEMO-CANDIDATES.md row 3: +65 voz·h on a weekday, no D-16 warning).
         "title": "Oprava vodovodu – Hodolanská",
         "contact": "jana-dvorakova",
-        "reviewer": "mesto-olomouc",
         "edges": ["1036680350", "1036680351", "1036596968#0", "1036596968#1"],
         "date_from": date(2027, 5, 3),
         "date_to": date(2027, 5, 28),
@@ -159,9 +154,10 @@ def seed(db: Session, network: Network) -> None:
         db.add(User(id=uid, org_id=org_id, name=name, email=email, phone=phone, demo_login=demo))
     db.flush()
     users = {u.id: u for u in db.scalars(select(User))}
+    reviewers = {category: oid for oid, _n, _s, kind, category in ORGS if kind == "reviewer" and category}
     for spec in CLOSURES:
         contact = users[spec["contact"]]
-        assert not network.unknown(spec["edges"]), spec["title"]
+        assert not network.unknown(spec["edges"]) and not rules.multi_owner(network, spec["edges"]), spec["title"]
         decision = spec["decision"]
         status = "draft" if spec["submitted"] is None else (decision[0] if decision else "pending")
         c = Closure(
@@ -170,7 +166,7 @@ def seed(db: Session, network: Network) -> None:
             status=status,
             applicant_org_id=contact.org_id,
             contact_user_id=contact.id,
-            reviewer_org_id=spec["reviewer"] if spec["submitted"] else None,
+            reviewer_org_id=reviewers[rules.reviewer_category(network, spec["edges"])] if spec["submitted"] else None,
             date_from=spec["date_from"],
             date_to=spec["date_to"],
             days=spec["days"],

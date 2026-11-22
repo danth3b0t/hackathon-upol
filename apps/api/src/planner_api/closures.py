@@ -305,6 +305,7 @@ def describe_segments(body: SegmentsBody, db: Db, network: Net) -> SegmentsDescr
         length_m=network.length(known),
         owners=presenters.owner_shares(network, known),
         reviewer=presenters.org(reviewer_orgs(db)[rules.reviewer_category(network, known)]),
+        multi_owner=rules.multi_owner(network, known),
         unknown_edges=network.unknown(body.edges),
         net_sha256=network.sha256,
     )

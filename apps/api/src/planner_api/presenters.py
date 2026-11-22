@@ -86,6 +86,7 @@ def closure(
         ),
         reviewer=org(reviewer) if reviewer else None,
         owners=owner_shares(network, c.edges),
+        multi_owner=rules.multi_owner(network, c.edges),
         decision=DecisionOut(
             result=d.result,
             decided_on=d.decided_on,
