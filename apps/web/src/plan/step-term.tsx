@@ -117,6 +117,7 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
       };
       const unchanged =
         closure &&
+        v.title.trim() === closure.title.trim() &&
         sameEdges(closure.edges, edges) &&
         sameTerm(v, {
           title: closure.title,

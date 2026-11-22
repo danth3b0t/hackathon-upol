@@ -78,9 +78,11 @@ function PhoneLayout() {
         ? "Úsek ulice · klepnutím vybráno"
         : seg.length === 0
           ? "Provoz"
-          : step === 3
-            ? "Dopad uzavírky · modelový odhad"
-            : "Návrh uzavírky";
+          : step === 3 && !result.active
+            ? "Návrh uzavírky"
+            : step === 3
+              ? "Dopad uzavírky · modelový odhad"
+              : "Návrh uzavírky";
   // A tapped section opens the sheet at half; the map stays usable.
   const pinned = card?.pinned ? card.lngLat.toString() : null;
   useEffect(() => {

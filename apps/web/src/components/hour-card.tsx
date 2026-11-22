@@ -15,6 +15,7 @@ import { useAppSearch, useSetSearch } from "#lib/search";
 import { cn } from "#lib/utils";
 import { useImpactDays } from "#lib/api";
 import { DateCalendar } from "./date-calendar";
+import { useResultBinding } from "../plan/result-binding";
 import { DayStrip } from "./day-strip";
 
 const TICKS = [0, 6, 12, 18, 23];
@@ -93,7 +94,8 @@ export function HourSlider({ label = "Hodina" }: { label?: string }) {
 /** Floating day + hour card (desktop): variant "kalendar", or "dny-uzavirky" in the result step. */
 export function HourCard({ className }: { className?: string }) {
   const { hour, step, closure, seg } = useAppSearch();
-  const resultStep = step === 3 && !!closure && seg.length > 0;
+  const { stale } = useResultBinding();
+  const resultStep = step === 3 && !!closure && seg.length > 0 && !stale;
   const days = useImpactDays(resultStep ? Number(closure) : undefined);
   const cls = cn("flex w-[360px] flex-col gap-2 rounded-lg bg-white p-4 shadow-float", className);
   if (resultStep && days.data && days.data.length > 0) {
