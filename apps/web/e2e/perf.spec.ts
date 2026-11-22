@@ -5,7 +5,10 @@ import { expect, test } from "./fixtures.ts";
 // Ported from closure-simulator/e2e/perf.spec.ts with the prototype's budgets (slow phone, fresh profile).
 // Uses the map package's test hooks (#map.__map, layer "traffic-hit", feature state on source "roads") and the
 // phone hour stepper ("Další hodina"). "main JS" = entry + every chunk it modulepreloads.
-const BUDGET = { searchReadyMs: 2500, pickReadyMs: 3500, hourSwitchMs: 80, mainJsGzipKb: 420 };
+// mainJsGzipKb = initial JS (entry + modulepreloads), gzip. 560, not the prototype's 420: MapLibre + pmtiles +
+// basemap style alone are ≈ 295 KiB, React ≈ 66, and the MVP adds Base UI, router, query and zod on the first screen
+// (≈ 100). Secondary screens (wizard steps 2–3, Uzavírky, Podklady, calendar) must be lazy to stay under it.
+const BUDGET = { searchReadyMs: 2500, pickReadyMs: 3500, hourSwitchMs: 80, mainJsGzipKb: 560 };
 const MAP_READY = process.env.E2E_PERF === "1";
 
 // Minimal slice of the MapLibre API used here (keeps maplibre-gl out of the e2e type graph).

@@ -51,6 +51,22 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    share → reviewer decision. Note any closure that is _not_ instant, then rerun prewarm for it
    (`--closures <id>`).
 
+## Performance budgets (`E2E_PERF=1 vp run e2e`, phone 390×844, 4× CPU, 10 Mbit/s, 90 ms)
+
+| Metric                                    | Budget      | Last measured (a45260b) |
+| ----------------------------------------- | ----------- | ----------------------- |
+| First control interactive                 | 2,5 s       | 1,2 s                   |
+| Map hit-testable                          | 3,5 s       | 2,4 s                   |
+| Hour switch (median)                      | 80 ms       | 71 ms                   |
+| Initial JS (entry + modulepreloads, gzip) | **560 KiB** | 624 KiB ✗               |
+
+Why 560 and not the prototype's 420: the budget has to fit MapLibre + pmtiles + basemap style (≈ 295 KiB gzip,
+fixed, needed for the first paint), React (≈ 66), and what the MVP's first screen really needs and the prototype did
+not have: Base UI primitives, TanStack Router + Query and zod (≈ 100), plus the app shell and map package (≈ 60).
+That is ≈ 520 KiB; 40 KiB is headroom. The current 624 KiB still contains the secondary screens (wizard steps 2–3
+with react-hook-form and the calendar, Uzavírky, Podklady). Those must be loaded lazily (web, via the coordinator).
+Over budget means a slower first load on a phone, not a broken demo. The demo laptop loads from localhost.
+
 ## T − 15 min: offline checklist
 
 Turn Wi-Fi off, reload the browser with an empty cache (DevTools → Network → Disable cache), and check:
