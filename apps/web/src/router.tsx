@@ -23,6 +23,8 @@ export const searchSchema = z.object({
   status: z.enum(["vse", "pending", "approved"]).catch("vse"),
   /** Closure shown in the panel (draft being edited, or a detail). */
   closure: z.string().min(1).optional().catch(undefined),
+  /** Closure detail in the Uzavírky tab (D-10 / D-12). */
+  detail: z.coerce.number().int().positive().optional().catch(undefined),
 });
 export type Search = z.infer<typeof searchSchema>;
 

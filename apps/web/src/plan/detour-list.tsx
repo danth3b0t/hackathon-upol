@@ -30,8 +30,9 @@ const STATUS_TEXT: Record<Exclude<CatResult["status"], "ok">, string> = {
 };
 
 /** Detours per vehicle category for the selected sections (D-07 list, D-07c / D-15 cards). */
-export function DetourList({ runKey }: { runKey?: string | null }) {
-  const { edges } = useSelection();
+export function DetourList({ runKey, edges: fixed }: { runKey?: string | null; edges?: string[] }) {
+  const selection = useSelection();
+  const edges = fixed ?? selection.edges;
   const q = useDetours(edges);
   const [leg, setLeg] = useState(0);
   return (

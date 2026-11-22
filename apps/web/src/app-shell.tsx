@@ -16,7 +16,7 @@ import { useResultView } from "./map/result-view";
 import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
 import { type SegmentCard, useMapCard } from "@uzavirky/map";
 import { useEffect } from "react";
-import { MyClosures } from "./closures/my-closures";
+import { ClosuresTab } from "./features/lifecycle/closures-tab";
 import { PlanPanel } from "./plan/plan-panel";
 import { PodkladyPanel } from "./podklady/podklady-panel";
 import { PeriodCard } from "./planner/period-card";
@@ -27,7 +27,7 @@ function PlanTab() {
 
 const TAB_CONTENT: Record<Tab, ReactNode> = {
   plan: <PlanTab />,
-  uzavirky: <MyClosures />,
+  uzavirky: <ClosuresTab />,
   podklady: <PodkladyPanel />,
 };
 
