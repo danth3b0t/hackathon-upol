@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HourCard, HourStepper } from "#components/hour-card";
+import { DatePicker, HourCard, HourStepper } from "#components/hour-card";
 import { MapArea } from "#components/map-area";
 import { ModeSwitch } from "#components/mode-switch";
 import { DesktopPanel, type Tab } from "#components/panel";
@@ -32,9 +32,9 @@ function DesktopLayout() {
         <MapLegend
           mode={mode === "planovane" ? "planned" : "traffic"}
           present={{ draft: seg.length > 0 }}
-          className="absolute bottom-[140px] left-4"
+          className="absolute bottom-[172px] left-4"
         />
-        <MapControls className="absolute bottom-4 left-4" />
+        <MapControls className="absolute bottom-12 left-4" />
       </MapArea>
       <ModeSwitch className="absolute top-4 left-4" />
       <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
@@ -61,7 +61,10 @@ function PhoneLayout() {
         {snap === "120px" ? (
           <HourStepper />
         ) : (
-          <div className="flex flex-col gap-4">{TAB_CONTENT.plan}</div>
+          <div className="flex flex-col gap-4">
+            <DatePicker />
+            {TAB_CONTENT.plan}
+          </div>
         )}
       </PhoneSheet>
     </>

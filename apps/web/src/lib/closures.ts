@@ -1,26 +1,22 @@
 import { useMemo } from "react";
-import { type ClosureSummary, useClosures } from "./api";
+import { type Summary, useClosures } from "./api";
 import { addDays, eachDay, isoWeekday } from "./dates";
 import { formatDayMonth } from "./format";
 
 /** Short name for map/calendar lines: the street after the dash ("Oprava povrchu vozovky – Holická" → "Holická"). */
-export function shortName(c: Pick<ClosureSummary, "title">): string {
+export function shortName(c: Pick<Summary, "title">): string {
   const i = c.title.lastIndexOf(" – ");
   return i >= 0 ? c.title.slice(i + 3) : c.title;
 }
 
 /** True if the closure applies on that calendar day (term and day mask). */
-export function activeOn(c: ClosureSummary, iso: string): boolean {
+export function activeOn(c: Summary, iso: string): boolean {
   if (iso < c.date_from || iso > c.date_to) return false;
   return !c.days || c.days.length === 0 || c.days.includes(isoWeekday(iso));
 }
 
 /** "Po 3. 5. platí i: Holická · do 7. 5." for the selected day, or null. */
-export function alsoActiveLine(
-  prefix: string,
-  closures: ClosureSummary[],
-  iso: string,
-): string | null {
+export function alsoActiveLine(prefix: string, closures: Summary[], iso: string): string | null {
   const on = closures.filter((c) => activeOn(c, iso));
   if (on.length === 0) return null;
   return `${prefix} platí i: ${on.map((c) => `${shortName(c)} · do ${formatDayMonth(c.date_to)}`).join(", ")}`;
@@ -33,9 +29,9 @@ export function alsoActiveLine(
 export function useClosuresAround(date: string, excludeId?: number) {
   const from = addDays(date, -45);
   const to = addDays(date, 45);
-  const q = useClosures(from, to, "approved");
+  const q = useClosures({ from, to, status: ["approved"] });
   return useMemo(() => {
-    const items = (q.data ?? []).filter((c) => c.id !== excludeId);
+    const items = (q.data?.items ?? []).filter((c) => c.id !== excludeId);
     const marks = new Map<string, { names: string[] }>();
     for (const c of items) {
       for (const d of eachDay(

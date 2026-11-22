@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ClosureSummary } from "./api";
+import type { Summary } from "./api";
 import { activeOn, alsoActiveLine, shortName } from "./closures";
 
-const holicka: ClosureSummary = {
+const holicka: Summary = {
   id: 1,
   title: "Oprava povrchu vozovky – Holická",
-  status: "approved",
+  days: [],
   date_from: "2027-04-19",
   date_to: "2027-05-07",
 };
