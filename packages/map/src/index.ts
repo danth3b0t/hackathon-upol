@@ -33,6 +33,7 @@ export type { CardDirection, SegmentCard, TrafficMode, TrafficState } from "./mo
 export { draftModule } from "./modules/draft";
 export type { DraftState } from "./modules/draft";
 export { legendFor } from "./legend";
+export { LegendSwatch } from "./LegendSwatch";
 export type { Legend, LegendMode, LegendRow } from "./legend";
 export {
   CHANGE_STEPS,
@@ -52,7 +53,7 @@ export type {
   DetourRoute,
   DetoursState,
 } from "./modules/detours";
-export { GEH_BANDS, gehModule } from "./modules/geh";
+export { GEH_BANDS, GEH_EXPAND_ZOOM, gehModule, gehSites } from "./modules/geh";
 export type { GehCounter, GehState } from "./modules/geh";
 export { BUILDINGS_MIN_ZOOM, buildingsModule } from "./modules/buildings";
 export type { BuildingsState } from "./modules/buildings";

@@ -16,6 +16,7 @@ import {
   useNetwork,
   useProjected,
   plannedModule,
+  LegendSwatch,
   detoursModule,
   detourRoutes,
   gehModule,
@@ -231,7 +232,7 @@ function App() {
           )}
           {legend.rows.map((r) => (
             <div className="row" key={r.label}>
-              <i style={{ borderColor: r.color }} />
+              <LegendSwatch kind={r.kind} />
               {r.label}
             </div>
           ))}

@@ -78,6 +78,11 @@ await page.evaluate(() =>
 );
 await page.waitForTimeout(1500);
 await page.screenshot({ path: out + "/geh.png" });
+await page.evaluate(() =>
+  document.querySelector("#map").__map.jumpTo({ center: [17.23967, 49.588251], zoom: 16 }),
+);
+await page.waitForTimeout(1500);
+await page.screenshot({ path: out + "/geh-z16.png" });
 await page.locator("input[name=geh]").uncheck();
 await page.locator("input[name=buildings]").check();
 await page.getByRole("button", { name: "3D" }).click();
