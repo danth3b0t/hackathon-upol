@@ -4,6 +4,7 @@ import { useState } from "react";
 import { formatDateWithWeekday, formatHour } from "#lib/format";
 import { useAppSearch } from "#lib/search";
 import { useMapData } from "./map-data";
+import { useResultView } from "./result-view";
 
 /** System notices over the map: loading (D-20b), basemap failed (D-20d), no WebGL. */
 export function MapNotices() {
@@ -11,6 +12,7 @@ export function MapNotices() {
   const basemapOff = useBasemapOff();
   const mapError = useMapError();
   const { date, hour } = useAppSearch();
+  const result = useResultView();
   const [dismissed, setDismissed] = useState(false);
   if (mapError)
     return (
@@ -77,5 +79,24 @@ export function MapNotices() {
         </button>
       </div>
     );
+  if (result.changeMissing)
+    return (
+      <p
+        role="status"
+        data-testid="change-missing"
+        className="absolute top-[84px] left-1/2 z-10 w-[480px] max-w-[calc(100%-32px)] -translate-x-1/2 rounded-lg border border-status-pending bg-white px-3.5 py-2.5 text-xs shadow-float"
+      >
+        <span className="font-bold">{CHANGE_MISSING[result.changeMissing]}</span>{" "}
+        {result.run
+          ? "Mapa ukazuje celkový provoz s uzavírkou, ne změnu."
+          : "Mapa ukazuje provoz bez uzavírky, ne změnu."}
+      </p>
+    );
   return null;
 }
+
+const CHANGE_MISSING = {
+  pending: "Změna pro tento den se ještě počítá.",
+  "not-computed": "Změna pro tento den není spočítaná.",
+  unavailable: "Pro tento den nejsou podklady modelu.",
+} as const;

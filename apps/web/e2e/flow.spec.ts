@@ -91,6 +91,14 @@ test("applicant plans a closure and sees the modelled impact", async ({ page, is
     "POST closures/101/impact": impactJobSequence(101),
     "impact-jobs/job-1": impactJobSequence(101),
     "closures/101/impact/days": [DAY],
+    "POST conflicts": [
+      {
+        closure: { ...CLOSURE, id: 7, title: "Výměna kabelů – Velkomoravská" },
+        distance_m: 180,
+        overlap_days: 5,
+        first_overlap: CLOSURE.date_from,
+      },
+    ],
   });
   await page.goto("/");
   await expect(page.getByTestId("map-ready")).toHaveAttribute("data-ready", "true");
@@ -103,9 +111,14 @@ test("applicant plans a closure and sees the modelled impact", async ({ page, is
   await expect(page.getByTestId("selected-segment").first()).toBeVisible();
   await page.getByRole("button", { name: "Pokračovat k termínu" }).click();
 
+  // D-13: a nearby closure overlapping the term is flagged before computing.
+  await expect(page.getByTestId("conflict-banner")).toContainText("Výměna kabelů – Velkomoravská");
   await page.getByLabel("Název práce").fill("Rekonstrukce vodovodu – Tylova");
   await page.getByRole("button", { name: "Spočítat dopad" }).click();
   await expect(page.getByTestId("compute-progress")).toBeVisible();
+  // D-06: no step can be opened while the job runs; cancelling stays available.
+  await expect(page.getByRole("tab", { name: /Úseky/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Zrušit výpočet" }).first()).toBeVisible();
 
   const result = page.getByTestId("impact-result");
   await expect(

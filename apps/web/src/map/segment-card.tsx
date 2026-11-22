@@ -1,13 +1,16 @@
 import { closeMapCard, type SegmentCard, useMapCard, useProjected } from "@uzavirky/map";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { groupTexts } from "../plan/chain";
+import { useMapData } from "./map-data";
 import { cn } from "#lib/utils";
 
 /** Card body shared by the floating card (desktop) and the bottom sheet (phone). Never shows ids. */
 export function SegmentCardBody({ card, className }: { card: SegmentCard; className?: string }) {
+  const { extent, hint } = useChainWording(card);
   return (
     <div className={cn("flex flex-col gap-2.5", className)}>
       <p className="text-sm font-bold">{card.street}</p>
-      {card.extent && <p className="-mt-1.5 text-xs text-text-2-on-white">{card.extent}</p>}
+      {extent && <p className="-mt-1.5 text-xs text-text-2-on-white">{extent}</p>}
       {card.directions.map((d) => (
         <div key={d.label} className="flex gap-2">
           <span
@@ -21,9 +24,33 @@ export function SegmentCardBody({ card, className }: { card: SegmentCard; classN
           </div>
         </div>
       ))}
-      {card.hint && <p className="text-xs text-text-2">{card.hint}</p>}
+      {hint && <p className="text-xs text-text-2">{hint}</p>}
     </div>
   );
+}
+
+/**
+ * A click selects the whole chain between cross streets, so a clickable card names that stretch (groupEdges from/to)
+ * and speaks of "úseky" when the chain has several.
+ */
+function useChainWording(card: SegmentCard) {
+  const { index, topo } = useMapData();
+  return useMemo(() => {
+    if (!card.hint || !index || !topo) return { extent: card.extent, hint: card.hint };
+    const first = index.section(card.section)[0]?.properties.id;
+    const chain = first ? topo.sectionChain(first) : null;
+    const group = chain ? topo.groupEdges(chain.edges)[0] : undefined;
+    if (!chain || !group) return { extent: card.extent, hint: card.hint };
+    const many = new Set(chain.edges.map(index.sectionId)).size > 1;
+    return {
+      extent: groupTexts(index, group).extent ?? card.extent,
+      hint: !many
+        ? card.hint
+        : card.selected
+          ? "Kliknutím odeberete úseky z výběru"
+          : "Kliknutím přidáte úseky do výběru",
+    };
+  }, [card, index, topo]);
 }
 
 const W = 280;

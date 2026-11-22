@@ -18,11 +18,16 @@ function Slider({
   thumbLabels?: string[];
   thumbTestId?: string;
 }) {
+  // A single number is one thumb (the hour slider rendered two, one tab stop each).
   const _values = Array.isArray(value)
     ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max];
+    : value != null
+      ? [value]
+      : Array.isArray(defaultValue)
+        ? defaultValue
+        : defaultValue != null
+          ? [defaultValue]
+          : [min, max];
 
   return (
     <SliderPrimitive.Root

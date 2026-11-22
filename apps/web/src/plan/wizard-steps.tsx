@@ -19,11 +19,14 @@ const STEPS = [
 export function WizardSteps({
   current,
   reachable,
+  locked = false,
   onStep,
 }: {
   current: number;
   /** Highest step the user may jump to. */
   reachable: number;
+  /** D-06: a computation runs; no step can be opened. */
+  locked?: boolean;
   onStep: (step: number) => void;
 }) {
   return (
@@ -42,7 +45,7 @@ export function WizardSteps({
               key={step}
               value={String(step)}
               completed={done}
-              disabled={step > reachable}
+              disabled={locked || step > reachable}
               className="flex-none"
             >
               <StepperTrigger

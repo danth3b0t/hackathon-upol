@@ -22,18 +22,19 @@ export function PeriodCard({ className }: { className?: string }) {
     <section
       aria-label="Zobrazené období"
       className={cn(
-        "flex w-[640px] flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
+        // Never under the 380 px panel (1024 px screens); the header wraps at 200 % text.
+        "flex w-[640px] max-w-[calc(100vw-444px)] flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
         className,
       )}
     >
-      <div className="flex items-center justify-between">
-        <p className="flex items-baseline gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-xs text-text-2-on-white">Zobrazené období</span>
           <span className="text-sm font-bold">
             {formatDate(start)} – {formatDate(end)}
           </span>
         </p>
-        <div className="flex">
+        <div className="flex flex-wrap">
           <button
             type="button"
             className="h-11 px-2 text-xs text-link hover:underline"

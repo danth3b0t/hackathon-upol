@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { DatePicker, HourCard, HourStepper } from "#components/hour-card";
 import { MapArea } from "#components/map-area";
 import { ModeSwitch } from "#components/mode-switch";
+import { useJobLock } from "./plan/jobs";
+import { CancelJob } from "./plan/step-impact";
 import { ProfileButton } from "#components/profile-button";
 import { DesktopPanel, type Tab } from "#components/panel";
 import { PhoneSheet, usePhoneSnap } from "#components/phone-sheet";
@@ -15,7 +17,13 @@ import { MapDataProvider } from "./map/map-data";
 import { MapNotices } from "./map/map-notices";
 import { useResultView } from "./map/result-view";
 import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
-import { type SegmentCard, useMapCard } from "@uzavirky/map";
+import {
+  DETOUR_CATEGORIES,
+  type DetourRoute,
+  detoursLegend,
+  type SegmentCard,
+  useMapCard,
+} from "@uzavirky/map";
 import { useEffect } from "react";
 import { ClosuresTab } from "./features/lifecycle/closures-tab";
 import { useDetailSections } from "./features/lifecycle/map-focus";
@@ -44,13 +52,19 @@ function DesktopLayout() {
         <FloatingSegmentCard />
         <MapNotices />
         <MapLegend
+          legend={result.detoursOnly ? objizdkyLegend(result.routes) : undefined}
           mode={mode === "planovane" ? "planned" : result.mode}
           present={{
             draft: seg.length > 0 || detailSections != null,
             planned: !result.active,
             detours: result.routes.length > 0,
           }}
-          className="absolute bottom-[172px] left-4"
+          // Below xl the hour card (taller with the day strip) takes the bottom left; the legend goes top left.
+          className={
+            mode === "planovane"
+              ? "absolute bottom-[172px] left-4"
+              : "absolute top-[84px] left-4 xl:top-auto xl:bottom-[172px]"
+          }
         />
         <MapControls className="absolute bottom-12 left-4" />
       </MapArea>
@@ -58,7 +72,8 @@ function DesktopLayout() {
       {mode === "planovane" ? (
         <PeriodCard className="absolute top-[84px] left-4 xl:left-[200px]" />
       ) : (
-        <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
+        // Left of the panel also at 1024 px: next to the zoom buttons, clear of the legend above.
+        <HourCard className="absolute bottom-10 left-[76px] max-w-[calc(100vw-488px)] xl:bottom-4 xl:left-[440px]" />
       )}
       <DesktopPanel content={TAB_CONTENT} />
     </>
@@ -71,6 +86,7 @@ function PhoneLayout() {
   const closures = tab === "uzavirky";
   const card = useMapCard<SegmentCard>();
   const result = useResultView();
+  const { locked } = useJobLock();
   const title = closures
     ? detail != null
       ? "Detail uzavírky"
@@ -114,7 +130,15 @@ function PhoneLayout() {
         {closures ? (
           <PhoneClosures />
         ) : snap === "120px" ? (
-          <HourStepper />
+          locked ? (
+            // D-06: "Zrušit" stays reachable at the peek height.
+            <div className="flex items-center justify-between gap-2" data-testid="compute-peek">
+              <span className="text-sm font-bold">Počítá se dopad…</span>
+              <CancelJob />
+            </div>
+          ) : (
+            <HourStepper />
+          )
         ) : (
           <div className="flex flex-col gap-4">
             {card?.pinned && card.card?.kind === "segment" && (
@@ -127,6 +151,7 @@ function PhoneLayout() {
             {mode === "doprava" && seg.length === 0 && <PhoneClosuresEntry />}
             {mode === "doprava" && (
               <MapLegend
+                legend={result.detoursOnly ? objizdkyLegend(result.routes) : undefined}
                 mode={result.mode}
                 present={{ draft: seg.length > 0, detours: result.routes.length > 0 }}
                 className="w-full p-0 shadow-none"
@@ -136,6 +161,14 @@ function PhoneLayout() {
         )}
       </PhoneSheet>
     </>
+  );
+}
+
+/** Objížďky view legend: one numbered row per drawn route, like the map badges and the panel cards. */
+function objizdkyLegend(routes: DetourRoute[]) {
+  return detoursLegend(
+    routes.map((r) => ({ route: r.route, label: DETOUR_CATEGORIES[r.route - 1]?.label ?? "" })),
+    { draft: true },
   );
 }
 

@@ -80,6 +80,21 @@ export function usePreview() {
 }
 
 // Detour route highlighted from the panel or the map ("category|leg").
+/** Direction (leg) of the detours shown in the panel cards; the map draws the same one. */
+let detourLeg = 0;
+const legListeners = new Set<() => void>();
+export function setDetourLeg(leg: number) {
+  if (leg === detourLeg) return;
+  detourLeg = leg;
+  legListeners.forEach((l) => l());
+}
+export function useDetourLeg() {
+  return useSyncExternalStore(
+    (l) => (legListeners.add(l), () => legListeners.delete(l)),
+    () => detourLeg,
+  );
+}
+
 let detourHighlight: string | null = null;
 const detourListeners = new Set<() => void>();
 export function setDetourHighlight(key: string | null) {

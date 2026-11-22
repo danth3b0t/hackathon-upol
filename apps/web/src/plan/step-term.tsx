@@ -25,6 +25,7 @@ import { addDays, dateToIso, isoToDate } from "#lib/dates";
 import { formatDateRange, formatHour } from "#lib/format";
 import { formatLength } from "#lib/geo";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { ConflictBanner } from "./conflict-banner";
 import { getTermDraft, sameEdges, sameTerm, setTermDraft } from "./draft-state";
 import { rememberJob } from "./jobs";
 import { useSelection } from "./selection";
@@ -169,6 +170,18 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
           Upravit
         </Button>
       </div>
+
+      <ConflictBanner
+        edges={edges}
+        excludeId={closure?.id}
+        term={{
+          from: values.from,
+          to: values.to,
+          days: values.days ?? [],
+          hourFrom: values.hourFrom,
+          hourTo: values.hourTo,
+        }}
+      />
 
       <Field data-invalid={!!form.formState.errors.title}>
         <FieldLabel htmlFor="title">Název práce</FieldLabel>

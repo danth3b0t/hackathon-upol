@@ -1,5 +1,5 @@
 import {
-  type DetourCategory,
+  DETOUR_CATEGORIES,
   detourRoutes,
   type DetourResultLike,
   type DetourRoute,
@@ -10,8 +10,7 @@ import { useAppSearch } from "#lib/search";
 import { pickDay } from "../plan/step-impact";
 import { useResultBinding } from "../plan/result-binding";
 import { useSelection } from "../plan/selection";
-
-const CATS: DetourCategory[] = ["car", "truck", "mhd"];
+import { useDetourLeg } from "./map-data";
 
 /** What the map shows for the result step: scenario run of the chosen day, change vs. total, detour routes. */
 export function useResultView() {
@@ -23,12 +22,27 @@ export function useResultView() {
   const day = active ? pickDay(days.data ?? [], date) : undefined;
   const run = useImpactRun(day?.status === "done" ? day.key : null);
   const { edges } = useSelection();
+  const leg = useDetourLeg();
   const detours = useDetours(edges, active);
   const routes = useMemo<DetourRoute[]>(() => {
     const d = detours.data;
     if (!active || d?.kind !== "result") return [];
-    return CATS.flatMap((c) => detourRoutes(d.result as unknown as DetourResultLike, c));
-  }, [active, detours.data]);
+    // Badge number = category position = panel card number; same direction (leg) as the cards.
+    return DETOUR_CATEGORIES.flatMap((c) =>
+      detourRoutes(d.result as unknown as DetourResultLike, c.id, leg),
+    );
+  }, [active, detours.data, leg]);
+  // "Změna" needs the day's scenario run; say why it is missing instead of showing base traffic as if it were it.
+  const changeMissing: "pending" | "not-computed" | "unavailable" | null =
+    active && view === "zmena" && day && !run.data?.delta
+      ? day.status === "queued" ||
+        day.status === "running" ||
+        (day.status === "done" && run.isLoading)
+        ? "pending"
+        : day.status === "missing" || day.status === "cancelled"
+          ? "not-computed"
+          : "unavailable"
+      : null;
   return {
     active,
     run: active ? (run.data ?? null) : null,
@@ -37,5 +51,6 @@ export function useResultView() {
       | "traffic",
     detoursOnly: active && view === "objizdky",
     routes,
+    changeMissing,
   };
 }

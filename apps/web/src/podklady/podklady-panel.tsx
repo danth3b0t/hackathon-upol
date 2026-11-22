@@ -23,6 +23,14 @@ interface GehFile {
     countersScored: number;
     countersExcluded: number;
     comparison?: { fit: string; headline: { car: GehLine; raw: GehLine } };
+    validation?: {
+      splits: {
+        holdoutB: {
+          counters: number;
+          dua: { uncalibrated: { car: { lt5Pct: number } }; x2: { car: { lt5Pct: number } } };
+        };
+      }[];
+    };
   };
   summary: (GehLine & { scope: string; hours: string })[];
   counters: {
@@ -50,6 +58,12 @@ export function PodkladyPanel() {
   const { meta, summary, counters } = q.data;
   const car = summary.find((s) => s.scope === "all" && s.adjust === "car");
   const raw = summary.find((s) => s.scope === "all" && s.adjust === "raw");
+  const holdout = meta.validation?.splits.map((s) => s.holdoutB) ?? [];
+  const range = (vs: number[], unit = "\u00A0%", digits = 1) => {
+    const [lo, hi] = [Math.min(...vs), Math.max(...vs)];
+    const f = (v: number) => formatNumber(v, digits);
+    return lo === hi ? f(lo) + unit : `${f(lo)}–${f(hi)}${unit}`;
+  };
   const scored = counters
     .filter((c) => c.status === "scored")
     .sort((a, b) => (b.daytimeMedianGehCar ?? 0) - (a.daytimeMedianGehCar ?? 0));
@@ -99,6 +113,22 @@ export function PodkladyPanel() {
             <p className="text-xs text-text-2">
               Před úpravou poptávky: osobní auta {pct(meta.comparison.headline.car.lt5Pct)}, surová
               data {pct(meta.comparison.headline.raw.lt5Pct)}.
+            </p>
+          )}
+          {holdout.length > 0 && (
+            <p className="text-xs text-text-2" data-testid="geh-validation">
+              Ověření na nepoužitých sčítačích: osobní auta{" "}
+              {range(holdout.map((h) => h.dua.x2.car.lt5Pct))} hodin s GEH &lt; 5 (před úpravou
+              poptávky {range(holdout.map((h) => h.dua.uncalibrated.car.lt5Pct))}), {holdout.length}{" "}
+              rozdělení po{" "}
+              {range(
+                holdout.map((h) => h.counters),
+                "",
+                0,
+              )}{" "}
+              sčítačích. Jde o stejný typ dne a stejné období jako úprava, ne o ověření na skutečné
+              uzavírce. Skupiny sčítačů jsou malé a úprava ×2 byla předtím zvolena na všech
+              sčítačích.
             </p>
           )}
           <p className="text-xs text-text-2">

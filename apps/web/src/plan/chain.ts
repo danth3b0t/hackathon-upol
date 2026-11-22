@@ -102,6 +102,7 @@ export function streetGroups<R extends Row>(
         ...members.flatMap((g) => g.backward),
       ].map((id, k) => [index.sectionId(id), k]),
     );
+    const groupExtent = extent;
     const mine = rows
       .filter((r) => r.edges.some((id) => edges.includes(id)))
       .sort((x, y) => (order.get(x.section) ?? 0) - (order.get(y.section) ?? 0))
@@ -122,8 +123,9 @@ export function streetGroups<R extends Row>(
                 : r.extent;
         return {
           ...r,
+          // No own landmark (e.g. one carriageway of a divided road): fall back to the group's extent.
           label: road
-            ? [extent, index.direction(road)].filter(Boolean).join(" · ") || null
+            ? [extent ?? groupExtent, index.direction(road)].filter(Boolean).join(" · ") || null
             : extent,
         };
       });

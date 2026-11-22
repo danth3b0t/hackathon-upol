@@ -21,6 +21,7 @@ import { setDetourHighlight, useDetourHighlight, useMapData, usePreview } from "
 import { reliableReadings, shortEdges } from "../map/reliable";
 import { useResultView } from "../map/result-view";
 import { useDetailSections } from "../features/lifecycle/map-focus";
+import { useJobLock } from "../plan/jobs";
 
 const OLOMOUC: [number, number][] = [
   [17.2, 49.56],
@@ -54,6 +55,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
   const { hour, seg, mode } = useAppSearch();
   const phone = useIsPhone();
   const toggle = useToggleSection();
+  const { locked } = useJobLock();
   const focus = usePreview();
   const { date, status } = useAppSearch();
   const around = useClosuresAround(date);
@@ -107,9 +109,12 @@ export function MapArea({ children }: { children?: ReactNode }) {
             entry(traffic, {
               readings,
               mode: result.mode,
-              muted: result.detoursOnly || planning,
+              muted: planning,
+              // Objížďky view: routes only (traffic lines and their hit layers hidden).
+              hidden: result.detoursOnly,
               selected,
-              onSection: mode === "doprava" ? (s: string) => toggle(s, expand?.(s)) : undefined,
+              onSection:
+                mode === "doprava" && !locked ? (s: string) => toggle(s, expand?.(s)) : undefined,
               focus,
               expand,
             }),
@@ -136,6 +141,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
       mode,
       focus,
       expand,
+      locked,
       result.mode,
       result.detoursOnly,
       result.routes,
