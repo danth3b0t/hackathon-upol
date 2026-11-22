@@ -51,6 +51,26 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    share → reviewer decision. Note any closure that is _not_ instant, then rerun prewarm for it
    (`--closures <id>`).
 
+## Performance budgets (`E2E_PERF=1 vp run e2e`, phone 390×844, 4× CPU, 10 Mbit/s, 90 ms)
+
+| Metric                                            | Budget           | Last measured |
+| ------------------------------------------------- | ---------------- | ------------- |
+| First control interactive                         | 2,5 s            | 0,8 s         |
+| Map hit-testable (incl. MapLibre + data download) | 3,5 s            | 2,1 s         |
+| Hour switch (median)                              | 80 ms            | 59 ms         |
+| Initial JS (entry + modulepreloads, gzip)         | **420 KiB**      | 335 KiB       |
+| MapLibre + pmtiles + basemap style (lazy, gzip)   | — (in map-ready) | ≈ 315 KiB     |
+
+Why 420 still holds: MapLibre (≈ 300 KiB gzip) would not fit next to the MVP's React + Base UI + router + query + zod
+(≈ 335 KiB) on the first load. Since the map package loads MapLibre and the basemap style as dynamic imports, they
+are no longer startup JS. Their cost shows up in the map-ready time instead, which has its own 3,5 s budget. Keep
+`apps/web/vite.config.ts` free of chunk groups that match maplibre-gl/pmtiles/@protomaps or all of node_modules.
+Such a group is modulepreloaded again (+300 KiB at startup).
+
+Data: `network.geojson` + hourly base are ≈ 6,7 MB raw. The build writes `.br`/`.gz` copies, and both `vp preview`
+and the production API (patch via api) serve them: `network.geojson` is 4,1 MB → 233 KB brotli. Without that, map-ready is ≈ 5–6 s
+on the throttled phone.
+
 ## T − 15 min: offline checklist
 
 Turn Wi-Fi off, reload the browser with an empty cache (DevTools → Network → Disable cache), and check:

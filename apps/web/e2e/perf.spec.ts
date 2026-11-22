@@ -5,6 +5,8 @@ import { expect, test } from "./fixtures.ts";
 // Ported from closure-simulator/e2e/perf.spec.ts with the prototype's budgets (slow phone, fresh profile).
 // Uses the map package's test hooks (#map.__map, layer "traffic-hit", feature state on source "roads") and the
 // phone hour stepper ("Další hodina"). "main JS" = entry + every chunk it modulepreloads.
+// mainJsGzipKb = initial JS (entry + modulepreloads), gzip; the prototype's 420. MapLibre + pmtiles + basemap style
+// (≈ 315 KiB) are lazy chunks loaded by @uzavirky/map, so they count towards pickReadyMs, not this budget.
 const BUDGET = { searchReadyMs: 2500, pickReadyMs: 3500, hourSwitchMs: 80, mainJsGzipKb: 420 };
 const MAP_READY = process.env.E2E_PERF === "1";
 
