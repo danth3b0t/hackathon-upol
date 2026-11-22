@@ -13,7 +13,9 @@ import { alsoActiveLine, useClosuresAround } from "#lib/closures";
 import { formatDateWithWeekday, formatDayMonth, formatHour, formatWeekday } from "#lib/format";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { cn } from "#lib/utils";
+import { useImpactDays } from "#lib/api";
 import { DateCalendar } from "./date-calendar";
+import { DayStrip } from "./day-strip";
 
 const TICKS = [0, 6, 12, 18, 23];
 
@@ -88,17 +90,28 @@ export function HourSlider({ label = "Hodina" }: { label?: string }) {
   );
 }
 
-/** Floating day + hour card (desktop, variant "kalendar"). */
+/** Floating day + hour card (desktop): variant "kalendar", or "dny-uzavirky" in the result step. */
 export function HourCard({ className }: { className?: string }) {
-  const { hour } = useAppSearch();
+  const { hour, step, closure, seg } = useAppSearch();
+  const resultStep = step === 3 && !!closure && seg.length > 0;
+  const days = useImpactDays(resultStep ? Number(closure) : undefined);
+  const cls = cn("flex w-[360px] flex-col gap-2 rounded-lg bg-white p-4 shadow-float", className);
+  if (resultStep && days.data && days.data.length > 0) {
+    return (
+      <section aria-label="Den a hodina" className={cls}>
+        <DayStrip days={days.data} closureId={Number(closure)} />
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-text-2">Hodina</span>
+          <output className="text-sm font-bold" data-testid="hour">
+            {formatHour(hour)}
+          </output>
+        </div>
+        <HourSlider />
+      </section>
+    );
+  }
   return (
-    <section
-      aria-label="Den a hodina"
-      className={cn(
-        "flex w-[360px] flex-col gap-2 rounded-lg bg-white p-4 shadow-float",
-        className,
-      )}
-    >
+    <section aria-label="Den a hodina" className={cls}>
       <div className="flex items-center justify-between">
         <DatePicker />
         <output className="text-sm font-bold" aria-live="off" data-testid="hour">

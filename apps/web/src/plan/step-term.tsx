@@ -190,7 +190,7 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
               multiple
               aria-label="Dny v týdnu"
               value={field.value.map(String)}
-              onValueChange={(v) => field.onChange(v.map(Number).sort())}
+              onValueChange={(v) => field.onChange(v.map(Number).sort((a, b) => a - b))}
               spacing={0}
               className="w-full justify-between"
             >

@@ -215,7 +215,13 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
           ))}
         </TabsList>
       </Tabs>
-      <DayStatus day={day} loading={days.isLoading} />
+      {days.isError ? (
+        <p className="text-sm text-text-2">
+          Návrh se nepodařilo načíst. Rozpracované návrhy vidí jen přihlášený žadatel.
+        </p>
+      ) : (
+        <DayStatus day={day} loading={days.isLoading} />
+      )}
       {s && <Kpi summary={s} />}
       <DetourList />
       {view !== "objizdky" && s && s.streets.length > 0 && (
