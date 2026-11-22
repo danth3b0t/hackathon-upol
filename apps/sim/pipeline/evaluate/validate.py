@@ -79,7 +79,10 @@ def main():
                         "x2.5+ was not tried (earlier trials scaling more than internal demand gridlocked)"),
                        "the weekday departure profile was built from these same sensors (shape in-sample)",
                        "a 1-parameter choice over 3 candidates; fixed-route trials ignore route-choice feedback",
-                       "the x2 shipped in base-wd was chosen on all 33 counters before this check"],
+                       "the x2 shipped in base-wd was chosen on all 33 counters before this check",
+                       ("signal plans differ: base-wd runs with signals off 23-05 (engine re-simulation), while the "
+                        "fixed-route trials and the uncalibrated base.json keep signals on all night; the factor "
+                        "choice rests on 06-20 h, where both plans agree")],
            "candidates": [f"{f:g}" for f in FACTORS], "splits": rows}
     (TRIALS / "validation.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     for r in rows:

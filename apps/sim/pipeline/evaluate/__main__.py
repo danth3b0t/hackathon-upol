@@ -98,6 +98,8 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
                                           "minDays": ref["minDays"],
                                           "liveRecords": f"{G.LIVE_RECORDS}/84", "positionsCollapsed": collapsed}},
                  "demandAdjustment": base["meta"].get("demandAdjustment"),
+                 # the engine re-simulates a DUA base (e.g. signals off at night) without changing its runId
+                 "nightSignalsOff": base["meta"].get("nightSignalsOff"), "engine": base["meta"].get("engine"),
                  "fit": ("in-sample: the demand factors were chosen on these development counters"
                          if base["meta"].get("demandAdjustment") else "none: demand prior, not fitted to counts"),
                  "guideline": {"lt5Pct": G.GUIDELINE_LT5}, "countersScored": scored,
@@ -158,6 +160,7 @@ def main(argv=None):
     if a.compare:
         before = evaluate(load(a.compare))
         result["meta"]["comparison"] = {"runId": before["meta"]["runId"], "fit": before["meta"]["fit"],
+                                        "nightSignalsOff": before["meta"]["nightSignalsOff"],
                                         "headline": {k: headline(before, k) for k in ("car", "raw")}}
     if a.validation:
         result["meta"]["validation"] = load(a.validation)
