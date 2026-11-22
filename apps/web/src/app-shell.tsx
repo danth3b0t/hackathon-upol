@@ -32,7 +32,7 @@ function DesktopLayout() {
         <FloatingSegmentCard />
         <MapLegend
           mode={mode === "planovane" ? "planned" : "traffic"}
-          present={{ draft: seg.length > 0 }}
+          present={{ draft: seg.length > 0, planned: true }}
           className="absolute bottom-[172px] left-4"
         />
         <MapControls className="absolute bottom-12 left-4" />

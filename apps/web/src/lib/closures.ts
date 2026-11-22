@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { type Summary, useClosures } from "./api";
+import { type Closure, type Summary, useClosures } from "./api";
 import { addDays, eachDay, isoWeekday } from "./dates";
 import { formatDayMonth } from "./format";
 
@@ -31,7 +31,7 @@ export function useClosuresAround(date: string, excludeId?: number) {
   const to = addDays(date, 45);
   const q = useClosures({ from, to, status: ["approved"] });
   return useMemo(() => {
-    const items = (q.data?.items ?? []).filter((c) => c.id !== excludeId);
+    const items: Closure[] = (q.data?.items ?? []).filter((c) => c.id !== excludeId);
     const marks = new Map<string, { names: string[] }>();
     for (const c of items) {
       for (const d of eachDay(

@@ -4,9 +4,13 @@ import {
   entry,
   hourReadings,
   MapStage,
+  type PlannedClosure,
+  plannedModule,
   trafficModule,
   useStageMap,
 } from "@uzavirky/map";
+import { activeOn, useClosuresAround } from "#lib/closures";
+import { formatDateRange, formatWindow } from "#lib/format";
 import { type ReactNode, useMemo } from "react";
 import { useIsPhone } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
@@ -34,6 +38,26 @@ export function MapArea({ children }: { children?: ReactNode }) {
   const phone = useIsPhone();
   const toggle = useToggleSection();
   const focus = usePreview();
+  const { date } = useAppSearch();
+  const around = useClosuresAround(date);
+  const planned = useMemo(() => (index ? plannedModule(index) : null), [index]);
+  const plannedClosures = useMemo<PlannedClosure[]>(
+    () =>
+      index
+        ? around.items
+            .filter((c) => activeOn(c, date))
+            .map((c) => ({
+              id: String(c.id),
+              sections: [...new Set(c.edges.map((e) => index.sectionId(e)))],
+              from: c.date_from,
+              to: c.date_to,
+              chip: formatDateRange(c.date_from, c.date_to, false),
+              title: c.title,
+              detail: `Schváleno · ${formatDateRange(c.date_from, c.date_to)} · ${formatWindow(c.hour_from, c.hour_to)}`,
+            }))
+        : [],
+    [index, around.items, date],
+  );
   const traffic = useMemo(
     () => (network && index ? trafficModule(network, index) : null),
     [network, index],
@@ -53,11 +77,12 @@ export function MapArea({ children }: { children?: ReactNode }) {
               focus,
             }),
             entry(draft, { sections: selected }),
+            ...(planned ? [entry(planned, { closures: plannedClosures, date })] : []),
           ]
         : [],
     // toggle is recreated every render; the module only needs the latest one at click time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [traffic, draft, readings, selected, mode, focus],
+    [traffic, draft, planned, plannedClosures, date, readings, selected, mode, focus],
   );
   const view = useMemo(
     () => ({

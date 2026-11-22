@@ -42,7 +42,9 @@ export function FloatingSegmentCard() {
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [mc]);
-  if (!mc?.card || mc.card.kind !== "segment" || !at) return null;
+  if (!mc || !at) return null;
+  const card = mc.card as SegmentCard | { kind: "planned"; title: string } | undefined;
+  if (!card || (card.kind !== "segment" && card.kind !== "planned")) return null;
   const vw = innerWidth;
   // Keep clear of the 380 px panel on the right.
   const left = Math.min(at.x + 16, vw - 412 - W - 8);
@@ -54,7 +56,15 @@ export function FloatingSegmentCard() {
       className="pointer-events-none absolute z-10 rounded-lg bg-white p-4 shadow-float"
       style={{ left: left < 16 ? at.x - W - 16 : left, top, width: W }}
     >
-      <SegmentCardBody card={mc.card} />
+      {card.kind === "segment" ? (
+        <SegmentCardBody card={card} />
+      ) : (
+        <div className="flex flex-col gap-1.5">
+          <p className="text-xs text-text-2-on-white">Plánovaná uzavírka</p>
+          <p className="text-sm font-bold">{card.title}</p>
+          <p className="text-xs">{mc.text.split(". ").slice(1).join(". ")}</p>
+        </div>
+      )}
     </div>
   );
 }
