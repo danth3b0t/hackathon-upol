@@ -1,8 +1,10 @@
-// Pre-warms the simulation (and later detour) caches through the running API before the demo.
+// Pre-warms the simulation and detour caches through the running API before the demo.
 //
-//   vp run demo:prewarm                         # every closure the demo accounts can assess
-//   vp run demo:prewarm -- --closures 3,7 --dates 2027-04-12,2027-04-17
+//   vp run demo:prewarm                         # every closure the demo accounts can see
+//   vp run demo:prewarm -- --closures 3,7 --dates 2027-04-12,2027-04-17 [--skip-detours]
 //
+// Impact jobs (SUMO) and detours (Valhalla, serialised ≥ 1.1 s per call in the API) run concurrently.
+// Detours that end with an "error" status are not cached by the API, so they count as failures here.
 // Needs the API on API_URL (default http://127.0.0.1:${API_PORT:-8780}) with PLANNER_DEMO_LOGIN=1.
 // Impact runs are cached by content key on disk, so warming them as any permitted demo user warms them for all.
 import { parseArgs } from "node:util";
@@ -12,6 +14,7 @@ const { values } = parseArgs({
     closures: { type: "string" }, // comma-separated closure ids; default: all assessable by demo users
     dates: { type: "string" }, // comma-separated ISO dates for /api/day-state
     timeout: { type: "string", default: "1800" }, // seconds per job
+    "skip-detours": { type: "boolean", default: false },
   },
 });
 const API = process.env.API_URL ?? `http://127.0.0.1:${process.env.API_PORT ?? 8780}`;
@@ -26,7 +29,17 @@ type Job = {
   progress: number;
   error: string | null;
 };
-type Closure = { id: number; title: string; date_from: string };
+type Closure = { id: number; title: string; date_from: string; edges: string[] };
+// detour-requirements.md §4 output; only the fields read here.
+type DetourResult = {
+  key: string;
+  legs: {
+    road: string;
+    direction: string;
+    results: Record<string, { status: string; message?: string }>;
+  }[];
+};
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 class Session {
   cookie = "";
@@ -65,7 +78,7 @@ async function waitFor(s: Session, job: Job): Promise<Job> {
   const t0 = Date.now();
   while (!TERMINAL.has(job.status)) {
     if (Date.now() - t0 > timeoutMs) fail(`job ${job.id} (closure ${job.closure_id}) timed out`);
-    await new Promise((r) => setTimeout(r, 2000));
+    await sleep(2000);
     const res = await s.call<Job>("GET", `/api/impact-jobs/${job.id}`);
     if (res.status !== 200) fail(`job ${job.id}: HTTP ${res.status}`);
     job = res.data;
@@ -87,6 +100,7 @@ if (users.status !== 200) fail("demo login is disabled (start the API with PLANN
 let failed = 0;
 // One job per closure, started by the first demo user allowed to assess it.
 const started = new Map<number, { s: Session; job: Job }>();
+const visible = new Map<number, Closure>();
 for (const u of users.data) {
   const s = new Session();
   if ((await s.call("POST", "/api/session", { user_id: u.id })).status !== 200)
@@ -96,6 +110,7 @@ for (const u of users.data) {
     const list = await s.call<{ items: Closure[] }>("GET", `/api/closures?${q}`);
     for (const c of list.status === 200 ? list.data.items : []) seen.set(c.id, c);
   }
+  for (const c of seen.values()) if (!wantedIds || wantedIds.has(c.id)) visible.set(c.id, c);
   for (const c of seen.values()) {
     if (started.has(c.id) || (wantedIds && !wantedIds.has(c.id))) continue;
     const res = await s.call<Job>("POST", `/api/closures/${c.id}/impact`, { focus_date: null });
@@ -109,6 +124,53 @@ for (const u of users.data) {
   }
 }
 for (const id of wantedIds ?? []) if (!started.has(id)) fail(`closure ${id} could not be started`);
+
+// Detours: submit every closure at backfill priority, then poll each key until the result is cached.
+async function detourFor(c: Closure): Promise<boolean> {
+  const body = { edges: c.edges, priority: "backfill" };
+  let res = await anon.call<DetourResult | { detail?: string }>("POST", "/api/detours", body);
+  for (let i = 0; res.status === 429 && i < 30; i++) {
+    await sleep(5000);
+    res = await anon.call("POST", "/api/detours", body);
+  }
+  if (res.status !== 200 && res.status !== 202) {
+    console.error(`detours closure ${c.id}: HTTP ${res.status} ${JSON.stringify(res.data)}`);
+    return false;
+  }
+  if (res.status === 202) {
+    const k = await anon.call<{ key: string }>("POST", "/api/detours/key", { edges: c.edges });
+    if (k.status !== 200)
+      return (console.error(`detours closure ${c.id}: key HTTP ${k.status}`), false);
+    const t0 = Date.now();
+    do {
+      if (Date.now() - t0 > timeoutMs)
+        return (console.error(`detours closure ${c.id}: timed out`), false);
+      await sleep(3000);
+      res = await anon.call("GET", `/api/detours/${k.data.key}`);
+    } while (res.status === 202);
+    if (res.status !== 200) {
+      console.error(`detours closure ${c.id}: HTTP ${res.status} ${JSON.stringify(res.data)}`);
+      return false;
+    }
+  }
+  const result = res.data as DetourResult;
+  const errors = result.legs.flatMap((l) =>
+    Object.entries(l.results)
+      .filter(([, r]) => r.status === "error")
+      .map(([cat, r]) => `${l.road} ${l.direction} ${cat}: ${r.message ?? "error"}`),
+  );
+  if (errors.length) console.error(`detours closure ${c.id} (${result.key}): ${errors.join("; ")}`);
+  else console.log(`detours closure ${c.id} "${c.title}": cached ${result.key}`);
+  return errors.length === 0;
+}
+
+const detours = values["skip-detours"]
+  ? Promise.resolve([])
+  : (async () => {
+      const ok: boolean[] = [];
+      for (const c of visible.values()) ok.push(await detourFor(c));
+      return ok;
+    })();
 
 for (const { s, job } of started.values()) {
   const end = await waitFor(s, job);
@@ -124,7 +186,9 @@ for (const d of values.dates?.split(",") ?? []) {
   if (res.status >= 400) failed++;
 }
 
-// TODO(detours): once /api/detours lands, request detours for each closure here so the eager queue and the
-// committed cache are filled before the demo.
-console.log(`prewarm: ${started.size} closures, ${failed} failed`);
+const detourOk = await detours;
+failed += detourOk.filter((ok) => !ok).length;
+console.log(
+  `prewarm: ${started.size} impact jobs, ${detourOk.length} detour closures, ${failed} failed`,
+);
 process.exit(failed ? 1 : 0);

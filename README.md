@@ -35,6 +35,7 @@ Toolchain: Node 26.13.1 (`.node-version`), bun 1.4.4, Python 3.12 (`.python-vers
 | `vp run start` | production mode: builds the web app, then the API serves `apps/web/dist` and `/api` on `API_PORT` |
 | `vp run demo:prewarm [-- --closures 1,2 --dates 2027-04-12]` | starts impact jobs for the demo closures through the API and waits (API needs `PLANNER_DEMO_LOGIN=1`) |
 | `E2E_PERF=1 vp run e2e` | also runs the perf budgets (`e2e/perf.spec.ts`, fixme until the map lands) |
+| `E2E_FLOWS=1 vp run e2e` | also runs the main flow specs (`e2e/flow.spec.ts`, test ids in `e2e/TESTIDS.md`) |
 | `vp check --fix` | format + autofix |
 | `vp run @uzavirky/api#openapi && vp run @uzavirky/api-client#generate` | refresh the API contract and client |
 | `vp run @uzavirky/api-client#check-drift` | fail if the committed client differs from `openapi.json` |
