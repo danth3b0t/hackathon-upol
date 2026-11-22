@@ -93,6 +93,9 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
                  "reference": {"enclod": {"from": str(G.ENCLOD[0]), "to": str(G.ENCLOD[1]), "minDays": G.MIN_DAYS},
                                "invipo": {"from": str(G.INVIPO[0]), "to": str(G.INVIPO[1]), "minDays": G.MIN_DAYS,
                                           "liveRecords": f"{G.LIVE_RECORDS}/84", "positionsCollapsed": collapsed}},
+                 "demandAdjustment": base["meta"].get("demandAdjustment"),
+                 "fit": ("in-sample: the demand factors were chosen on these development counters"
+                         if base["meta"].get("demandAdjustment") else "none: demand prior, not fitted to counts"),
                  "guideline": {"lt5Pct": G.GUIDELINE_LT5}, "countersScored": scored,
                  "countersExcluded": len(counters) - scored, "command": COMMAND},
         "summary": summary,
@@ -142,9 +145,14 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m evaluate")
     p.add_argument("command", choices=["geh"])
     p.add_argument("--traffic", default=str(PUBLIC / "traffic" / "base.json"))
+    p.add_argument("--compare", help="an earlier base.json whose headline is kept beside this one")
     p.add_argument("--out", nargs="+", default=[str(PUBLIC / "geh.json"), str(WEB_PUBLIC / "geh.json")])
     a = p.parse_args(argv)
     result = evaluate(load(a.traffic))
+    if a.compare:
+        before = evaluate(load(a.compare))
+        result["meta"]["comparison"] = {"runId": before["meta"]["runId"], "fit": before["meta"]["fit"],
+                                        "headline": {k: headline(before, k) for k in ("car", "raw")}}
     text = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
     for o in map(Path, a.out):
         o.parent.mkdir(parents=True, exist_ok=True)
