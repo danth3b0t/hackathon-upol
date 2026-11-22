@@ -52,6 +52,23 @@ const readings = useMemo(() => hourReadings(base, hour, scenarioDelta), [base, h
 - Tokens/classes: `TOKENS`, `CONGESTION_STEPS` (1.15/1.45/1.9), `VOLUME_STEPS` (200/800/1600), `CHANGE_STEPS` (30/350),
   `congestionClass`, `readingText`, `fmtInt`.
 
+### Loading
+
+MapLibre (≈300 KiB gzip) is its own chunk, requested when `@uzavirky/map` is first evaluated and awaited by the stage
+before it creates the map; the Protomaps style and PMTiles reader (≈15 KiB) load with the tile check after the map's
+`load`. Helpers (`legendFor`, `detourRoutes`, `buildTopology`, tokens…) do not pull MapLibre in. Until MapLibre has
+arrived the stage has no map: `#map[data-ready]` stays false and `fitMap`/camera calls are no-ops.
+
+### Objížďky view
+
+Draw routes only: `entry(traffic, { …, hidden: true })` hides the traffic lines and their hit layers (the roads source
+stays loaded). Routes: `DETOUR_CATEGORIES.flatMap((c) => detourRoutes(result, c.id, leg))` – the badge number is the
+category's position in `DETOUR_CATEGORIES` (1 osobní, 2 nákladní, 3 MHD), the same order and numbers as the panel
+cards; pass the panel's `leg` so the map shows the same direction as the cards. Legend:
+`detoursLegend(routes.map((r) => ({ route: r.route, label: DETOUR_CATEGORIES[r.route - 1].label })), { draft: true })`
+and `<LegendSwatch kind={row.kind} route={row.route} />`. Hovering a route (map or panel `highlight`) shows a dark
+"+0,3 km · +1 min" label at its badge.
+
 ### Semantic selection (`buildTopology`)
 
 `const topo = useMemo(() => network && buildTopology(network), [network])` (≈30 ms on the Olomouc network; build once).
