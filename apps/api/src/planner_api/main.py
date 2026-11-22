@@ -1,4 +1,5 @@
 import importlib
+import mimetypes
 import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,12 +13,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from . import auth, closures, errors, impact
-from .db import Base, make_engine
+from .db import make_engine, migrate
 from .jobs import JobManager
 from .network import Network
 from .runner import FakeRunner, Runner, SubprocessRunner
 from .seed import seed
 from .settings import Settings, get_settings
+
+mimetypes.add_type("application/geo+json", ".geojson")
+mimetypes.add_type("application/vnd.pmtiles", ".pmtiles")
 
 
 class SpaStaticFiles(StaticFiles):
@@ -25,7 +29,13 @@ class SpaStaticFiles(StaticFiles):
 
     async def get_response(self, path: str, scope):
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
+            if path.startswith("assets/") and response.status_code == 200:
+                # Vite emits content-hashed file names under assets/
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            elif response.media_type == "text/html":
+                response.headers["Cache-Control"] = "no-cache"
+            return response
         except StarletteHTTPException as e:
             if e.status_code != 404 or path == "api" or path.startswith("api/"):
                 raise
@@ -66,7 +76,7 @@ def create_app(
     async def lifespan(app: FastAPI):
         app.state.network = network or Network.load(settings.network_path, settings.owners_csv)
         engine = make_engine(settings.db_path)
-        Base.metadata.create_all(engine)  # M2: alembic
+        migrate(engine)
         app.state.sessionmaker = sessionmaker(engine, expire_on_commit=False)
         if settings.seed_demo:
             with app.state.sessionmaker() as db:

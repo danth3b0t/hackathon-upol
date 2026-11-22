@@ -12,7 +12,7 @@ from .auth import AuthUser, Db, OptionalUser
 from .closures import load
 from .errors import ApiError, responses
 from .jobs import TERMINAL, Job, JobManager
-from .schemas import DayState, ImpactJob, ImpactJobCreate, RunStatus
+from .schemas import DayRunCreate, DayState, ImpactDay, ImpactJob, ImpactJobCreate, RunStatus
 
 router = APIRouter(prefix="/api", tags=["impact"])
 
@@ -42,6 +42,48 @@ async def start_impact_job(closure_id: int, body: ImpactJobCreate, db: Db, user:
         raise ApiError(422, "no_days", "Ve zvoleném termínu není žádný den uzavírky.")
     job = jobs.start(c.id, c.revision, body.focus_date, groups, user.id)
     return jobs.snapshot(job)
+
+
+def run_status(jobs: JobManager, key: str) -> RunStatus:
+    run = jobs.runs.get(key)
+    if run and run.status != "cancelled":
+        return run.status
+    return "done" if jobs.result_path(key).exists() else "missing"
+
+
+@router.get("/closures/{closure_id}/impact/days", name="list_impact_days", responses=responses(404))
+def list_impact_days(
+    closure_id: int,
+    db: Db,
+    user: OptionalUser,
+    jobs: Jobs,
+    date_from: Annotated[date | None, Query(alias="from")] = None,
+    date_to: Annotated[date | None, Query(alias="to")] = None,
+) -> list[ImpactDay]:
+    """Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact)."""
+    c = load(db, closure_id, user)
+    out = []
+    for g in days.groups_for(c, all_closures(db), None):
+        status = run_status(jobs, g.key)
+        run = jobs.runs.get(g.key)
+        summary = jobs.summary(jobs.run_state(g.key)) if status == "done" else None
+        for d in g.dates:
+            if (date_from and d < date_from) or (date_to and d > date_to):
+                continue
+            out.append(
+                ImpactDay(
+                    date=d,
+                    day_type=g.day_type,
+                    holiday=days.holiday_name(d),
+                    key=g.key,
+                    other_closure_ids=g.other_ids,
+                    status=status,
+                    error=run.error if run else None,
+                    result_url=f"/api/impact-runs/{g.key}" if status == "done" else None,
+                    summary=summary,
+                )
+            )
+    return sorted(out, key=lambda x: x.date)
 
 
 def get_job(job_id: str, jobs: JobManager, user: models.User) -> Job:
@@ -106,25 +148,12 @@ def get_impact_run(key: str, jobs: Jobs) -> FileResponse:
     )
 
 
-@router.get("/day-state", name="get_day_state", tags=["map"], responses=responses(422))
-def get_day_state(
-    db: Db,
-    user: OptionalUser,
-    jobs: Jobs,
-    on: Annotated[date, Query(alias="date")],
-    hour: Annotated[int, Query(ge=0, le=23)] = 8,
-) -> DayState:
-    """Which traffic snapshot the map shows for a date + hour: day type and approved closures in force."""
+def day_state(db, jobs: JobManager, on: date, hour: int) -> DayState:
     forced = days.in_force(all_closures(db), on)
     dtype = days.day_type(on)
     key = days.run_key(dtype, None, forced) if forced else None
-    run_status: RunStatus | None = None
-    if key:
-        run = jobs.runs.get(key)
-        if run and run.status != "cancelled":
-            run_status = run.status
-        else:
-            run_status = "done" if jobs.result_path(key).exists() else "missing"
+    status: RunStatus | None = run_status(jobs, key) if key else None
+    run = jobs.runs.get(key) if key else None
     return DayState(
         date=on,
         hour=hour,
@@ -134,5 +163,30 @@ def get_day_state(
         closures_at_hour=[c.id for c in forced if c.hour_from <= hour < c.hour_to],
         snapshot="scenario" if forced else "base",
         run_key=key,
-        run_status=run_status,
+        run_status=status,
+        run_error=run.error if run else None,
+        result_url=f"/api/impact-runs/{key}" if status == "done" else None,
     )
+
+
+@router.get("/day-state", name="get_day_state", tags=["map"], responses=responses(422))
+def get_day_state(
+    db: Db,
+    jobs: Jobs,
+    on: Annotated[date, Query(alias="date")],
+    hour: Annotated[int, Query(ge=0, le=23)] = 8,
+) -> DayState:
+    """Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.
+
+    snapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs)."""
+    return day_state(db, jobs, on, hour)
+
+
+@router.post("/day-runs", name="start_day_run", tags=["map"], status_code=202, responses=responses(422))
+async def start_day_run(body: DayRunCreate, db: Db, jobs: Jobs) -> DayState:
+    """Compute the day state (approved closures in force) for a date; no-op when cached or running."""
+    forced = days.in_force(all_closures(db), body.date)
+    if forced:
+        dtype = days.day_type(body.date)
+        jobs.ensure(days.run_key(dtype, None, forced), days.run_spec(dtype, None, forced))
+    return day_state(db, jobs, body.date, 8)

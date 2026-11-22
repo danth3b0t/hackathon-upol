@@ -2,6 +2,8 @@
 
 import asyncio
 import contextlib
+import json
+import logging
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -10,9 +12,12 @@ from pathlib import Path
 
 from .days import Group
 from .runner import RunError, Runner
-from .schemas import ImpactGroup, ImpactJob, JobStatus, RunStatus
+from .schemas import ImpactGroup, ImpactJob, ImpactSummary, JobStatus, RunStatus, StreetChange
+
+log = logging.getLogger(__name__)
 
 TERMINAL = ("done", "error", "cancelled")
+SETTLED = ("done", "unavailable")  # nothing more to compute for now
 
 
 @dataclass
@@ -25,6 +30,7 @@ class Run:
     error: str | None = None
     cached: bool = False
     task: asyncio.Task | None = None
+    summary: ImpactSummary | None = None
 
 
 @dataclass
@@ -38,6 +44,7 @@ class Job:
     started: float = field(default_factory=time.monotonic)
     finished: float | None = None
     cancelled: bool = False
+    reused: set[str] = field(default_factory=set)  # keys already done when the job started
 
 
 class JobManager:
@@ -51,6 +58,26 @@ class JobManager:
 
     def result_path(self, key: str) -> Path:
         return self.cache_dir / "runs" / f"{key}.json"
+
+    def summary(self, run: Run) -> ImpactSummary | None:
+        if run.status != "done":
+            return None
+        if run.summary is None:
+            try:
+                run.summary = summarise(json.loads(self.result_path(run.key).read_bytes()))
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                log.warning("cannot summarise run %s: %s", run.key, e)
+                return None
+        return run.summary
+
+    def ensure(self, key: str, spec: dict) -> Run:
+        """Start a run unless it is done or already in flight (identical requests coalesce on the key)."""
+        run = self.run_state(key, spec)
+        if run.status in ("error", "cancelled", "unavailable"):
+            run.status, run.error, run.progress, run.stage = "queued", None, 0.0, None
+        if run.status == "queued" and run.task is None:
+            run.task = asyncio.get_running_loop().create_task(self._execute(run))
+        return run
 
     def run_state(self, key: str, spec: dict | None = None) -> Run:
         run = self.runs.get(key)
@@ -70,12 +97,9 @@ class JobManager:
     def start(self, closure_id: int, revision: int, focus: date | None, groups: list[Group], user_id: str) -> Job:
         job = Job(uuid.uuid4().hex[:12], closure_id, revision, focus, groups, user_id)
         self.jobs[job.id] = job
-        for g in groups:  # groups are already ordered: focus date first
-            run = self.run_state(g.key, g.spec)
-            if run.status in ("error", "cancelled"):
-                run.status, run.error, run.progress, run.stage = "queued", None, 0.0, None
-            if run.status == "queued" and run.task is None:
-                run.task = asyncio.get_running_loop().create_task(self._execute(run))
+        for g in groups:  # groups are already ordered: focus date first; tasks start (and take slots) in order
+            if self.ensure(g.key, g.spec).status == "done":
+                job.reused.add(g.key)
         self._touch()
         return job
 
@@ -94,7 +118,7 @@ class JobManager:
         except asyncio.CancelledError:
             run.status, run.stage = "cancelled", None
         except RunError as e:
-            run.status, run.error = "error", str(e)
+            run.status, run.error = ("unavailable" if e.code == "missing_base" else "error"), str(e)
         except Exception as e:  # never cache errors; report them
             run.status, run.error = "error", f"Výpočet selhal: {e}"
         finally:
@@ -117,9 +141,9 @@ class JobManager:
 
     def status(self, job: Job) -> JobStatus:
         states = [self.run_state(g.key).status for g in job.groups]
-        if job.cancelled and any(s != "done" for s in states):
+        if job.cancelled and any(s not in SETTLED for s in states):
             return "cancelled"
-        if all(s == "done" for s in states):
+        if all(s in SETTLED for s in states):
             return "done"
         if any(s in ("queued", "running") for s in states):
             return "running" if any(s in ("running", "done") for s in states) else "queued"
@@ -138,9 +162,10 @@ class JobManager:
                     status=run.status,
                     stage=run.stage,
                     progress=run.progress,
-                    cached=run.cached,
+                    cached=run.cached or g.key in job.reused,
                     error=run.error,
                     result_url=f"/api/impact-runs/{g.key}" if run.status == "done" else None,
+                    summary=self.summary(run),
                 )
             )
         status = self.status(job)
@@ -172,3 +197,23 @@ class JobManager:
         for t in tasks:
             t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+
+
+def summarise(result: dict) -> ImpactSummary:
+    report = result.get("report", {})
+    delta = result.get("delta")
+    flags = report.get("flags", {})
+    exposure = report.get("exposure")
+    return ImpactSummary(
+        calibrated=bool(result.get("meta", {}).get("calibrated", False)),
+        veh_hours_delta=delta["vehHours"] if delta else None,
+        lost=report.get("lost", 0),
+        lost_veh_h=report.get("lostVehH", 0.0),
+        depart_on_closed=report.get("departOnClosed", 0),
+        no_detour=report.get("noDetour", 0),
+        teleports_extra=report.get("teleports", {}).get("extra", 0),
+        exposure_vehicles=exposure.get("vehicles") if exposure else None,
+        lost_trips=bool(flags.get("lostTrips", False)),
+        no_exposure=bool(flags.get("noExposure", False)),
+        streets=[StreetChange(name=s["name"], d_flow=s["dFlow"]) for s in (delta or {}).get("streets", [])],
+    )

@@ -684,6 +684,20 @@
         "title": "Contact",
         "type": "object"
       },
+      "DayRunCreate": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "title": "DayRunCreate",
+        "type": "object"
+      },
       "DayState": {
         "properties": {
           "closures_at_hour": {
@@ -731,6 +745,28 @@
             "title": "Hour",
             "type": "integer"
           },
+          "result_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Url"
+          },
+          "run_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Error"
+          },
           "run_key": {
             "anyOf": [
               {
@@ -747,11 +783,13 @@
             "anyOf": [
               {
                 "enum": [
-                  "done",
-                  "missing",
-                  "running",
                   "queued",
-                  "error"
+                  "running",
+                  "done",
+                  "error",
+                  "cancelled",
+                  "missing",
+                  "unavailable"
                 ],
                 "type": "string"
               },
@@ -1207,6 +1245,104 @@
         "title": "HistoryEvent",
         "type": "object"
       },
+      "ImpactDay": {
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "day_type": {
+            "enum": [
+              "weekday",
+              "saturday",
+              "sunday"
+            ],
+            "title": "Day Type",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "holiday": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Holiday"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "other_closure_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Other Closure Ids",
+            "type": "array"
+          },
+          "result_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Url"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "error",
+              "cancelled",
+              "missing",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImpactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "day_type",
+          "holiday",
+          "key",
+          "other_closure_ids",
+          "status",
+          "error",
+          "result_url",
+          "summary"
+        ],
+        "title": "ImpactDay",
+        "type": "object"
+      },
       "ImpactGroup": {
         "properties": {
           "cached": {
@@ -1285,10 +1421,21 @@
               "done",
               "error",
               "cancelled",
-              "missing"
+              "missing",
+              "unavailable"
             ],
             "title": "Status",
             "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImpactSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1301,7 +1448,8 @@
           "progress",
           "cached",
           "error",
-          "result_url"
+          "result_url",
+          "summary"
         ],
         "title": "ImpactGroup",
         "type": "object"
@@ -1410,6 +1558,90 @@
           }
         },
         "title": "ImpactJobCreate",
+        "type": "object"
+      },
+      "ImpactSummary": {
+        "description": "Headline numbers of a run (modelový odhad, uncalibrated, cars only); full result at result_url.",
+        "properties": {
+          "calibrated": {
+            "title": "Calibrated",
+            "type": "boolean"
+          },
+          "depart_on_closed": {
+            "title": "Depart On Closed",
+            "type": "integer"
+          },
+          "exposure_vehicles": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exposure Vehicles"
+          },
+          "lost": {
+            "title": "Lost",
+            "type": "integer"
+          },
+          "lost_trips": {
+            "description": "D-16: show the warning instead of the KPI",
+            "title": "Lost Trips",
+            "type": "boolean"
+          },
+          "lost_veh_h": {
+            "title": "Lost Veh H",
+            "type": "number"
+          },
+          "no_detour": {
+            "title": "No Detour",
+            "type": "integer"
+          },
+          "no_exposure": {
+            "description": "D-16b: no modelled traffic on the closed segments in the window",
+            "title": "No Exposure",
+            "type": "boolean"
+          },
+          "streets": {
+            "items": {
+              "$ref": "#/components/schemas/StreetChange"
+            },
+            "title": "Streets",
+            "type": "array"
+          },
+          "teleports_extra": {
+            "title": "Teleports Extra",
+            "type": "integer"
+          },
+          "veh_hours_delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Zdržení navíc (voz·h); null for a day state",
+            "title": "Veh Hours Delta"
+          }
+        },
+        "required": [
+          "calibrated",
+          "veh_hours_delta",
+          "lost",
+          "lost_veh_h",
+          "depart_on_closed",
+          "no_detour",
+          "teleports_extra",
+          "exposure_vehicles",
+          "lost_trips",
+          "no_exposure",
+          "streets"
+        ],
+        "title": "ImpactSummary",
         "type": "object"
       },
       "LoginBody": {
@@ -1712,6 +1944,25 @@
           "org"
         ],
         "title": "SessionUser",
+        "type": "object"
+      },
+      "StreetChange": {
+        "properties": {
+          "d_flow": {
+            "description": "mean Δ veh/h over the closure's window hours (cars only)",
+            "title": "D Flow",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "d_flow"
+        ],
+        "title": "StreetChange",
         "type": "object"
       },
       "ValidationError": {
@@ -2327,6 +2578,97 @@
         ]
       }
     },
+    "/api/closures/{closure_id}/impact/days": {
+      "get": {
+        "description": "Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact).",
+        "operationId": "list_impact_days",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "closure_id",
+            "required": true,
+            "schema": {
+              "title": "Closure Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ImpactDay"
+                  },
+                  "title": "Response List Impact Days",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Impact Days",
+        "tags": [
+          "impact"
+        ]
+      }
+    },
     "/api/closures/{closure_id}/submit": {
       "post": {
         "operationId": "submit_closure",
@@ -2558,9 +2900,52 @@
         ]
       }
     },
+    "/api/day-runs": {
+      "post": {
+        "description": "Compute the day state (approved closures in force) for a date; no-op when cached or running.",
+        "operationId": "start_day_run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DayRunCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Start Day Run",
+        "tags": [
+          "impact",
+          "map"
+        ]
+      }
+    },
     "/api/day-state": {
       "get": {
-        "description": "Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.",
+        "description": "Which traffic snapshot the map shows for a date + hour: day type and approved closures in force.\n\nsnapshot = base → use the static day-type base; scenario → the run at result_url (start it with POST /day-runs).",
         "operationId": "get_day_state",
         "parameters": [
           {
