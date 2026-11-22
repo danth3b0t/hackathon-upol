@@ -1,6 +1,7 @@
 """Detour method (spec §5): through-route on the open road, detour ends 80/150/300 m outside the used run, detour with
 4 × 4 m exclusion squares, baseline without them, leak check."""
 
+import itertools
 import logging
 import math
 from datetime import UTC, datetime
@@ -23,19 +24,30 @@ LEAK_WARN_M = 15.0
 
 
 def exclusion_squares(pieces: list[Piece]) -> list[list[list[float]]]:
+    """Spec squares (half-side min(2 m, len/4), one per ~50 m at (k+0.5)/n), plus one at the middle of every
+    vertex-to-vertex segment not already covered. Valhalla splits graph edges only at OSM nodes, so this hits every
+    graph edge of the piece (a driveway node 11 m into Dobnerova otherwise left a stub open for a U-turn)."""
     polys = []
     for p in pieces:
         line = list(p.coords)
         cum = cumulative(line)
         total = cum[-1]
         n = max(1, math.floor(total / 50))
-        half = min(2.0, total / 4)
-        for k in range(n):
-            (lon, lat), _ = along(line, cum, total * (k + 0.5) / n)
+        centres = [(total * (k + 0.5) / n, min(2.0, total / 4)) for k in range(n)]
+        for a, b in itertools.pairwise(cum):
+            if b - a > 0 and not any(a <= s <= b for s, _ in centres):
+                centres.append(((a + b) / 2, min(2.0, (b - a) / 4)))
+        for s, half in sorted(centres):
+            (lon, lat), _ = along(line, cum, s)
             dlat = half / 110_574.0
             dlon = half / (111_320.0 * math.cos(math.radians(lat)))
-            ring = [(lon - dlon, lat - dlat), (lon + dlon, lat - dlat), (lon + dlon, lat + dlat),
-                    (lon - dlon, lat + dlat), (lon - dlon, lat - dlat)]
+            ring = [
+                (lon - dlon, lat - dlat),
+                (lon + dlon, lat - dlat),
+                (lon + dlon, lat + dlat),
+                (lon - dlon, lat + dlat),
+                (lon - dlon, lat - dlat),
+            ]
             polys.append([[round(x, 7), round(y, 7)] for x, y in ring])
     return polys
 
@@ -70,9 +82,26 @@ def _summary(trip: dict) -> tuple[float, float]:
     return float(trip["summary"]["length"]), float(trip["summary"]["time"]) / 60
 
 
-def leak_m(route: list[Coord], near: Near) -> float:
-    """Metres of route within 5 m of the closure, minus 8 m at each end of every contact (junction crossings)."""
-    return sum(max(0.0, (s1 - s0) - 2 * LEAK_END_ALLOWANCE_M) for s0, s1 in runs_within(route, near, NEAR_M))
+def trimmed(pieces: list[Piece], end_m: float = LEAK_END_ALLOWANCE_M) -> list[list[Coord]]:
+    """Each piece without end_m at both ends (junctions where crossing traffic legitimately touches the closure)."""
+    out = []
+    for p in pieces:
+        line = list(p.coords)
+        cum = cumulative(line)
+        if cum[-1] <= 2 * end_m:
+            continue
+        a, _ = along(line, cum, end_m)
+        b, _ = along(line, cum, cum[-1] - end_m)
+        inner = [c for c, s in zip(line, cum, strict=True) if end_m < s < cum[-1] - end_m]
+        out.append([a, *inner, b])
+    return out
+
+
+def leak_m(route: list[Coord], near: Near | None) -> float:
+    """Metres of route within 5 m of the closure's interior (pieces trimmed by 8 m at each end)."""
+    if near is None:
+        return 0.0
+    return sum(s1 - s0 for s0, s1 in runs_within(route, near, NEAR_M))
 
 
 class Directed:
@@ -83,7 +112,8 @@ class Directed:
         self.stretch = stretch
         self.len = length(line)
         self.near_line = Near([line])
-        self.near_closure = Near([list(p.coords) for p in all_pieces])
+        inner = trimmed(all_pieces)
+        self.near_closure = Near(inner) if inner else None
 
 
 def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names: set[str]) -> tuple[dict, dict | None]:
@@ -93,8 +123,11 @@ def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names:
     h0 = bearing(line[0], line[1])
     h1 = bearing(line[-2], line[-1])
     mid, hmid = along(line, cum, cum[-1] / 2)
-    locs = [_loc(offset(line[0], h0 + 180, APPROACH_M)), _loc(mid, hmid, "through"),
-            _loc(offset(line[-1], h1, APPROACH_M))]
+    locs = [
+        _loc(offset(line[0], h0 + 180, APPROACH_M)),
+        _loc(mid, hmid, "through"),
+        _loc(offset(line[-1], h1, APPROACH_M)),
+    ]
     try:
         through = router.route(locs, cat)
     except NoRoute:
@@ -129,13 +162,21 @@ def category(router: Valhalla, d: Directed, cat: str, polys: list, closed_names:
         bkm, bmin = _summary(base)
         result = {
             "status": "ok",
-            "detour": {"km": round(dkm, 2), "min": round(dmin, 1), "via": _via(detour, closed_names),
-                       "coords": [[round(x, 6), round(y, 6)] for x, y in dshape], "leakM": round(leak)},
+            "detour": {
+                "km": round(dkm, 2),
+                "min": round(dmin, 1),
+                "via": _via(detour, closed_names),
+                "coords": [[round(x, 6), round(y, 6)] for x, y in dshape],
+                "leakM": round(leak),
+            },
             "baseline": {"km": round(bkm, 2), "min": round(bmin, 1)},
-            "deltaKm": round(dkm - bkm, 2), "deltaMin": round(dmin - bmin, 1),
+            "deltaKm": round(dkm - bkm, 2),
+            "deltaMin": round(dmin - bmin, 1),
         }
-        ends_out = {"from": {"lon": ends[0]["lon"], "lat": ends[0]["lat"], "heading": ends[0]["heading"]},
-                    "to": {"lon": ends[1]["lon"], "lat": ends[1]["lat"], "heading": ends[1]["heading"]}}
+        ends_out = {
+            "from": {"lon": ends[0]["lon"], "lat": ends[0]["lat"], "heading": ends[0]["heading"]},
+            "to": {"lon": ends[1]["lon"], "lat": ends[1]["lat"], "heading": ends[1]["heading"]},
+        }
         return result, ends_out
     return {"status": "cut-off"}, None
 
@@ -158,17 +199,25 @@ def compute(pieces: list[Piece], router: Valhalla, progress=None) -> dict:
                 if progress:
                     progress()
             names = [p.name for p in st.pieces if p.name]
-            leg = {"road": names[0] if names else "", "direction": compass(bearing(line[0], line[-1])),
-                   "closedLen": round(d.len)}
+            leg = {
+                "road": names[0] if names else "",
+                "direction": compass(bearing(line[0], line[-1])),
+                "closedLen": round(d.len),
+            }
             if ends:
                 leg |= ends
             leg["results"] = results
             dlegs.append(leg)
         usable = [lg for lg in dlegs if any(r["status"] != "not-allowed" for r in lg["results"].values())]
         legs += usable if usable else dlegs
-    return {"key": key(pieces), "cached": False,
-            "computedAt": datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-            "profileVersion": PROFILE_VERSION, "legs": legs, "attribution": config.ATTRIBUTION}
+    return {
+        "key": key(pieces),
+        "cached": False,
+        "computedAt": datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+        "profileVersion": PROFILE_VERSION,
+        "legs": legs,
+        "attribution": config.ATTRIBUTION,
+    }
 
 
 def has_error(result: dict) -> bool:

@@ -86,8 +86,9 @@ class DetourService:
     def cached(self, k: str) -> dict | None:
         return cache.get(k, self.cache_dir)
 
-    def submit(self, pieces: list[Piece], priority: Priority = "draft", session: str = "anon",
-               recompute: bool = False) -> tuple[dict | None, Job | None]:
+    def submit(
+        self, pieces: list[Piece], priority: Priority = "draft", session: str = "anon", recompute: bool = False
+    ) -> tuple[dict | None, Job | None]:
         """Cached result, or the (possibly shared) job computing it."""
         k = key(pieces)
         if not recompute and (hit := self.cached(k)):
@@ -137,9 +138,14 @@ class DetourService:
             ahead = self._ahead(job)
             remaining = max(job.calls_total - job.calls_done, 0)
             per_call = config.VALHALLA_GAP_S + CALL_S
-            out = {"key": k, "status": job.status, "callsDone": job.calls_done, "callsTotal": job.calls_total,
-                   "queuePosition": len(ahead) if job.status == "queued" else 0,
-                   "pendingCalls": sum(max(j.calls_total - j.calls_done, 0) for j in ahead) + remaining}
+            out = {
+                "key": k,
+                "status": job.status,
+                "callsDone": job.calls_done,
+                "callsTotal": job.calls_total,
+                "queuePosition": len(ahead) if job.status == "queued" else 0,
+                "pendingCalls": sum(max(j.calls_total - j.calls_done, 0) for j in ahead) + remaining,
+            }
             out["etaS"] = round(out["pendingCalls"] * per_call)
             if job.message:
                 out["message"] = job.message
@@ -148,8 +154,11 @@ class DetourService:
     def _ahead(self, job: Job) -> list[Job]:
         if job.status != "queued":
             return []
-        return [j for j in self.jobs.values() if j.status == "running"
-                or (j.status == "queued" and (j.rank, j.seq) < (job.rank, job.seq))]
+        return [
+            j
+            for j in self.jobs.values()
+            if j.status == "running" or (j.status == "queued" and (j.rank, j.seq) < (job.rank, job.seq))
+        ]
 
     def wait(self, k: str, timeout: float) -> dict | None:
         end = time.time() + timeout
@@ -161,7 +170,7 @@ class DetourService:
     # worker --------------------------------------------------------------------
     def _next(self) -> Job | None:
         while self._heap:
-            rank, seq, k = heapq.heappop(self._heap)
+            _rank, seq, k = heapq.heappop(self._heap)
             j = self.jobs.get(k)
             if j and j.status == "queued" and j.seq == seq:
                 j.status = "running"
@@ -185,6 +194,7 @@ class DetourService:
         def tick():
             with self._cv:
                 job.calls_done = min(job.calls_done + CALLS_PER_CATEGORY, job.calls_total)
+
         try:
             result = compute(job.pieces, self.router, progress=tick)
             stored = cache.put(result, self.cache_dir)

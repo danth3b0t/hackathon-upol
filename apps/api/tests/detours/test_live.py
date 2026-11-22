@@ -1,7 +1,6 @@
 """Spec §8 acceptance tests against the public Valhalla server (≈ 90 s, gated). Run: DETOUR_LIVE=1 pytest -m live."""
 
 import pytest
-
 from planner_api.detours import edges
 from planner_api.detours.method import compute
 
@@ -16,7 +15,7 @@ def assert_no_leak(res):
     for lg in res["legs"]:
         for r in lg["results"].values():
             if r["status"] == "ok":
-                assert r["detour"]["leakM"] <= 5
+                assert r["detour"]["leakM"] <= 2
 
 
 def test_tylova(closures):
@@ -37,7 +36,10 @@ def test_1_maje(closures):
         assert r["status"] == "ok" and 0.2 <= r["deltaKm"] <= 0.5
         via = r["detour"]["via"]
         assert [n for n in via if n in ("Masarykova třída", "Husova", "Komenského")] == [
-            "Masarykova třída", "Husova", "Komenského"]
+            "Masarykova třída",
+            "Husova",
+            "Komenského",
+        ]
     assert_no_leak(res)
 
 
@@ -62,5 +64,6 @@ _r = None
 def _router():
     global _r
     from planner_api.detours.valhalla import Valhalla
+
     _r = _r or Valhalla()
     return _r

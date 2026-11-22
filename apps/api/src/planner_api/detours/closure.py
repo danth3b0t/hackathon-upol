@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from .geo import Coord
 
-PROFILE_VERSION = 1
+PROFILE_VERSION = 2
 MAX_PIECES = 200
 MAX_COORDS = 5000
 MAX_STRETCHES = 8
@@ -54,8 +54,11 @@ def parse(body: object) -> list[Piece]:
             raise InvalidClosure(f"nejvýše {MAX_COORDS} bodů")
         pts = []
         for c in coords:
-            if (not isinstance(c, list | tuple) or len(c) != 2
-                    or not all(isinstance(v, int | float) and not isinstance(v, bool) and math.isfinite(v) for v in c)):
+            if (
+                not isinstance(c, list | tuple)
+                or len(c) != 2
+                or not all(isinstance(v, int | float) and not isinstance(v, bool) and math.isfinite(v) for v in c)
+            ):
                 raise InvalidClosure(f"úsek {i}: body musí být páry [lon, lat]")
             if not (-180 <= c[0] <= 180 and -90 <= c[1] <= 90):
                 raise InvalidClosure(f"úsek {i}: souřadnice mimo rozsah")

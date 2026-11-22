@@ -37,7 +37,9 @@ class ClosureIn(BaseModel):
 
 class DetourRequest(BaseModel):
     closure: ClosureIn | None = None
-    edges: list[str] | None = Field(None, description="SUMO edge ids; alternative to closure (OSM geometry is looked up)")
+    edges: list[str] | None = Field(
+        None, description="SUMO edge ids; alternative to closure (OSM geometry is looked up)"
+    )
     priority: Literal["waiting", "draft", "backfill"] = "draft"
     recompute: bool = False
 

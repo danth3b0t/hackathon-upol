@@ -3,10 +3,9 @@ import threading
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-
 from planner_api.detours import router as router_mod
 from planner_api.detours import service as svc
-from planner_api.detours.closure import Piece, key
+from planner_api.detours.closure import PROFILE_VERSION, Piece, key
 
 
 def piece(i):
@@ -22,8 +21,13 @@ def fake(monkeypatch, tmp_path):
         gate.wait(5)
         order.append(key(pieces))
         status = "error" if pieces[0].name == "err" else "ok"
-        return {"key": key(pieces), "cached": False, "profileVersion": 1, "legs": [
-            {"results": {"car": {"status": status}}}], "attribution": "x"}
+        return {
+            "key": key(pieces),
+            "cached": False,
+            "profileVersion": PROFILE_VERSION,
+            "legs": [{"results": {"car": {"status": status}}}],
+            "attribution": "x",
+        }
 
     monkeypatch.setattr(svc, "compute", compute)
     s = svc.DetourService(router=object(), cache_dir=tmp_path)

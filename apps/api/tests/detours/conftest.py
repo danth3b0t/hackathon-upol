@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 
 import pytest
-
 from planner_api.detours.closure import parse
 
 FIX = json.loads((Path(__file__).parent / "acceptance.json").read_text())

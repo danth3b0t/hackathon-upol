@@ -38,8 +38,13 @@ class UnknownEdge(KeyError):
 @cache
 def _network() -> dict[str, dict]:
     data = json.loads(NETWORK.read_text())
-    return {f["properties"]["id"]: {"coords": [tuple(c) for c in f["geometry"]["coordinates"]],
-                                    "name": f["properties"].get("name")} for f in data["features"]}
+    return {
+        f["properties"]["id"]: {
+            "coords": [tuple(c) for c in f["geometry"]["coordinates"]],
+            "name": f["properties"].get("name"),
+        }
+        for f in data["features"]
+    }
 
 
 @cache
@@ -115,7 +120,7 @@ def _clip(way: list[Coord], sumo: list[Coord]) -> list[Coord] | None:
         for j in ib:
             if i == j:
                 continue
-            sl = way[i:j + 1] if i < j else way[j:i + 1][::-1]
+            sl = way[i : j + 1] if i < j else way[j : i + 1][::-1]
             err = abs(length(sl) - target)
             if best is None or err < best[0]:
                 best = (err, sl)
@@ -153,6 +158,7 @@ def pieces(edge_ids: list[str]) -> list[Piece]:
     out = []
     for eid in dict.fromkeys(edge_ids):
         coords = geometry(eid)
-        out.append(Piece(tuple((round(x, 6), round(y, 6)) for x, y in coords), net[eid]["name"],
-                         twin(eid) not in selected))
+        out.append(
+            Piece(tuple((round(x, 6), round(y, 6)) for x, y in coords), net[eid]["name"], twin(eid) not in selected)
+        )
     return out

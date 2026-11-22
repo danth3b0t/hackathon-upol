@@ -1,7 +1,6 @@
 import hashlib
 
 import pytest
-
 from planner_api.detours.closure import InvalidClosure, Piece, key, parse, stretches
 from planner_api.detours.method import exclusion_squares
 
@@ -13,7 +12,7 @@ def seg(coords, **kw):
 def test_key_matches_spec_algorithm_by_hand():
     pieces = parse({"closure": {"segments": [seg([[17.2, 49.5], [17.1, 49.4]])]}})
     # reversed order is lexicographically smaller
-    raw = "v1|17.100000,49.400000;17.200000,49.500000"
+    raw = "v2|17.100000,49.400000;17.200000,49.500000"
     assert key(pieces) == hashlib.sha256(raw.encode()).hexdigest()[:16]
 
 
@@ -25,15 +24,20 @@ def test_key_ignores_direction_order_and_directed_copies(closures):
     assert key(ty) != key(ty[:2])
 
 
-@pytest.mark.parametrize("body", [
-    {}, {"closure": {"segments": []}}, {"closure": {"segments": [seg([[17.2, 49.5]])]}},
-    {"closure": {"segments": [seg([[17.2, "49.5"], [17.1, 49.4]])]}},
-    {"closure": {"segments": [seg([[17.2, 49.5], [17.2, 49.5]])]}},
-    {"closure": {"segments": [seg([[17.2, 49.5], [float("nan"), 49.4]])]}},
-    {"closure": {"segments": [seg([[17.2, 95], [17.1, 49.4]])]}},
-    {"closure": {"segments": [seg([[17.2, 49.5], [17.1, 49.4]], oneway="yes")]}},
-    [1, 2],
-])
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"closure": {"segments": []}},
+        {"closure": {"segments": [seg([[17.2, 49.5]])]}},
+        {"closure": {"segments": [seg([[17.2, "49.5"], [17.1, 49.4]])]}},
+        {"closure": {"segments": [seg([[17.2, 49.5], [17.2, 49.5]])]}},
+        {"closure": {"segments": [seg([[17.2, 49.5], [float("nan"), 49.4]])]}},
+        {"closure": {"segments": [seg([[17.2, 95], [17.1, 49.4]])]}},
+        {"closure": {"segments": [seg([[17.2, 49.5], [17.1, 49.4]], oneway="yes")]}},
+        [1, 2],
+    ],
+)
 def test_rejects_malformed(body):
     with pytest.raises(InvalidClosure):
         parse(body)
@@ -61,11 +65,13 @@ def test_mixed_and_disjoint_pieces():
 
 
 def test_exclusion_squares_count_and_size(closures):
-    # Tylova pieces: 19, 45, 76 m → 1, 1, 1 squares; 1. máje 136 m → 2
-    assert len(exclusion_squares(closures["tylova"])) == 3
-    sq = exclusion_squares(closures["maje"])
-    assert len(sq) == 2
-    ring = sq[0]
+    # one square per ~50 m, plus one in every vertex-to-vertex segment that has none
+    # Dobnerova 58 m: vertices at 0, 11, 58 m; spec square at 29 m → +1 in the 0–11 m segment
+    dob = exclusion_squares(closures["dobnerova"])
+    assert len(dob) == 2
+    sq = exclusion_squares(closures["maje"])  # 136 m, 12 segments, spec squares at 34 and 102 m
+    assert len(sq) == 12
+    ring = max(sq, key=lambda r: r[1][0] - r[0][0])
     width_m = (ring[1][0] - ring[0][0]) * 111_320 * 0.6485
     assert 3.9 < width_m < 4.1
     tiny = exclusion_squares([Piece(((17.0, 49.0), (17.0, 49.00004)))])  # 4.4 m → half-side 1.1 m

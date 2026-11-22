@@ -81,20 +81,26 @@ def gate() -> Gate:
 
 
 class Valhalla:
-    def __init__(self, url: str | None = None, gate_: Gate | None = None, client: httpx.Client | None = None,
-                 retries: int = 3, backoff_s: float = 2.0):
+    def __init__(
+        self,
+        url: str | None = None,
+        gate_: Gate | None = None,
+        client: httpx.Client | None = None,
+        retries: int = 3,
+        backoff_s: float = 2.0,
+    ):
         self.url = (url or config.VALHALLA_URL).rstrip("/") + "/route"
         self.gate = gate_ or gate()
-        self.client = client or httpx.Client(timeout=config.VALHALLA_TIMEOUT_S,
-                                             headers={"User-Agent": config.USER_AGENT})
+        self.client = client or httpx.Client(
+            timeout=config.VALHALLA_TIMEOUT_S, headers={"User-Agent": config.USER_AGENT}
+        )
         self.retries = retries
         self.backoff_s = backoff_s
 
     def route(self, locations: list[dict], category: str, exclude_polygons: list | None = None) -> dict:
         """Trip JSON for the category. Raises NoRoute (Valhalla says there is no route) or RouterError."""
         costing, options = COSTING[category]
-        body: dict = {"locations": locations, "costing": costing, "directions_type": "maneuvers",
-                      "units": "kilometers"}
+        body: dict = {"locations": locations, "costing": costing, "directions_type": "maneuvers", "units": "kilometers"}
         if options:
             body["costing_options"] = options
         if exclude_polygons:

@@ -58,8 +58,13 @@ def main(argv=None) -> int:
         stored = cache.put(res)
         failed += not stored
         summary = "; ".join(
-            f"{lg['direction']} " + " ".join(f"{c}={r['status']}" + (f"(+{r['deltaKm']} km)" if r["status"] == "ok" else "")
-                                          for c, r in lg["results"].items()) for lg in res["legs"])
+            f"{lg['direction']} "
+            + " ".join(
+                f"{c}={r['status']}" + (f"(+{r['deltaKm']} km)" if r["status"] == "ok" else "")
+                for c, r in lg["results"].items()
+            )
+            for lg in res["legs"]
+        )
         print(f"{k} {item.get('name', '')}: {'stored' if stored else 'NOT stored (error)'} · {summary}", flush=True)
     return 1 if failed else 0
 

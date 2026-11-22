@@ -1,5 +1,6 @@
 """Small-area geometry on a local equirectangular plane (metres); good to centimetres across Olomouc."""
 
+import itertools
 import math
 
 M_PER_DEG_LAT = 110_574.0
@@ -34,7 +35,7 @@ def dist(a: Coord, b: Coord) -> float:
 
 
 def length(line: list[Coord]) -> float:
-    return sum(dist(a, b) for a, b in zip(line, line[1:]))
+    return sum(dist(a, b) for a, b in itertools.pairwise(line))
 
 
 def bearing(a: Coord, b: Coord) -> float:
@@ -60,7 +61,7 @@ def compass(heading: float) -> str:
 
 def cumulative(line: list[Coord]) -> list[float]:
     out = [0.0]
-    for a, b in zip(line, line[1:]):
+    for a, b in itertools.pairwise(line):
         out.append(out[-1] + dist(a, b))
     return out
 
@@ -80,7 +81,7 @@ def densify(line: list[Coord], step: float = 1.0) -> tuple[list[Coord], list[flo
     """Points at most step metres apart, with their distance along the line."""
     pts: list[Coord] = [line[0]]
     ss = [0.0]
-    for a, b in zip(line, line[1:]):
+    for a, b in itertools.pairwise(line):
         d = dist(a, b)
         n = max(1, math.ceil(d / step))
         for k in range(1, n + 1):
@@ -99,7 +100,7 @@ class Near:
         self.segs = []
         for line in lines:
             xy = [self.plane.xy(c) for c in line]
-            self.segs += list(zip(xy, xy[1:]))
+            self.segs += list(itertools.pairwise(xy))
 
     def distance(self, c: Coord) -> float:
         px, py = self.plane.xy(c)
@@ -117,7 +118,8 @@ def runs_within(line: list[Coord], near: Near, tol: float, step: float = 1.0) ->
     pts, ss = densify(line, step)
     out: list[tuple[float, float]] = []
     start = None
-    for p, s in zip(pts, ss):
+    prev = 0.0
+    for p, s in zip(pts, ss, strict=True):
         inside = near.distance(p) <= tol
         if inside and start is None:
             start = s

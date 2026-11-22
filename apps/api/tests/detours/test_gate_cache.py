@@ -1,10 +1,11 @@
+import itertools
 import threading
 import time
 
 import httpx
 import pytest
-
 from planner_api.detours import cache
+from planner_api.detours.closure import PROFILE_VERSION
 from planner_api.detours.valhalla import Gate, NoRoute, RouterError, Valhalla
 
 
@@ -20,7 +21,7 @@ def test_gate_spaces_calls_across_threads_and_instances(tmp_path):
     [t.start() for t in ts]
     [t.join() for t in ts]
     starts.sort()
-    assert all(b - a >= 0.29 for a, b in zip(starts, starts[1:]))
+    assert all(b - a >= 0.29 for a, b in itertools.pairwise(starts))
 
 
 def _client(handler):
@@ -53,6 +54,7 @@ def test_presets_are_sent(tmp_path):
 
     def handler(req):
         import json
+
         seen.update(json.loads(req.content))
         return httpx.Response(200, json={"trip": {}})
 
@@ -62,7 +64,11 @@ def test_presets_are_sent(tmp_path):
 
 
 def _result(status):
-    return {"key": "0123456789abcdef", "profileVersion": 1, "legs": [{"results": {"car": {"status": status}}}]}
+    return {
+        "key": "0123456789abcdef",
+        "profileVersion": PROFILE_VERSION,
+        "legs": [{"results": {"car": {"status": status}}}],
+    }
 
 
 def test_cache_never_stores_errors(tmp_path):
