@@ -44,6 +44,8 @@ const readings = useMemo(() => hourReadings(base, hour, scenarioDelta), [base, h
   selected, hint }` – all display-ready Czech text; render `section` never (it is an id). Owner chip comes from the app.
   Position: `useProjected(card.lngLat)` (re-renders on map move); on phone render it in the bottom sheet instead.
   The same text goes to the visually hidden `#map-readout` (`aria-describedby` of the map region).
+- `<LegendSwatch kind={row.kind} />`: the 32×12 sample for a legend row, drawn like its map layer (dashed draft with
+  casing, hatched planned, date chip, detour line with badge).
 - `legendFor(mode, { draft, planned, detours })` → `{ title, scale: { colors, labels } | null, rows }` for the 256 px legend.
 - `fitMap(points)` frames points in the visible area (jumps under reduced motion). `useStageMap()` gives the map
   (zoom buttons: `map.zoomIn()`). `useMapError()` → non-null when WebGL 2 is unavailable (show the system-error state).
@@ -59,9 +61,11 @@ const readings = useMemo(() => hourReadings(base, hour, scenarioDelta), [base, h
   (numbered by leg, so a leg keeps its number across categories). `highlight` = route key hovered in the panel;
   `onHover(key | null)` reports map hover. Show `apiResult.attribution` next to the routes. Use `muted: true` on traffic
   under detours (D-15).
-- `gehModule()` state `{ counters: geh.json.counters, adjust: "car" | "raw" }`: scored counters as circles with the
-  rounded median GEH, colours `GEH_BANDS` (Okabe–Ito, numbers always printed), excluded ones as small grey rings (z13+).
-  Card: `{ kind: "geh", counter, value }`.
+- `gehModule()` state `{ counters: geh.json.counters, adjust: "car" | "raw" }`: counters within 80 m form a site
+  (approaches of one junction). Below z15 one marker per site shows its worst rounded median GEH ("12+" when it stands
+  for several; click zooms in); from z15 each counter sits in a ring around the site. Colours `GEH_BANDS` (Okabe–Ito,
+  numbers always printed), unscored counters grey "–". Cards: `{ kind: "geh", counter, value }` or
+  `{ kind: "geh-site", counters }`.
 - `buildingsModule()` state `{ enabled }` (off by default): translucent 3D buildings from z14, under all lines.
   Disable the "3D budovy" switch while `useZoom() < BUILDINGS_MIN_ZOOM`. 2D/3D toggle: `setPitch3D(on)`; never auto-pitch.
 - Reduced motion: `fitMap`/`setPitch3D` jump, symbol fade is off.
