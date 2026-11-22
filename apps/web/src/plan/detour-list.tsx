@@ -1,12 +1,16 @@
 import type { DetourResult } from "@uzavirky/api-client";
 import { type DetourLoad, getDetourLoad } from "@uzavirky/api-client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import { Button } from "#components/ui/button";
 import { type DetourState, unwrap, useDetours } from "#lib/api";
 import { formatNumber, formatSigned, withUnit } from "#lib/format";
 import { cn } from "#lib/utils";
-import { setDetourHighlight, useDetourHighlight } from "../map/map-data";
+import {
+  setDetourHighlight,
+  setDetourLeg,
+  useDetourHighlight,
+  useDetourLeg,
+} from "../map/map-data";
 import { useSelection } from "./selection";
 
 export const CATEGORIES = [
@@ -34,7 +38,8 @@ export function DetourList({ runKey, edges: fixed }: { runKey?: string | null; e
   const selection = useSelection();
   const edges = fixed ?? selection.edges;
   const q = useDetours(edges);
-  const [leg, setLeg] = useState(0);
+  const leg = useDetourLeg();
+  const setLeg = setDetourLeg;
   return (
     <section
       aria-labelledby="detours-title"

@@ -17,7 +17,13 @@ import { MapDataProvider } from "./map/map-data";
 import { MapNotices } from "./map/map-notices";
 import { useResultView } from "./map/result-view";
 import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
-import { type SegmentCard, useMapCard } from "@uzavirky/map";
+import {
+  DETOUR_CATEGORIES,
+  type DetourRoute,
+  detoursLegend,
+  type SegmentCard,
+  useMapCard,
+} from "@uzavirky/map";
 import { useEffect } from "react";
 import { ClosuresTab } from "./features/lifecycle/closures-tab";
 import { useDetailSections } from "./features/lifecycle/map-focus";
@@ -46,6 +52,7 @@ function DesktopLayout() {
         <FloatingSegmentCard />
         <MapNotices />
         <MapLegend
+          legend={result.detoursOnly ? objizdkyLegend(result.routes) : undefined}
           mode={mode === "planovane" ? "planned" : result.mode}
           present={{
             draft: seg.length > 0 || detailSections != null,
@@ -138,6 +145,7 @@ function PhoneLayout() {
             {mode === "doprava" && seg.length === 0 && <PhoneClosuresEntry />}
             {mode === "doprava" && (
               <MapLegend
+                legend={result.detoursOnly ? objizdkyLegend(result.routes) : undefined}
                 mode={result.mode}
                 present={{ draft: seg.length > 0, detours: result.routes.length > 0 }}
                 className="w-full p-0 shadow-none"
@@ -147,6 +155,14 @@ function PhoneLayout() {
         )}
       </PhoneSheet>
     </>
+  );
+}
+
+/** Objížďky view legend: one numbered row per drawn route, like the map badges and the panel cards. */
+function objizdkyLegend(routes: DetourRoute[]) {
+  return detoursLegend(
+    routes.map((r) => ({ route: r.route, label: DETOUR_CATEGORIES[r.route - 1]?.label ?? "" })),
+    { draft: true },
   );
 }
 

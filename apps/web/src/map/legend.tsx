@@ -1,4 +1,4 @@
-import { type LegendMode, legendFor } from "@uzavirky/map";
+import { type Legend, type LegendMode, LegendSwatch, legendFor } from "@uzavirky/map";
 import { cn } from "#lib/utils";
 
 const VARIANT: Record<LegendMode, string> = {
@@ -11,13 +11,16 @@ const VARIANT: Record<LegendMode, string> = {
 export function MapLegend({
   mode,
   present,
+  legend: given,
   className,
 }: {
   mode: LegendMode;
+  /** A ready legend (Objížďky view: detoursLegend) instead of the mode's. */
+  legend?: Legend;
   present?: { draft?: boolean; planned?: boolean; detours?: boolean };
   className?: string;
 }) {
-  const legend = legendFor(mode, present);
+  const legend = given ?? legendFor(mode, present);
   return (
     <section
       aria-label={`Legenda: ${legend.title}`}
@@ -44,7 +47,9 @@ export function MapLegend({
         <ul className="flex flex-col gap-1.5 text-xs">
           {legend.rows.map((r) => (
             <li key={r.label} className="flex items-center gap-2">
-              {r.kind === "date" ? (
+              {r.kind === "detour" ? (
+                <LegendSwatch kind="detour" route={r.route} />
+              ) : r.kind === "date" ? (
                 <span className="rounded-sm border border-closure-planned px-1.5 py-0.5 font-bold">
                   {"3.\u00A05."}
                 </span>

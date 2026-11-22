@@ -109,7 +109,9 @@ export function MapArea({ children }: { children?: ReactNode }) {
             entry(traffic, {
               readings,
               mode: result.mode,
-              muted: result.detoursOnly || planning,
+              muted: planning,
+              // Objížďky view: routes only (traffic lines and their hit layers hidden).
+              hidden: result.detoursOnly,
               selected,
               onSection:
                 mode === "doprava" && !locked ? (s: string) => toggle(s, expand?.(s)) : undefined,
