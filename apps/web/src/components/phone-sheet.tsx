@@ -51,7 +51,13 @@ export function PhoneSheet({
             {full ? <ChevronDownIcon aria-hidden /> : <ChevronUpIcon aria-hidden />}
           </Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-4">{children}</div>
+        {/* The sheet is full height and slid down to the snap; cap the scroll area to what is on screen. */}
+        <div
+          className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-4"
+          style={{ maxHeight: `calc(${snap} - 64px)` }}
+        >
+          {children}
+        </div>
       </DrawerContent>
     </Drawer>
   );

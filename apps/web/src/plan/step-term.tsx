@@ -8,7 +8,7 @@ import {
 } from "@uzavirky/api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { CalculatorIcon, CalendarIcon, TimerIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { cs } from "react-day-picker/locale";
 import { z } from "zod";
@@ -25,6 +25,7 @@ import { addDays, dateToIso, isoToDate } from "#lib/dates";
 import { formatDateRange, formatHour } from "#lib/format";
 import { formatLength } from "#lib/geo";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { getTermDraft, sameEdges, sameTerm, setTermDraft } from "./draft-state";
 import { rememberJob } from "./jobs";
 import { useSelection } from "./selection";
 
@@ -73,7 +74,7 @@ export function StepTerm() {
   const existing = useClosure(closureId);
   if (closureId != null && existing.isLoading)
     return <p className="text-sm text-text-2">Načítáme návrh…</p>;
-  return <TermForm key={existing.data?.revision ?? "new"} closure={existing.data} date={date} />;
+  return <TermForm key={existing.data?.id ?? "new"} closure={existing.data} date={date} />;
 }
 
 function TermForm({ closure, date }: { closure: Closure | undefined; date: string }) {
@@ -81,19 +82,29 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
   const qc = useQueryClient();
   const session = useSession();
   const { sections, edges, totalM, reviewer } = useSelection();
-  const [error, setError] = useState<string | null>(null);
+  const owner = closure ? String(closure.id) : "new";
+  const [error, setError] = useState<{ kind: "save" | "start"; detail: string | null } | null>(
+    null,
+  );
   const [busy, setBusy] = useState(false);
   const form = useForm<Form>({
     resolver: zodResolver(schema),
-    defaultValues: defaults(closure, date, sections[0]?.street),
+    // Unsaved edits survive leaving the step (the form unmounts).
+    defaultValues: getTermDraft(owner) ?? defaults(closure, date, sections[0]?.street),
   });
+  const values = useWatch({ control: form.control }) as Form;
+  useEffect(() => {
+    if (form.formState.isDirty) setTermDraft(owner, values);
+  }, [owner, values, form.formState.isDirty]);
   const [from, to] = useWatch({ control: form.control, name: ["from", "to"] });
   const signedIn = !!session.data?.user;
   const streets = [...new Set(sections.map((s) => s.street))].join(", ");
 
+  // Save first; once the draft exists only the failed step is retried (never a second create).
   const submit = form.handleSubmit(async (v) => {
     setError(null);
     setBusy(true);
+    let saved: Closure | undefined = closure;
     try {
       const body = {
         title: v.title,
@@ -104,17 +115,42 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
         hour_to: v.hourTo,
         edges,
       };
-      const saved = closure
-        ? await unwrap<Closure>(updateClosure(closure.id, { ...body, revision: closure.revision }))
-        : await unwrap<Closure>(createClosure(body));
-      qc.setQueryData(["/api/closures", saved.id], saved);
+      const unchanged =
+        closure &&
+        sameEdges(closure.edges, edges) &&
+        sameTerm(v, {
+          title: closure.title,
+          from: closure.date_from,
+          to: closure.date_to,
+          days: closure.days,
+          hourFrom: closure.hour_from,
+          hourTo: closure.hour_to,
+        });
+      if (!unchanged) {
+        try {
+          saved = closure
+            ? await unwrap<Closure>(
+                updateClosure(closure.id, { ...body, revision: closure.revision }),
+              )
+            : await unwrap<Closure>(createClosure(body));
+        } catch (e) {
+          setError({ kind: "save", detail: e instanceof ApiError ? e.message : null });
+          return;
+        }
+        qc.setQueryData(["/api/closures", saved.id], saved);
+        setTermDraft(String(saved.id), null);
+        setTermDraft("new", null);
+        // Commit the id at once, so a retry of the computation targets this draft.
+        set({ closure: String(saved.id) }, { replace: true });
+      }
+      if (!saved) return;
       const focus = date >= v.from && date <= v.to ? date : v.from;
       const job = await unwrap<ImpactJob>(startImpactJob(saved.id, { focus_date: focus }));
       rememberJob(saved.id, job.id);
       qc.setQueryData(["/api/impact-jobs", job.id], job);
       set({ closure: String(saved.id), step: 3, date: focus, view: "zmena" });
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Výpočetní služba nedostupná");
+      setError({ kind: "start", detail: e instanceof ApiError ? e.message : null });
     } finally {
       setBusy(false);
     }
@@ -242,13 +278,14 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
           data-testid="error-state"
           data-kind="compute"
         >
-          <AlertTitle className="text-status-rejected">Výpočetní služba nedostupná</AlertTitle>
+          <AlertTitle className="text-status-rejected">
+            {error.kind === "save" ? "Návrh se nepodařilo uložit" : "Výpočetní služba nedostupná"}
+          </AlertTitle>
           <AlertDescription className="text-foreground">
-            Dopad teď nelze spočítat. Návrh zůstal uložen i s vybranými úseky a termínem – nic
-            nemusíte zadávat znovu.
-            {error !== "Výpočetní služba nedostupná" && (
-              <span className="block text-xs text-text-2">{error}</span>
-            )}
+            {error.kind === "save"
+              ? "Údaje zůstaly ve formuláři. Zkuste to znovu, nic nemusíte zadávat."
+              : "Dopad teď nelze spočítat. Návrh zůstal uložen i s vybranými úseky a termínem – nic nemusíte zadávat znovu."}
+            {error.detail && <span className="block text-xs text-text-2">{error.detail}</span>}
           </AlertDescription>
         </Alert>
       )}
@@ -264,7 +301,7 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
         aria-describedby={signedIn ? undefined : "signin-needed"}
       >
         <CalculatorIcon aria-hidden />
-        {error ? "Zkusit znovu" : "Spočítat dopad"}
+        {busy ? "Ukládá se a počítá…" : error ? "Zkusit znovu" : "Spočítat dopad"}
       </Button>
     </form>
   );

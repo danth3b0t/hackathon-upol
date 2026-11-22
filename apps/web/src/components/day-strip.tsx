@@ -2,6 +2,7 @@ import type { ImpactDay } from "@uzavirky/api-client";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "#components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "#components/ui/toggle-group";
+import { useClosure } from "#lib/api";
 import { alsoActiveLine, useClosuresAround } from "#lib/closures";
 import { addDays, eachDay, startOfWeek } from "#lib/dates";
 import { formatDayMonth, formatWeekRange, formatWeekday, plural } from "#lib/format";
@@ -21,6 +22,7 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
   const monday = startOfWeek(byDate.has(date) ? date : (first ?? date));
   const week = eachDay(monday, addDays(monday, 6));
   const { items, marks } = useClosuresAround(date, closureId);
+  const term = useClosure(closureId).data;
   const line = alsoActiveLine(`${formatWeekday(date)} ${formatDayMonth(date)}`, items, date);
   const go = (delta: number) => {
     const target = eachDay(addDays(monday, delta), addDays(monday, delta + 6)).find((d) =>
@@ -61,9 +63,12 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
         {week.map((d) => {
           const day = byDate.get(d);
           const others = marks.get(d)?.names.length ?? 0;
-          const label =
-            `${formatWeekday(d)} ${formatDayMonth(d)}` +
-            (day ? "" : " · mimo termín") +
+          // Visible "Po 3." + hidden rest, so the accessible name starts with the visible text.
+          // An unticked weekday inside the term is not "outside the term".
+          const inTerm = term ? d >= term.date_from && d <= term.date_to : false;
+          const extra =
+            ` ${parseIsoDate(d).month}.` +
+            (day ? "" : inTerm ? " · mimo dny uzavírky" : " · mimo termín") +
             (day?.status === "unavailable" ? " · bez podkladů modelu" : "") +
             (others
               ? ` · ${plural(others, ["jiná uzavírka", "jiné uzavírky", "jiných uzavírek"])}`
@@ -73,7 +78,6 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
               key={d}
               value={d}
               disabled={!day}
-              aria-label={label}
               data-testid="impact-day"
               data-date={d}
               data-state={day ? (STATE[day.status] ?? "missing") : "outside"}
@@ -83,8 +87,10 @@ export function DayStrip({ days, closureId }: { days: ImpactDay[]; closureId: nu
                 !day && "border-divider bg-surface-subtle text-text-2 line-through opacity-100!",
               )}
             >
-              <span className="text-xs font-normal">{formatWeekday(d)}</span>
-              <span className="text-sm font-bold">{parseIsoDate(d).day}.</span>
+              <span className="text-xs font-normal">{formatWeekday(d)}</span>{" "}
+              <span className="text-sm font-bold">
+                {parseIsoDate(d).day}.<span className="sr-only">{extra}</span>
+              </span>
               <span
                 aria-hidden
                 className={cn("size-[5px] rounded-full bg-current", !others && "invisible")}

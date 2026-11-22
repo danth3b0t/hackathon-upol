@@ -1,6 +1,8 @@
 import {
   type HourlyTraffic,
+  buildTopology,
   indexNetwork,
+  type Topology,
   type Network,
   type NetworkIndex,
   useNetwork,
@@ -20,17 +22,26 @@ const BASE_FILE = {
 interface MapData {
   network: Network | null;
   index: NetworkIndex | null;
+  /** Junction graph for semantic selection (street chains, cross-street names). */
+  topo: Topology | null;
   /** Modelled base traffic (no closures) by hour. */
   base: HourlyTraffic | null;
   baseError: boolean;
 }
 
-const Ctx = createContext<MapData>({ network: null, index: null, base: null, baseError: false });
+const Ctx = createContext<MapData>({
+  network: null,
+  index: null,
+  topo: null,
+  base: null,
+  baseError: false,
+});
 
 /** Loads the network and the base traffic once per page and shares them with the map and the panel. */
 export function MapDataProvider({ children }: { children: ReactNode }) {
   const [network] = useNetwork();
   const index = useMemo(() => (network ? indexNetwork(network) : null), [network]);
+  const topo = useMemo(() => (network ? buildTopology(network) : null), [network]);
   // Base run of the selected date's day type (holidays = Sunday); the previous one stays while the next loads.
   const { date } = useAppSearch();
   const file = BASE_FILE[dayType(date)];
@@ -42,8 +53,8 @@ export function MapDataProvider({ children }: { children: ReactNode }) {
     placeholderData: (prev) => prev,
   });
   const value = useMemo(
-    () => ({ network, index, base: base.data ?? null, baseError: base.isError }),
-    [network, index, base.data, base.isError],
+    () => ({ network, index, topo, base: base.data ?? null, baseError: base.isError }),
+    [network, index, topo, base.data, base.isError],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
