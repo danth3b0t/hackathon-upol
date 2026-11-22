@@ -127,8 +127,8 @@ export function ReviewerDecision({ closure }: { closure: Closure }) {
             </DialogTitle>
             <DialogDescription className="text-text-2">
               {closure.title}
-              {closure.ref_no && ` · ${closure.ref_no}`} · žadatel {closure.applicant.org.name}.
-              Rozhodnutí uvidí žadatel a už ho nepůjde změnit.
+              {closure.ref_no && ` · ${closure.ref_no}`} · žadatel {closure.applicant.org.name}
+              <span className="mt-1 block">Rozhodnutí uvidí žadatel a už ho nepůjde změnit.</span>
             </DialogDescription>
           </DialogHeader>
           <dl className="flex flex-col gap-1 rounded-lg bg-surface-subtle p-3 text-sm">

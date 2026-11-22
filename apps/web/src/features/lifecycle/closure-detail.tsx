@@ -7,6 +7,7 @@ import { Skeleton } from "#components/ui/skeleton";
 import { type Closure, useClosure, useImpactDays } from "#lib/api";
 import {
   formatDate,
+  formatDateRange,
   formatDateWithWeekday,
   formatNumber,
   formatWindow,
@@ -115,6 +116,7 @@ export function ClosureDetail({ id, role }: { id: number; role: Role | null }) {
           )}
         </div>
       )}
+      <Detours closure={c} />
       <Timeline closure={c} />
       {c.status === "draft" && c.can.edit && (
         <Button
@@ -142,7 +144,7 @@ export function ClosureDetail({ id, role }: { id: number; role: Role | null }) {
 function Facts({ closure: c }: { closure: Closure }) {
   const contact = c.applicant.contact;
   const rows: [string, React.ReactNode][] = [
-    ["Termín", `${formatDate(c.date_from)} – ${formatDate(c.date_to)} · ${formatDays(c.days)}`],
+    ["Termín", `${formatDateRange(c.date_from, c.date_to)} · ${formatDays(c.days)}`],
     ["Denní okno", formatWindow(c.hour_from, c.hour_to)],
     ["Úseky", withUnit(formatNumber(Math.round(c.length_m)), "m")],
     ["Žadatel", c.applicant.org.name],
@@ -185,10 +187,9 @@ function Facts({ closure: c }: { closure: Closure }) {
   );
 }
 
-/** KPI of the chosen day (read-only reuse of the result step) and a way to the full result on the map. */
+/** KPI of the chosen day (read-only reuse of the result step). */
 function Impact({ closure: c }: { closure: Closure }) {
   const { date } = useAppSearch();
-  const set = useSetSearch();
   const days = useImpactDays(c.id);
   const day = pickDay(days.data ?? [], date);
   return (
@@ -208,6 +209,18 @@ function Impact({ closure: c }: { closure: Closure }) {
         <DayStatus day={day} loading={days.isLoading} />
       )}
       {day?.summary && <Kpi summary={day.summary} />}
+    </section>
+  );
+}
+
+/** Detours of the closure for the chosen day and a way to the full result on the map. */
+function Detours({ closure: c }: { closure: Closure }) {
+  const { date } = useAppSearch();
+  const set = useSetSearch();
+  const days = useImpactDays(c.id);
+  const day = pickDay(days.data ?? [], date);
+  return (
+    <div className="flex flex-col gap-2">
       <DetourList edges={c.edges} runKey={day?.status === "done" ? day.key : null} />
       <Button
         variant="secondary"
@@ -226,7 +239,7 @@ function Impact({ closure: c }: { closure: Closure }) {
         <MapIcon aria-hidden />
         Zobrazit dopad a objížďky na mapě
       </Button>
-    </section>
+    </div>
   );
 }
 
