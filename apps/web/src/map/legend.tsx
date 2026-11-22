@@ -46,7 +46,7 @@ export function MapLegend({
             <li key={r.label} className="flex items-center gap-2">
               {r.kind === "date" ? (
                 <span className="rounded-sm border border-closure-planned px-1.5 py-0.5 font-bold">
-                  3.\u00A05.
+                  {"3.\u00A05."}
                 </span>
               ) : (
                 <span

@@ -17,6 +17,10 @@ export const searchSchema = z.object({
   seg: z.array(z.string().min(1)).max(200).catch([]),
   /** Wizard step: 1 Úseky, 2 Termín, 3 Dopad. */
   step: z.coerce.number().int().min(1).max(3).catch(1),
+  /** Planner period start (D-04); the period is 3 months. */
+  from: z.iso.date().optional().catch(undefined),
+  /** Planner status filter. */
+  status: z.enum(["vse", "pending", "approved"]).catch("vse"),
   /** Closure shown in the panel (draft being edited, or a detail). */
   closure: z.string().min(1).optional().catch(undefined),
 });

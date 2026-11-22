@@ -11,6 +11,8 @@ import {
   useStageMap,
 } from "@uzavirky/map";
 import { activeOn, useClosuresAround } from "#lib/closures";
+import { type Status, statusLabel } from "#components/status-badge";
+import { usePlannerClosures } from "../planner/planner-list";
 import { formatDateRange, formatWindow } from "#lib/format";
 import { type ReactNode, useMemo } from "react";
 import { useIsPhone } from "#lib/media";
@@ -40,25 +42,28 @@ export function MapArea({ children }: { children?: ReactNode }) {
   const phone = useIsPhone();
   const toggle = useToggleSection();
   const focus = usePreview();
-  const { date } = useAppSearch();
+  const { date, status } = useAppSearch();
   const around = useClosuresAround(date);
+  const plannerQ = usePlannerClosures();
+  const planning = mode === "planovane";
   const planned = useMemo(() => (index ? plannedModule(index) : null), [index]);
   const plannedClosures = useMemo<PlannedClosure[]>(
     () =>
       index
-        ? around.items
-            .filter((c) => activeOn(c, date))
-            .map((c) => ({
-              id: String(c.id),
-              sections: [...new Set(c.edges.map((e) => index.sectionId(e)))],
-              from: c.date_from,
-              to: c.date_to,
-              chip: formatDateRange(c.date_from, c.date_to, false),
-              title: c.title,
-              detail: `Schváleno · ${formatDateRange(c.date_from, c.date_to)} · ${formatWindow(c.hour_from, c.hour_to)}`,
-            }))
+        ? (planning
+            ? (plannerQ.data?.items ?? []).filter((c) => status === "vse" || c.status === status)
+            : around.items.filter((c) => activeOn(c, date))
+          ).map((c) => ({
+            id: String(c.id),
+            sections: [...new Set(c.edges.map((e) => index.sectionId(e)))],
+            from: c.date_from,
+            to: c.date_to,
+            chip: formatDateRange(c.date_from, c.date_to, false),
+            title: c.title,
+            detail: `${statusLabel(c.status as Status)} · ${formatDateRange(c.date_from, c.date_to)} · ${formatWindow(c.hour_from, c.hour_to)}`,
+          }))
         : [],
-    [index, around.items, date],
+    [index, around.items, date, planning, plannerQ.data, status],
   );
   const traffic = useMemo(
     () => (network && index ? trafficModule(network, index) : null),
@@ -81,13 +86,15 @@ export function MapArea({ children }: { children?: ReactNode }) {
             entry(traffic, {
               readings,
               mode: result.mode,
-              muted: result.detoursOnly,
+              muted: result.detoursOnly || planning,
               selected,
               onSection: mode === "doprava" ? toggle : undefined,
               focus,
             }),
             entry(draft, { sections: selected }),
-            ...(planned ? [entry(planned, { closures: plannedClosures, date })] : []),
+            ...(planned
+              ? [entry(planned, { closures: plannedClosures, date: planning ? null : date })]
+              : []),
             ...(result.routes.length
               ? [entry(detours, { routes: result.routes, highlight, onHover: setDetourHighlight })]
               : []),

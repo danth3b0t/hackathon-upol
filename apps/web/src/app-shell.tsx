@@ -11,9 +11,11 @@ import { useAppSearch } from "#lib/search";
 import { MapLegend } from "./map/legend";
 import { MapControls } from "./map/map-controls";
 import { MapDataProvider } from "./map/map-data";
+import { MapNotices } from "./map/map-notices";
 import { useResultView } from "./map/result-view";
 import { FloatingSegmentCard } from "./map/segment-card";
 import { PlanPanel } from "./plan/plan-panel";
+import { PeriodCard } from "./planner/period-card";
 
 function PlanTab() {
   return <PlanPanel />;
@@ -32,6 +34,7 @@ function DesktopLayout() {
     <>
       <MapArea>
         <FloatingSegmentCard />
+        <MapNotices />
         <MapLegend
           mode={mode === "planovane" ? "planned" : result.mode}
           present={{
@@ -44,7 +47,11 @@ function DesktopLayout() {
         <MapControls className="absolute bottom-12 left-4" />
       </MapArea>
       <ModeSwitch className="absolute top-4 left-4" />
-      <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
+      {mode === "planovane" ? (
+        <PeriodCard className="absolute top-[84px] left-4 xl:left-[200px]" />
+      ) : (
+        <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
+      )}
       <DesktopPanel content={TAB_CONTENT} />
     </>
   );
@@ -55,7 +62,9 @@ function PhoneLayout() {
   const { mode } = useAppSearch();
   return (
     <>
-      <MapArea />
+      <MapArea>
+        <MapNotices />
+      </MapArea>
       <ModeSwitch phone className="absolute inset-x-0 top-3" />
       <h1 id="app-title" className="sr-only">
         Plánovač uzavírek · Olomouc

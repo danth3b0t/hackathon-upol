@@ -23,6 +23,8 @@ describe("searchSchema", () => {
       seg: ["123#0", "-45"],
       step: 2,
       closure: "c1",
+      from: undefined,
+      status: "vse",
     });
   });
 
@@ -46,6 +48,8 @@ describe("searchSchema", () => {
       seg: [],
       step: 1,
       closure: undefined,
+      from: undefined,
+      status: "vse",
     });
     expect(searchSchema.parse({ hour: "-1" }).hour).toBe(7);
     expect(searchSchema.parse({ hour: "0" }).hour).toBe(0);
