@@ -1,4 +1,26 @@
-# Demo draft-closure candidates (weekday, 7:00–18:00, no background closures)
+# Demo draft-closure candidates
+
+## Re-check on the calibrated weekday base `3f4694fdfde4` (22 Nov 2026 02:20)
+
+Calibrated weekday base `base-wd/` (internal trips ×2, 245,758 trips, 0 teleports). Weekday, 7:00–18:00, no
+background closures, paired control `15aee8d014fdc3f9`. Modelový odhad. Same sections as below.
+
+| Street | Exposure (old base) | Δ veh·h (old base) | Lost (h) | +Teleports | Flags | Top 3 affected streets | Result key |
+|---|---|---|---|---|---|---|---|
+| Wolkerova (jeden blok) | 11352 (9059) | +946.0 (+278.5) | 74 (15.6) | 36 | – | Albertova +301; Štítného +245; Hněvotínská +207 | `bacd238c0a74fe89` |
+| Holická | 36327 (29502) | +469.7 (+234.5) | 44 (9.5) | 32 | – | Tovární −367; Přerovská +340; Sladkovského −299 | `5718ce4ccf6353ce` |
+| Hodolanská | 16053 (14126) | +349.8 (+65.2) | 14 (2.9) | 16 | – | Lipenská −267; Tovární +234; Dr. Milady Horákové −222 | `d399dca32edf797f` |
+| Jeremenkova | 4433 (3227) | +75.8 (+37.8) | 189 (28.6) | 1 | D-16 | tř. Kosmonautů −87; Smetanova −61; Husova +58 | `38a7bd8fa1e95b21` |
+| Tylova | 0 (–) | +0.0 (–) | 0 (0.0) | 0 | D-16b | – | `cf8990461aaebaaf` |
+
+- **Hodolanská is still the recommended demo draft and still clean**: +349.8 veh·h, 14 lost trips (2.9 h, under
+  1 % of |Δ|), 16 extra teleports (0.1 % of exposure). The calibrated demand gives about 5× the delay of the old base.
+- Wolkerova (one block) gives +946 veh·h without a warning. Holická +470. Jeremenkova now trips D-16 (189 lost trips).
+- **Tylova still has zero traffic** on the calibrated base, so the D-16b "no exposure" output stays correct.
+- The rows below are from the uncalibrated base `aaf7bb610496`; keep them only as history.
+
+---
+## Original scan on the uncalibrated base (weekday, 7:00–18:00, no background closures)
 
 Generated 22 Nov 2026 01:20 by sim-engine on weekday base `aaf7bb610496` (engine CACHE_VERSION 4, paired control
 `faddda23ed9e4e51` = weekday day state with no closures). Modelový odhad, uncalibrated, cars only. Each section is
