@@ -10,7 +10,7 @@ import {
 import { type ReactNode, useMemo } from "react";
 import { useIsPhone } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
-import { useMapData } from "../map/map-data";
+import { useMapData, usePreview } from "../map/map-data";
 
 const OLOMOUC: [number, number][] = [
   [17.2, 49.56],
@@ -33,6 +33,7 @@ export function MapArea({ children }: { children?: ReactNode }) {
   const { hour, seg, mode } = useAppSearch();
   const phone = useIsPhone();
   const toggle = useToggleSection();
+  const focus = usePreview();
   const traffic = useMemo(
     () => (network && index ? trafficModule(network, index) : null),
     [network, index],
@@ -49,13 +50,14 @@ export function MapArea({ children }: { children?: ReactNode }) {
               mode: "traffic",
               selected,
               onSection: mode === "doprava" ? toggle : undefined,
+              focus,
             }),
             entry(draft, { sections: selected }),
           ]
         : [],
     // toggle is recreated every render; the module only needs the latest one at click time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [traffic, draft, readings, selected, mode],
+    [traffic, draft, readings, selected, mode, focus],
   );
   const view = useMemo(
     () => ({

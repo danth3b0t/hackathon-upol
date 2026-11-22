@@ -6,7 +6,7 @@ import {
   useNetwork,
 } from "@uzavirky/map";
 import { useQuery } from "@tanstack/react-query";
-import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { createContext, type ReactNode, useContext, useMemo, useSyncExternalStore } from "react";
 import { apiGet } from "#lib/api";
 
 interface MapData {
@@ -38,3 +38,21 @@ export function MapDataProvider({ children }: { children: ReactNode }) {
 }
 
 export const useMapData = () => useContext(Ctx);
+
+// Section highlighted from the panel (search preview with arrow keys, hover over a selected row).
+let preview: string | null = null;
+const listeners = new Set<() => void>();
+export function setPreview(section: string | null) {
+  if (section === preview) return;
+  preview = section;
+  listeners.forEach((l) => l());
+}
+export function usePreview() {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => preview,
+  );
+}

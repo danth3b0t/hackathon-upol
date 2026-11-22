@@ -12,9 +12,10 @@ import { MapLegend } from "./map/legend";
 import { MapControls } from "./map/map-controls";
 import { MapDataProvider } from "./map/map-data";
 import { FloatingSegmentCard } from "./map/segment-card";
+import { PlanPanel } from "./plan/plan-panel";
 
 function PlanTab() {
-  return <p className="text-sm text-text-2">Klikněte na úsek v mapě nebo vyhledejte ulici.</p>;
+  return <PlanPanel />;
 }
 
 const TAB_CONTENT: Record<Tab, ReactNode> = {

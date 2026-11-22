@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 shot.local.mjs
 public/tiles/
+flow.local.mjs
