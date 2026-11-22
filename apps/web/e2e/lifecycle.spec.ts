@@ -373,6 +373,7 @@ test("reviewer decides on the phone (P-10)", async ({ page, isMobile }) => {
   await expect(detail.getByTestId("decision-provenance")).toHaveText(
     "Zaznamenal posuzovatel · Statutární město Olomouc · 12.\u00A04.\u00A02027",
   );
+  await sheet.getByRole("button", { name: "K posouzení (0)" }).click();
   await sheet.getByRole("button", { name: "Zpět na mapu" }).click();
   await expect(sheet.getByTestId("phone-closures-entry")).toBeVisible();
 });
