@@ -1,18 +1,16 @@
 import { defineConfig } from "vite-plus";
 
 // Task shim: puts the FastAPI uv project into the vp task graph. Commands run with cwd = apps/api.
-// Until the api agent's pyproject.toml lands, every task prints a notice and succeeds.
-const guard = (cmd: string) =>
-  `sh -c 'if [ ! -f pyproject.toml ]; then echo "apps/api: no pyproject.toml yet, skipping"; exit 0; fi; ${cmd}'`;
+const guard = (cmd: string) => `sh -c '${cmd}'`;
 const input = ["src/**/*.py", "tests/**/*.py", "pyproject.toml", "uv.lock"];
-const env = { untrackedEnv: ["UV_*", "SUMO_HOME", "VIRTUAL_ENV"], env: ["UZAVIRKY_*"] };
+const env = { untrackedEnv: ["UV_*", "SUMO_HOME", "VIRTUAL_ENV"], env: ["PLANNER_*"] };
 
 export default defineConfig({
   run: {
     tasks: {
       dev: {
         command: guard(
-          'exec uv run uvicorn --factory planner_api.main:app --host 127.0.0.1 --port "${API_PORT:-8780}" --reload',
+          'PLANNER_DEMO_LOGIN="${PLANNER_DEMO_LOGIN:-1}" exec uv run uvicorn --factory planner_api.main:app --host 127.0.0.1 --port "${API_PORT:-8780}" --reload --reload-dir src',
         ),
         cache: false,
       },
