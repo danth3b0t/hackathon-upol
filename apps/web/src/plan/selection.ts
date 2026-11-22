@@ -6,7 +6,7 @@ import { lineLength } from "#lib/geo";
 import { useAppSearch } from "#lib/search";
 import type { Road } from "@uzavirky/map";
 import { useMapData } from "../map/map-data";
-import { chains } from "./chain";
+import { streetGroups } from "./chain";
 
 export interface SelectedSection {
   section: string;
@@ -22,7 +22,7 @@ export interface SelectedSection {
 /** The draft's sections (URL seg[]) resolved against the network, with the server's owner/reviewer check. */
 export function useSelection() {
   const { seg } = useAppSearch();
-  const { index } = useMapData();
+  const { index, topo } = useMapData();
   const sections = useMemo<SelectedSection[]>(() => {
     if (!index) return [];
     return seg.flatMap((section) => {
@@ -50,8 +50,15 @@ export function useSelection() {
     staleTime: Infinity,
     retry: false,
   });
-  const totalM = sections.reduce((a, s) => a + s.lengthM, 0);
-  const groups = useMemo(() => (index ? chains(index, sections) : []), [index, sections]);
+  // One group per street chain, both directions merged (map topology); rows are the selected sections in it.
+  const groups = useMemo(
+    () => (index && topo ? streetGroups(index, topo, sections) : []),
+    [index, topo, sections],
+  );
+  // Street length closed (a both-direction piece counts once), as in the group headers.
+  const totalM = groups.length
+    ? groups.reduce((a, g) => a + g.lengthM, 0)
+    : sections.reduce((a, s) => a + s.lengthM, 0);
   const owners = describe.data?.owners ?? [];
   return {
     sections,

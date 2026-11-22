@@ -1,199 +1,196 @@
-import type { NetworkIndex, Road } from "@uzavirky/map";
+import type { EdgeGroup, NetworkIndex, Road, Topology } from "@uzavirky/map";
 
 /**
- * Street chains: selected sections of one street that touch end to end form one group (both directions merged).
- * Local stand-in until packages/map ships sectionChain(); same landmark rule as the map's index (named road end
- * within 30 m, other street name).
+ * Header texts and "Uzavřít navazující úseky" on top of the map package's topology (groupEdges / sectionChain).
  */
 type P = GeoJSON.Position;
 const MX = 72200,
   MY = 111200;
-const TOUCH2 = 25 ** 2;
-const LANDMARK2 = 30 ** 2;
+const TOUCH2 = 15 ** 2;
 const d2 = (a: P, b: P) => ((a[0] - b[0]) * MX) ** 2 + ((a[1] - b[1]) * MY) ** 2;
-const cell = (v: number) => Math.floor(v * 2000);
 const ends = (r: Road): [P, P] => [r.geometry.coordinates[0]!, r.geometry.coordinates.at(-1)!];
 
-interface Topo {
-  near(p: P, max2: number): { road: Road; p: P; end: 0 | 1 }[];
-}
-const cache = new WeakMap<NetworkIndex, Topo>();
-function topo(index: NetworkIndex): Topo {
-  let t = cache.get(index);
-  if (t) return t;
-  const grid = new Map<string, { road: Road; p: P; end: 0 | 1 }[]>();
-  index.byId.forEach((road) => {
-    ends(road).forEach((p, end) => {
-      const k = cell(p[0]) + ":" + cell(p[1]);
-      if (!grid.has(k)) grid.set(k, []);
-      grid.get(k)!.push({ road, p, end: end as 0 | 1 });
-    });
-  });
-  t = {
-    near(p, max2) {
-      const out = [];
-      for (let x = cell(p[0]) - 1; x <= cell(p[0]) + 1; x++)
-        for (let y = cell(p[1]) - 1; y <= cell(p[1]) + 1; y++)
-          for (const e of grid.get(x + ":" + y) ?? []) if (d2(e.p, p) <= max2) out.push(e);
-      return out;
-    },
-  };
-  cache.set(index, t);
-  return t;
-}
-
-/** Same street despite OSM spelling variants ("tř. Svobody" / "třída Svobody" / "Třída Svobody"). */
-const sameStreet = (a: string | null, b: string | null) => !!a && !!b && norm(a) === norm(b);
-const norm = (s: string) =>
-  s
+const norm = (s: string | null | undefined) =>
+  (s ?? "")
     .toLowerCase()
     .replace(/^tř\.\s*/, "třída ")
-    .replace(/^nám\.\s*/, "náměstí ")
-    .trim();
+    .replace(/^nám\.\s*/, "náměstí ");
+const MERGE2 = 60 ** 2;
 
-const bearing = (r: Road) => {
-  const [a, b] = ends(r);
-  return (Math.atan2((b[0] - a[0]) * MX, (b[1] - a[1]) * MY) * 180) / Math.PI;
-};
-
-/** Nearest other named street at a point, or "". */
-function landmark(index: NetworkIndex, p: P, own: string) {
-  let best = LANDMARK2 + 1,
-    name = "";
-  for (const e of topo(index).near(p, LANDMARK2)) {
-    const n = e.road.properties.name;
-    if (!n || sameStreet(n, own)) continue;
-    const d = d2(e.p, p);
-    if (d < best) {
-      best = d;
-      name = n;
-    }
-  }
-  return name;
-}
-
-export interface ChainRow {
+interface Row {
   section: string;
-  street: string;
-  /** The section's directed edges (two when both directions exist). */
-  roads: Road[];
-}
-
-export interface Chain<R extends ChainRow> {
-  street: string;
-  rows: R[];
-  /** "v úseku A – B" over the whole chain, or null. */
+  edges: string[];
   extent: string | null;
-  /** "oba směry", "směr X" (one-way chain) or "část jednosměrně". */
-  direction: string;
-  /** Unselected sections of the same street that continue the chain at either end. */
+}
+export interface StreetGroup<R extends Row> {
+  street: string;
+  extent: string | null;
+  direction: string | null;
+  lengthM: number;
+  rows: (R & { label: string | null })[];
+  edges: string[];
   next: string[];
-  /** Per-row "v úseku A – B" (street-name variants never count as a landmark). */
-  rowExtent: Map<R, string | null>;
 }
 
-/** Groups rows into connected chains per street, ordered along the street. */
-export function chains<R extends ChainRow>(index: NetworkIndex, rows: R[]): Chain<R>[] {
-  const parent = rows.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i]!)));
-  const touches = (a: R, b: R) =>
-    sameStreet(a.street, b.street) &&
-    ends(a.roads[0]!).some((p) => ends(b.roads[0]!).some((q) => d2(p, q) <= TOUCH2));
-  for (let i = 0; i < rows.length; i++)
-    for (let j = 0; j < i; j++) if (touches(rows[i]!, rows[j]!)) parent[find(i)] = find(j);
-  const groups = new Map<number, R[]>();
-  rows.forEach((r, i) => groups.set(find(i), [...(groups.get(find(i)) ?? []), r]));
-  const selected = new Set(rows.map((r) => r.section));
-  return [...groups.values()].map((g) => describe(index, g, selected));
-}
-
-function describe<R extends ChainRow>(
+/**
+ * One display group per street chain. groupEdges keeps the carriageways of a divided road (> 15 m apart) and OSM name
+ * variants ("tř." / "třída") apart; touching runs of one street are merged here so both directions read as one.
+ */
+export function streetGroups<R extends Row>(
   index: NetworkIndex,
-  g: R[],
-  selected: Set<string>,
-): Chain<R> {
-  const street = g[0]!.street;
-  // Free ends: road ends not shared with another row of the chain.
-  const free: { p: P; end: 0 | 1; row: R }[] = [];
-  for (const row of g)
-    ends(row.roads[0]!).forEach((p, end) => {
-      if (!g.some((o) => o !== row && ends(o.roads[0]!).some((q) => d2(p, q) <= TOUCH2)))
-        free.push({ p, end: end as 0 | 1, row });
+  topo: Topology,
+  rows: R[],
+): StreetGroup<R>[] {
+  const runs = topo.groupEdges(rows.flatMap((r) => r.edges));
+  const tips = (g: EdgeGroup) => [
+    ends(index.byId.get(g.forward[0]!)!)[0],
+    ends(index.byId.get(g.forward.at(-1)!)!)[1],
+  ];
+  const parent = runs.map((_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i]!)));
+  for (let i = 0; i < runs.length; i++)
+    for (let j = i + 1; j < runs.length; j++)
+      if (
+        norm(runs[i]!.street) === norm(runs[j]!.street) &&
+        tips(runs[i]!).some((p) => tips(runs[j]!).some((q) => d2(p, q) <= MERGE2))
+      )
+        parent[find(j)] = find(i);
+  const selected = new Set(rows.map((r) => r.section));
+  const out: StreetGroup<R>[] = [];
+  for (let i = 0; i < runs.length; i++) {
+    if (find(i) !== i) continue;
+    const members = runs.filter((_, j) => find(j) === i);
+    const main = members.reduce((a, b) => (b.lengthM > a.lengthM ? b : a));
+    const [s, e] = tips(main);
+    const ax = [(e[0] - s[0]) * MX, (e[1] - s[1]) * MY];
+    const sameWay = (g: EdgeGroup) => {
+      const [p, q] = tips(g);
+      return (q[0] - p[0]) * MX * ax[0] + (q[1] - p[1]) * MY * ax[1] >= 0;
+    };
+    // Ends of all runs as named points; the extent spans the two farthest apart.
+    const named = members.flatMap((g) => {
+      const [p, q] = tips(g);
+      return [
+        { p, n: g.from },
+        { p: q, n: g.to },
+      ].filter((x): x is { p: P; n: string } => !!x.n);
     });
-  const oneWay = g.every((r) => r.roads.length === 1);
-  const twoWay = g.every((r) => r.roads.length === 2);
-  // Axis: the two free ends farthest apart (a divided road has four); one-way chains run entry → exit.
-  let s = free[0]?.p ?? ends(g[0]!.roads[0]!)[0],
-    e = free[1]?.p ?? ends(g[0]!.roads[0]!)[1];
-  for (const x of free) for (const y of free) if (d2(x.p, y.p) > d2(s, e)) [s, e] = [x.p, y.p];
-  const entry = free.find((f) => f.end === 0);
-  if (oneWay && free.length === 2 && entry && d2(entry.p, e) < d2(entry.p, s)) [s, e] = [e, s];
-  const along = (p: P) =>
-    (p[0] - s[0]) * MX * (e[0] - s[0]) * MX + (p[1] - s[1]) * MY * (e[1] - s[1]) * MY;
-  const placed = g.map((row) => {
-    const [p, q] = ends(row.roads[0]!);
-    const [from, to] = along(p) <= along(q) ? [p, q] : [q, p];
-    return { row, from, to, key: along(from) + along(to) };
-  });
-  placed.sort((x, y) => x.key - y.key);
-  const rows = placed.map((x) => x.row);
-  const rowExtent = new Map<R, string | null>();
-  const marks = placed.map(({ row, from, to }) => {
-    const m = [landmark(index, from, street), landmark(index, to, street)] as const;
-    rowExtent.set(
-      row,
-      m[0] && m[1] && m[0] !== m[1]
-        ? `v úseku ${m[0]} – ${m[1]}`
-        : m[0] || m[1]
-          ? `u ${m[0] || m[1]}`
-          : null,
+    let a = named[0],
+      b = named[0];
+    for (const x of named)
+      for (const y of named) if (a && b && d2(x.p, y.p) > d2(a.p, b.p)) [a, b] = [x, y];
+    if (a && b && d2(a.p, e) < d2(a.p, s)) [a, b] = [b, a];
+    const both = members.some((g) => g.directions !== "one") || members.some((g) => !sameWay(g));
+    const single = members.length === 1 ? groupTexts(index, main) : null;
+    const extent = a && b && a.n !== b.n ? `v úseku ${a.n} – ${b.n}` : a ? `u ${a.n}` : null;
+    const direction = !both
+      ? (single?.direction ?? (b ? "směr " + b.n : null))
+      : members.every((g) => g.directions === "both") ||
+          (members.length > 1 && members.every((g) => g.directions === "one"))
+        ? "oba směry"
+        : "oba směry jen v části";
+    const edges = members.flatMap((g) => g.edges);
+    const lengthM = Math.max(
+      ...[true, false].map((w) =>
+        members.filter((g) => sameWay(g) === w).reduce((t, g) => t + g.lengthM, 0),
+      ),
     );
-    return m;
-  });
-  const first = marks.map((m) => m[0] || m[1]).find(Boolean) ?? "";
-  const last =
-    [...marks]
-      .reverse()
-      .map((m) => m[1] || m[0])
-      .find(Boolean) ?? "";
+    const order = new Map(
+      [
+        ...main.forward,
+        ...members.filter((g) => g !== main).flatMap((g) => g.forward),
+        ...members.flatMap((g) => g.backward),
+      ].map((id, k) => [index.sectionId(id), k]),
+    );
+    const mine = rows
+      .filter((r) => r.edges.some((id) => edges.includes(id)))
+      .sort((x, y) => (order.get(x.section) ?? 0) - (order.get(y.section) ?? 0))
+      .map((r) => {
+        // Divided road: the two carriageways of one piece read the same; name the way this one runs.
+        const road = r.edges.length === 1 && both ? index.byId.get(r.edges[0]!) : undefined;
+        // A name variant of the street itself ("tř." vs "třída") is no landmark.
+        const own = (n: string) => norm(n) === norm(main.street);
+        const m = r.extent?.match(/^(?:v úseku (.+) – (.+)|u (.+))$/);
+        const marks = m ? [m[1] ?? m[3]!, m[2]].filter((x): x is string => !!x && !own(x)) : [];
+        const extent =
+          marks.length === 2
+            ? `v úseku ${marks[0]} – ${marks[1]}`
+            : marks[0]
+              ? `u ${marks[0]}`
+              : m
+                ? null
+                : r.extent;
+        return {
+          ...r,
+          label: road
+            ? [extent, index.direction(road)].filter(Boolean).join(" · ") || null
+            : extent,
+        };
+      });
+    const next = new Set(members.flatMap((g) => continuations(index, topo, g, selected)));
+    out.push({
+      street: main.street,
+      extent,
+      direction,
+      lengthM,
+      rows: mine,
+      edges,
+      next: [...next],
+    });
+  }
+  return out;
+}
+
+/** "tř. Svobody · v úseku Lafayettova – 17. listopadu · oba směry" parts. */
+export function groupTexts(index: NetworkIndex, g: EdgeGroup) {
   const extent =
-    first && last && first !== last
-      ? `v úseku ${first} – ${last}`
-      : first || last
-        ? `u ${first || last}`
+    g.from && g.to && g.from !== g.to
+      ? `v úseku ${g.from} – ${g.to}`
+      : g.from || g.to
+        ? `u ${g.from || g.to}`
         : null;
-  const towards = last;
-  // Divided roads: one-way carriageways running opposite ways close both directions.
-  const bearings = g.filter((r) => r.roads.length === 1).map((r) => bearing(r.roads[0]!));
-  const opposite = bearings.some((a) =>
-    bearings.some((b) => Math.abs(((a - b + 540) % 360) - 180) < 45),
-  );
+  const last = index.byId.get(g.forward.at(-1)!);
   const direction =
-    twoWay || opposite
+    g.directions === "both"
       ? "oba směry"
-      : oneWay
-        ? towards
-          ? "směr " + towards
-          : index.direction(rows.at(-1)!.roads[0]!)
-        : "část jednosměrně";
-  // Continuations: same-street roads touching a free end, not yet selected.
-  const next = new Set<string>();
-  for (const f of free)
-    for (const e of topo(index).near(f.p, TOUCH2)) {
-      if (!sameStreet(e.road.properties.name, street)) continue;
-      const sid = index.sectionId(e.road.properties.id);
-      if (!selected.has(sid)) next.add(sid);
-    }
-  // Divided road: the two carriageways of one piece read the same; say which way each runs.
-  if (direction === "oba směry" && !twoWay)
-    for (const row of g) {
-      if (row.roads.length !== 1) continue;
-      const to = landmark(index, ends(row.roads[0]!)[1], street);
-      const base = rowExtent.get(row);
-      rowExtent.set(
-        row,
-        [base, to ? "směr " + to : index.direction(row.roads[0]!)].filter(Boolean).join(" · "),
-      );
-    }
-  return { street, rows, extent, direction, next: [...next], rowExtent };
+      : g.directions === "partial"
+        ? "oba směry jen v části"
+        : g.to
+          ? "směr " + g.to
+          : last
+            ? index.direction(last)
+            : null;
+  return { extent, direction };
+}
+
+/**
+ * Sections that continue a group: first the rest of its own section between cross streets, else the sections of
+ * the same street beyond either end.
+ */
+export function continuations(
+  index: NetworkIndex,
+  topo: Topology,
+  g: EdgeGroup,
+  selected: Set<string>,
+) {
+  const out = new Set<string>();
+  const add = (edges: string[] | undefined) =>
+    edges?.forEach((e) => {
+      const sid = index.sectionId(e);
+      if (!selected.has(sid)) out.add(sid);
+    });
+  for (const e of [g.forward[0]!, g.forward.at(-1)!]) add(topo.sectionChain(e)?.edges);
+  if (out.size) return [...out];
+  const first = index.byId.get(g.forward[0]!),
+    last = index.byId.get(g.forward.at(-1)!);
+  if (!first || !last) return [];
+  const name = first.properties.name;
+  const tips = [ends(first)[0], ends(last)[1]];
+  for (const road of index.byId.values()) {
+    if (!name || norm(road.properties.name) !== norm(name)) continue;
+    if (g.edges.includes(road.properties.id)) continue;
+    if (ends(road).some((p) => tips.some((t) => d2(p, t) <= TOUCH2)))
+      add(topo.sectionChain(road.properties.id)?.edges);
+  }
+  return [...out];
 }

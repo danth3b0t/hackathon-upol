@@ -46,8 +46,7 @@ export function StepSections() {
           Vybrané úseky · <span data-testid="selected-length">{formatLength(totalM)}</span>
         </h2>
         {groups.map((g) => {
-          const lengthM = g.rows.reduce((a, r) => a + r.lengthM, 0);
-          const title = [g.street, g.extent, g.direction, formatLength(lengthM)]
+          const title = [g.street, g.extent, g.direction, formatLength(g.lengthM)]
             .filter(Boolean)
             .join(" · ");
           return (
@@ -76,7 +75,7 @@ export function StepSections() {
                       className="flex items-center gap-2 rounded-lg border border-divider bg-white py-1 pl-3 hover:bg-surface-subtle"
                     >
                       <span className="min-w-0 flex-1 text-sm">
-                        {g.rowExtent.get(s) ?? (g.rows.length > 1 ? `${n + 1}. úsek` : s.street)}
+                        {s.label ?? (g.rows.length > 1 ? `${n + 1}. úsek` : s.street)}
                       </span>
                       <span className="text-xs">{formatLength(s.lengthM)}</span>
                       <Button
