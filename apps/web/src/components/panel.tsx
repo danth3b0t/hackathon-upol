@@ -15,9 +15,10 @@ const TABS: { value: Tab; label: string }[] = [
 /** Logo, title and profile (design "Záhlaví" of "Panel – plovoucí"). */
 export function PanelHeader({ titleId }: { titleId: string }) {
   return (
-    <div className="flex items-center gap-3">
+    // Wraps the title onto its own line with large text instead of breaking words.
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <p className="w-[132px] shrink-0 text-xs leading-tight font-bold">Statutární město Olomouc</p>
-      <h1 id={titleId} className="min-w-0 flex-1 text-sm font-bold">
+      <h1 id={titleId} className="min-w-[7.5rem] flex-1 text-sm font-bold">
         Plánovač uzavírek<span className="sr-only"> · Olomouc</span>
       </h1>
       <ProfileButton />
