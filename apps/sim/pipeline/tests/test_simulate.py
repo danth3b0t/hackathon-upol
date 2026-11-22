@@ -497,3 +497,16 @@ def test_namespace_names_the_engine_identity_per_day_type(built, tmp_path):
     out = json.loads(p.stdout)
     assert out == {"cacheVersion": dayrun.CACHE_VERSION, "wd": dayrun.namespace(dayrun.load_base(built[0], "wd")),
                    "sat": None, "sun": None}
+
+
+
+def test_every_traffic_light_is_off_at_night_only(tmp_path):
+    net = tmp_path / "net.net.xml"
+    net.write_text('<net><tlLogic id="j2" type="actuated" programID="0"/><tlLogic id="j1" type="static" programID="0"/>'
+                   '<tlLogic id="j1" type="static" programID="1"/></net>')
+    import xml.etree.ElementTree as ET
+    root = ET.parse(dayrun.night_signals(net, tmp_path)).getroot()
+    assert [(s.get("time"), s.get("to")) for s in root.find("WAUT")] == [("0", "off"), ("18000", "0"), ("82800", "off")]
+    assert [j.get("junctionID") for j in root.iter("wautJunction")] == ["j1", "j2"]
+    (tmp_path / "plain.net.xml").write_text("<net/>")
+    assert dayrun.night_signals(tmp_path / "plain.net.xml", tmp_path) is None

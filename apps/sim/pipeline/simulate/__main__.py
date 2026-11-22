@@ -94,6 +94,27 @@ def cmd_snap(args):
         sys.exit(1)
 
 
+def cmd_publish(args):
+    """traffic/base-<day type>.json for the map = the engine's day state without closures (base routes re-simulated
+    with the day-run engine, incl. night signals off), so the map's base and every day-run agree."""
+    for dt in args.day_types:
+        done = dayrun.execute({"day_type": dt, "subject": None, "background": []}, base_root=args.base_root,
+                              cache_root=args.cache_dir, emit=lambda e: print(json.dumps(e), file=sys.stderr))
+        r = json.loads(Path(done["path"]).read_bytes())
+        for d in (OUT, OUT.parents[3] / "web" / "public" / "data" / "traffic"):
+            target = d / f"base-{dt}.json"
+            old = json.loads(target.read_bytes())["meta"] if target.exists() else {}
+            meta = {**old, **{k: r["meta"][k] for k in ("sumo", "model", "demand", "calibrated", "hours", "runId",
+                                                        "netSha256", "dayType")},
+                    "nightSignalsOff": r["meta"]["nightSignalsOff"], "engine": {"cacheVersion": r["meta"]["cacheVersion"],
+                                                                            "dayStateKey": r["key"]}}
+            body = {"meta": meta, **{k: r[k] for k in ("edges", "flow", "speed", "freeSpeed", "kpi")}}
+            tmp = target.with_suffix(".tmp")
+            tmp.write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")) + "\n")
+            tmp.replace(target)
+            print(f"wrote {target} (teleports {r['report']['teleports']['run']})", file=sys.stderr)
+
+
 def cmd_namespace(args):
     """Engine identity per day type (cache namespace; null without a base): key API caches on it."""
     out = {"cacheVersion": dayrun.CACHE_VERSION}
@@ -147,6 +168,10 @@ def main(argv=None):
     r.add_argument("--cache-dir", type=Path, default=WORK / "cache", help="results and paired controls")
     r.add_argument("--closed", help="prototype: comma-separated SUMO edge ids")
     r.add_argument("--window", nargs=2, type=int, metavar=("FROM", "TO"), help="hours, e.g. 6 10")
+    pb = sub.add_parser("publish")
+    pb.add_argument("day_types", nargs="*", default=list(dayrun.DAY_TYPES))
+    pb.add_argument("--base-root", type=Path, default=WORK)
+    pb.add_argument("--cache-dir", type=Path, default=WORK / "cache")
     ns = sub.add_parser("namespace")
     ns.add_argument("--base-root", type=Path, default=WORK)
     n = sub.add_parser("snap")
@@ -159,7 +184,7 @@ def main(argv=None):
     s.add_argument("--cache-dir", type=Path, help="results, paired controls and scratch (default: beside base dir)")
     s.add_argument("--port", type=int, default=8765)
     args = ap.parse_args(argv)
-    {"base": cmd_base, "run": cmd_run, "snap": cmd_snap, "namespace": cmd_namespace, "serve": cmd_serve}[args.cmd](args)
+    {"base": cmd_base, "run": cmd_run, "snap": cmd_snap, "namespace": cmd_namespace, "publish": cmd_publish, "serve": cmd_serve}[args.cmd](args)
 
 
 if __name__ == "__main__":

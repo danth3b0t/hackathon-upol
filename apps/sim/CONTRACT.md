@@ -16,7 +16,7 @@ uv run python -m simulate snap --coords <snap.json>               [--cache-dir D
 uv run python -m simulate namespace                               [--base-root DIR]
 ```
 
-`namespace` prints one line, `{"cacheVersion": 5, "wd": "<ns>", "sat": "<ns>", "sun": "<ns>" | null}`, in about 0.5 s. A
+`namespace` prints one line, `{"cacheVersion": 6, "wd": "<ns>", "sat": "<ns>", "sun": "<ns>" | null}`, in about 0.5 s. A
 namespace changes whenever a base snapshot or the engine semantics change. **Any cache outside the engine (the API's
 result copies) must include it in its key**, or it will serve results of an old base.
 
@@ -95,7 +95,7 @@ The result keeps the `base.json` shape for **all 24 hours**, so the map can show
   "kind": "closure",                    // "closure" (subject given) | "day" (day state, background only)
   "meta": { "sumo": "1.28.0", "model": "meso-ltm DUA", "demand": "prior", "calibrated": false,
             "hours": [0, …, 23], "runId": "aaf7bb610496", "netSha256": "…",
-            "dayType": "wd", "namespace": "…", "cacheVersion": 5, "controlKey": "0b1e…" },
+            "dayType": "wd", "namespace": "…", "cacheVersion": 6, "nightSignalsOff": [23, 5], "controlKey": "0b1e…" },
   "closures": { "subject": { "id": "c-42", "edges": […], "window": [25200, 64800], "hours": [7, …, 17] },
                 "background": [ { "id": "c-17", "edges": […], "window": [0, 86400], "hours": [0, …, 23] } ] },
   "edges": ["…"],                       // edge ids
@@ -174,6 +174,11 @@ increased, or when `matched_share < 0.8` (then the UI hides "+N voz/h"). The val
 | `sat` | `base-sat/` | sim-calib |
 | `sun` | `base-sun/` | sim-calib |
 
+**Map files:** `public/data/traffic/base-<day type>.json` (and the copy in `apps/web/public/data/traffic/`) are written by
+`uv run python -m simulate publish [wd sat sun]`: the engine's day state without closures, in the `base.json` shape,
+with the snapshot's meta plus `nightSignalsOff` and `engine: {cacheVersion, dayStateKey}`. So the map's base equals
+the day state of a date with no approved closures. Rerun it after any new snapshot or `CACHE_VERSION`.
+
 Each snapshot holds `net.net.xml, edges.json, weights.xml.gz, routes/{vtypes.xml,hHH.rou.xml}, run.json` (as
 `simulate base` writes them). All day types must use the **same network** (same `edges` order). A missing
 snapshot yields `missing_base`. Snapshots are immutable; a rebuilt snapshot gets a new namespace, so old results are
@@ -181,6 +186,9 @@ never reused.
 
 ## 7. Engine semantics (for reviewers)
 
+- **Traffic lights are off from 23:00 to 05:00** (`meta.nightSignalsOff: [23, 5]`; every TLS runs programme `off` via a
+  WAUT, its own programme otherwise), in every run and in the published bases. Otherwise the actuated programmes keep
+  cycling with no demand, and every signal approach reads as "kolona" at night (mvp-research/09-night-congestion.md).
 - SUMO 1.28.0 meso-LTM, seed 42, teleport 300 s, `--device.rerouting.mode 8`; drivers keep their DUA routes and
   detour around closures ("first day"); no re-equilibration.
 - All closings of a run are in **one** `<rerouter>` with one `<interval>` per distinct activity period, listing
