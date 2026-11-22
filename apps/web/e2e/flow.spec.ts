@@ -106,6 +106,9 @@ test("applicant plans a closure and sees the modelled impact", async ({ page, is
   await page.getByLabel("Název práce").fill("Rekonstrukce vodovodu – Tylova");
   await page.getByRole("button", { name: "Spočítat dopad" }).click();
   await expect(page.getByTestId("compute-progress")).toBeVisible();
+  // D-06: no step can be opened while the job runs; cancelling stays available.
+  await expect(page.getByRole("tab", { name: /Úseky/ })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Zrušit výpočet" }).first()).toBeVisible();
 
   const result = page.getByTestId("impact-result");
   await expect(

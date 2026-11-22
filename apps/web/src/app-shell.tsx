@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { DatePicker, HourCard, HourStepper } from "#components/hour-card";
 import { MapArea } from "#components/map-area";
 import { ModeSwitch } from "#components/mode-switch";
+import { useJobLock } from "./plan/jobs";
+import { CancelJob } from "./plan/step-impact";
 import { ProfileButton } from "#components/profile-button";
 import { DesktopPanel, type Tab } from "#components/panel";
 import { PhoneSheet, usePhoneSnap } from "#components/phone-sheet";
@@ -71,6 +73,7 @@ function PhoneLayout() {
   const closures = tab === "uzavirky";
   const card = useMapCard<SegmentCard>();
   const result = useResultView();
+  const { locked } = useJobLock();
   const title = closures
     ? detail != null
       ? "Detail uzavírky"
@@ -114,7 +117,15 @@ function PhoneLayout() {
         {closures ? (
           <PhoneClosures />
         ) : snap === "120px" ? (
-          <HourStepper />
+          locked ? (
+            // D-06: "Zrušit" stays reachable at the peek height.
+            <div className="flex items-center justify-between gap-2" data-testid="compute-peek">
+              <span className="text-sm font-bold">Počítá se dopad…</span>
+              <CancelJob />
+            </div>
+          ) : (
+            <HourStepper />
+          )
         ) : (
           <div className="flex flex-col gap-4">
             {card?.pinned && card.card?.kind === "segment" && (

@@ -1,9 +1,4 @@
-import {
-  cancelImpactJob,
-  type ImpactDay,
-  type ImpactJob,
-  startImpactJob,
-} from "@uzavirky/api-client";
+import { type ImpactDay, type ImpactJob, startImpactJob } from "@uzavirky/api-client";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ChevronDownIcon,
@@ -31,32 +26,22 @@ import { useReducedMotion } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { LifecycleActions } from "../features/lifecycle/lifecycle-actions";
 import { DetourList } from "./detour-list";
-import { forgetJob, recallJob, rememberJob } from "./jobs";
+import { rememberJob, useJobLock, useRecalledJob } from "./jobs";
 
 /** Step 3 "Dopad": progress of the running job (D-06), else the result for the chosen day (D-07). */
 export function StepImpact() {
   const { closure } = useAppSearch();
   const closureId = Number(closure);
-  const [jobId, setJobId] = useState(() => recallJob(closureId));
+  const jobId = useRecalledJob(closureId);
   const job = useImpactJob(jobId);
   const running = job.data && (job.data.status === "queued" || job.data.status === "running");
-  if (running)
-    return (
-      <Computing
-        job={job.data!}
-        onCancelled={() => {
-          forgetJob(closureId);
-          setJobId(null);
-        }}
-      />
-    );
+  if (running) return <Computing job={job.data!} />;
   if (job.data?.status === "error") {
     return (
       <ComputeError
         onRetry={async () => {
           const j = await unwrap<ImpactJob>(startImpactJob(closureId, {}));
           rememberJob(closureId, j.id);
-          setJobId(j.id);
         }}
       />
     );
@@ -64,8 +49,7 @@ export function StepImpact() {
   return <Result closureId={closureId} justFinished={job.data?.status === "done"} />;
 }
 
-function Computing({ job, onCancelled }: { job: ImpactJob; onCancelled: () => void }) {
-  const set = useSetSearch();
+function Computing({ job }: { job: ImpactJob }) {
   const reduce = useReducedMotion();
   const [now, setNow] = useState(() => Date.now());
   const started = useRef(Date.now() - job.elapsed_s * 1000);
@@ -112,16 +96,7 @@ function Computing({ job, onCancelled }: { job: ImpactJob; onCancelled: () => vo
         </p>
       )}
       <div>
-        <Button
-          variant="secondary"
-          onClick={async () => {
-            await cancelImpactJob(job.id).catch(() => {});
-            onCancelled();
-            set({ step: 2 });
-          }}
-        >
-          Zrušit
-        </Button>
+        <CancelJob />
       </div>
     </section>
   );
@@ -326,5 +301,23 @@ export function Kpi({ summary: s }: { summary: NonNullable<ImpactDay["summary"]>
         <span className="text-sm">voz·h</span>
       </span>
     </div>
+  );
+}
+
+/** "Zrušit" of the running computation (panel, and the phone sheet's peek so it is always reachable). */
+export function CancelJob({ className }: { className?: string }) {
+  const set = useSetSearch();
+  const { cancel } = useJobLock();
+  return (
+    <Button
+      variant="secondary"
+      className={className}
+      onClick={async () => {
+        await cancel();
+        set({ step: 2 });
+      }}
+    >
+      Zrušit výpočet
+    </Button>
   );
 }
