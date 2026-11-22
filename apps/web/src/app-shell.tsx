@@ -13,8 +13,11 @@ import { MapControls } from "./map/map-controls";
 import { MapDataProvider } from "./map/map-data";
 import { MapNotices } from "./map/map-notices";
 import { useResultView } from "./map/result-view";
-import { FloatingSegmentCard } from "./map/segment-card";
+import { FloatingSegmentCard, SegmentCardBody } from "./map/segment-card";
+import { type SegmentCard, useMapCard } from "@uzavirky/map";
+import { useEffect } from "react";
 import { PlanPanel } from "./plan/plan-panel";
+import { PodkladyPanel } from "./podklady/podklady-panel";
 import { PeriodCard } from "./planner/period-card";
 
 function PlanTab() {
@@ -24,7 +27,7 @@ function PlanTab() {
 const TAB_CONTENT: Record<Tab, ReactNode> = {
   plan: <PlanTab />,
   uzavirky: <p className="text-sm text-text-2">Moje uzavírky</p>,
-  podklady: <p className="text-sm text-text-2">Podklady modelu</p>,
+  podklady: <PodkladyPanel />,
 };
 
 function DesktopLayout() {
@@ -58,8 +61,25 @@ function DesktopLayout() {
 }
 
 function PhoneLayout() {
+  const { mode, seg, step } = useAppSearch();
   const [snap, setSnap] = usePhoneSnap();
-  const { mode } = useAppSearch();
+  const card = useMapCard<SegmentCard>();
+  const result = useResultView();
+  const title =
+    mode === "planovane"
+      ? "Uzavírky v období"
+      : card?.pinned && card.card?.kind === "segment"
+        ? "Úsek ulice · klepnutím vybráno"
+        : seg.length === 0
+          ? "Provoz"
+          : step === 3
+            ? "Dopad uzavírky · modelový odhad"
+            : "Návrh uzavírky";
+  // A tapped section opens the sheet at half; the map stays usable.
+  const pinned = card?.pinned ? card.lngLat.toString() : null;
+  useEffect(() => {
+    if (pinned && snap === "120px") setSnap("420px");
+  }, [pinned, snap, setSnap]);
   return (
     <>
       <MapArea>
@@ -69,17 +89,25 @@ function PhoneLayout() {
       <h1 id="app-title" className="sr-only">
         Plánovač uzavírek · Olomouc
       </h1>
-      <PhoneSheet
-        title={mode === "planovane" ? "Uzavírky v období" : "Provoz"}
-        snap={snap}
-        onSnap={setSnap}
-      >
+      <PhoneSheet title={title} snap={snap} onSnap={setSnap}>
         {snap === "120px" ? (
           <HourStepper />
         ) : (
           <div className="flex flex-col gap-4">
-            <DatePicker />
-            {TAB_CONTENT.plan}
+            {card?.pinned && card.card?.kind === "segment" && (
+              <div className="rounded-lg border border-divider p-3" data-testid="segment-card">
+                <SegmentCardBody card={card.card} />
+              </div>
+            )}
+            {mode !== "planovane" && (result.active ? <HourStepper /> : <DatePicker />)}
+            <PlanPanel />
+            {mode === "doprava" && (
+              <MapLegend
+                mode={result.mode}
+                present={{ draft: seg.length > 0, detours: result.routes.length > 0 }}
+                className="w-full p-0 shadow-none"
+              />
+            )}
           </div>
         )}
       </PhoneSheet>

@@ -1,5 +1,6 @@
 import { ArrowRightIcon, MapPinIcon, XIcon } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { prefetchDetours } from "#lib/api";
 import { Alert, AlertDescription } from "#components/ui/alert";
 import { Button } from "#components/ui/button";
 import { formatLength } from "#lib/geo";
@@ -14,7 +15,14 @@ const USEK = ["úsek", "úseky", "úseků"] as const;
 export function StepSections() {
   const { seg } = useAppSearch();
   const set = useSetSearch();
-  const { sections, totalM, mixedOwners, reviewer, describe } = useSelection();
+  const { sections, edges, totalM, mixedOwners, reviewer, describe } = useSelection();
+  // Eager detour prefetch: 1.5 s after the selection stops changing (server dedupes, drops superseded drafts).
+  const edgeKey = edges.join(",");
+  useEffect(() => {
+    if (!edgeKey) return;
+    const t = setTimeout(() => prefetchDetours(edgeKey.split(",")), 1500);
+    return () => clearTimeout(t);
+  }, [edgeKey]);
   const list = useRef<HTMLDivElement>(null);
   const remove = (section: string, i: number) => {
     set({ seg: seg.filter((s) => s !== section) });
