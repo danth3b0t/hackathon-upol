@@ -488,3 +488,12 @@ def test_snap_rejects_bad_input_in_czech(built, tmp_path, geo, body, message):
 ])
 def test_warning_thresholds(lost, lost_h, delta_h, extra, exposed, expected):
     assert dayrun.flags(lost, lost_h, delta_h, extra, exposed) == expected
+
+
+
+def test_namespace_names_the_engine_identity_per_day_type(built, tmp_path):
+    p = subprocess.run([sys.executable, "-m", "simulate", "namespace", "--base-root", str(built[0])], cwd=PIPELINE,
+                       capture_output=True, timeout=60)
+    out = json.loads(p.stdout)
+    assert out == {"cacheVersion": dayrun.CACHE_VERSION, "wd": dayrun.namespace(dayrun.load_base(built[0], "wd")),
+                   "sat": None, "sun": None}

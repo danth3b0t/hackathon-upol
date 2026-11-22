@@ -94,6 +94,17 @@ def cmd_snap(args):
         sys.exit(1)
 
 
+def cmd_namespace(args):
+    """Engine identity per day type (cache namespace; null without a base): key API caches on it."""
+    out = {"cacheVersion": dayrun.CACHE_VERSION}
+    for dt in dayrun.DAY_TYPES:
+        try:
+            out[dt] = dayrun.namespace(dayrun.load_base(args.base_root, dt))
+        except dayrun.MissingBase:
+            out[dt] = None
+    emit(out)
+
+
 def cmd_run(args):
     if args.spec is not None:
         return cmd_spec(args)
@@ -136,6 +147,8 @@ def main(argv=None):
     r.add_argument("--cache-dir", type=Path, default=WORK / "cache", help="results and paired controls")
     r.add_argument("--closed", help="prototype: comma-separated SUMO edge ids")
     r.add_argument("--window", nargs=2, type=int, metavar=("FROM", "TO"), help="hours, e.g. 6 10")
+    ns = sub.add_parser("namespace")
+    ns.add_argument("--base-root", type=Path, default=WORK)
     n = sub.add_parser("snap")
     n.add_argument("--coords", required=True, help="JSON file ('-' = stdin): {day_type, coords, result_key?, hours?}")
     n.add_argument("--base-root", type=Path, default=WORK)
@@ -146,7 +159,7 @@ def main(argv=None):
     s.add_argument("--cache-dir", type=Path, help="results, paired controls and scratch (default: beside base dir)")
     s.add_argument("--port", type=int, default=8765)
     args = ap.parse_args(argv)
-    {"base": cmd_base, "run": cmd_run, "snap": cmd_snap, "serve": cmd_serve}[args.cmd](args)
+    {"base": cmd_base, "run": cmd_run, "snap": cmd_snap, "namespace": cmd_namespace, "serve": cmd_serve}[args.cmd](args)
 
 
 if __name__ == "__main__":

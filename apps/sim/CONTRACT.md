@@ -13,7 +13,12 @@ Model honesty (every consumer): results are a **modelový odhad** from an **unca
 cd apps/sim/pipeline
 uv run python -m simulate run  --spec <spec.json> --progress jsonl [--cache-dir DIR] [--base-root DIR]
 uv run python -m simulate snap --coords <snap.json>               [--cache-dir DIR] [--base-root DIR]
+uv run python -m simulate namespace                               [--base-root DIR]
 ```
+
+`namespace` prints one line, `{"cacheVersion": 5, "wd": "<ns>", "sat": "<ns>", "sun": "<ns>" | null}`, in about 0.5 s. A
+namespace changes whenever a base snapshot or the engine semantics change. **Any cache outside the engine (the API's
+result copies) must include it in its key**, or it will serve results of an old base.
 
 - `--spec` / `--coords`: path to a JSON file (`-` = stdin).
 - `--cache-dir`: results and paired controls; default `data/work/sim/cache`. Results live in
