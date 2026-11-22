@@ -5,27 +5,55 @@
  * OpenAPI spec version: 0.1.0
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
+  DetourJob,
+  DetourKey,
+  DetourRequest,
+  DetourResult,
   ErrorBody,
-  GetDetoursStatus200
+  HTTPValidationError
 } from '../model';
 
 
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -43,39 +71,282 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type getDetoursStatusResponse200 = {
-  data: GetDetoursStatus200
+export type submitDetoursResponse200 = {
+  data: DetourResult
   status: 200
 }
 
-export type getDetoursStatusResponse503 = {
-  data: ErrorBody
-  status: 503
+export type submitDetoursResponse202 = {
+  data: DetourJob
+  status: 202
 }
 
-export type getDetoursStatusResponseSuccess = (getDetoursStatusResponse200) & {
+export type submitDetoursResponse400 = {
+  data: ErrorBody
+  status: 400
+}
+
+export type submitDetoursResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type submitDetoursResponse429 = {
+  data: ErrorBody
+  status: 429
+}
+
+export type submitDetoursResponseSuccess = (submitDetoursResponse200 | submitDetoursResponse202) & {
   headers: Headers;
 };
-export type getDetoursStatusResponseError = (getDetoursStatusResponse503) & {
+export type submitDetoursResponseError = (submitDetoursResponse400 | submitDetoursResponse422 | submitDetoursResponse429) & {
   headers: Headers;
 };
 
-export type getDetoursStatusResponse = (getDetoursStatusResponseSuccess | getDetoursStatusResponseError)
+export type submitDetoursResponse = (submitDetoursResponseSuccess | submitDetoursResponseError)
 
-export const getGetDetoursStatusUrl = () => {
-
-
+export const getSubmitDetoursUrl = () => {
 
 
-  return `/api/detours/status`
+
+
+  return `/api/detours`
 }
 
 /**
- * @summary Get Detours Status
+ * 200 + result when cached; otherwise 202 + job status.
+ * @summary Submit Detours
  */
-export const getDetoursStatus = async ( options?: RequestInit): Promise<getDetoursStatusResponse> => {
+export const submitDetours = async (detourRequest: DetourRequest, options?: RequestInit): Promise<submitDetoursResponse> => {
 
-  const res = await fetch(getGetDetoursStatusUrl(),
+  const res = await fetch(getSubmitDetoursUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(detourRequest)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: submitDetoursResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as submitDetoursResponse
+}
+
+
+
+
+
+export const getSubmitDetoursMutationKey = () => ['submitDetours'] as const;
+
+export const getSubmitDetoursMutationOptions = <TError = ErrorBody | HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitDetours>>, TError,SubmitDetoursMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof submitDetours>>, TError,SubmitDetoursMutationVariables, TContext> => {
+
+const mutationKey = getSubmitDetoursMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitDetours>>, SubmitDetoursMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitDetours(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitDetoursMutationResult = NonNullable<Awaited<ReturnType<typeof submitDetours>>>
+    export type SubmitDetoursMutationBody = DetourRequest
+    export type SubmitDetoursMutationError = ErrorBody | HTTPValidationError
+    export type SubmitDetoursMutationVariables = {data: DetourRequest}
+
+    /**
+ * 200 + result when cached; otherwise 202 + job status.
+ * @summary Submit Detours
+ */
+export const useSubmitDetours = <TError = ErrorBody | HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitDetours>>, TError,SubmitDetoursMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitDetours>>,
+        TError,
+        SubmitDetoursMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitDetoursMutationOptions(options), queryClient);
+    }
+    export type getDetoursKeyResponse200 = {
+  data: DetourKey
+  status: 200
+}
+
+export type getDetoursKeyResponse400 = {
+  data: ErrorBody
+  status: 400
+}
+
+export type getDetoursKeyResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type getDetoursKeyResponseSuccess = (getDetoursKeyResponse200) & {
+  headers: Headers;
+};
+export type getDetoursKeyResponseError = (getDetoursKeyResponse400 | getDetoursKeyResponse422) & {
+  headers: Headers;
+};
+
+export type getDetoursKeyResponse = (getDetoursKeyResponseSuccess | getDetoursKeyResponseError)
+
+export const getGetDetoursKeyUrl = () => {
+
+
+
+
+  return `/api/detours/key`
+}
+
+/**
+ * Closure key without starting anything (lets the web app look the result up).
+ * @summary Get Detours Key
+ */
+export const getDetoursKey = async (detourRequest: DetourRequest, options?: RequestInit): Promise<getDetoursKeyResponse> => {
+
+  const res = await fetch(getGetDetoursKeyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(detourRequest)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getDetoursKeyResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getDetoursKeyResponse
+}
+
+
+
+
+
+export const getGetDetoursKeyMutationKey = () => ['getDetoursKey'] as const;
+
+export const getGetDetoursKeyMutationOptions = <TError = ErrorBody | HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof getDetoursKey>>, TError,GetDetoursKeyMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof getDetoursKey>>, TError,GetDetoursKeyMutationVariables, TContext> => {
+
+const mutationKey = getGetDetoursKeyMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof getDetoursKey>>, GetDetoursKeyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  getDetoursKey(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GetDetoursKeyMutationResult = NonNullable<Awaited<ReturnType<typeof getDetoursKey>>>
+    export type GetDetoursKeyMutationBody = DetourRequest
+    export type GetDetoursKeyMutationError = ErrorBody | HTTPValidationError
+    export type GetDetoursKeyMutationVariables = {data: DetourRequest}
+
+    /**
+ * Closure key without starting anything (lets the web app look the result up).
+ * @summary Get Detours Key
+ */
+export const useGetDetoursKey = <TError = ErrorBody | HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof getDetoursKey>>, TError,GetDetoursKeyMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof getDetoursKey>>,
+        TError,
+        GetDetoursKeyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getGetDetoursKeyMutationOptions(options), queryClient);
+    }
+    export type getDetoursResponse200 = {
+  data: DetourResult
+  status: 200
+}
+
+export type getDetoursResponse202 = {
+  data: DetourJob
+  status: 202
+}
+
+export type getDetoursResponse400 = {
+  data: ErrorBody
+  status: 400
+}
+
+export type getDetoursResponse404 = {
+  data: ErrorBody
+  status: 404
+}
+
+export type getDetoursResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type getDetoursResponse502 = {
+  data: ErrorBody
+  status: 502
+}
+
+export type getDetoursResponseSuccess = (getDetoursResponse200 | getDetoursResponse202) & {
+  headers: Headers;
+};
+export type getDetoursResponseError = (getDetoursResponse400 | getDetoursResponse404 | getDetoursResponse422 | getDetoursResponse502) & {
+  headers: Headers;
+};
+
+export type getDetoursResponse = (getDetoursResponseSuccess | getDetoursResponseError)
+
+export const getGetDetoursUrl = (key: string,) => {
+
+
+
+
+  return `/api/detours/${key}`
+}
+
+/**
+ * Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.
+ * @summary Get Detours
+ */
+export const getDetours = async (key: string, options?: RequestInit): Promise<getDetoursResponse> => {
+
+  const res = await fetch(getGetDetoursUrl(key),
   {
     ...options,
     method: 'GET'
@@ -87,77 +358,89 @@ export const getDetoursStatus = async ( options?: RequestInit): Promise<getDetou
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getDetoursStatusResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getDetoursStatusResponse
+  const data: getDetoursResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getDetoursResponse
 }
 
 
 
 
 
-export const getGetDetoursStatusQueryKey = () => {
+export const getGetDetoursQueryKey = (key: string,) => {
     return [
-    `/api/detours/status`
+    `/api/detours/${key}`
     ] as const;
     }
 
 
-export const getGetDetoursStatusQueryOptions = <TData = Awaited<ReturnType<typeof getDetoursStatus>>, TError = ErrorBody>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData>>, fetch?: RequestInit}
+export const getGetDetoursQueryOptions = <TData = Awaited<ReturnType<typeof getDetours>>, TError = ErrorBody | HTTPValidationError>(key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData>>, fetch?: RequestInit}
 ) => {
 
 const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetoursStatusQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetDetoursQueryKey(key);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetoursStatus>>> = ({ signal }) => getDetoursStatus({ signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetours>>> = ({ signal }) => getDetours(key, { signal, ...fetchOptions });
 
 
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: key !== null && key !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetoursStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getDetoursStatus>>>
-export type GetDetoursStatusQueryError = ErrorBody
+export type GetDetoursQueryResult = NonNullable<Awaited<ReturnType<typeof getDetours>>>
+export type GetDetoursQueryError = ErrorBody | HTTPValidationError
 
 
-/** @summary Get Detours Status */
-export function useGetDetoursStatus<TData = Awaited<ReturnType<typeof getDetoursStatus>>, TError = ErrorBody>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData>> & Pick<
+/**
+ * Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.
+ * @summary Get Detours
+ */
+export function useGetDetours<TData = Awaited<ReturnType<typeof getDetours>>, TError = ErrorBody | HTTPValidationError>(
+ key: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetoursStatus>>,
+          Awaited<ReturnType<typeof getDetours>>,
           TError,
-          Awaited<ReturnType<typeof getDetoursStatus>>
+          Awaited<ReturnType<typeof getDetours>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get Detours Status */
-export function useGetDetoursStatus<TData = Awaited<ReturnType<typeof getDetoursStatus>>, TError = ErrorBody>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData>> & Pick<
+/**
+ * Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.
+ * @summary Get Detours
+ */
+export function useGetDetours<TData = Awaited<ReturnType<typeof getDetours>>, TError = ErrorBody | HTTPValidationError>(
+ key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetoursStatus>>,
+          Awaited<ReturnType<typeof getDetours>>,
           TError,
-          Awaited<ReturnType<typeof getDetoursStatus>>
+          Awaited<ReturnType<typeof getDetours>>
         > , 'initialData'
       >, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get Detours Status */
-export function useGetDetoursStatus<TData = Awaited<ReturnType<typeof getDetoursStatus>>, TError = ErrorBody>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.
+ * @summary Get Detours
+ */
+export function useGetDetours<TData = Awaited<ReturnType<typeof getDetours>>, TError = ErrorBody | HTTPValidationError>(
+ key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get Detours Status */
-export function useGetDetoursStatus<TData = Awaited<ReturnType<typeof getDetoursStatus>>, TError = ErrorBody>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetoursStatus>>, TError, TData>>, fetch?: RequestInit}
+/**
+ * Result (200; also the last failed result with error statuses, never cached), job status (202) or 404.
+ * @summary Get Detours
+ */
+export function useGetDetours<TData = Awaited<ReturnType<typeof getDetours>>, TError = ErrorBody | HTTPValidationError>(
+ key: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetours>>, TError, TData>>, fetch?: RequestInit}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetoursStatusQueryOptions(options)
+  const queryOptions = getGetDetoursQueryOptions(key,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
