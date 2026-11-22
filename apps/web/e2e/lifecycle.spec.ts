@@ -201,6 +201,11 @@ test("applicant shares, reviewer approves, applicant sees who recorded the decis
   await expect(shared).toContainText("Statutární město Olomouc");
   await expect(shared).toContainText("datovou schránkou nebo e-mailem");
   await expect(shared.getByTestId("multi-owner-note")).toHaveCount(0);
+  await expect(
+    shared.getByRole("button", { name: "Zaznamenat rozhodnutí" }),
+  ).toHaveAccessibleDescription(
+    "Rozhodnutí lze zaznamenat, až obdržíte oficiální odpověď posuzovatele.",
+  );
   await expect(page.getByText("Uzavírka je sdílena s posuzovatelem")).toBeVisible();
 
   // 2 · Reviewer: K posouzení → detail → Schváleno with č. j. and comment → confirm (D-09, D-10).
@@ -338,6 +343,8 @@ test("withdrawing asks for confirmation first", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop dialog flow; the phone shares the same component");
   await server(PENDING).install(page);
   const detail = await openDetail(page);
+  // The open closure is drawn on the map, so the legend names it.
+  await expect(page.getByTestId("legend")).toContainText("Uzavírka");
   await detail.getByTestId("withdraw-closure").click();
   const confirm = page.getByRole("dialog", { name: "Stáhnout žádost?" });
   await confirm.getByRole("button", { name: "Zrušit" }).click();
@@ -358,8 +365,9 @@ test("reviewer decides on the phone (P-10)", async ({ page, isMobile }) => {
   await api.install(page);
   await page.goto("/");
   const sheet = page.getByTestId("bottom-sheet");
-  await sheet.getByRole("button", { name: "Zvětšit panel" }).click();
-  await sheet.getByRole("button", { name: "K posouzení (1)" }).click();
+  // From the persistent phone chrome: profile menu → K posouzení.
+  await page.getByTestId("user-menu").click();
+  await page.getByRole("menuitem", { name: "K posouzení (1)" }).click();
   await sheet.getByTestId("closure-row").getByRole("button").click();
   await expect(sheet.getByRole("heading", { name: "Detail uzavírky" })).toBeVisible();
   const detail = sheet.getByTestId("closure-detail");

@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "#components/ui/dropdown-menu";
 import { unwrap, useSession } from "#lib/api";
+import { ClosuresMenuItem } from "../features/lifecycle/phone-closures";
 
 const ROLE: Record<string, string> = { applicant: "žadatel", reviewer: "posuzovatel" };
 
@@ -98,6 +99,7 @@ export function ProfileButton() {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <ClosuresMenuItem />
         <DropdownMenuItem
           className="min-h-11"
           onClick={async () => {
