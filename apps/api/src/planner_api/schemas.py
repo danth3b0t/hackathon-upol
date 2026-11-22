@@ -12,6 +12,9 @@ Role = Literal["applicant", "reviewer"]
 DayType = Literal["weekday", "saturday", "sunday"]
 DecisionResult = Literal["approved", "rejected"]
 EventKind = Literal["created", "submitted", "decided", "withdrawn"]
+JobStatus = Literal["queued", "running", "done", "error", "cancelled"]
+# unavailable = no base model for this day type yet (not an error; retried on the next request)
+RunStatus = Literal["queued", "running", "done", "error", "cancelled", "missing", "unavailable"]
 
 
 class ErrorBody(BaseModel):
@@ -252,15 +255,24 @@ class DayState(BaseModel):
     closures_at_hour: list[int] = Field(description="ids of those whose daily window covers this hour")
     snapshot: Literal["base", "scenario"]
     run_key: str | None = Field(description="impact-run key of the scenario run; null for the base snapshot")
-    run_status: Literal["done", "missing", "running", "queued", "error"] | None
+    run_status: RunStatus | None
     run_error: str | None = None
     result_url: str | None = None
 
 
 # Impact jobs ------------------------------------------------------------------------------------------------------
 
-JobStatus = Literal["queued", "running", "done", "error", "cancelled"]
-RunStatus = Literal["queued", "running", "done", "error", "cancelled", "missing"]
+
+class ImpactDay(BaseModel):
+    date: date
+    day_type: DayType
+    holiday: str | None
+    key: str
+    other_closure_ids: list[int]
+    status: RunStatus
+    error: str | None
+    result_url: str | None
+    summary: "ImpactSummary | None"
 
 
 class ImpactJobCreate(BaseModel):

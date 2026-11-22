@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .schemas import ErrorBody
 
@@ -12,6 +13,13 @@ class ApiError(Exception):
         self.status, self.code, self.detail, self.extra = status, code, detail, extra
 
 
+HTTP_MESSAGES = {
+    404: ("not_found", "Požadovaná adresa neexistuje."),
+    405: ("method_not_allowed", "Tato metoda není u adresy podporovaná."),
+    413: ("too_large", "Požadavek je příliš velký."),
+}
+
+
 def responses(*codes: int) -> dict[int | str, dict]:
     return {c: {"model": ErrorBody} for c in codes}
 
@@ -20,6 +28,11 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def _api_error(_req: Request, exc: ApiError):
         return JSONResponse({"detail": exc.detail, "code": exc.code, **exc.extra}, status_code=exc.status)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _http_error(_req: Request, exc: StarletteHTTPException):
+        code, detail = HTTP_MESSAGES.get(exc.status_code, ("http_error", "Požadavek se nepodařilo zpracovat."))
+        return JSONResponse({"detail": detail, "code": code}, status_code=exc.status_code, headers=exc.headers)
 
     @app.exception_handler(RequestValidationError)
     async def _validation(_req: Request, exc: RequestValidationError):

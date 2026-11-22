@@ -8,11 +8,11 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from sqlalchemy import select
 
 from . import days, models, presenters, rules
-from .auth import AuthUser, Db
+from .auth import AuthUser, Db, OptionalUser
 from .closures import load
 from .errors import ApiError, responses
 from .jobs import TERMINAL, Job, JobManager
-from .schemas import DayRunCreate, DayState, ImpactJob, ImpactJobCreate, RunStatus
+from .schemas import DayRunCreate, DayState, ImpactDay, ImpactJob, ImpactJobCreate, RunStatus
 
 router = APIRouter(prefix="/api", tags=["impact"])
 
@@ -42,6 +42,48 @@ async def start_impact_job(closure_id: int, body: ImpactJobCreate, db: Db, user:
         raise ApiError(422, "no_days", "Ve zvoleném termínu není žádný den uzavírky.")
     job = jobs.start(c.id, c.revision, body.focus_date, groups, user.id)
     return jobs.snapshot(job)
+
+
+def run_status(jobs: JobManager, key: str) -> RunStatus:
+    run = jobs.runs.get(key)
+    if run and run.status != "cancelled":
+        return run.status
+    return "done" if jobs.result_path(key).exists() else "missing"
+
+
+@router.get("/closures/{closure_id}/impact/days", name="list_impact_days", responses=responses(404))
+def list_impact_days(
+    closure_id: int,
+    db: Db,
+    user: OptionalUser,
+    jobs: Jobs,
+    date_from: Annotated[date | None, Query(alias="from")] = None,
+    date_to: Annotated[date | None, Query(alias="to")] = None,
+) -> list[ImpactDay]:
+    """Per-date impact state for the D-07 day strip (no computation is started; use POST …/impact)."""
+    c = load(db, closure_id, user)
+    out = []
+    for g in days.groups_for(c, all_closures(db), None):
+        status = run_status(jobs, g.key)
+        run = jobs.runs.get(g.key)
+        summary = jobs.summary(jobs.run_state(g.key)) if status == "done" else None
+        for d in g.dates:
+            if (date_from and d < date_from) or (date_to and d > date_to):
+                continue
+            out.append(
+                ImpactDay(
+                    date=d,
+                    day_type=g.day_type,
+                    holiday=days.holiday_name(d),
+                    key=g.key,
+                    other_closure_ids=g.other_ids,
+                    status=status,
+                    error=run.error if run else None,
+                    result_url=f"/api/impact-runs/{g.key}" if status == "done" else None,
+                    summary=summary,
+                )
+            )
+    return sorted(out, key=lambda x: x.date)
 
 
 def get_job(job_id: str, jobs: JobManager, user: models.User) -> Job:
@@ -110,14 +152,8 @@ def day_state(db, jobs: JobManager, on: date, hour: int) -> DayState:
     forced = days.in_force(all_closures(db), on)
     dtype = days.day_type(on)
     key = days.run_key(dtype, None, forced) if forced else None
-    run_status: RunStatus | None = None
-    run_error = None
-    if key:
-        run = jobs.runs.get(key)
-        if run and run.status != "cancelled":
-            run_status, run_error = run.status, run.error
-        else:
-            run_status = "done" if jobs.result_path(key).exists() else "missing"
+    status: RunStatus | None = run_status(jobs, key) if key else None
+    run = jobs.runs.get(key) if key else None
     return DayState(
         date=on,
         hour=hour,
@@ -127,9 +163,9 @@ def day_state(db, jobs: JobManager, on: date, hour: int) -> DayState:
         closures_at_hour=[c.id for c in forced if c.hour_from <= hour < c.hour_to],
         snapshot="scenario" if forced else "base",
         run_key=key,
-        run_status=run_status,
-        run_error=run_error,
-        result_url=f"/api/impact-runs/{key}" if run_status == "done" else None,
+        run_status=status,
+        run_error=run.error if run else None,
+        result_url=f"/api/impact-runs/{key}" if status == "done" else None,
     )
 
 

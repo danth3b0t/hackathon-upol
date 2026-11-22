@@ -1,4 +1,5 @@
 import importlib
+import mimetypes
 import shutil
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -19,13 +20,22 @@ from .runner import FakeRunner, Runner, SubprocessRunner
 from .seed import seed
 from .settings import Settings, get_settings
 
+mimetypes.add_type("application/geo+json", ".geojson")
+mimetypes.add_type("application/vnd.pmtiles", ".pmtiles")
+
 
 class SpaStaticFiles(StaticFiles):
     """Built SPA: real files as is, any other non-API path falls back to index.html (client-side routing)."""
 
     async def get_response(self, path: str, scope):
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
+            if path.startswith("assets/") and response.status_code == 200:
+                # Vite emits content-hashed file names under assets/
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            elif response.media_type == "text/html":
+                response.headers["Cache-Control"] = "no-cache"
+            return response
         except StarletteHTTPException as e:
             if e.status_code != 404 or path == "api" or path.startswith("api/"):
                 raise

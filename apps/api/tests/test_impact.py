@@ -47,9 +47,20 @@ def test_tylova_day_groups_and_results(client, runner):
     assert res["closures"]["subject"]["window"] == [7 * 3600, 18 * 3600]
     assert res["closures"]["background"] == []
 
-    # same closure again: shared runs, nothing recomputed
+    # same closure again: shared runs, nothing recomputed, reported as cached
     again = client.post(f"/api/closures/{tylova['id']}/impact", json={}).json()
     assert again["status"] == "done" and len(runner.started) == 5
+    assert all(g["cached"] for g in again["groups"]) and not any(g["cached"] for g in done["groups"])
+
+    strip = client.get(f"/api/closures/{tylova['id']}/impact/days", params={"from": "2027-05-07", "to": "2027-05-10"})
+    days = strip.json()
+    assert [(d["date"][8:], d["day_type"], d["status"]) for d in days] == [
+        ("07", "weekday", "done"),
+        ("08", "sunday", "done"),
+        ("09", "sunday", "done"),
+        ("10", "weekday", "done"),
+    ]
+    assert days[1]["holiday"] and days[0]["other_closure_ids"] == [h] and days[0]["summary"]["veh_hours_delta"] == 40.0
 
 
 def test_sse_stream_ends_with_terminal_snapshot(client):
@@ -110,3 +121,20 @@ def test_day_run_for_approved_closures_in_force(client):
     assert res["kind"] == "day" and len(res["closures"]["background"]) == 1
     # nothing in force → plain base, nothing to run
     assert client.post("/api/day-runs", json={"date": "2027-05-08"}).json()["snapshot"] == "base"
+
+
+def test_missing_base_is_unavailable_not_error(client, runner):
+    runner.missing_bases = {"sat", "sun"}
+    login(client, "jana-dvorakova")
+    cid = by_title(client, "Tylova")["id"]
+    job = wait_done(client, client.post(f"/api/closures/{cid}/impact", json={}).json()["id"])
+    assert job["status"] == "done" and job["error"] is None
+    by_type = {g["day_type"]: g for g in job["groups"]}
+    assert by_type["saturday"]["status"] == "unavailable" and "není k dispozici" in by_type["saturday"]["error"]
+    assert by_type["weekday"]["status"] == "done"
+    strip = client.get(f"/api/closures/{cid}/impact/days").json()
+    assert {d["status"] for d in strip if d["day_type"] != "weekday"} == {"unavailable"}
+    # retried once the base exists
+    runner.missing_bases = set()
+    again = wait_done(client, client.post(f"/api/closures/{cid}/impact", json={}).json()["id"])
+    assert {g["status"] for g in again["groups"]} == {"done"}

@@ -17,7 +17,9 @@ Progress = Callable[[str | None, float], None]
 
 
 class RunError(Exception):
-    pass
+    def __init__(self, message: str, code: str = "engine"):
+        super().__init__(message)
+        self.code = code
 
 
 class Runner(Protocol):
@@ -82,12 +84,13 @@ class SubprocessRunner:
                 result, cached = ev.get("path"), bool(ev.get("cached"))
             elif kind == "error":
                 error = ev.get("message") or "Simulace selhala."
+                error_code = ev.get("code") or "engine"
         code = await proc.wait()
         stderr = (await stderr_task).decode(errors="replace")[-2000:]
         if error or code != 0 or not result:
             log.warning("simulation exited %s: %s", code, stderr)
         if error:
-            raise RunError(error)
+            raise RunError(error, error_code)
         if code != 0 or not result:
             raise RunError(f"Simulace skončila chybou (kód {code}).")
         return result, cached
@@ -113,6 +116,7 @@ class FakeRunner:
     def __init__(self, step_s: float = 0.05, fail_keys: set[str] | None = None):
         self.step_s = step_s
         self.fail_keys = fail_keys or set()
+        self.missing_bases: set[str] = set()
         self.started: list[str] = []
 
     async def run(self, key: str, spec: dict, out: Path, on_progress: Progress) -> bool:
@@ -122,6 +126,8 @@ class FakeRunner:
             await asyncio.sleep(self.step_s)
         if key in self.fail_keys:
             raise RunError("Simulace selhala (testovací běh).")
+        if spec["day_type"] in self.missing_bases:
+            raise RunError("Základní model pro tento typ dne zatím není k dispozici.", "missing_base")
         subject = spec.get("subject")
         result: dict[str, Any] = {
             "key": key,
