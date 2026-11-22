@@ -1,7 +1,7 @@
 // Pre-warms the simulation and detour caches through the running API before the demo.
 //
 //   vp run demo:prewarm                         # every closure the demo accounts can see
-//   vp run demo:prewarm -- --closures 3,7 --dates 2027-04-12,2027-04-17 [--skip-detours]
+//   vp run demo:prewarm --closures 3,7 --dates 2027-04-12,2027-04-17 [--skip-detours]
 //
 // Impact jobs (SUMO) and detours (Valhalla, serialised ≥ 1.1 s per call in the API) run concurrently.
 // Detours that end with an "error" status are not cached by the API, so they count as failures here.

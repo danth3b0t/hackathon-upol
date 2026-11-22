@@ -21,3 +21,6 @@ dist/
 .vite-hooks/_/
 apps/web/test-results/
 apps/web/playwright-report/
+
+# Offline basemap (14 MB, fetched by vp run @uzavirky/map#tiles:fetch)
+apps/web/public/tiles/
