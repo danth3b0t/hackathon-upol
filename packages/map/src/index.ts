@@ -57,3 +57,5 @@ export { GEH_BANDS, GEH_EXPAND_ZOOM, gehModule, gehSites } from "./modules/geh";
 export type { GehCounter, GehState } from "./modules/geh";
 export { BUILDINGS_MIN_ZOOM, buildingsModule } from "./modules/buildings";
 export type { BuildingsState } from "./modules/buildings";
+export { buildTopology } from "./topology";
+export type { EdgeGroup, Topology } from "./topology";

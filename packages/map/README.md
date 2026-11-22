@@ -52,6 +52,22 @@ const readings = useMemo(() => hourReadings(base, hour, scenarioDelta), [base, h
 - Tokens/classes: `TOKENS`, `CONGESTION_STEPS` (1.15/1.45/1.9), `VOLUME_STEPS` (200/800/1600), `CHANGE_STEPS` (30/350),
   `congestionClass`, `readingText`, `fmtInt`.
 
+### Semantic selection (`buildTopology`)
+
+`const topo = useMemo(() => network && buildTopology(network), [network])` (≈30 ms on the Olomouc network; build once).
+
+- `topo.sectionChain(edgeId)` → `{ forward, backward, edges } | null`: the section around an edge – consecutive edges of
+  the same street (unnamed roads: same class) connected end to end, up to a junction with another street of the same
+  or higher class, a fork, or the street's end. `forward` is ordered in the given edge's travel direction; `backward`
+  holds the opposite directions (id twin `-id`/`id`, else an edge running back between the same ends within 15 m).
+  Use it for a map click (select the section) and for "Uzavřít navazující úseky" (chain of each neighbouring section).
+- `topo.groupEdges(edgeIds)` → `EdgeGroup[]`: the selection grouped into connected runs of one street:
+  `{ street, forward, backward, edges, directions: "both" | "partial" | "one", from, to, lengthM }`. `from`/`to` are the
+  most important other named streets at the run's ends (within 15 m), null when there is none; `lengthM` is one
+  direction (the forward run) also for both-direction groups. Unknown ids are ignored. Dual carriageways whose
+  directions are more than 15 m apart come out "partial".
+- `topo.twinOf(edgeId)` → the opposite direction or null.
+
 ### M2 layers
 
 - `plannedModule(index)` state `{ closures: PlannedClosure[], date: "YYYY-MM-DD" | null, onClosure? }`: hatched lines

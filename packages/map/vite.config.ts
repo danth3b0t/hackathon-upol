@@ -7,6 +7,7 @@ export default defineConfig({
   root: fileURLToPath(new URL("./harness", import.meta.url)),
   plugins: [react()],
   worker: { format: "es" },
+  test: { root: fileURLToPath(new URL(".", import.meta.url)), include: ["src/**/*.test.ts"] },
   server: {
     port: Number(process.env.MAP_HARNESS_PORT ?? 5182),
     strictPort: true,
