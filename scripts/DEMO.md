@@ -32,7 +32,7 @@ tagged demo commit). Ports: web/API 8780 in production mode. Never 5173/4173/876
    closures on first start). Delete it to reset the demo state.
 5. **Pre-warm** in a second terminal:
    ```sh
-   vp run demo:prewarm --dates 2027-04-12,2027-04-17,2027-04-18 --timeout 2400
+   vp run demo:prewarm --dates 2027-05-03..2027-05-28 --timeout 2400
    ```
    - Starts one impact job per demo closure (every day-type group, ≈ 50 s each, 3 in parallel) and fetches the
      detours (Valhalla public server, ≥ 1.1 s per call, ≈ 20 s per new closure). The `--dates` warm the day-state

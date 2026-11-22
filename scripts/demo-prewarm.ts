@@ -1,8 +1,10 @@
 // Pre-warms the simulation and detour caches through the running API before the demo.
 //
 //   vp run demo:prewarm                         # every closure the demo accounts can see
-//   vp run demo:prewarm --closures 3,7 --dates 2027-04-12,2027-04-17 [--skip-detours]
+//   vp run demo:prewarm --closures 3,7 --dates 2027-05-03..2027-05-28,2027-06-05 [--skip-detours]
 //
+// --dates warms the map's day state: POST /api/day-runs per date (a full-day run with the approved closures in
+// force; dates without any are the static base and need nothing), then waits for each distinct run.
 // Impact jobs (SUMO) and detours (Valhalla, serialised ≥ 1.1 s per call in the API) run concurrently.
 // Detours that end with an "error" status are not cached by the API, so they count as failures here.
 // Needs the API on API_URL (default http://127.0.0.1:${API_PORT:-8780}) with PLANNER_DEMO_LOGIN=1.
@@ -12,7 +14,7 @@ import { parseArgs } from "node:util";
 const { values } = parseArgs({
   options: {
     closures: { type: "string" }, // comma-separated closure ids; default: all assessable by demo users
-    dates: { type: "string" }, // comma-separated ISO dates for /api/day-state
+    dates: { type: "string" }, // comma-separated ISO dates or inclusive ranges a..b, for POST /api/day-runs
     timeout: { type: "string", default: "1800" }, // seconds per job
     "skip-detours": { type: "boolean", default: false },
   },
@@ -21,6 +23,31 @@ const API = process.env.API_URL ?? `http://127.0.0.1:${process.env.API_PORT ?? 8
 const timeoutMs = Number(values.timeout) * 1000;
 const wantedIds = values.closures ? new Set(values.closures.split(",").map(Number)) : null;
 const TERMINAL = new Set(["done", "error", "cancelled"]);
+// Day-run statuses after which nothing more happens (schemas.RunStatus).
+const RUN_TERMINAL = new Set(["done", "error", "cancelled", "missing", "unavailable"]);
+const t0 = Date.now();
+
+function expandDates(spec: string | undefined): string[] {
+  const out: string[] = [];
+  for (const part of spec?.split(",").filter(Boolean) ?? []) {
+    const [a, b = a] = part.split("..");
+    const from = new Date(`${a}T00:00:00Z`);
+    const to = new Date(`${b}T00:00:00Z`);
+    if (Number.isNaN(+from) || Number.isNaN(+to) || to < from)
+      fail(`invalid date or range: ${part}`);
+    for (let d = from; d <= to; d = new Date(+d + 86_400_000))
+      out.push(d.toISOString().slice(0, 10));
+  }
+  return [...new Set(out)];
+}
+const dates = expandDates(values.dates);
+type DayState = {
+  date: string;
+  snapshot: "base" | "scenario";
+  run_key: string | null;
+  run_status: string | null;
+  run_error?: string | null;
+};
 
 type Job = {
   id: string;
@@ -125,6 +152,24 @@ for (const u of users.data) {
 }
 for (const id of wantedIds ?? []) if (!started.has(id)) fail(`closure ${id} could not be started`);
 
+// Day runs: start them all now (they queue behind/alongside the impact jobs), wait for them after the jobs.
+const dayRuns = new Map<string, string[]>(); // run_key → dates
+let baseDays = 0;
+for (const d of dates) {
+  const res = await anon.call<DayState>("POST", "/api/day-runs", { date: d });
+  if (res.status !== 202 && res.status !== 200) {
+    failed++;
+    console.error(`day-run ${d}: HTTP ${res.status} ${JSON.stringify(res.data)}`);
+  } else if (res.data.snapshot === "base" || !res.data.run_key) {
+    baseDays++;
+  } else {
+    dayRuns.set(res.data.run_key, [...(dayRuns.get(res.data.run_key) ?? []), d]);
+  }
+}
+if (dates.length) {
+  console.log(`day-runs: ${dates.length} dates → ${dayRuns.size} runs, ${baseDays} base-only days`);
+}
+
 // Detours: submit every closure at backfill priority, then poll each key until the result is cached.
 async function detourFor(c: Closure): Promise<boolean> {
   const body = { edges: c.edges, priority: "backfill" };
@@ -188,15 +233,30 @@ for (const { s, job } of started.values()) {
   }
 }
 
-for (const d of values.dates?.split(",") ?? []) {
-  const res = await anon.call("GET", `/api/day-state?date=${d}`);
-  console.log(`day-state ${d}: HTTP ${res.status}`);
-  if (res.status >= 400) failed++;
+for (const [key, ds] of dayRuns) {
+  const first = ds[0]!;
+  const tRun = Date.now();
+  let state: DayState | null = null;
+  while (Date.now() - tRun < timeoutMs) {
+    const res = await anon.call<DayState>("GET", `/api/day-state?date=${first}`);
+    if (res.status !== 200) break;
+    state = res.data;
+    if (state.run_status && RUN_TERMINAL.has(state.run_status)) break;
+    await sleep(2000);
+  }
+  const status = state?.run_status ?? "unreachable";
+  const label = `day-run ${key} (${ds.length} days from ${first})`;
+  if (status === "done") console.log(`${label}: done`);
+  else {
+    failed++;
+    console.error(`${label}: ${status} ${state?.run_error ?? ""}`);
+  }
 }
 
 const detourOk = await detours;
 failed += detourOk.filter((ok) => !ok).length;
 console.log(
-  `prewarm: ${started.size} impact jobs, ${detourOk.length} detour closures, ${failed} failed`,
+  `prewarm: ${started.size} impact jobs, ${dayRuns.size} day runs, ${detourOk.length} detour closures, ` +
+    `${failed} failed in ${Math.round((Date.now() - t0) / 1000)} s`,
 );
 process.exit(failed ? 1 : 0);
