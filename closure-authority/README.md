@@ -1,10 +1,36 @@
-# Who permits a road closure in Olomouc – by road
+# Who permits a road closure in the Olomouc simulation – by road
 
-`closure-authority-olomouc.csv` has one row per OpenStreetMap road (7,206 roads, 654 km) inside the Olomouc
-municipal boundary. Each row says which office permits a closure there, who owns and maintains the road, and who else
-the office must consult. Built 21 Nov 2026 by `build.py` (`uv run build.py`; downloads are cached in `.cache/`).
+`closure-authority-olomouc.csv` has one row per OpenStreetMap road and municipality: 11,259 rows, 1,507 km, 139
+municipalities. It covers every road the traffic simulator uses, every other road inside the city of Olomouc, and
+every road a cached detour runs on. Each row says which office permits a closure there, who owns and maintains the
+road, and who else the office must consult. Built 22 Nov 2026 by `build.py` (`uv run build.py`; downloads are cached
+in `.cache/`).
 
 Companion to [road-closures-who-decides.md](../road-closures-who-decides.md). ⚠ = not verified against a source.
+
+## Scope
+
+The scope copies `route-optimizer/scripts/build_data.py`. If its zones, buffer or filters change, change the
+constants at the top of `build.py` too.
+
+| `sim_scope` | Area | Roads | Rows | km |
+|---|---|---|---:|---:|
+| `city_streets` | The 61 microzones + 0.02° buffer (≈ 1.5–2 km) – Olomouc and the edges of the villages around it | All drivable roads (`CUSTOM_FILTER`) | 5,564 | 593 |
+| `region_skeleton` | 25 km circle (`REGION_KM`), outside the buffered zones | Motorway, trunk, primary, secondary + ramps (`REGION_FILTER`) | 2,769 | 697 |
+| `olomouc_only` | City of Olomouc | Roads the simulator leaves out (service, pedestrian, private …) – kept from the first version | 2,926 | 217 |
+| `detour` | Anywhere | Roads a cached detour (`route-optimizer/public/detours/cache`, `…/examples`) runs on and that are not in the rows above | 0 today – the 3 cached detours stay inside the city | 0 |
+
+A road that crosses a municipal boundary or the edge of the simulation is split there: `segment_id` is then
+`osm-way-<id>-<n>`, and all parts keep the same `osm_way_id`. Re-run `build.py` after new detours are cached.
+
+Outside Olomouc the rule is the same, but the offices change with the place:
+
+| Road | Office outside Olomouc |
+|---|---|
+| Class I | Krajský úřad of the kraj (one I/45 stretch near Dětřichov is in Moravskoslezský kraj) |
+| Class II / III | The ORP office of the district: Magistrát Prostějova / Přerova, Městský úřad Šternberk, Litovel, Uničov, Lipník nad Bečvou, Konice … |
+| Local road | The municipality's own office (Obecní úřad Bystrovany, Městský úřad Velká Bystřice …) – the municipality is the presumed owner |
+| Unknown public road | Municipal office if it is a local road, ORP office if it is a public purpose road |
 
 ## The rule
 
@@ -68,8 +94,11 @@ own decision. Example: Schweitzerova 2024 needed both the Krajský úřad (Velko
 
 | Column | Meaning |
 |---|---|
-| `segment_id`, `osm_way_id` | OSM way. Joins to the simulator network (`route-optimizer`, OSMnx edge `osmid`). |
+| `segment_id`, `osm_way_id` | OSM way (`-<n>` when split). Joins to the simulator network (`route-optimizer`, OSMnx edge `osmid`). |
 | `name`, `osm_highway` | Street name and OSM road type |
+| `sim_scope` | `city_streets`, `region_skeleton`, `olomouc_only` or `detour` – see **Scope** |
+| `municipality`, `municipality_code` | Municipality the row lies in (RÚIAN name and code) |
+| `orp`, `kraj` | ORP district and kraj (RÚIAN) |
 | `road_class` | `D`, `I`, `II`, `III`, `local` (local or purpose road) or `private` |
 | `road_number` | e.g. `I/35; I/46` (second number = concurrent road) |
 | `category` | Plain-language class; for local roads: *presumed local road* (on city land or in the city's winter maintenance) or *owner unknown* |
@@ -122,7 +151,9 @@ or `permit_authority`. kepler.gl reads the `wkt` column directly. For pins only,
 
 ## Method
 
-1. Clip every OSM road (driveways and parking aisles left out) to the RÚIAN boundary of Olomouc.
+1. Rebuild the simulator's area (see **Scope**) from the same zones and filters; clip each OSM road to it
+   (driveways and parking aisles left out), add the city's other roads and the detour roads, and split every road
+   at municipal boundaries (RÚIAN). ORP district and kraj come from RÚIAN at the road's midpoint.
 2. Sample each road every 5 m and match the samples to ŘSD ULS lines within 15 m that run within 30° of the same
    direction. A road takes the class and number covering ≥ 50 % of its length.
 3. A match is accepted for OSM major roads, or where the OSM `ref` agrees. A minor street (residential, service …)
@@ -130,10 +161,14 @@ or `permit_authority`. kepler.gl reads the `wkt` column directly. For pins only,
    flyover and service roads beside the motorway.
 4. Roads with no ULS match but an OSM `ref` take the class from the number (1–2 digits = I, 3 = II, 4–5 = III), flagged
    low.
-5. Remaining public roads: *presumed local road* if ≥ 50 % lies on city land or in the city's winter maintenance,
-   otherwise *owner unknown*. `access=private/no` in OSM → `private`.
+5. Remaining public roads in Olomouc: *presumed local road* if ≥ 50 % lies on city land or in the city's winter
+   maintenance, otherwise *owner unknown*. Outside Olomouc there is no land data: streets (residential, unclassified,
+   tertiary …) are *presumed local roads of the municipality* (low confidence), other roads *owner unknown*.
+   `access=private/no` in OSM → `private`.
 
-**Check:** 98.5 % of the 142.6 km of ULS sections inside Olomouc are covered by CSV rows with the same number. The
+**Check:** in the 25 km area, CSV rows with the same number cover 97.7 % of ŘSD's motorways, 96.7 % of class I
+and 97.9 % of class II roads (the gaps are mostly numbered roads OSM tags below `secondary`, which the simulator
+leaves out too). Inside Olomouc, 98.5 % of the 142.6 km of ULS sections are covered by CSV rows with the same number. The
 gaps are a II/635 – II/446 numbering mismatch on Lazecká (same class, same office) and a 300 m D35 junction branch
 near Slavonín that OSM maps as `service` (flagged).
 
@@ -141,7 +176,9 @@ near Slavonín that OSM maps as `service` (flagged).
 
 - Local road vs public purpose road cannot be told apart from open data – both go to the Magistrát, but the owner differs.
 - City land is from 31 Dec 2023; roads built or bought since then may be marked "owner unknown".
-- 2,165 rows are `low` confidence – mostly small service roads with unknown owner; 354 rows carry notes.
-- Only the city of Olomouc. The Magistrát as ORP office also decides class II/III and purpose roads in the other
-  municipalities of its ORP district, but local roads there belong to each municipality's own office.
+- 2,996 rows are `low` confidence: in Olomouc mostly small service roads with unknown owner; outside Olomouc (831)
+  mostly village streets presumed to be the municipality's. 803 rows carry notes.
+- Outside Olomouc the owners of local roads are presumed from the road type only – no land or road-passport data.
+- OSM disagrees with ŘSD on several numbered roads around the city too (e.g. `647;655` where ŘSD has I/55, `647`
+  where it has I/47); ŘSD is used.
 - The department at the Ministry of Transport is not named – its notice board blocks automated access.
