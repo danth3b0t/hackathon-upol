@@ -39,7 +39,7 @@ from .scenario import Invalid, affected, atomic_json
 from .scenario import weights as split_weights
 
 # Bump on semantic changes to preparation, simulation, reduction or stored formats.
-CACHE_VERSION = 4
+CACHE_VERSION = 6
 DAY_S = 86400
 DRAIN_H = 1
 END_S = DAY_S + DRAIN_H * 3600
@@ -53,6 +53,9 @@ STALE_S = 2 * 3600
 LOST_VEH_H_SHARE = 0.10
 EXTRA_TELEPORT_SHARE = 0.01
 DAY_TYPES = {"wd": "pracovní den", "sat": "sobotu", "sun": "neděli"}
+# Signals switched off at night (programme "off" via a WAUT), as Olomouc does; the guessed actuated programmes
+# otherwise cycle all night with no demand (mvp-research/09-night-congestion.md).
+NIGHT_SIGNALS_OFF = (23, 5)
 
 
 class MissingBase(Exception):
@@ -150,7 +153,7 @@ def window_hours(c):
 
 def namespace(base):
     settings = ["dayrun", CACHE_VERSION, base["artifactsId"], MESO, SEED, AGGREGATION_S, ROUTING_THREADS,
-                DRAIN_H, IMPASSABLE_S, TOP, TOP_STREETS]
+                DRAIN_H, IMPASSABLE_S, TOP, TOP_STREETS, NIGHT_SIGNALS_OFF]
     return hashlib.sha256(json.dumps(settings).encode()).hexdigest()
 
 
@@ -300,11 +303,33 @@ def prepare(base, files, targets, closures, d, tag, weight_files):
 
 # --- simulation ----------------------------------------------------------------------------------------------------
 
+def night_signals(net, d):
+    """d/night.add.xml: every traffic light runs programme "off" from NIGHT_SIGNALS_OFF[0] to [1] o'clock (and through
+    the drain), its own programme "0" otherwise; None for a network without traffic lights."""
+    with open(net, encoding="utf-8") as f:
+        tls = sorted(set(re.findall(r'<tlLogic id="([^"]+)"', f.read())))
+    if not tls:
+        return None
+    off, on = NIGHT_SIGNALS_OFF
+    path = d / "night.add.xml"
+    path.write_text("<additional>\n"
+                    '    <WAUT id="night" refTime="0" startProg="0">\n'
+                    '        <wautSwitch time="0" to="off"/>\n'
+                    f'        <wautSwitch time="{on * 3600}" to="0"/>\n'
+                    f'        <wautSwitch time="{off * 3600}" to="off"/>\n'
+                    "    </WAUT>\n"
+                    + "".join(f'    <wautJunction wautID="night" junctionID={quoteattr(t)}/>\n' for t in tls)
+                    + "</additional>\n")
+    return path
+
+
 def simulate(base, d, route_files, additional, weight_files, on_time):
     """One full-day meso run in d; on_time(sim seconds) as the step log advances."""
     d.mkdir(parents=True, exist_ok=True)
     (d / "edges.add.xml").write_text(f'<additional>\n    <edgeData id="hourly" file="hourly.xml" period="3600" '
                                      f'begin="0" end="{DAY_S}" excludeEmpty="true"/>\n</additional>\n')
+    night = night_signals(base["dir"] / "net.net.xml", d)
+    additional = [*additional, *([night] if night else [])]
     cmd = [BIN / "sumo", "-n", base["dir"] / "net.net.xml", "-r", ",".join(map(str, route_files)),
            "-a", ",".join(map(str, [*additional, d / "edges.add.xml"])), *MESO,
            "--begin", 0, "--end", END_S,
@@ -453,13 +478,21 @@ class FileLock:
 
 # --- results -------------------------------------------------------------------------------------------------------
 
+def flags(lost, lost_h, delta_h, extra_teleports, exposed):
+    """D-16 (the warning replaces the KPI) and D-16b. Teleports count in either direction: when the subject breaks
+    up a jam of the control (fewer teleports), the delta is noise just as much as when it causes one."""
+    return {"lostTrips": (lost > 0 and lost_h >= LOST_VEH_H_SHARE * abs(delta_h))
+            or (extra_teleports != 0 and abs(extra_teleports) >= EXTRA_TELEPORT_SHARE * exposed),
+            "noExposure": exposed == 0}
+
+
 def _described(c):
     return {**c, "hours": window_hours(c)}
 
 
 def day_result(base, ns, ckey, background, r, n, dropped, stranded, t0):
     meta = {**base["report"]["meta"], "hours": HOURS, "dayType": base["dayType"], "namespace": ns,
-            "cacheVersion": CACHE_VERSION, "controlKey": None}
+            "cacheVersion": CACHE_VERSION, "nightSignalsOff": list(NIGHT_SIGNALS_OFF), "controlKey": None}
     out = {"key": ckey, "kind": "day", **contract(meta, base["edges"], r["flow"], r["speed"], r["vehHours"], n,
                                                  n - r["arrived"]),
            "closures": {"subject": None, "background": [_described(c) for c in background]}}
@@ -474,7 +507,7 @@ def closure_result(base, ns, skey, ckey, subject, background, r, control, n, dro
     ids, names, index = base["edges"]["ids"], base["edges"]["names"], base["edges"]["index"]
     hours = window_hours(subject)
     meta = {**base["report"]["meta"], "hours": HOURS, "dayType": base["dayType"], "namespace": ns,
-            "cacheVersion": CACHE_VERSION, "controlKey": ckey}
+            "cacheVersion": CACHE_VERSION, "nightSignalsOff": list(NIGHT_SIGNALS_OFF), "controlKey": ckey}
     out = {"key": skey, "kind": "closure", **contract(meta, base["edges"], r["flow"], r["speed"], r["vehHours"], n,
                                                      n - r["arrived"]),
            "closures": {"subject": _described(subject), "background": [_described(c) for c in background]}}
@@ -505,9 +538,7 @@ def closure_result(base, ns, skey, ckey, subject, background, r, control, n, dro
         "teleports": {"run": r["teleports"], "control": control["teleports"], "extra": extra},
         "exposure": {"hours": hours, "byEdge": exposure, "vehicles": exposed},
         "closedEdgeFlow": {e: [r["flow"][index[e]][h] for h in hours] for e in subject["edges"]},
-        "flags": {"lostTrips": (len(lost) > 0 and lost_h >= LOST_VEH_H_SHARE * abs(delta_h))
-                  or (extra > 0 and extra >= EXTRA_TELEPORT_SHARE * exposed),
-                  "noExposure": exposed == 0},
+        "flags": flags(len(lost), lost_h, delta_h, extra, exposed),
         "thresholds": {"lostVehHShare": LOST_VEH_H_SHARE, "extraTeleportShare": EXTRA_TELEPORT_SHARE},
         "runtimeS": round(time.perf_counter() - t0, 1), "timings": timings}
     return out

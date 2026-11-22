@@ -474,3 +474,39 @@ def Net_far():
 def test_snap_rejects_bad_input_in_czech(built, tmp_path, geo, body, message):
     code, out = snap_cli(built, tmp_path, geo, body)
     assert code == 2 and out["event"] == "error" and out["message"].startswith(message)
+
+
+
+@pytest.mark.parametrize("lost, lost_h, delta_h, extra, exposed, expected", [
+    (0, 0.0, 100.0, 0, 1000, {"lostTrips": False, "noExposure": False}),
+    (5, 9.9, 100.0, 0, 1000, {"lostTrips": False, "noExposure": False}),
+    (5, 10.0, -100.0, 0, 1000, {"lostTrips": True, "noExposure": False}),  # 10 % of |Δ|, also for a "saving"
+    (0, 0.0, 100.0, 9, 1000, {"lostTrips": False, "noExposure": False}),
+    (0, 0.0, 100.0, 10, 1000, {"lostTrips": True, "noExposure": False}),
+    (0, 0.0, -36329.4, -3867, 16305, {"lostTrips": True, "noExposure": False}),  # subject dissolves a control jam
+    (0, 0.0, 0.0, 0, 0, {"lostTrips": False, "noExposure": True}),
+])
+def test_warning_thresholds(lost, lost_h, delta_h, extra, exposed, expected):
+    assert dayrun.flags(lost, lost_h, delta_h, extra, exposed) == expected
+
+
+
+def test_namespace_names_the_engine_identity_per_day_type(built, tmp_path):
+    p = subprocess.run([sys.executable, "-m", "simulate", "namespace", "--base-root", str(built[0])], cwd=PIPELINE,
+                       capture_output=True, timeout=60)
+    out = json.loads(p.stdout)
+    assert out == {"cacheVersion": dayrun.CACHE_VERSION, "wd": dayrun.namespace(dayrun.load_base(built[0], "wd")),
+                   "sat": None, "sun": None}
+
+
+
+def test_every_traffic_light_is_off_at_night_only(tmp_path):
+    net = tmp_path / "net.net.xml"
+    net.write_text('<net><tlLogic id="j2" type="actuated" programID="0"/><tlLogic id="j1" type="static" programID="0"/>'
+                   '<tlLogic id="j1" type="static" programID="1"/></net>')
+    import xml.etree.ElementTree as ET
+    root = ET.parse(dayrun.night_signals(net, tmp_path)).getroot()
+    assert [(s.get("time"), s.get("to")) for s in root.find("WAUT")] == [("0", "off"), ("18000", "0"), ("82800", "off")]
+    assert [j.get("junctionID") for j in root.iter("wautJunction")] == ["j1", "j2"]
+    (tmp_path / "plain.net.xml").write_text("<net/>")
+    assert dayrun.night_signals(tmp_path / "plain.net.xml", tmp_path) is None
