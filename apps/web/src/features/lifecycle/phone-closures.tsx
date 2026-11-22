@@ -1,32 +1,44 @@
 import { ArrowLeftIcon, ListChecksIcon } from "lucide-react";
-import { ProfileButton } from "#components/profile-button";
 import { Button } from "#components/ui/button";
+import { DropdownMenuItem } from "#components/ui/dropdown-menu";
 import { useAppSearch, useSetSearch } from "#lib/search";
 import { ClosuresTab, useMyClosures } from "./closures-tab";
 import { matchesFilter } from "./lifecycle";
 
-/** Phone sheet (no tabs there): sign-in and the way to Moje uzavírky / K posouzení. */
-export function PhoneClosuresEntry() {
+function useClosuresLink() {
   const set = useSetSearch();
   const { role, q } = useMyClosures();
   const queue = (q.data?.items ?? []).filter((c) => matchesFilter(c, "pending")).length;
+  const label = role === "reviewer" ? `K posouzení${q.data ? ` (${queue})` : ""}` : "Moje uzavírky";
+  return { role, label, open: () => set({ tab: "uzavirky", detail: undefined }) };
+}
+
+/** Profile menu item (phone chrome has no tabs; on desktop it switches to the Uzavírky tab). */
+export function ClosuresMenuItem() {
+  const { role, label, open } = useClosuresLink();
+  if (!role) return null;
   return (
-    <div className="flex items-center gap-2" data-testid="phone-closures-entry">
-      <ProfileButton />
-      {!role && (
-        <p className="text-xs text-text-2">
-          Přihlaste se a uvidíte své uzavírky nebo uzavírky k posouzení.
-        </p>
-      )}
-      {role && (
-        <Button
-          variant="secondary"
-          className="flex-1"
-          onClick={() => set({ tab: "uzavirky", detail: undefined })}
-        >
+    <DropdownMenuItem className="min-h-11 gap-2" onClick={open}>
+      <ListChecksIcon aria-hidden />
+      {label}
+    </DropdownMenuItem>
+  );
+}
+
+/** Shortcut in the phone sheet next to the street search. */
+export function PhoneClosuresEntry() {
+  const { role, label, open } = useClosuresLink();
+  return (
+    <div data-testid="phone-closures-entry">
+      {role ? (
+        <Button variant="secondary" className="w-full" onClick={open}>
           <ListChecksIcon aria-hidden />
-          {role === "reviewer" ? `K posouzení${q.data ? ` (${queue})` : ""}` : "Moje uzavírky"}
+          {label}
         </Button>
+      ) : (
+        <p className="text-xs text-text-2">
+          Po přihlášení (ikona vpravo nahoře) uvidíte své uzavírky nebo uzavírky k posouzení.
+        </p>
       )}
     </div>
   );

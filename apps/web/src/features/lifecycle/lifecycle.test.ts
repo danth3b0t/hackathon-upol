@@ -1,6 +1,13 @@
 import type { Closure, ImpactDay } from "@uzavirky/api-client";
 import { describe, expect, it } from "vite-plus/test";
-import { formatDays, matchesFilter, provenance, shareBlock } from "./lifecycle";
+import {
+  closureDay,
+  formatDays,
+  matchesFilter,
+  provenance,
+  relativeTerm,
+  shareBlock,
+} from "./lifecycle";
 
 const draft = {
   status: "draft",
@@ -74,5 +81,27 @@ describe("matchesFilter", () => {
     expect(matchesFilter({ status: "withdrawn" }, "decided")).toBe(true);
     expect(matchesFilter({ status: "pending" }, "decided")).toBe(false);
     expect(matchesFilter({ status: "rejected" }, "approved")).toBe(false);
+  });
+});
+
+describe("relativeTerm", () => {
+  it("counts days, then weeks before the start, and labels running and ended terms", () => {
+    expect(relativeTerm("2027-04-13", "2027-04-20", "2027-04-12")).toBe("začíná zítra");
+    expect(relativeTerm("2027-04-15", "2027-04-20", "2027-04-12")).toBe("začíná za 3 dny");
+    expect(relativeTerm("2027-04-25", "2027-04-30", "2027-04-12")).toBe("začíná za 13 dní");
+    expect(relativeTerm("2027-05-03", "2027-05-28", "2027-04-12")).toBe("začíná za 3 týdny");
+    expect(relativeTerm("2027-04-12", "2027-04-12", "2027-04-12")).toBe("probíhá");
+    expect(relativeTerm("2027-04-01", "2027-04-11", "2027-04-12")).toBe("skončila");
+  });
+});
+
+describe("closureDay", () => {
+  const workdays = { date_from: "2027-05-08", date_to: "2027-05-21", days: [1, 2, 3, 4, 5] };
+  it("keeps a date the closure applies on", () => {
+    expect(closureDay(workdays, "2027-05-12")).toBe("2027-05-12");
+  });
+  it("moves to the first applicable day from outside the term or from a day off", () => {
+    expect(closureDay(workdays, "2027-05-03")).toBe("2027-05-10"); // 8. 5. is a Saturday
+    expect(closureDay(workdays, "2027-05-15")).toBe("2027-05-10");
   });
 });

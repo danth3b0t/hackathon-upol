@@ -1,10 +1,11 @@
 import { type ImpactDay, submitClosure } from "@uzavirky/api-client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ClipboardCheckIcon, FileTextIcon, SaveIcon, SendIcon } from "lucide-react";
+import { ClipboardCheckIcon, FileTextIcon, LandmarkIcon, SaveIcon, SendIcon } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { StatusBadge, TimeBadge } from "#components/status-badge";
 import { Button } from "#components/ui/button";
 import { toast } from "#components/ui/toast";
+import { Tooltip, TooltipContent, TooltipTrigger } from "#components/ui/tooltip";
 import { type Closure, unwrap } from "#lib/api";
 import { formatDateRange, formatWindow } from "#lib/format";
 import { useSetSearch } from "#lib/search";
@@ -93,6 +94,8 @@ function DraftActions({ closure: c, days }: { closure: Closure; days: ImpactDay[
 }
 
 /** D-08 "Sdíleno · Čeká na posouzení": receipt for the applicant. */
+const RECORD_LATER = "Rozhodnutí lze zaznamenat, až obdržíte oficiální odpověď posuzovatele.";
+
 function Shared({ closure: c }: { closure: Closure }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const helpId = useId();
@@ -122,34 +125,37 @@ function Shared({ closure: c }: { closure: Closure }) {
         <p className="font-bold">{c.title}</p>
         <p className="text-xs text-text-2">{termLine(c)}</p>
       </div>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        {c.ref_no && (
-          <>
-            <dt className="text-text-2">Číslo žádosti</dt>
-            <dd className="font-bold" data-testid="ref-no">
-              {c.ref_no}
-            </dd>
-          </>
-        )}
-        {c.reviewer && (
-          <>
-            <dt className="text-text-2">Posuzovatel</dt>
-            <dd>{c.reviewer.name}</dd>
-          </>
-        )}
-      </dl>
+      {c.ref_no && (
+        <p className="text-sm">
+          Číslo žádosti{" "}
+          <span className="font-bold" data-testid="ref-no">
+            {c.ref_no}
+          </span>
+        </p>
+      )}
+      {c.reviewer && (
+        <p className="flex gap-2 text-sm">
+          <LandmarkIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+          Posuzovatel: {c.reviewer.name}
+        </p>
+      )}
       <MultiOwnerNote closure={c} />
-      <p className="flex gap-2 text-sm">
+      <p className="flex gap-2 rounded-lg bg-surface-subtle p-3 text-sm">
         <FileTextIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-        Podklady zašlete posuzovateli datovou schránkou nebo e-mailem – aplikace je neodesílá.
+        Podklady zašlete posuzovateli datovou schránkou nebo e-mailem.
       </p>
-      <Button variant="secondary" disabled focusableWhenDisabled aria-describedby={helpId}>
-        <ClipboardCheckIcon aria-hidden />
-        Zaznamenat rozhodnutí
-      </Button>
-      <p id={helpId} className="-mt-2 text-xs text-text-2">
-        Rozhodnutí lze zaznamenat, až obdržíte oficiální odpověď posuzovatele (v detailu uzavírky).
-      </p>
+      <Tooltip>
+        <TooltipTrigger
+          render={<Button disabled focusableWhenDisabled aria-describedby={helpId} />}
+        >
+          <ClipboardCheckIcon aria-hidden />
+          Zaznamenat rozhodnutí
+        </TooltipTrigger>
+        <TooltipContent>{RECORD_LATER}</TooltipContent>
+      </Tooltip>
+      <span id={helpId} className="sr-only">
+        {RECORD_LATER}
+      </span>
       <Button variant="tertiary" onClick={() => set({ tab: "uzavirky", detail: c.id })}>
         Zobrazit detail uzavírky
       </Button>

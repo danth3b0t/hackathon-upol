@@ -1,24 +1,44 @@
-import { ArrowLeftIcon, MapIcon, MailIcon, PencilIcon, PhoneIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { type ImpactJob, startImpactJob } from "@uzavirky/api-client";
+import { useMutation } from "@tanstack/react-query";
+import {
+  ArrowLeftIcon,
+  CalculatorIcon,
+  MapIcon,
+  MailIcon,
+  PencilIcon,
+  PhoneIcon,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { DayStrip } from "#components/day-strip";
 import { StatusBadge, TimeBadge } from "#components/status-badge";
 import { Button } from "#components/ui/button";
 import { Skeleton } from "#components/ui/skeleton";
-import { type Closure, useClosure, useImpactDays } from "#lib/api";
+import { type Closure, unwrap, useClosure, useImpactDays, useSession } from "#lib/api";
 import {
   formatDate,
   formatDateRange,
   formatDateWithWeekday,
   formatNumber,
   formatWindow,
+  plural,
   withUnit,
 } from "#lib/format";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { useMapData } from "../../map/map-data";
 import { DetourList } from "../../plan/detour-list";
 import { DayStatus, Kpi, pickDay } from "../../plan/step-impact";
 import { useMyClosures } from "./closures-tab";
 import { ApplicantDecision, DecisionRecord, ReviewerDecision } from "./decision";
-import { dayOf, eventLabel, formatDays, matchesFilter, provenance, type Role } from "./lifecycle";
+import {
+  dayOf,
+  eventLabel,
+  formatDays,
+  matchesFilter,
+  provenance,
+  relativeTerm,
+  type Role,
+} from "./lifecycle";
+import { useShowClosureOnMap } from "./map-focus";
 import { MultiOwnerNote } from "./reviewer-note";
 import { WithdrawAction } from "./withdraw";
 
@@ -29,6 +49,9 @@ export function ClosureDetail({ id, role }: { id: number; role: Role | null }) {
   const { q: list } = useMyClosures();
   const heading = useRef<HTMLHeadingElement>(null);
   const loaded = !!q.data;
+  // The tab stays mounted when hidden; draw only while it is shown.
+  const { tab } = useAppSearch();
+  useShowClosureOnMap(tab === "uzavirky" ? q.data?.edges : undefined);
   useEffect(() => {
     if (loaded) heading.current?.focus();
   }, [loaded]);
@@ -144,10 +167,23 @@ export function ClosureDetail({ id, role }: { id: number; role: Role | null }) {
 
 function Facts({ closure: c }: { closure: Closure }) {
   const contact = c.applicant.contact;
+  const today = useSession().data?.today;
+  const { index } = useMapData();
+  // A section = both directions of a street segment; without the network yet, count edges.
+  const sections = index ? new Set(c.edges.map((e) => index.sectionId(e))).size : c.edges.length;
   const rows: [string, React.ReactNode][] = [
-    ["Termín", `${formatDateRange(c.date_from, c.date_to)} · ${formatDays(c.days)}`],
+    [
+      "Termín",
+      `${formatDateRange(c.date_from, c.date_to)} · ${formatDays(c.days)}` +
+        (today && c.status !== "withdrawn" && c.status !== "rejected"
+          ? ` · ${relativeTerm(c.date_from, c.date_to, today)}`
+          : ""),
+    ],
     ["Denní okno", formatWindow(c.hour_from, c.hour_to)],
-    ["Úseky", withUnit(formatNumber(Math.round(c.length_m)), "m")],
+    [
+      "Úseky",
+      `${plural(sections, ["úsek", "úseky", "úseků"])} · ${withUnit(formatNumber(Math.round(c.length_m)), "m")}`,
+    ],
     ["Žadatel", c.applicant.org.name],
   ];
   if (c.ref_no) rows.push(["Číslo žádosti", c.ref_no]);
@@ -198,8 +234,19 @@ function Facts({ closure: c }: { closure: Closure }) {
 /** KPI of the chosen day (read-only reuse of the result step). */
 function Impact({ closure: c }: { closure: Closure }) {
   const { date } = useAppSearch();
+  const [started, setStarted] = useState(false);
   const days = useImpactDays(c.id);
   const day = pickDay(days.data ?? [], date);
+  const busy = days.data?.some((d) => d.status === "queued" || d.status === "running") ?? false;
+  // After "Spočítat dopad", a second observer polls the same query until no day is computing.
+  useImpactDays(started && (busy || day?.status === "missing") ? c.id : undefined, true);
+  // Owner or assigned reviewer may run the model (the API checks it too).
+  const mayCompute = c.can.decide || c.can.withdraw || c.can.edit;
+  const compute = useMutation({
+    mutationFn: () => unwrap<ImpactJob>(startImpactJob(c.id, { focus_date: day?.date ?? null })),
+    onSuccess: () => setStarted(true),
+  });
+  const missing = !!day && ["missing", "error", "cancelled"].includes(day.status);
   return (
     <section aria-labelledby="impact-h" className="flex flex-col gap-2" data-testid="detail-impact">
       <h3 id="impact-h" className="text-sm font-bold">
@@ -217,6 +264,23 @@ function Impact({ closure: c }: { closure: Closure }) {
         <DayStatus day={day} loading={days.isLoading} />
       )}
       {day?.summary && <Kpi summary={day.summary} />}
+      {mayCompute && missing && !busy && (
+        <Button
+          variant="secondary"
+          data-testid="detail-compute"
+          disabled={compute.isPending}
+          onClick={() => compute.mutate()}
+        >
+          <CalculatorIcon aria-hidden />
+          {compute.isPending ? "Spouští se…" : "Spočítat dopad"}
+        </Button>
+      )}
+      {compute.isError && (
+        <p role="alert" className="text-sm text-status-rejected">
+          Výpočet se nepodařilo spustit:{" "}
+          {compute.error instanceof Error ? compute.error.message : "zkuste to znovu"}.
+        </p>
+      )}
     </section>
   );
 }

@@ -1,7 +1,8 @@
 // Pure rules of the applicant → reviewer lifecycle UI (D-07 … D-12). The server enforces the same rules; these only
 // decide what the UI offers and how it is labelled.
 import type { Closure, DecisionOut, ImpactDay } from "@uzavirky/api-client";
-import { formatDate } from "#lib/format";
+import { addDays, eachDay, isoWeekday } from "#lib/dates";
+import { formatDate, plural } from "#lib/format";
 
 const WEEKDAYS = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"] as const;
 
@@ -99,3 +100,24 @@ export function eventLabel(kind: string, decision: DecisionOut | null): string {
 
 /** Calendar day of an API timestamp ("2027-04-12T10:00:00+02:00" → "2027-04-12") in the server's offset. */
 export const dayOf = (timestamp: string) => timestamp.slice(0, 10);
+
+/** "začíná za 3 týdny", "začíná zítra", "probíhá", "skončila" against the app's today (D-12 term row). */
+export function relativeTerm(from: string, to: string, today: string): string {
+  if (today > to) return "skončila";
+  if (today >= from) return "probíhá";
+  const days = eachDay(today, from).length - 1;
+  if (days === 1) return "začíná zítra";
+  if (days < 14) return `začíná za ${plural(days, ["den", "dny", "dní"])}`;
+  return `začíná za ${plural(Math.round(days / 7), ["týden", "týdny", "týdnů"])}`;
+}
+
+/** The date to show for a closure: the current one if the closure applies that day, else its first day. */
+export function closureDay(
+  c: Pick<Closure, "date_from" | "date_to" | "days">,
+  current: string,
+): string {
+  const applies = (d: string) => !c.days.length || c.days.includes(isoWeekday(d));
+  if (current >= c.date_from && current <= c.date_to && applies(current)) return current;
+  for (let d = c.date_from; d <= c.date_to; d = addDays(d, 1)) if (applies(d)) return d;
+  return c.date_from;
+}
