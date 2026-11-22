@@ -9,6 +9,8 @@ export {
   useMapCard,
   useMapError,
   useProjected,
+  useZoom,
+  setPitch3D,
   useStageMap,
 } from "./stage";
 export type { MapCard, StageOptions, StageView } from "./stage";
@@ -41,3 +43,16 @@ export {
   congestionClass,
 } from "./tokens";
 export { ATTRIBUTION } from "./basemap";
+export { plannedModule } from "./modules/planned";
+export type { PlannedCard, PlannedClosure, PlannedState } from "./modules/planned";
+export { detourRoutes, detoursModule } from "./modules/detours";
+export type {
+  DetourCategory,
+  DetourResultLike,
+  DetourRoute,
+  DetoursState,
+} from "./modules/detours";
+export { GEH_BANDS, gehModule } from "./modules/geh";
+export type { GehCounter, GehState } from "./modules/geh";
+export { BUILDINGS_MIN_ZOOM, buildingsModule } from "./modules/buildings";
+export type { BuildingsState } from "./modules/buildings";

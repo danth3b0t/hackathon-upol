@@ -21,6 +21,7 @@ const at = await page.evaluate(() => {
   const map = document.querySelector("#map").__map;
   const f = map
     .queryRenderedFeatures({ layers: ["traffic-hit"] })
+    .filter((f) => map.project(f.geometry.coordinates[0]).x < 1000)
     .find(
       (f) =>
         f.properties.twoWay &&
@@ -64,5 +65,26 @@ console.log(
     .textContent()
     .catch(() => null),
 );
-console.log(logs.join("\n"));
+// Detours and planned closure near Tylova / Švermova, then 3D buildings.
+await page.locator("input[type=radio]").nth(0).check();
+await page.evaluate(() =>
+  document.querySelector("#map").__map.jumpTo({ center: [17.2468, 49.5925], zoom: 16 }),
+);
+await page.waitForTimeout(1500);
+await page.screenshot({ path: out + "/detours.png" });
+await page.locator("input[name=geh]").check();
+await page.evaluate(() =>
+  document.querySelector("#map").__map.jumpTo({ center: [17.26, 49.59], zoom: 13 }),
+);
+await page.waitForTimeout(1500);
+await page.screenshot({ path: out + "/geh.png" });
+await page.locator("input[name=geh]").uncheck();
+await page.locator("input[name=buildings]").check();
+await page.getByRole("button", { name: "3D" }).click();
+await page.evaluate(() =>
+  document.querySelector("#map").__map.jumpTo({ center: [17.2585, 49.5935], zoom: 16 }),
+);
+await page.waitForTimeout(2000);
+await page.screenshot({ path: out + "/3d.png" });
+console.log(logs.filter((l) => !/GL Driver|vite|DevTools/.test(l)).join("\n"));
 await browser.close();

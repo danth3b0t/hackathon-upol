@@ -50,6 +50,29 @@ const readings = useMemo(() => hourReadings(base, hour, scenarioDelta), [base, h
 - Tokens/classes: `TOKENS`, `CONGESTION_STEPS` (1.15/1.45/1.9), `VOLUME_STEPS` (200/800/1600), `CHANGE_STEPS` (30/350),
   `congestionClass`, `readingText`, `fmtInt`.
 
+### M2 layers
+
+- `plannedModule(index)` state `{ closures: PlannedClosure[], date: "YYYY-MM-DD" | null, onClosure? }`: hatched lines
+  + date chip (`chip` text) for closures in force on `date` (approved only – the app filters). Card:
+  `{ kind: "planned", id, title, data }` (`data` = your `card` field passed through). Wins hover over roads.
+- `detoursModule()` state `{ routes, highlight, onHover }`; `routes = detourRoutes(apiResult, "car" | "truck" | "mhd")`
+  (numbered by leg, so a leg keeps its number across categories). `highlight` = route key hovered in the panel;
+  `onHover(key | null)` reports map hover. Show `apiResult.attribution` next to the routes. Use `muted: true` on traffic
+  under detours (D-15).
+- `gehModule()` state `{ counters: geh.json.counters, adjust: "car" | "raw" }`: scored counters as circles with the
+  rounded median GEH, colours `GEH_BANDS` (Okabe–Ito, numbers always printed), excluded ones as small grey rings (z13+).
+  Card: `{ kind: "geh", counter, value }`.
+- `buildingsModule()` state `{ enabled }` (off by default): translucent 3D buildings from z14, under all lines.
+  Disable the "3D budovy" switch while `useZoom() < BUILDINGS_MIN_ZOOM`. 2D/3D toggle: `setPitch3D(on)`; never auto-pitch.
+- Reduced motion: `fitMap`/`setPitch3D` jump, symbol fade is off.
+- The card's `card.kind` tells the module: `"segment" | "planned" | "detour" | "geh"`.
+
+### Performance notes
+
+- Hour switch: keep `readings` derivation cheap – precompute scenario deltas once, not per hour (`hourReadings` only
+  indexes). Harness at 390×844@2, 4× CPU, SwiftShader: 62–87 ms per switch (budget 80 ms on real GPU).
+- MapLibre is ~300 kB gzip of the 420 kB main-JS budget; basemap style + pmtiles add ~15 kB.
+
 Tests: `#map[data-ready=true]` (modules installed), `#map[data-idle=true]` (basemap settled + rendered),
 `document.querySelector("#map").__map` is the MapLibre instance. Layer ids: `traffic`, `traffic-minor`, `traffic-hit`,
 `traffic-hit-minor`, `draft`, `basemap:*`.

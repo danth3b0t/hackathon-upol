@@ -481,3 +481,22 @@ export function useProjected(lngLat: LngLat | [number, number] | null | undefine
   }, [map, lngLat]);
   return map && lngLat ? map.project(lngLat) : null;
 }
+
+/** Current zoom, re-rendering on zoom changes (e.g. to disable "3D budovy" below z14). */
+export function useZoom() {
+  const map = useStageMap();
+  const [, tick] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!map) return;
+    map.on("zoomend", tick);
+    return () => {
+      map.off("zoomend", tick);
+    };
+  }, [map]);
+  return map ? map.getZoom() : null;
+}
+
+/** 2D/3D view switch: tilts to 45° or back; jumps under reduced motion. Never called automatically. */
+export function setPitch3D(on: boolean) {
+  getStage().map?.easeTo({ pitch: on ? 45 : 0, duration: reducedMotion() ? 0 : 300 });
+}

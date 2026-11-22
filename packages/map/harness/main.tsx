@@ -15,7 +15,25 @@ import {
   useMapCard,
   useNetwork,
   useProjected,
+  plannedModule,
+  detoursModule,
+  detourRoutes,
+  gehModule,
+  buildingsModule,
+  setPitch3D,
+  type DetourResultLike,
+  type GehCounter,
+  type PlannedClosure,
+  type Network,
 } from "../src/index";
+
+const indexes = new WeakMap<Network, ReturnType<typeof indexNetwork>>();
+/** One index per network object. */
+function index0(network: Network | null) {
+  if (!network) return null;
+  if (!indexes.has(network)) indexes.set(network, indexNetwork(network));
+  return indexes.get(network)!;
+}
 
 const VIEW = {
   id: "harness",
@@ -64,26 +82,68 @@ function App() {
   const [hour, setHour] = useState(7);
   const [mode, setMode] = useState<TrafficMode>("traffic");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [extra, setExtra] = useState({
+    planned: true,
+    detours: true,
+    geh: false,
+    buildings: false,
+  });
+  const [detourResult, setDetourResult] = useState<DetourResultLike | null>(null);
+  const [geh, setGeh] = useState<GehCounter[]>([]);
+  const [hovered, setHovered] = useState<string | null>(null);
+  useEffect(() => {
+    void fetch("/data/detour.json")
+      .then((r) => r.json())
+      .then(setDetourResult);
+    void fetch("/data/geh.json")
+      .then((r) => r.json())
+      .then((g) => setGeh(g.counters));
+  }, []);
+  const planned_ = useMemo(() => index0(network) && plannedModule(index0(network)!), [network]);
+  const detours_ = useMemo(() => detoursModule(), []);
+  const geh_ = useMemo(() => gehModule(), []);
+  const buildings_ = useMemo(() => buildingsModule(), []);
+  const routes = useMemo(() => detourRoutes(detourResult, "car"), [detourResult]);
+  const closures = useMemo<PlannedClosure[]>(() => {
+    const idx = index0(network);
+    if (!idx) return [];
+    const sections = [
+      ...new Set(
+        [...idx.byId.values()]
+          .filter((r) => r.properties.name === "Švermova")
+          .map((r) => idx.sectionId(r.properties.id)),
+      ),
+    ];
+    return [
+      {
+        id: "a",
+        sections,
+        from: "2027-05-03",
+        to: "2027-05-28",
+        chip: "3. 5. – 28. 5.",
+        title: "Rekonstrukce vodovodu – Švermova",
+      },
+    ];
+  }, [network]);
   useEffect(() => {
     void fetch("/data/traffic/base.json")
       .then((r) => r.json())
       .then(setTraffic);
   }, []);
-  const index = useMemo(() => network && indexNetwork(network), [network]);
+  const index = index0(network);
   const traffic_ = useMemo(
     () => network && index && trafficModule(network, index),
     [network, index],
   );
   const draft = useMemo(() => index && draftModule(index), [index]);
   // Fake change for the harness: ± flow difference from the previous hour.
+  const delta = useMemo(
+    () => traffic && { flow: traffic.flow.map((f) => f.map((v, h) => v - (f[h - 1] ?? v))) },
+    [traffic],
+  );
   const readings = useMemo(
-    () =>
-      traffic
-        ? hourReadings(traffic, hour, {
-            flow: traffic.flow.map((f) => f.map((v, h) => v - (f[h - 1] ?? v))),
-          })
-        : new Map(),
-    [traffic, hour],
+    () => (traffic ? hourReadings(traffic, hour, delta) : new Map()),
+    [traffic, hour, delta],
   );
   const toggle = (s: string) =>
     setSelected((prev) => {
@@ -96,9 +156,19 @@ function App() {
       ? [
           entry(traffic_, { readings, mode, selected, onSection: toggle }),
           entry(draft, { sections: selected }),
+          ...(extra.planned && planned_ ? [entry(planned_, { closures, date: "2027-05-10" })] : []),
+          ...(extra.detours
+            ? [entry(detours_, { routes, highlight: null, onHover: setHovered })]
+            : []),
+          ...(extra.geh ? [entry(geh_, { counters: geh, adjust: "car" as const })] : []),
+          entry(buildings_, { enabled: extra.buildings }),
         ]
       : [];
-  const legend = legendFor(mode, { draft: selected.size > 0 });
+  const legend = legendFor(mode, {
+    draft: selected.size > 0,
+    planned: extra.planned,
+    detours: extra.detours && routes.length > 0,
+  });
   return (
     <div id="stage">
       <MapStage view={VIEW} modules={modules}>
@@ -124,6 +194,24 @@ function App() {
             Změna
           </label>
           <span>Vybráno úseků: {selected.size}</span>
+          {(["planned", "detours", "geh", "buildings"] as const).map((k) => (
+            <label key={k}>
+              <input
+                type="checkbox"
+                name={k}
+                checked={extra[k]}
+                onChange={(e) => setExtra({ ...extra, [k]: e.target.checked })}
+              />{" "}
+              {k}
+            </label>
+          ))}
+          <button type="button" onClick={() => setPitch3D(true)}>
+            3D
+          </button>
+          <button type="button" onClick={() => setPitch3D(false)}>
+            2D
+          </button>
+          <span data-testid="detour-hover">{hovered ?? ""}</span>
         </div>
         <div className="legend" aria-label="Legenda mapy">
           <b>{legend.title}</b>
