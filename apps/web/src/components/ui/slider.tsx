@@ -51,7 +51,7 @@ function Slider({
             key={index}
             index={index}
             getAriaValueText={getAriaValueText}
-            aria-label={thumbLabels?.[index]}
+            getAriaLabel={thumbLabels ? (i) => thumbLabels[i] ?? "" : undefined}
             data-testid={thumbTestId}
             className="relative block size-5 shrink-0 rounded-full border-2 border-foreground bg-white ring-ring transition-[color,box-shadow] select-none after:absolute after:-inset-3 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
           />
