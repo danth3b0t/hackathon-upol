@@ -1,0 +1,60 @@
+import { closeMapCard, type SegmentCard, useMapCard, useProjected } from "@uzavirky/map";
+import { useEffect } from "react";
+import { cn } from "#lib/utils";
+
+/** Card body shared by the floating card (desktop) and the bottom sheet (phone). Never shows ids. */
+export function SegmentCardBody({ card, className }: { card: SegmentCard; className?: string }) {
+  return (
+    <div className={cn("flex flex-col gap-2.5", className)}>
+      <p className="text-sm font-bold">{card.street}</p>
+      {card.extent && <p className="-mt-1.5 text-xs text-text-2-on-white">{card.extent}</p>}
+      {card.directions.map((d) => (
+        <div key={d.label} className="flex gap-2">
+          <span
+            aria-hidden
+            className="mt-1 h-2.5 w-1 shrink-0 rounded-sm"
+            style={{ background: d.color }}
+          />
+          <div className="flex flex-col gap-0.5">
+            <p className="text-xs font-bold text-text-2">{d.label}</p>
+            <p className="text-xs">{d.value}</p>
+          </div>
+        </div>
+      ))}
+      {card.hint && <p className="text-xs text-text-2">{card.hint}</p>}
+    </div>
+  );
+}
+
+const W = 280;
+
+/** Non-interactive card next to the hovered/focused/tapped section (design D-02). Esc closes it. */
+export function FloatingSegmentCard() {
+  const mc = useMapCard<SegmentCard>();
+  const at = useProjected(mc?.lngLat);
+  useEffect(() => {
+    if (!mc) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      closeMapCard();
+      document.getElementById("map")?.focus();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [mc]);
+  if (!mc?.card || mc.card.kind !== "segment" || !at) return null;
+  const vw = innerWidth;
+  // Keep clear of the 380 px panel on the right.
+  const left = Math.min(at.x + 16, vw - 412 - W - 8);
+  const top = Math.max(16, at.y - 40);
+  return (
+    <div
+      data-testid="segment-card"
+      aria-hidden
+      className="pointer-events-none absolute z-10 rounded-lg bg-white p-4 shadow-float"
+      style={{ left: left < 16 ? at.x - W - 16 : left, top, width: W }}
+    >
+      <SegmentCardBody card={mc.card} />
+    </div>
+  );
+}

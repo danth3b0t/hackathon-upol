@@ -185,6 +185,12 @@
   }
 }
 
+/* packages/map: the stage element fills its positioned parent. */
+#map {
+  position: absolute;
+  inset: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

@@ -8,6 +8,10 @@ import { Toaster } from "#components/ui/toast";
 import { TooltipProvider } from "#components/ui/tooltip";
 import { useIsPhone } from "#lib/media";
 import { useAppSearch } from "#lib/search";
+import { MapLegend } from "./map/legend";
+import { MapControls } from "./map/map-controls";
+import { MapDataProvider } from "./map/map-data";
+import { FloatingSegmentCard } from "./map/segment-card";
 
 function PlanTab() {
   return <p className="text-sm text-text-2">Klikněte na úsek v mapě nebo vyhledejte ulici.</p>;
@@ -20,8 +24,18 @@ const TAB_CONTENT: Record<Tab, ReactNode> = {
 };
 
 function DesktopLayout() {
+  const { mode, seg } = useAppSearch();
   return (
     <>
+      <MapArea>
+        <FloatingSegmentCard />
+        <MapLegend
+          mode={mode === "planovane" ? "planned" : "traffic"}
+          present={{ draft: seg.length > 0 }}
+          className="absolute bottom-[140px] left-4"
+        />
+        <MapControls className="absolute bottom-4 left-4" />
+      </MapArea>
       <ModeSwitch className="absolute top-4 left-4" />
       <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
       <DesktopPanel content={TAB_CONTENT} />
@@ -34,6 +48,7 @@ function PhoneLayout() {
   const { mode } = useAppSearch();
   return (
     <>
+      <MapArea />
       <ModeSwitch phone className="absolute inset-x-0 top-3" />
       <h1 id="app-title" className="sr-only">
         Plánovač uzavírek · Olomouc
@@ -66,8 +81,7 @@ export function AppShell() {
           >
             Přejít na panel
           </a>
-          <MapArea />
-          {phone ? <PhoneLayout /> : <DesktopLayout />}
+          <MapDataProvider>{phone ? <PhoneLayout /> : <DesktopLayout />}</MapDataProvider>
         </div>
       </Toaster>
     </TooltipProvider>

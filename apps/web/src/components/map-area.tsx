@@ -1,14 +1,87 @@
-/**
- * Map region. packages/map (MapStage) is not merged yet; until then this keeps the layout and test id so every
- * overlay can be built and tested. Swap the body for <MapStage> when @uzavirky/map lands.
- */
-export function MapArea() {
-  return (
-    <main
-      id="mapa"
-      aria-label="Mapa dopravy"
-      data-testid="map-region"
-      className="absolute inset-0 bg-[var(--map-land)]"
-    />
+import "maplibre-gl/dist/maplibre-gl.css";
+import {
+  draftModule,
+  entry,
+  hourReadings,
+  MapStage,
+  trafficModule,
+  useStageMap,
+} from "@uzavirky/map";
+import { type ReactNode, useMemo } from "react";
+import { useIsPhone } from "#lib/media";
+import { useAppSearch, useSetSearch } from "#lib/search";
+import { useMapData } from "../map/map-data";
+
+const OLOMOUC: [number, number][] = [
+  [17.2, 49.56],
+  [17.3, 49.62],
+];
+
+/** Toggles a whole section (both directions) in the draft; first selection starts step 1 of the wizard. */
+export function useToggleSection() {
+  const { seg } = useAppSearch();
+  const set = useSetSearch();
+  return (section: string) => {
+    const next = seg.includes(section) ? seg.filter((s) => s !== section) : [...seg, section];
+    set({ seg: next, step: 1, tab: "plan", mode: "doprava" });
+  };
+}
+
+/** The shared MapLibre stage with traffic and draft layers; overlays are children. */
+export function MapArea({ children }: { children?: ReactNode }) {
+  const { network, index, base } = useMapData();
+  const { hour, seg, mode } = useAppSearch();
+  const phone = useIsPhone();
+  const toggle = useToggleSection();
+  const traffic = useMemo(
+    () => (network && index ? trafficModule(network, index) : null),
+    [network, index],
   );
+  const draft = useMemo(() => (index ? draftModule(index) : null), [index]);
+  const readings = useMemo(() => (base ? hourReadings(base, hour) : new Map()), [base, hour]);
+  const selected = useMemo(() => new Set(seg), [seg]);
+  const modules = useMemo(
+    () =>
+      traffic && draft
+        ? [
+            entry(traffic, {
+              readings,
+              mode: "traffic",
+              selected,
+              onSection: mode === "doprava" ? toggle : undefined,
+            }),
+            entry(draft, { sections: selected }),
+          ]
+        : [],
+    // toggle is recreated every render; the module only needs the latest one at click time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [traffic, draft, readings, selected, mode],
+  );
+  const view = useMemo(
+    () => ({
+      id: "planner",
+      label: "Mapa dopravy",
+      testId: "map-region",
+      bounds: OLOMOUC,
+      doubleClickZoom: false,
+      padding: () =>
+        phone
+          ? { top: 72, bottom: 140, left: 16, right: 16 }
+          : { top: 16, bottom: 16, left: 16, right: 412 },
+    }),
+    [phone],
+  );
+  return (
+    <div className="absolute inset-0 bg-[var(--map-land)]">
+      <MapStage view={view} modules={modules}>
+        <MapReady loaded={!!traffic && !!base} />
+        {children}
+      </MapStage>
+    </div>
+  );
+}
+
+function MapReady({ loaded }: { loaded: boolean }) {
+  const map = useStageMap();
+  return <span hidden data-testid="map-ready" data-ready={String(loaded && !!map)} />;
 }
