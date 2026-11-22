@@ -102,16 +102,12 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
     }
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(prog="python -m evaluate")
-    p.add_argument("command", choices=["geh"])
-    p.add_argument("--traffic", default=str(PUBLIC / "traffic" / "base.json"))
-    p.add_argument("--out", default=str(PUBLIC / "geh.json"))
-    a = p.parse_args(argv)
+def load(path):
+    return json.loads(Path(path).read_text())
 
-    def load(path):
-        return json.loads(open(path).read())
-    base = load(a.traffic)
+
+def evaluate(base):
+    """geh.json for a full-day base (traffic/base.json shape) on the published network."""
     if base["meta"]["netSha256"] != load(PUBLIC / "network-audit.json")["netSha256"]:
         raise SystemExit("Base and network audit disagree on the net; rebuild before scoring")
     main_edges = {f["properties"]["id"] for f in load(PUBLIC / "network.geojson")["features"]
@@ -123,20 +119,40 @@ def main(argv=None):
     demand = load(ROOT / "data" / "work" / "demand" / "summary.json")
     gateways = {g["rsd"]["section"] for g in demand["gateways"] if g.get("rsd")}
     layout, invipo_read = invipo_reader(con)
-    result = build(base, load(PUBLIC / "sensors.json")["sensors"], load(PUBLIC / "events.json"),
-                   load(PIPELINE / "inputs" / "holdout.lock.json"), main_edges, census, gateways,
-                   lambda ids, days_: enclod_hours(ARCHIVE / "enclod_counts.parquet", ids, days_),
-                   layout, invipo_read)
+    return build(base, load(PUBLIC / "sensors.json")["sensors"], load(PUBLIC / "events.json"),
+                 load(PIPELINE / "inputs" / "holdout.lock.json"), main_edges, census, gateways,
+                 lambda ids, days_: enclod_hours(ARCHIVE / "enclod_counts.parquet", ids, days_),
+                 layout, invipo_read)
+
+
+def headline(result, adjust):
+    return next(s for s in result["summary"] if (s["scope"], s["hours"], s["adjust"]) == ("all", "06-20", adjust))
+
+
+def score_flow(flow):
+    """Headline and ŘSD daily check for an edge -> [24] flow dict on the published weekday network (trials)."""
+    meta = {**load(PUBLIC / "traffic" / "base.json")["meta"], "runId": "trial"}
+    result = evaluate({"meta": meta, "edges": list(flow), "flow": list(flow.values())})
+    return {"headline": {"car": headline(result, "car"), "raw": headline(result, "raw")},
+            "rsdDaily": result["rsdDaily"],
+            "perSource": [s for s in result["summary"] if s["hours"] == "06-20" and s["scope"] != "all"]}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="python -m evaluate")
+    p.add_argument("command", choices=["geh"])
+    p.add_argument("--traffic", default=str(PUBLIC / "traffic" / "base.json"))
+    p.add_argument("--out", nargs="+", default=[str(PUBLIC / "geh.json"), str(WEB_PUBLIC / "geh.json")])
+    a = p.parse_args(argv)
+    result = evaluate(load(a.traffic))
     text = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
-    outs = [Path(a.out), WEB_PUBLIC / "geh.json"]
-    for o in outs:
+    for o in map(Path, a.out):
         o.parent.mkdir(parents=True, exist_ok=True)
         o.write_text(text)
-    h = next(s for s in result["summary"] if (s["scope"], s["hours"], s["adjust"]) == ("all", "06-20", "car"))
-    r = next(s for s in result["summary"] if (s["scope"], s["hours"], s["adjust"]) == ("all", "06-20", "raw"))
+    h, r = headline(result, "car"), headline(result, "raw")
     print(f"base {result['meta']['runId']}: {h['counters']} counters, {h['n']} counter-hours 06-20; GEH<5 "
           f"{h['lt5Pct']} % car-adjusted (x{result['meta']['carShare']['value']}), {r['lt5Pct']} % raw; "
-          f"median {h['medianGeh']}; volume ratio {r['volumeRatio']} -> {', '.join(map(str, outs))}", file=sys.stderr)
+          f"median {h['medianGeh']}; volume ratio {r['volumeRatio']} -> {', '.join(a.out)}", file=sys.stderr)
 
 
 if __name__ == "__main__":
