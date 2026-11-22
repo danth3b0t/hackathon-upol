@@ -4,7 +4,9 @@ import {
   type ImpactJob,
   startImpactJob,
 } from "@uzavirky/api-client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { submitClosure } from "@uzavirky/api-client";
+import { type Status, StatusBadge } from "#components/status-badge";
 import {
   ChevronDownIcon,
   PencilIcon,
@@ -174,6 +176,10 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
     if (document.activeElement === document.body) heading.current?.focus();
   }, [justFinished, closureId, qc]);
   const c = closure.data;
+  const submit = useMutation({
+    mutationFn: () => unwrap(submitClosure(closureId, {})),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["/api/closures"] }),
+  });
   return (
     <section
       data-testid="impact-result"
@@ -223,7 +229,7 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
         <DayStatus day={day} loading={days.isLoading} />
       )}
       {s && <Kpi summary={s} />}
-      <DetourList />
+      <DetourList runKey={day?.status === "done" ? day.key : null} />
       {view !== "objizdky" && s && s.streets.length > 0 && (
         <Collapsible data-testid="top-changes" className="border-b border-divider">
           <CollapsibleTrigger className="flex h-11 w-full items-center justify-between text-sm font-bold">
@@ -247,18 +253,38 @@ function Result({ closureId, justFinished }: { closureId: number; justFinished: 
         </Collapsible>
       )}
       <div className="flex flex-col gap-2 pt-2">
-        <Button disabled title="Odeslání posuzovateli je v další verzi">
-          <SendIcon aria-hidden />
-          Uložit a sdílet s posuzovatelem
-        </Button>
-        <Button variant="tertiary" onClick={() => set({ step: 2 })}>
-          <PencilIcon aria-hidden />
-          Upravit návrh
-        </Button>
+        {c?.status === "draft" || !c ? (
+          <Button
+            data-testid="submit-closure"
+            disabled={!c?.can.submit || submit.isPending}
+            onClick={() => submit.mutate()}
+          >
+            <SendIcon aria-hidden />
+            {submit.isPending ? "Odesílá se…" : "Uložit a sdílet s posuzovatelem"}
+          </Button>
+        ) : (
+          <p role="status" data-testid="submitted" className="flex items-center gap-2 text-sm">
+            <StatusBadge status={c.status as Status} />
+            {c.status === "pending" && `Odesláno posuzovateli ${c.reviewer?.name ?? ""}`.trim()}
+          </p>
+        )}
+        {submit.isError && (
+          <p role="alert" className="text-sm text-status-rejected">
+            Odeslání se nepodařilo:{" "}
+            {submit.error instanceof Error ? submit.error.message : "zkuste to znovu"}.
+          </p>
+        )}
+        {c?.can.edit && (
+          <Button variant="tertiary" onClick={() => set({ step: 2 })}>
+            <PencilIcon aria-hidden />
+            Upravit návrh
+          </Button>
+        )}
         {c && (
           <p className="text-xs text-text-2">
             {c.title} · {formatDateRange(c.date_from, c.date_to)} ·{" "}
-            {formatWindow(c.hour_from, c.hour_to)} · návrh uložen
+            {formatWindow(c.hour_from, c.hour_to)}
+            {c.status === "draft" && " · návrh uložen"}
           </p>
         )}
       </div>

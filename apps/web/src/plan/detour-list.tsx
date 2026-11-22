@@ -1,8 +1,9 @@
 import type { DetourResult } from "@uzavirky/api-client";
-import { useQueryClient } from "@tanstack/react-query";
+import { type DetourLoad, getDetourLoad } from "@uzavirky/api-client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button } from "#components/ui/button";
-import { type DetourState, useDetours } from "#lib/api";
+import { type DetourState, unwrap, useDetours } from "#lib/api";
 import { formatNumber, formatSigned, withUnit } from "#lib/format";
 import { cn } from "#lib/utils";
 import { setDetourHighlight, useDetourHighlight } from "../map/map-data";
@@ -19,7 +20,7 @@ interface CatResult {
   status: "ok" | "cut-off" | "not-allowed" | "error";
   deltaKm?: number;
   deltaMin?: number;
-  detour?: { via?: string[] };
+  detour?: { via?: string[]; coords: [number, number][] };
 }
 
 const STATUS_TEXT: Record<Exclude<CatResult["status"], "ok">, string> = {
@@ -29,7 +30,7 @@ const STATUS_TEXT: Record<Exclude<CatResult["status"], "ok">, string> = {
 };
 
 /** Detours per vehicle category for the selected sections (D-07 list, D-07c / D-15 cards). */
-export function DetourList() {
+export function DetourList({ runKey }: { runKey?: string | null }) {
   const { edges } = useSelection();
   const q = useDetours(edges);
   const [leg, setLeg] = useState(0);
@@ -49,6 +50,7 @@ export function DetourList() {
         leg={leg}
         onLeg={setLeg}
         edges={edges}
+        runKey={runKey ?? null}
       />
     </section>
   );
@@ -58,6 +60,7 @@ function DetourBody({
   state,
   loading,
   error,
+  runKey,
   leg,
   onLeg,
   edges,
@@ -68,6 +71,7 @@ function DetourBody({
   leg: number;
   onLeg: (i: number) => void;
   edges: string[];
+  runKey: string | null;
 }) {
   const qc = useQueryClient();
   const highlight = useDetourHighlight();
@@ -156,6 +160,9 @@ function DetourBody({
                     ? ` · přes ${r.detour.via.join(", ")}`
                     : ""}
                 </span>
+                {status === "ok" && c.id === "car" && runKey && r?.detour && (
+                  <BusiestStreet runKey={runKey} coords={r.detour.coords} />
+                )}
                 <span className="text-xs text-text-2">
                   {status === "ok"
                     ? `${withUnit(formatSigned(r!.deltaKm ?? 0, 1), "km")} · ${withUnit(formatSigned(Math.round(r!.deltaMin ?? 0)), "min")} · bez kongescí`
@@ -170,5 +177,22 @@ function DetourBody({
         {result.attribution}
       </p>
     </>
+  );
+}
+
+/** "nejvíce zatížená ulice +N voz/h" on the car detour, from the day's impact result; hidden when unknown. */
+function BusiestStreet({ runKey, coords }: { runKey: string; coords: [number, number][] }) {
+  const q = useQuery({
+    queryKey: ["detour-load", runKey, coords.length, coords[0], coords.at(-1)],
+    queryFn: ({ signal }) => unwrap<DetourLoad>(getDetourLoad(runKey, { coords }, { signal })),
+    staleTime: Infinity,
+    retry: false,
+  });
+  const b = q.data?.busiest_street;
+  if (!b?.name || b.d_flow <= 0) return null;
+  return (
+    <span className="text-xs" data-testid="detour-busiest">
+      Nejvíce zatížená ulice: {b.name} {withUnit(formatSigned(Math.round(b.d_flow)), "voz/h")}
+    </span>
   );
 }

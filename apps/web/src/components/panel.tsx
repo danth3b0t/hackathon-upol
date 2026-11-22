@@ -16,12 +16,7 @@ const TABS: { value: Tab; label: string }[] = [
 export function PanelHeader({ titleId }: { titleId: string }) {
   return (
     <div className="flex items-center gap-3">
-      <div
-        aria-hidden
-        className="flex h-9 w-[156px] shrink-0 items-center justify-center rounded-sm border border-brand-grey text-xs text-text-2"
-      >
-        Logo na délku
-      </div>
+      <p className="w-[132px] shrink-0 text-xs leading-tight font-bold">Statutární město Olomouc</p>
       <h1 id={titleId} className="min-w-0 flex-1 text-sm font-bold">
         Plánovač uzavírek<span className="sr-only"> · Olomouc</span>
       </h1>
