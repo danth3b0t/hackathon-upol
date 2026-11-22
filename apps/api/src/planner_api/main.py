@@ -8,6 +8,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import sessionmaker
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from . import auth, closures, errors, impact
@@ -17,6 +18,18 @@ from .network import Network
 from .runner import FakeRunner, Runner, SubprocessRunner
 from .seed import seed
 from .settings import Settings, get_settings
+
+
+class SpaStaticFiles(StaticFiles):
+    """Built SPA: real files as is, any other non-API path falls back to index.html (client-side routing)."""
+
+    async def get_response(self, path: str, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as e:
+            if e.status_code != 404 or path == "api" or path.startswith("api/"):
+                raise
+            return await super().get_response("index.html", scope)
 
 
 def route_id(route: APIRoute) -> str:
@@ -91,7 +104,7 @@ def create_app(
         return {"status": "ok"}
 
     if settings.web_dist and Path(settings.web_dist).is_dir():
-        app.mount("/", StaticFiles(directory=settings.web_dist, html=True), name="web")
+        app.mount("/", SpaStaticFiles(directory=settings.web_dist, html=True), name="web")
     return app
 
 

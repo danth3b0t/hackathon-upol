@@ -3,12 +3,15 @@
 import asyncio
 import contextlib
 import json
+import logging
 import os
 import signal
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
+
+log = logging.getLogger(__name__)
 
 Progress = Callable[[str | None, float], None]
 
@@ -46,6 +49,8 @@ class SubprocessRunner:
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 start_new_session=True,
+                # the sim pipeline is its own uv project; don't let our venv leak into it
+                env={k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"},
             )
             try:
                 result_path, cached = await self._read(proc, on_progress)
@@ -60,6 +65,8 @@ class SubprocessRunner:
 
     async def _read(self, proc: asyncio.subprocess.Process, on_progress: Progress) -> tuple[str, bool]:
         assert proc.stdout and proc.stderr
+        # drain stderr concurrently so a chatty engine can't fill the pipe and stall
+        stderr_task = asyncio.ensure_future(proc.stderr.read())
         result: str | None = None
         cached = False
         error: str | None = None
@@ -75,12 +82,14 @@ class SubprocessRunner:
                 result, cached = ev.get("path"), bool(ev.get("cached"))
             elif kind == "error":
                 error = ev.get("message") or "Simulace selhala."
-        stderr = (await proc.stderr.read()).decode(errors="replace")[-2000:]
         code = await proc.wait()
+        stderr = (await stderr_task).decode(errors="replace")[-2000:]
+        if error or code != 0 or not result:
+            log.warning("simulation exited %s: %s", code, stderr)
         if error:
             raise RunError(error)
         if code != 0 or not result:
-            raise RunError(f"Simulace skončila chybou (kód {code}). {stderr.strip()[-300:]}".strip())
+            raise RunError(f"Simulace skončila chybou (kód {code}).")
         return result, cached
 
     async def kill(self, proc: asyncio.subprocess.Process) -> None:

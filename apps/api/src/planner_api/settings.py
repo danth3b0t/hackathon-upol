@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     # "subprocess" runs the simulation CLI; "fake" returns a synthetic result (dev/tests until the CLI lands)
     sim_runner: str = "subprocess"
     impact_slots: int = 3
-    web_dist: Path | None = None
+    web_dist: Path | None = REPO_ROOT / "apps" / "web" / "dist"  # served at / when it exists (production build)
     session_secret: str = "dev-only-secret-change-me"
     demo_login: bool = False
     demo_today: date | None = date(2027, 4, 12)
