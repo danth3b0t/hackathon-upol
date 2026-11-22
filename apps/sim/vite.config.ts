@@ -9,6 +9,8 @@ export default defineConfig({
       // Base GEH vs development counters -> public/data/geh.json + apps/web/public/data/geh.json. Needs apps/sim/data
       // (symlink to the main checkout's artefacts).
       evaluate: { command: "sh -c 'cd pipeline && exec uv run python -m evaluate geh'", cache: false },
+      // Everything except the SUMO fixture runs (~15 s).
+      "test:fast": { command: "sh -c 'cd pipeline && exec uv run pytest -q -m \"not sumo\"'", cache: false },
     },
   },
 });

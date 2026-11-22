@@ -6,8 +6,12 @@ and sumo (meso-LTM) run.
 import gzip
 import json
 import math
+import os
 import re
 import shutil
+import signal
+import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -17,7 +21,7 @@ from pathlib import Path
 import pytest
 
 from bottleneck import BIN, run
-from simulate import base, scenario, serve
+from simulate import base, dayrun, scenario, serve
 
 pytestmark = pytest.mark.sumo
 
@@ -286,3 +290,116 @@ def test_api_runs_a_scenario_once_and_then_serves_it_from_the_cache(built, api):
 def test_api_rejects_invalid_requests_with_a_czech_400(api, body, message):
     code, out = call(api, body)
     assert code == 400 and out["error"].startswith(message)
+
+
+
+# --- day-run engine (CONTRACT.md) -----------------------------------------------------------------------------------
+
+PIPELINE = Path(__file__).resolve().parent.parent
+
+
+def day_run(built, cache, subject=None, background=()):
+    events = []
+    spec = {"day_type": "wd", "subject": subject, "background": list(background)}
+    done = dayrun.execute(spec, base_root=built[0], cache_root=cache, emit=events.append)
+    return json.loads(Path(done["path"]).read_text()), events
+
+
+def test_activity_periods_split_where_any_closure_starts_or_ends():
+    closures = [{"edges": ["a"], "window": [0, 7200]}, {"edges": ["b", "a"], "window": [3600, 86400]}]
+    # equal adjacent sets merge; a closure open at midnight stays closed through the drain
+    assert dayrun.periods(closures) == [(0, 3600, ["a"]), (3600, dayrun.END_S, ["a", "b"])]
+    assert dayrun.periods([{"edges": ["a"], "window": [0, 3600]}, {"edges": ["a"], "window": [3600, 7200]}]) == [
+        (0, 7200, ["a"])]
+
+
+def test_day_run_subject_nobody_uses_changes_nothing_beside_a_background_closure(built, tmp_path):
+    _, b = built
+    i = b["edges"]["index"]
+    res, events = day_run(built, tmp_path, subject={"id": "s", "edges": ["d1"], "window": [5 * 3600, 86400]},
+                          background=[{"id": "bg", "edges": ["m"], "window": [3600, 7200]}])
+    assert res["kind"] == "closure" and res["meta"]["hours"] == list(range(24))
+    assert res["flow"][i["m"]][:4] == [PER_HOUR, 0, PER_HOUR, 0]  # the background closure acts in both runs
+    assert res["flow"][i["d1"]][:3] == [0, PER_HOUR, 0]
+    assert res["delta"]["flow"] == [[0] * 24] * len(b["edges"]["ids"])
+    assert res["delta"]["vehHours"] == 0 and res["delta"]["affected"] == [] and res["delta"]["streets"] == []
+    r = res["report"]
+    assert r["lost"] == 0 and r["teleports"]["extra"] == 0
+    assert r["exposure"] == {"hours": list(range(5, 24)), "byEdge": {"d1": [0] * 19}, "vehicles": 0}
+    assert r["flags"] == {"lostTrips": False, "noExposure": True}
+    progress = [e["progress"] for e in events if e["event"] == "progress"]
+    assert progress == sorted(progress) and progress[-1] == 1.0
+    day = json.loads((tmp_path / res["meta"]["namespace"] / f"{res['meta']['controlKey']}.json").read_text())
+    assert day["kind"] == "day" and "delta" not in day and day["flow"] == res["flow"]
+
+
+def test_two_closures_of_one_edge_in_one_rerouter_each_act_in_their_window(built, tmp_path):
+    _, b = built
+    i = b["edges"]["index"]
+    res, _ = day_run(built, tmp_path, subject={"edges": ["m"], "window": [0, 3600]},
+                     background=[{"edges": ["m"], "window": [7200, 10800]}])
+    assert res["flow"][i["m"]][:3] == [0, PER_HOUR, 0]
+    assert res["delta"]["flow"][i["m"]][:3] == [-PER_HOUR, 0, 0]
+    assert res["delta"]["flow"][i["d1"]][:3] == [PER_HOUR, 0, 0]
+    assert res["delta"]["vehHours"] == pytest.approx(PER_HOUR * DETOUR_EXTRA_S / 3600, rel=0.2)
+    assert res["report"]["lost"] == 0 and res["report"]["exposure"]["byEdge"] == {"m": [PER_HOUR]}
+    assert res["delta"]["streets"][0] == {"name": "Hlavní", "edge": "m", "dFlow": -PER_HOUR}
+    assert not res["report"]["flags"]["lostTrips"] and not res["report"]["flags"]["noExposure"]
+
+
+def test_trips_lost_to_the_closure_replace_the_kpi(built, tmp_path):
+    res, _ = day_run(built, tmp_path, subject={"edges": ["a"], "window": [3600, 7200]})
+    r = res["report"]
+    assert r["departOnClosed"] == PER_HOUR and r["lost"] == PER_HOUR and r["inserted"] == 2 * PER_HOUR
+    assert r["lostVehH"] == pytest.approx(PER_HOUR * FREE_TRIP_S / 3600, rel=0.1)
+    assert res["delta"]["vehHours"] == 0  # matched vehicles only: the lost trips are no "saving"
+    assert r["flags"]["lostTrips"] is True
+
+
+@pytest.mark.parametrize("spec, message", [
+    ({"day_type": "mon"}, "Neznámý typ dne"),
+    ({"day_type": "wd", "subject": {"edges": ["nope"], "window": [0, 3600]}}, "Neznámý úsek: nope"),
+    ({"day_type": "wd", "subject": {"edges": ["t"], "window": [0, 3600]}}, "Úsek není určen pro auta: t"),
+    ({"day_type": "wd", "subject": {"edges": [], "window": [0, 3600]}}, "Pole edges"),
+    ({"day_type": "wd", "subject": {"edges": ["m"], "window": [3600, 3600]}}, "Neplatné časové okno"),
+    ({"day_type": "wd", "subject": {"edges": ["m"], "window": [0, 86401]}}, "Neplatné časové okno"),
+    ({"day_type": "wd", "background": [{"edges": ["m"], "window": [0.5, 10]}]}, "Neplatné časové okno"),
+    ({"day_type": "sat"}, "Základní model pro sobotu zatím není k dispozici."),
+])
+def test_cli_rejects_invalid_specs_with_a_czech_error_event(built, tmp_path, spec, message):
+    p = cli(built, tmp_path, spec)
+    out = [json.loads(line) for line in p.stdout.decode().splitlines()]
+    assert p.returncode == 2 and len(out) == 1 and out[0]["event"] == "error"
+    assert out[0]["message"].startswith(message)
+
+
+def cli(built, tmp_path, spec, popen=False):
+    f = tmp_path / "spec.json"
+    f.write_text(json.dumps(spec))
+    cmd = [sys.executable, "-m", "simulate", "run", "--spec", str(f), "--progress", "jsonl",
+           "--base-root", str(built[0]), "--cache-dir", str(tmp_path / "cache")]
+    if popen:
+        return subprocess.Popen(cmd, cwd=PIPELINE, stdout=subprocess.PIPE, start_new_session=True)
+    return subprocess.run(cmd, cwd=PIPELINE, capture_output=True, timeout=300)
+
+
+def test_cli_runs_once_then_answers_from_the_cache(built, tmp_path):
+    spec = {"day_type": "wd", "subject": {"edges": ["m"], "window": [3600, 7200]}}
+    p = cli(built, tmp_path, spec)
+    out = [json.loads(line) for line in p.stdout.decode().splitlines()]
+    assert p.returncode == 0 and {e["event"] for e in out[:-1]} == {"progress"}
+    done = out[-1]
+    assert done["event"] == "done" and done["cached"] is False and Path(done["path"]).is_file()
+    again = cli(built, tmp_path, spec)
+    assert [json.loads(line) for line in again.stdout.decode().splitlines()] == [{**done, "cached": True}]
+
+
+def test_cancel_stops_the_run_and_leaves_no_scratch_or_result(built, tmp_path):
+    p = cli(built, tmp_path, {"day_type": "wd", "subject": {"edges": ["m"], "window": [3600, 7200]}}, popen=True)
+    first = json.loads(p.stdout.readline())
+    assert first["event"] == "progress"
+    os.killpg(p.pid, signal.SIGTERM)
+    assert p.wait(timeout=30) == 128 + signal.SIGTERM
+    ns = next((tmp_path / "cache").iterdir())
+    assert [str(p) for p in (ns / "tmp").rglob("*")] == []
+    assert not [f for f in ns.iterdir() if f.suffix == ".json"]
