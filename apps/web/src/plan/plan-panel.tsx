@@ -1,4 +1,6 @@
+import { Alert, AlertDescription, AlertTitle } from "#components/ui/alert";
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { useResultBinding } from "./result-binding";
 import { PlannerList } from "../planner/planner-list";
 import { StepImpact } from "./step-impact";
 import { StepSections } from "./step-sections";
@@ -10,6 +12,7 @@ import { WizardSteps } from "./wizard-steps";
 export function PlanPanel() {
   const { seg, step, closure, mode } = useAppSearch();
   const set = useSetSearch();
+  const { stale, sectionsChanged } = useResultBinding();
   if (mode === "planovane") return <PlannerList />;
   if (seg.length === 0) {
     return (
@@ -22,8 +25,8 @@ export function PlanPanel() {
   return (
     <>
       <WizardSteps
-        current={step}
-        reachable={closure ? 3 : Math.max(step, 2)}
+        current={stale && step === 3 ? 2 : step}
+        reachable={closure ? (stale ? 2 : 3) : Math.max(step, 2)}
         onStep={(s) => set({ step: s })}
       />
       {step === 1 && (
@@ -33,7 +36,16 @@ export function PlanPanel() {
         </>
       )}
       {step === 2 && <StepTerm />}
-      {step === 3 && (closure ? <StepImpact /> : <StepTerm />)}
+      {step >= 2 && closure && stale && (
+        <Alert data-testid="result-stale">
+          <AlertTitle>Výsledek neodpovídá změnám</AlertTitle>
+          <AlertDescription>
+            {sectionsChanged ? "Změnili jste úseky" : "Změnili jste termín"} od posledního výpočtu.
+            Dopad se zobrazí po novém výpočtu.
+          </AlertDescription>
+        </Alert>
+      )}
+      {step === 3 && (closure && !stale ? <StepImpact /> : <StepTerm />)}
     </>
   );
 }

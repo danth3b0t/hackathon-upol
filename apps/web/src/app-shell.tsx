@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DatePicker, HourCard, HourStepper } from "#components/hour-card";
 import { MapArea } from "#components/map-area";
 import { ModeSwitch } from "#components/mode-switch";
+import { ProfileButton } from "#components/profile-button";
 import { DesktopPanel, type Tab } from "#components/panel";
 import { PhoneSheet, usePhoneSnap } from "#components/phone-sheet";
 import { Toaster } from "#components/ui/toast";
@@ -78,9 +79,11 @@ function PhoneLayout() {
         ? "Úsek ulice · klepnutím vybráno"
         : seg.length === 0
           ? "Provoz"
-          : step === 3
-            ? "Dopad uzavírky · modelový odhad"
-            : "Návrh uzavírky";
+          : step === 3 && !result.active
+            ? "Návrh uzavírky"
+            : step === 3
+              ? "Dopad uzavírky · modelový odhad"
+              : "Návrh uzavírky";
   // A tapped section opens the sheet at half; the map stays usable.
   const pinned = card?.pinned ? card.lngLat.toString() : null;
   useEffect(() => {
@@ -95,7 +98,13 @@ function PhoneLayout() {
       <MapArea>
         <MapNotices />
       </MapArea>
-      <ModeSwitch phone className="absolute inset-x-0 top-3" />
+      {/* Persistent phone chrome: map modes + sign-in/profile, always above the sheet. */}
+      <div className="absolute inset-x-0 top-3 flex items-center gap-2 pr-3">
+        <ModeSwitch phone className="min-w-0 flex-1" />
+        <div className="shrink-0 rounded-full bg-white shadow-float">
+          <ProfileButton />
+        </div>
+      </div>
       <h1 id="app-title" className="sr-only">
         Plánovač uzavírek · Olomouc
       </h1>

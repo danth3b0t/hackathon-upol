@@ -117,6 +117,7 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
       };
       const unchanged =
         closure &&
+        v.title.trim() === closure.title.trim() &&
         sameEdges(closure.edges, edges) &&
         sameTerm(v, {
           title: closure.title,
@@ -291,7 +292,19 @@ function TermForm({ closure, date }: { closure: Closure | undefined; date: strin
       )}
       {!signedIn && (
         <p className="text-sm text-text-2" id="signin-needed">
-          Pro uložení návrhu a výpočet dopadu se přihlaste (vpravo nahoře).
+          Pro uložení návrhu a výpočet dopadu se{" "}
+          <Button
+            type="button"
+            variant="link"
+            className="h-auto min-h-0 p-0 align-baseline text-sm text-link underline"
+            // Opens the profile menu (desktop panel header / phone top bar).
+            onClick={() =>
+              document.querySelector<HTMLElement>("[data-testid=login-button]")?.click()
+            }
+          >
+            přihlaste
+          </Button>
+          .
         </p>
       )}
       <Button

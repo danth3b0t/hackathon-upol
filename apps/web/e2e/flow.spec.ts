@@ -114,4 +114,11 @@ test("applicant plans a closure and sees the modelled impact", async ({ page, is
   await expect(page.getByTestId("kpi-delay")).toContainText("+412");
   await expect(page.getByTestId("submit-closure")).toBeEnabled();
   await expectNoSeriousA11yViolations(page);
+
+  // A material term change makes the result stale: no result, Dopad locked until recomputed.
+  await page.getByRole("tab", { name: /Termín/ }).click();
+  await page.getByLabel("Od", { exact: true }).selectOption("6");
+  await expect(page.getByTestId("result-stale")).toBeVisible();
+  await expect(page.getByRole("tab", { name: /Dopad/ })).toBeDisabled();
+  await expect(page.getByTestId("impact-result")).toHaveCount(0);
 });

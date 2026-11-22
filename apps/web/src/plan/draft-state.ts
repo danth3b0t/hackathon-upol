@@ -31,8 +31,8 @@ export function useTermDraft(owner: string) {
   );
 }
 
+/** Same material term (the title is not material: it does not change the computed result). */
 export const sameTerm = (a: TermValues, b: TermValues) =>
-  a.title.trim() === b.title.trim() &&
   a.from === b.from &&
   a.to === b.to &&
   a.hourFrom === b.hourFrom &&
