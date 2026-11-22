@@ -1,5 +1,6 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
+  detoursModule,
   draftModule,
   entry,
   hourReadings,
@@ -14,7 +15,8 @@ import { formatDateRange, formatWindow } from "#lib/format";
 import { type ReactNode, useMemo } from "react";
 import { useIsPhone } from "#lib/media";
 import { useAppSearch, useSetSearch } from "#lib/search";
-import { useMapData, usePreview } from "../map/map-data";
+import { setDetourHighlight, useDetourHighlight, useMapData, usePreview } from "../map/map-data";
+import { useResultView } from "../map/result-view";
 
 const OLOMOUC: [number, number][] = [
   [17.2, 49.56],
@@ -63,7 +65,14 @@ export function MapArea({ children }: { children?: ReactNode }) {
     [network, index],
   );
   const draft = useMemo(() => (index ? draftModule(index) : null), [index]);
-  const readings = useMemo(() => (base ? hourReadings(base, hour) : new Map()), [base, hour]);
+  const result = useResultView();
+  const highlight = useDetourHighlight();
+  const detours = useMemo(() => detoursModule(), []);
+  const readings = useMemo(() => {
+    const src = result.run ?? base;
+    if (!src) return new Map();
+    return hourReadings(src, hour, result.mode === "change" ? result.run?.delta : null);
+  }, [base, hour, result.run, result.mode]);
   const selected = useMemo(() => new Set(seg), [seg]);
   const modules = useMemo(
     () =>
@@ -71,18 +80,37 @@ export function MapArea({ children }: { children?: ReactNode }) {
         ? [
             entry(traffic, {
               readings,
-              mode: "traffic",
+              mode: result.mode,
+              muted: result.detoursOnly,
               selected,
               onSection: mode === "doprava" ? toggle : undefined,
               focus,
             }),
             entry(draft, { sections: selected }),
             ...(planned ? [entry(planned, { closures: plannedClosures, date })] : []),
+            ...(result.routes.length
+              ? [entry(detours, { routes: result.routes, highlight, onHover: setDetourHighlight })]
+              : []),
           ]
         : [],
     // toggle is recreated every render; the module only needs the latest one at click time.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [traffic, draft, planned, plannedClosures, date, readings, selected, mode, focus],
+    [
+      traffic,
+      draft,
+      planned,
+      plannedClosures,
+      date,
+      readings,
+      selected,
+      mode,
+      focus,
+      result.mode,
+      result.detoursOnly,
+      result.routes,
+      highlight,
+      detours,
+    ],
   );
   const view = useMemo(
     () => ({

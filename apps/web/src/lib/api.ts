@@ -1,12 +1,23 @@
 // Query hooks over the generated client (packages/api-client). The generated functions resolve with
 // { data, status } for every HTTP status; unwrap() turns 4xx/5xx into an ApiError so Query sees a failure.
 import {
+  type Closure,
   type ClosureSummary,
+  type DetourJob,
+  type DetourResult,
+  getClosure,
   getDayState,
+  getDetours,
   getEdgeOwners,
+  getImpactJob,
+  getImpactRun,
   getSession,
+  type ImpactDay,
+  type ImpactJob,
   listClosures,
   type ListClosuresParams,
+  listImpactDays,
+  submitDetours,
 } from "@uzavirky/api-client";
 import { useQuery } from "@tanstack/react-query";
 
@@ -85,3 +96,88 @@ export function useEdgeOwners() {
 }
 
 export type Summary = Pick<ClosureSummary, "id" | "title" | "date_from" | "date_to" | "days">;
+
+export function useClosure(id: number | undefined) {
+  return useQuery({
+    queryKey: ["/api/closures", id],
+    queryFn: ({ signal }) => unwrap<Closure>(getClosure(id!, { signal })),
+    enabled: id != null,
+  });
+}
+
+/** Impact job, polled every second until it ends (SSE is the API's push channel; polling is enough here). */
+export function useImpactJob(jobId: string | null) {
+  return useQuery({
+    queryKey: ["/api/impact-jobs", jobId],
+    queryFn: ({ signal }) => unwrap<ImpactJob>(getImpactJob(jobId!, { signal })),
+    enabled: !!jobId,
+    refetchInterval: (q) => {
+      const s = q.state.data?.status;
+      return s === "queued" || s === "running" ? 1000 : false;
+    },
+    retry: false,
+  });
+}
+
+/** Per-day impact state for the closure's term (D-07 day strip). */
+export function useImpactDays(closureId: number | undefined, poll = false) {
+  return useQuery({
+    queryKey: ["/api/closures", closureId, "impact/days"],
+    queryFn: ({ signal }) => unwrap<ImpactDay[]>(listImpactDays(closureId!, undefined, { signal })),
+    enabled: closureId != null,
+    refetchInterval: poll ? 2000 : false,
+  });
+}
+
+export interface ImpactRunResult {
+  edges: string[];
+  flow: number[][];
+  speed: (number | null)[][];
+  freeSpeed: number[];
+  key: string;
+  delta?: { vehHours: number; flow: number[][] };
+}
+
+/** Full simulation result of a day group (~3 MB, immutable). */
+export function useImpactRun(key: string | null | undefined) {
+  return useQuery({
+    queryKey: ["/api/impact-runs", key],
+    queryFn: ({ signal }) => unwrap<ImpactRunResult>(getImpactRun(key!, { signal })),
+    enabled: !!key,
+    staleTime: Infinity,
+    gcTime: 5 * 60_000,
+  });
+}
+
+export type DetourState =
+  | { kind: "result"; result: DetourResult }
+  | { kind: "pending"; job: DetourJob }
+  | { kind: "error" };
+
+/** Detours for the selected edges; 'waiting' moves the job to the front, then polls until done. */
+export function useDetours(edges: string[], enabled = true) {
+  return useQuery({
+    queryKey: ["/api/detours", edges],
+    queryFn: async ({ signal }): Promise<DetourState> => {
+      const r = await submitDetours({ edges, priority: "waiting" }, { signal });
+      if (r.status === 200) return { kind: "result", result: r.data as DetourResult };
+      if (r.status === 202) {
+        const job = r.data as DetourJob;
+        const g = await getDetours(job.key, { signal });
+        if (g.status === 200) return { kind: "result", result: g.data as DetourResult };
+        if (g.status === 202) return { kind: "pending", job: g.data as DetourJob };
+        return { kind: "pending", job };
+      }
+      return { kind: "error" };
+    },
+    enabled: enabled && edges.length > 0,
+    refetchInterval: (q) => (q.state.data?.kind === "pending" ? 2000 : false),
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+/** Fire-and-forget prefetch of detours for a draft selection (server dedupes and drops superseded drafts). */
+export function prefetchDetours(edges: string[]) {
+  if (edges.length) void submitDetours({ edges, priority: "draft" }).catch(() => {});
+}

@@ -1,11 +1,13 @@
 import { useAppSearch, useSetSearch } from "#lib/search";
+import { StepImpact } from "./step-impact";
 import { StepSections } from "./step-sections";
+import { StepTerm } from "./step-term";
 import { StreetSearch } from "./street-search";
 import { WizardSteps } from "./wizard-steps";
 
 /** Content of the "Plán" tab: search, then the 3-step closure wizard. */
 export function PlanPanel() {
-  const { seg, step } = useAppSearch();
+  const { seg, step, closure } = useAppSearch();
   const set = useSetSearch();
   if (seg.length === 0) {
     return (
@@ -17,13 +19,19 @@ export function PlanPanel() {
   }
   return (
     <>
-      <WizardSteps current={step} reachable={step} onStep={(s) => set({ step: s })} />
+      <WizardSteps
+        current={step}
+        reachable={closure ? 3 : Math.max(step, 2)}
+        onStep={(s) => set({ step: s })}
+      />
       {step === 1 && (
         <>
           <StreetSearch />
           <StepSections />
         </>
       )}
+      {step === 2 && <StepTerm />}
+      {step === 3 && (closure ? <StepImpact /> : <StepTerm />)}
     </>
   );
 }

@@ -11,6 +11,7 @@ import { useAppSearch } from "#lib/search";
 import { MapLegend } from "./map/legend";
 import { MapControls } from "./map/map-controls";
 import { MapDataProvider } from "./map/map-data";
+import { useResultView } from "./map/result-view";
 import { FloatingSegmentCard } from "./map/segment-card";
 import { PlanPanel } from "./plan/plan-panel";
 
@@ -26,13 +27,18 @@ const TAB_CONTENT: Record<Tab, ReactNode> = {
 
 function DesktopLayout() {
   const { mode, seg } = useAppSearch();
+  const result = useResultView();
   return (
     <>
       <MapArea>
         <FloatingSegmentCard />
         <MapLegend
-          mode={mode === "planovane" ? "planned" : "traffic"}
-          present={{ draft: seg.length > 0, planned: true }}
+          mode={mode === "planovane" ? "planned" : result.mode}
+          present={{
+            draft: seg.length > 0,
+            planned: !result.active,
+            detours: result.routes.length > 0,
+          }}
           className="absolute bottom-[172px] left-4"
         />
         <MapControls className="absolute bottom-12 left-4" />

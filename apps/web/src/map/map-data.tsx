@@ -56,3 +56,21 @@ export function usePreview() {
     () => preview,
   );
 }
+
+// Detour route highlighted from the panel or the map ("category|leg").
+let detourHighlight: string | null = null;
+const detourListeners = new Set<() => void>();
+export function setDetourHighlight(key: string | null) {
+  if (key === detourHighlight) return;
+  detourHighlight = key;
+  detourListeners.forEach((l) => l());
+}
+export function useDetourHighlight() {
+  return useSyncExternalStore(
+    (l) => {
+      detourListeners.add(l);
+      return () => detourListeners.delete(l);
+    },
+    () => detourHighlight,
+  );
+}
