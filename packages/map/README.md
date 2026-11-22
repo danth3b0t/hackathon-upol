@@ -81,8 +81,9 @@ and `<LegendSwatch kind={row.kind} route={row.route} />`. Hovering a route (map 
 - `topo.groupEdges(edgeIds)` → `EdgeGroup[]`: the selection grouped into connected runs of one street:
   `{ street, forward, backward, edges, directions: "both" | "partial" | "one", from, to, lengthM }`. `from`/`to` are the
   most important other named streets at the run's ends (within 15 m), null when there is none; `lengthM` is one
-  direction (the forward run) also for both-direction groups. Unknown ids are ignored. Dual carriageways whose
-  directions are more than 15 m apart come out "partial".
+  direction (the forward run) also for both-direction groups. Unknown ids are ignored. Divided roads: the other
+  carriageway (same name, opposite way, within 40 m) counts as the backward direction, in `sectionChain` too;
+  `directions` compares lengths ("both" ≥ 90 %).
 - Map click = section chain: give the traffic module `expand: (s) => [...new Set((topo.sectionChain(s)?.edges ?? [s]).map(index.sectionId))]`
   (memoised) so hover/focus highlight the whole chain, and in `onSection(s)` add or remove `expand(s)` (remove when `s`
   is already selected). The harness does exactly this.

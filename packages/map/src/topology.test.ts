@@ -13,6 +13,14 @@ const named = (name: string) =>
     .filter((r) => r.properties.passenger && r.properties.name === name)
     .map((r) => r.properties.id);
 
+const edgeLength = (id: string) => {
+  const c = network.features.find((r) => r.properties.id === id)!.geometry.coordinates;
+  let m = 0;
+  for (let i = 1; i < c.length; i++)
+    m += Math.hypot((c[i][0] - c[i - 1][0]) * 72200, (c[i][1] - c[i - 1][1]) * 111200);
+  return m;
+};
+
 describe("sectionChain", () => {
   test("covers one street between its cross streets, in both directions", () => {
     const [first] = named("Švermova");
@@ -24,6 +32,18 @@ describe("sectionChain", () => {
     // Stops at the junctions: the street has more edges than the section.
     expect(chain.edges.length).toBeLessThan(named("Švermova").length);
     for (const id of chain.forward) expect(chain.backward).toContain(topology.twinOf(id));
+  });
+
+  test("takes the other carriageway of a divided road", () => {
+    // Velkomoravská is a dual carriageway between Schweitzerova and Rooseveltova (directions > 15 m apart).
+    const ids = named("Velkomoravská").filter((id) => !id.startsWith("-"));
+    const longest = ids.sort((a, b) => edgeLength(b) - edgeLength(a))[0];
+    const group = topology.groupEdges(topology.sectionChain(longest)!.edges);
+    expect(group).toHaveLength(1);
+    expect(group[0].directions).toBe("both");
+    const back = group[0].backward.reduce((s, e) => s + edgeLength(e), 0);
+    expect(back / group[0].lengthM).toBeGreaterThan(0.9);
+    expect(back / group[0].lengthM).toBeLessThan(1.2);
   });
 
   test("returns null for an unknown edge", () => {

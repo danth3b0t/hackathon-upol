@@ -230,6 +230,10 @@ class Stage {
     map.on("click", (e) => this.click(e));
     map.on("mouseout", () => this.leave());
     map.on("movestart", () => this.leave());
+    // A pinned card whose feature has left the view would float over unrelated roads: close it.
+    map.on("moveend", () => {
+      if (this.card?.pinned && !map.getBounds().contains(this.card.lngLat)) this.closeCard();
+    });
     map.once("load", () => {
       this.loaded = true;
       this.reconcile();
