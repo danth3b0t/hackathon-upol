@@ -1,6 +1,6 @@
 from conftest import by_title, login
 
-TYLOVA = ["1354186687", "23344208"]
+HODOLANSKA = ["1036680350", "1036680351", "1036596968#0", "1036596968#1"]
 PALACKEHO = ["1417870030", "1417870032"]
 
 
@@ -34,7 +34,7 @@ def test_anonymous_sees_no_drafts_and_no_contacts(client):
 
 def test_draft_only_visible_to_its_org(client):
     login(client, "jana-dvorakova")
-    tylova = by_title(client, "Tylova")
+    tylova = by_title(client, "Hodolanská")
     assert tylova["status"] == "draft"
     assert tylova["applicant"]["contact"]["email"] == "jana.dvorakova@stavbyhana.example"
     login(client, "petr-novak")
@@ -45,7 +45,7 @@ def test_draft_only_visible_to_its_org(client):
 
 def test_lifecycle_submit_decide_withdraw(client):
     login(client, "jana-dvorakova")
-    tylova = by_title(client, "Tylova")
+    tylova = by_title(client, "Hodolanská")
     cid = tylova["id"]
     stale = client.patch(f"/api/closures/{cid}", json={"revision": tylova["revision"] + 1, "title": "X"})
     assert stale.status_code == 409 and stale.json()["code"] == "stale_revision"
@@ -70,7 +70,11 @@ def test_lifecycle_submit_decide_withdraw(client):
 
     login(client, "petr-novak")
     queue = client.get("/api/closures", params={"reviewer": "me", "status": "pending"}).json()["items"]
-    assert {c["title"] for c in queue} == {"Rekonstrukce plynovodu – Jeremenkova", tylova["title"]}
+    assert {c["title"] for c in queue} == {
+        "Rekonstrukce plynovodu – Jeremenkova",
+        "Oprava kanalizace – Jeremenkova",
+        tylova["title"],
+    }
     dec = client.post(
         f"/api/closures/{cid}/decision",
         # provenance fields in the body are ignored
@@ -99,7 +103,7 @@ def test_lifecycle_submit_decide_withdraw(client):
 
 def test_applicant_decision_needs_reference_and_past_date(client):
     login(client, "jana-dvorakova")
-    cid = by_title(client, "Tylova")["id"]
+    cid = by_title(client, "Hodolanská")["id"]
     client.post(f"/api/closures/{cid}/submit", json={})
     no_ref = client.post(f"/api/closures/{cid}/decision", json={"result": "approved", "decided_on": "2027-04-10"})
     assert no_ref.status_code == 422 and no_ref.json()["code"] == "reference_required"
@@ -144,5 +148,18 @@ def test_conflicts_need_time_and_distance_overlap(client):
     assert [c["closure"]["title"] for c in found] == ["Oprava chodníku a obrubníků – Palackého"]
     assert found[0]["distance_m"] == 0 and found[0]["overlap_days"] == 5 and found[0]["first_overlap"] == "2027-06-21"
     assert client.post("/api/conflicts", json={**q, "days": [1], "hour_from": 16, "hour_to": 18}).json() == []
-    near = client.post("/api/conflicts", json={**q, "days": [1, 2, 3, 4, 5], "edges": TYLOVA}).json()
-    assert len(near) == 1 and 200 < near[0]["distance_m"] <= 500  # Tylova is ~250 m from Palackého
+    far = client.post("/api/conflicts", json={**q, "days": [1, 2, 3, 4, 5], "edges": HODOLANSKA}).json()
+    assert far == []  # Hodolanská is ~2.3 km from Palackého
+
+
+def test_demo_draft_conflicts_with_pending_jeremenkova(client):
+    """D-13: the demo draft (3.–28. 5., Po–Ne, 7–18) overlaps only the pending Jeremenkova closure ≤ 500 m away;
+    the approved Holická overlaps in time (3.–7. 5.) but is ~1.4 km away."""
+    q = {"edges": HODOLANSKA, "date_from": "2027-05-03", "date_to": "2027-05-28", "hour_from": 7, "hour_to": 18}
+    found = client.post("/api/conflicts", json=q).json()
+    assert [(c["closure"]["title"], c["closure"]["status"]) for c in found] == [
+        ("Oprava kanalizace – Jeremenkova", "pending")
+    ]
+    assert 300 < found[0]["distance_m"] < 350
+    assert found[0]["overlap_days"] == 10 and found[0]["first_overlap"] == "2027-05-10"
+    assert client.post("/api/conflicts", json={**q, "days": [6, 7]}).json() == []
