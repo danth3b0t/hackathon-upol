@@ -46,16 +46,18 @@ USERS = [
 ALL_DAYS = [1, 2, 3, 4, 5, 6, 7]
 WORKDAYS = [1, 2, 3, 4, 5]
 
-# Edges picked from network.geojson by street name; owners come from the closure-authority CSV.
+# Edges picked from network.geojson by street name; owners come from the closure-authority CSV. The three approved
+# background closures are sim-engine's final seeds (apps/sim/DEMO-CANDIDATES.md, CACHE_VERSION 6): shorter sections
+# and daytime windows so the weekday day states don't gridlock.
 CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Oprava povrchu vozovky – Holická",
         "contact": "martin-cerny",
-        "edges": ["243042027", "243042028", "10795084", "-1344839149"],
+        "edges": ["10795084", "243042028"],
         "date_from": date(2027, 4, 19),
         "date_to": date(2027, 5, 7),
         "days": ALL_DAYS,
-        "hours": (0, 24),
+        "hours": (7, 18),
         "ref_no": "VZOR-2027/0121",
         "created": datetime(2027, 3, 15, 9, 10),
         "submitted": datetime(2027, 3, 16, 8, 30),
@@ -64,11 +66,11 @@ CLOSURES: list[dict[str, Any]] = [
     {
         "title": "Výměna kabelového vedení – Velkomoravská",
         "contact": "eva-markova",
-        "edges": ["4258713#2", "4261242#2", "4261242#1"],
+        "edges": ["4258713#2"],
         "date_from": date(2027, 5, 10),
         "date_to": date(2027, 6, 2),
         "days": ALL_DAYS,
-        "hours": (0, 24),
+        "hours": (7, 18),
         "ref_no": "VZOR-2027/0188",
         "created": datetime(2027, 3, 29, 13, 0),
         "submitted": datetime(2027, 3, 30, 10, 15),
@@ -81,7 +83,7 @@ CLOSURES: list[dict[str, Any]] = [
         "date_from": date(2027, 6, 14),
         "date_to": date(2027, 6, 30),
         "days": WORKDAYS,
-        "hours": (8, 16),
+        "hours": (9, 15),
         "ref_no": "VZOR-2027/0156",
         "created": datetime(2027, 3, 20, 11, 0),
         "submitted": datetime(2027, 3, 21, 9, 0),

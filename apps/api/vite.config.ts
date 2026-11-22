@@ -27,6 +27,8 @@ export default defineConfig({
         cache: { input, ...env },
       },
       test: { command: guard("exec uv run pytest -q"), cache: false },
+      // Drops the local demo DB (stop the API first); the next start migrates and seeds it again.
+      "reset-db": { command: guard('rm -f "${PLANNER_DB_PATH:-var/app.db}" "${PLANNER_DB_PATH:-var/app.db}-wal" "${PLANNER_DB_PATH:-var/app.db}-shm"'), cache: false },
       // Deterministic schema export consumed by packages/api-client (then: vp run @uzavirky/api-client#generate).
       openapi: {
         command: guard("uv run python -m planner_api.openapi > ../../packages/api-client/openapi.json"),

@@ -106,8 +106,9 @@ def test_day_state(client):
     assert s["run_status"] == "missing"
     hol = client.get("/api/day-state", params={"date": "2027-05-08"}).json()
     assert hol["day_type"] == "sunday" and hol["holiday"] and hol["snapshot"] == "base" and hol["run_key"] is None
-    pal = client.get("/api/day-state", params={"date": "2027-06-14", "hour": 16}).json()
-    assert pal["closures_at_hour"] == [] and len(pal["closures_in_force"]) == 1
+    pal = client.get("/api/day-state", params={"date": "2027-06-14", "hour": 15}).json()
+    assert pal["closures_at_hour"] == [] and len(pal["closures_in_force"]) == 1  # Palackého 9–15
+    assert len(client.get("/api/day-state", params={"date": "2027-06-14", "hour": 14}).json()["closures_at_hour"]) == 1
 
 
 def test_day_run_for_approved_closures_in_force(client):
