@@ -17,12 +17,12 @@ def wait_done(client, job_id, timeout=5.0):
 def test_tylova_day_groups_and_results(client, runner):
     login(client, "jana-dvorakova")
     ids = {c["title"].split("– ")[1]: c["id"] for c in client.get("/api/closures").json()["items"]}
-    tylova = by_title(client, "Tylova")
+    tylova = by_title(client, "Hodolanská")
     r = client.post(f"/api/closures/{tylova['id']}/impact", json={"focus_date": "2027-05-10"})
     assert r.status_code == 202
     job = r.json()
     # 3.–28. 5. 2027 daily: Holická (approved) until 7. 5., Velkomoravská (approved) from 10. 5.;
-    # Sat 8. 5. is a public holiday (Den vítězství) → Sunday profile; Jeremenkova is pending → not simulated.
+    # Sat 8. 5. is a public holiday (Den vítězství) → Sunday profile; pending Jeremenkova closures are not simulated.
     groups = [(g["day_type"], [d[8:] for d in g["dates"]], g["other_closure_ids"]) for g in job["groups"]]
     v, h = ids["Velkomoravská"], ids["Holická"]
     assert groups == [
@@ -65,7 +65,7 @@ def test_tylova_day_groups_and_results(client, runner):
 
 def test_sse_stream_ends_with_terminal_snapshot(client):
     login(client, "jana-dvorakova")
-    cid = by_title(client, "Tylova")["id"]
+    cid = by_title(client, "Hodolanská")["id"]
     job = client.post(f"/api/closures/{cid}/impact", json={}).json()
     with client.stream("GET", f"/api/impact-jobs/{job['id']}/events") as s:
         assert s.headers["content-type"].startswith("text/event-stream")
@@ -76,7 +76,7 @@ def test_sse_stream_ends_with_terminal_snapshot(client):
 def test_cancel_and_errors_are_not_cached(client, runner):
     runner.step_s = 0.5
     login(client, "jana-dvorakova")
-    cid = by_title(client, "Tylova")["id"]
+    cid = by_title(client, "Hodolanská")["id"]
     job = client.post(f"/api/closures/{cid}/impact", json={}).json()
     cancelled = client.delete(f"/api/impact-jobs/{job['id']}").json()
     assert cancelled["status"] == "cancelled"
@@ -94,7 +94,7 @@ def test_impact_permissions(client):
     login(client, "jana-dvorakova")
     palackeho = by_title(client, "Palackého")
     assert client.post(f"/api/closures/{palackeho['id']}/impact", json={}).status_code == 403
-    job = client.post(f"/api/closures/{by_title(client, 'Tylova')['id']}/impact", json={}).json()
+    job = client.post(f"/api/closures/{by_title(client, 'Hodolanská')['id']}/impact", json={}).json()
     login(client, "petr-novak")
     assert client.get(f"/api/impact-jobs/{job['id']}").status_code == 404
 
@@ -126,7 +126,7 @@ def test_day_run_for_approved_closures_in_force(client):
 def test_missing_base_is_unavailable_not_error(client, runner):
     runner.missing_bases = {"sat", "sun"}
     login(client, "jana-dvorakova")
-    cid = by_title(client, "Tylova")["id"]
+    cid = by_title(client, "Hodolanská")["id"]
     job = wait_done(client, client.post(f"/api/closures/{cid}/impact", json={}).json()["id"])
     assert job["status"] == "done" and job["error"] is None
     by_type = {g["day_type"]: g for g in job["groups"]}

@@ -16,6 +16,7 @@ ORGS = [
     ("kabelove-site-morava", "Kabelové sítě Morava s.r.o.", "Kabelové sítě Morava", "applicant", None),
     ("mestska-udrzba", "Městská údržba Olomouc", "Městská údržba", "applicant", None),
     ("plyn-hanacko", "Plyn Hanácko s.r.o.", "Plyn Hanácko", "applicant", None),
+    ("kanalizace-hodolany", "Kanalizace Hodolany s.r.o.", "Kanalizace Hodolany", "applicant", None),
     ("mesto-olomouc", "Statutární město Olomouc", "Město Olomouc", "reviewer", "mesto"),
     ("ssok", "Správa silnic Olomouckého kraje", "SSOK", "reviewer", "kraj"),
     ("rsd", "Ředitelství silnic a dálnic", "ŘSD", "reviewer", "stat"),
@@ -31,6 +32,14 @@ USERS = [
     ("eva-markova", "kabelove-site-morava", "Eva Marková", "eva.markova@ksmorava.example", "+420 585 000 188", False),
     ("karel-svoboda", "mestska-udrzba", "Karel Svoboda", "karel.svoboda@udrzba.example", "+420 585 000 156", False),
     ("pavla-kralova", "plyn-hanacko", "Pavla Králová", "pavla.kralova@plynhanacko.example", "+420 585 000 161", False),
+    (
+        "ondrej-blaha",
+        "kanalizace-hodolany",
+        "Ondřej Bláha",
+        "ondrej.blaha@kanalizacehodolany.example",
+        "+420 585 000 163",
+        False,
+    ),
 ]
 
 ALL_DAYS = [1, 2, 3, 4, 5, 6, 7]
@@ -102,10 +111,26 @@ CLOSURES: list[dict[str, Any]] = [
         "decision": None,
     },
     {
-        "title": "Rekonstrukce vodovodu – Tylova",
+        # D-13: pending, overlaps the demo draft on Po–Pá 10.–21. 5., about 330 m away (sim candidate row 4 edges).
+        "title": "Oprava kanalizace – Jeremenkova",
+        "contact": "ondrej-blaha",
+        "reviewer": "mesto-olomouc",
+        "edges": ["-1328221160", "-1581273136#1", "1328221160", "1581273136#1"],
+        "date_from": date(2027, 5, 10),
+        "date_to": date(2027, 5, 21),
+        "days": WORKDAYS,
+        "hours": (7, 18),
+        "ref_no": "VZOR-2027/0139",
+        "created": datetime(2027, 4, 1, 9, 30),
+        "submitted": datetime(2027, 4, 2, 11, 0),
+        "decision": None,
+    },
+    {
+        # Demo draft (apps/sim/DEMO-CANDIDATES.md row 3: +65 voz·h on a weekday, no D-16 warning).
+        "title": "Oprava vodovodu – Hodolanská",
         "contact": "jana-dvorakova",
         "reviewer": "mesto-olomouc",
-        "edges": ["1354186687", "23344208"],
+        "edges": ["1036680350", "1036680351", "1036596968#0", "1036596968#1"],
         "date_from": date(2027, 5, 3),
         "date_to": date(2027, 5, 28),
         "days": ALL_DAYS,
