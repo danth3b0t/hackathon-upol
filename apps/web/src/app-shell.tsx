@@ -1,39 +1,75 @@
-// Empty layout scaffold: full-screen map region, 380 px floating panel (desktop), bottom sheet (phone).
-export function AppShell() {
+import type { ReactNode } from "react";
+import { HourCard, HourStepper } from "#components/hour-card";
+import { MapArea } from "#components/map-area";
+import { ModeSwitch } from "#components/mode-switch";
+import { DesktopPanel, type Tab } from "#components/panel";
+import { PhoneSheet, usePhoneSnap } from "#components/phone-sheet";
+import { Toaster } from "#components/ui/toast";
+import { TooltipProvider } from "#components/ui/tooltip";
+import { useIsPhone } from "#lib/media";
+import { useAppSearch } from "#lib/search";
+
+function PlanTab() {
+  return <p className="text-sm text-text-2">Klikněte na úsek v mapě nebo vyhledejte ulici.</p>;
+}
+
+const TAB_CONTENT: Record<Tab, ReactNode> = {
+  plan: <PlanTab />,
+  uzavirky: <p className="text-sm text-text-2">Moje uzavírky</p>,
+  podklady: <p className="text-sm text-text-2">Podklady modelu</p>,
+};
+
+function DesktopLayout() {
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[var(--map-land)]">
-      <main
-        id="mapa"
-        aria-label="Mapa dopravy"
-        className="absolute inset-0"
-        data-testid="map-region"
-      />
+    <>
+      <ModeSwitch className="absolute top-4 left-4" />
+      <HourCard className="absolute bottom-4 left-[288px] xl:left-[440px]" />
+      <DesktopPanel content={TAB_CONTENT} />
+    </>
+  );
+}
 
-      <aside
-        aria-labelledby="app-title"
-        className="absolute top-4 bottom-4 left-4 hidden w-[380px] flex-col rounded-lg bg-card shadow-float md:flex"
-        data-testid="panel"
+function PhoneLayout() {
+  const [snap, setSnap] = usePhoneSnap();
+  const { mode } = useAppSearch();
+  return (
+    <>
+      <ModeSwitch phone className="absolute inset-x-0 top-3" />
+      <h1 id="app-title" className="sr-only">
+        Plánovač uzavírek · Olomouc
+      </h1>
+      <PhoneSheet
+        title={mode === "planovane" ? "Uzavírky v období" : "Provoz"}
+        snap={snap}
+        onSnap={setSnap}
       >
-        <header className="flex items-center gap-3 border-b border-divider p-4">
-          <span aria-hidden="true" className="h-6 w-1 rounded-sm bg-brand-red" />
-          <h1 id="app-title" className="text-base font-bold">
-            Plánovač uzavírek · Olomouc
-          </h1>
-        </header>
-      </aside>
+        {snap === "120px" ? (
+          <HourStepper />
+        ) : (
+          <div className="flex flex-col gap-4">{TAB_CONTENT.plan}</div>
+        )}
+      </PhoneSheet>
+    </>
+  );
+}
 
-      <section
-        aria-labelledby="app-title-phone"
-        className="absolute inset-x-0 bottom-0 flex h-[420px] flex-col rounded-t-lg bg-card shadow-float md:hidden"
-        data-testid="bottom-sheet"
-      >
-        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-brand-grey" />
-        <header className="p-4">
-          <h1 id="app-title-phone" className="text-base font-bold">
-            Plánovač uzavírek · Olomouc
-          </h1>
-        </header>
-      </section>
-    </div>
+/** Full-screen map with floating controls; desktop panel on the right, bottom sheet on the phone. */
+export function AppShell() {
+  const phone = useIsPhone();
+  return (
+    <TooltipProvider>
+      <Toaster>
+        <div className="relative h-dvh w-full overflow-hidden">
+          <a
+            href="#panel"
+            className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-bold focus:not-sr-only focus:absolute focus:top-4 focus:right-4"
+          >
+            Přejít na panel
+          </a>
+          <MapArea />
+          {phone ? <PhoneLayout /> : <DesktopLayout />}
+        </div>
+      </Toaster>
+    </TooltipProvider>
   );
 }
