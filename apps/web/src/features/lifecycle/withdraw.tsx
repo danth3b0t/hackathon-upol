@@ -40,7 +40,10 @@ export function WithdrawAction({ closure }: { closure: Closure }) {
         {approved ? "Stáhnout žádost (uzavírka se nebude konat)" : "Stáhnout žádost"}
       </Button>
       <Dialog open={open} onOpenChange={(o) => !w.isPending && setOpen(o)}>
-        <DialogContent showCloseButton={false} className="sm:max-w-[500px]">
+        <DialogContent
+          showCloseButton={false}
+          className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[500px]"
+        >
           <DialogHeader>
             <DialogTitle className="text-sm font-bold">Stáhnout žádost?</DialogTitle>
             <DialogDescription className="text-text-2">

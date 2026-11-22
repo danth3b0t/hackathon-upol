@@ -11,7 +11,8 @@ export function fitClosure(index: Index, edges: string[]): string[] {
   const pts = ids.flatMap((s) =>
     index.section(s).flatMap((r) => r.geometry.coordinates as [number, number][]),
   );
-  if (pts.length) fitMap(pts, 16);
+  // Zoom ≤ 15 keeps the cross streets around a short closure in view.
+  if (pts.length) fitMap(pts, 15);
   return ids;
 }
 

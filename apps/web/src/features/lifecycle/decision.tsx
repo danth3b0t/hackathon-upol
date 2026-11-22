@@ -119,7 +119,7 @@ export function ReviewerDecision({ closure }: { closure: Closure }) {
         <DialogContent
           showCloseButton={false}
           data-testid="decision-dialog"
-          className="sm:max-w-[500px]"
+          className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[500px]"
         >
           <DialogHeader>
             <DialogTitle className="text-sm font-bold">
@@ -236,7 +236,7 @@ export function ApplicantDecision({ closure }: { closure: Closure }) {
         <DialogContent
           showCloseButton={false}
           data-testid="decision-dialog"
-          className="sm:max-w-[500px]"
+          className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-[500px]"
         >
           {recorded ? (
             <DecisionAlreadyRecorded closure={closure} onClose={() => setOpen(false)} />
