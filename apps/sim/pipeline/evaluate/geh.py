@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from statistics import median
 
-from demand.profile import ordinary_weekday
+from demand.profile import FIXED_HOLIDAYS, easter, ordinary_weekday
 
 GUIDELINE_LT5 = 85.0
 MIN_DAYS = 10
@@ -29,6 +29,15 @@ LIVE_RECORDS = 60  # of 84 ten-minute records 06-20
 DAY = range(6, 20)
 ENCLOD = (date(2026, 1, 12), date(2026, 1, 30))
 INVIPO = (date(2026, 9, 7), date(2026, 9, 25))
+# Weekend windows are widened to get enough Saturdays / Sundays (research 05 §1D). The Invipo window holds only 5
+# Saturdays (6 Sundays incl. 28 Sep), so the research's >= 6 days cannot hold; >= 4 complete days per hour instead.
+REFERENCE = {
+    "wd": {"enclod": ENCLOD, "invipo": INVIPO, "minDays": MIN_DAYS},
+    "sat": {"enclod": (date(2026, 1, 10), date(2026, 2, 28)), "invipo": (date(2026, 9, 5), date(2026, 10, 4)),
+            "minDays": 4},
+    "sun": {"enclod": (date(2026, 1, 10), date(2026, 2, 28)), "invipo": (date(2026, 9, 5), date(2026, 10, 4)),
+            "minDays": 4},
+}
 STRICT_ROLES = {"sealed", "prospective", "heldout"}
 HOURS = {"06-20": DAY, "0-24": range(24), "07": range(7, 8), "16": range(16, 17)}
 LANE = re.compile(r"^D([VS])([A-Z]+)\s*(\d*)$", re.IGNORECASE)
@@ -38,9 +47,24 @@ def geh(m, c):
     return 0.0 if m + c == 0 else math.sqrt(2 * (m - c) ** 2 / (m + c))
 
 
-def days(window):
+def public_holiday(d):
+    e = easter(d.year)
+    return (d.month, d.day) in FIXED_HOLIDAYS or d in (e - timedelta(days=2), e + timedelta(days=1))
+
+
+def day_type(d):
+    """'wd' ordinary weekday, 'sat' Saturday (not a holiday), 'sun' Sunday or public holiday; None for 24 Dec-1 Jan
+    weekdays, which are in no day type."""
+    if d.weekday() == 6 or public_holiday(d):
+        return "sun"
+    if d.weekday() == 5:
+        return "sat"
+    return "wd" if ordinary_weekday(d) else None
+
+
+def days(window, dt="wd"):
     first, last = window
-    return [first + timedelta(i) for i in range((last - first).days + 1) if ordinary_weekday(first + timedelta(i))]
+    return [first + timedelta(i) for i in range((last - first).days + 1) if day_type(first + timedelta(i)) == dt]
 
 
 def lane_key(name, det):
@@ -92,9 +116,9 @@ def counter(s, kind, status, reason=None):
             "daytimeMedianGehCar": None, "hours": []}
 
 
-def select(sensors, events, main_edges):
+def select(sensors, events, main_edges, ref=REFERENCE["wd"]):
     """(counters with status and reason, {counter id: ids to read}); no count is read here."""
-    ex_e, ex_i = excluded_ids(events, ENCLOD), excluded_ids(events, INVIPO)
+    ex_e, ex_i = excluded_ids(events, ref["enclod"]), excluded_ids(events, ref["invipo"])
     out, read = [], {}
     for s in sorted(sensors, key=lambda s: s["id"]):
         if s["status"] != "matched" or s["source"] not in ("enclod", "invipo"):
@@ -142,7 +166,7 @@ def band(x):
     return "lt5" if x < 5 else "5to10" if x < 10 else "ge10"
 
 
-def score(counters, model, observed, car):
+def score(counters, model, observed, car, min_days=MIN_DAYS):
     """Fill counter hours from model {id: [24]} and observed {id: {h: (days, med, lo, hi)}}; return summary rows."""
     rows = defaultdict(list)
     for c in counters:
@@ -151,7 +175,7 @@ def score(counters, model, observed, car):
         obs = observed.get(c["id"], {})
         for h in range(24):
             n, med, lo, hi = obs.get(h, (0, None, None, None))
-            ok = n >= MIN_DAYS
+            ok = n >= min_days
             m = model[c["id"]][h]
             c["hours"].append({"h": h, "model": m, "observed": {"median": med, "min": lo, "max": hi, "days": n}
                                if ok else None, "geh": round(geh(m, med), 2) if ok else None,
@@ -160,7 +184,7 @@ def score(counters, model, observed, car):
                 rows[c["source"]].append((c["id"], h, m, med))
         day = [x for x in c["hours"] if x["h"] in DAY and x["geh"] is not None]
         if not day:
-            c.update(status="excluded", reason=f"žádná hodina 06–20 s alespoň {MIN_DAYS} úplnými dny měření")
+            c.update(status="excluded", reason=f"žádná hodina 06–20 s alespoň {min_days} úplnými dny měření")
             continue
         c["daytimeMedianGeh"] = round(median(x["geh"] for x in day), 2)
         c["daytimeMedianGehCar"] = round(median(x["gehCar"] for x in day), 2)

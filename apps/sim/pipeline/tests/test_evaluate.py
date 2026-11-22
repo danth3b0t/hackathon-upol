@@ -20,6 +20,15 @@ def test_positions_on_one_lane_collapse_and_numbered_lanes_stay_apart():
     assert G.lane_key("weird", 7) != G.lane_key("weird", 8)
 
 
+def test_day_types_put_holidays_with_sundays():
+    assert G.day_type(date(2026, 9, 26)) == "sat" and G.day_type(date(2026, 9, 27)) == "sun"
+    assert G.day_type(date(2026, 9, 28)) == "sun"  # Monday, St Wenceslas
+    assert G.day_type(date(2026, 4, 3)) == "sun" and G.day_type(date(2026, 4, 6)) == "sun"  # Good Friday, Easter Monday
+    assert G.day_type(date(2026, 9, 29)) == "wd" and G.day_type(date(2026, 12, 29)) is None
+    assert G.days((date(2026, 9, 5), date(2026, 10, 4)), "sun") == [date(2026, 9, d) for d in (6, 13, 20, 27, 28)] + [
+        date(2026, 10, 4)]
+
+
 def test_dead_detector_day_is_dropped_and_a_missing_hour_on_a_live_day_is_zero():
     d1, d2 = date(2026, 9, 7), date(2026, 9, 8)
     lanes = {"1": ["a", "b"], "2": ["c"]}

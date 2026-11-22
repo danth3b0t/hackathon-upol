@@ -53,19 +53,21 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
     if base["meta"]["hours"] != list(range(24)):
         raise ValueError("Expected a full-day base, not a scenario window")
     flow = dict(zip(base["edges"], base["flow"], strict=True))
-    counters, read = G.select(sensors, events, main_edges)
+    dt = base["meta"].get("dayType", "wd")
+    ref = G.REFERENCE[dt]
+    counters, read = G.select(sensors, events, main_edges, ref)
     by_id = {s["id"]: s for s in sensors}
     model = {cid: [sum(flow[e][h] for e in by_id[cid]["edges"]) for h in range(24)] for cid in read}
     observed = {}
     enc = [cid for cid in read if cid.startswith("enclod:")]
     if enc:
-        obs = enclod_read([c.removeprefix("enclod:") for c in enc], G.days(G.ENCLOD))
+        obs = enclod_read([c.removeprefix("enclod:") for c in enc], G.days(ref["enclod"], dt))
         for cid in enc:
             observed[cid] = {h: v for (p, h), v in obs.items() if p == cid.removeprefix("enclod:")}
     inv = [cid for cid in read if cid.startswith("invipo:")]
     collapsed = 0
     if inv:
-        days_ = G.days(G.INVIPO)
+        days_ = G.days(ref["invipo"], dt)
         records, counts = invipo_read([d for cid in inv for d in read[cid]], days_)
         for cid in inv:
             lanes = defaultdict(list)
@@ -80,18 +82,20 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
     matched = [s["id"].split(":", 1)[1] for s in sensors if s["source"] == "rsd" and s["status"] == "matched"]
     car_shares = [census[i][0] / census[i][1] for i in matched if i in census and census[i][1]]
     car = round(median(car_shares or shares), 3)
-    summary = G.score(counters, model, observed, car)
+    summary = G.score(counters, model, observed, car, ref["minDays"])
     scored = sum(c["status"] == "scored" for c in counters)
     return {
         "meta": {"runId": base["meta"]["runId"], "netSha256": base["meta"]["netSha256"], "holdoutSha256": signature,
-                 "dayType": base["meta"].get("dayType", "wd"), "role": "development", "calibrated":
+                 "dayType": dt, "role": "development", "calibrated":
                  base["meta"].get("calibrated", False), "headline": {"scope": "all", "hours": "06-20", "adjust": "car"},
                  "carShare": {"value": car, "source": f"medián podílu O/SV na {len(car_shares)} úsecích ŘSD 2025",
                               "assumption": "sčítače počítají všechna vozidla, model jen osobní auta; pozorování se "
                                             "násobí podílem osobních aut"},
                  "band": "medián GEH 06–20 h, pozorování × podíl osobních aut",
-                 "reference": {"enclod": {"from": str(G.ENCLOD[0]), "to": str(G.ENCLOD[1]), "minDays": G.MIN_DAYS},
-                               "invipo": {"from": str(G.INVIPO[0]), "to": str(G.INVIPO[1]), "minDays": G.MIN_DAYS,
+                 "reference": {"enclod": {"from": str(ref["enclod"][0]), "to": str(ref["enclod"][1]),
+                                          "minDays": ref["minDays"]},
+                               "invipo": {"from": str(ref["invipo"][0]), "to": str(ref["invipo"][1]),
+                                          "minDays": ref["minDays"],
                                           "liveRecords": f"{G.LIVE_RECORDS}/84", "positionsCollapsed": collapsed}},
                  "demandAdjustment": base["meta"].get("demandAdjustment"),
                  "fit": ("in-sample: the demand factors were chosen on these development counters"
@@ -99,7 +103,8 @@ def build(base, sensors, events, lock, main_edges, census, gateways, enclod_read
                  "guideline": {"lt5Pct": G.GUIDELINE_LT5}, "countersScored": scored,
                  "countersExcluded": len(counters) - scored, "command": COMMAND},
         "summary": summary,
-        "rsdDaily": G.rsd_daily(sensors, census, gateways, flow),
+        # ŘSD census values are weekday-scaled annual averages (O × 1.1): no weekend reference
+        "rsdDaily": G.rsd_daily(sensors, census, gateways, flow) if dt == "wd" else None,
         "screenlines": {"status": "insufficient", "reason": "méně než 5 směrových sčítačů na linii"},
         "counters": counters,
     }
