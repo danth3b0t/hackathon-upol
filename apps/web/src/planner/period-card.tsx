@@ -51,7 +51,10 @@ export function PeriodCard({ className }: { className?: string }) {
           </button>
         </div>
       </div>
-      <ol className="flex h-16 items-end gap-1" aria-label="Počet uzavírek po týdnech">
+      <ol
+        className="flex h-[calc(2rem+32px)] items-end gap-1"
+        aria-label="Počet uzavírek po týdnech"
+      >
         {weeks.map((w, i) => (
           <li key={w} className="flex flex-1 flex-col items-center justify-end gap-0.5">
             <span className="text-[11px] font-bold">{counts[i] || ""}</span>
