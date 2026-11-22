@@ -14,6 +14,7 @@ for those counters and must be published as such.
   uv run python -m demand.calibrate rebuild --factors I,IN,OUT,TH --out-dir data/work/sim/base-wd-cal
 """
 import argparse
+import gzip
 import json
 import math
 import random
@@ -22,6 +23,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from network import ROOT  # noqa: F401 - SUMO tools on sys.path
 from simulate import BIN, MESO
@@ -108,6 +110,8 @@ def trial(factors, base=BASE, root=TRIALS):
     record = {"factors": factors, "vehicles": vehicles, "final": stats(d / "stats.xml"),
               "wallS": round(time.perf_counter() - t0, 1), **score_flow(dict(zip(edges, flow, strict=True)))}
     done.write_text(json.dumps(record, indent=1) + "\n")
+    with gzip.open(d / "flow.json.gz", "wt") as f:  # edge -> [24] veh/h, for counter-level checks (validation)
+        json.dump(dict(zip(edges, flow, strict=True)), f, separators=(",", ":"))
     for p in (d / "routes").iterdir():
         p.unlink()
     (d / "hourly.xml").unlink()
@@ -123,9 +127,10 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["trials"])
     ap.add_argument("--factors", nargs="+", type=parse_factors, required=True, help="internal,inbound,outbound,through")
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--root", type=Path, default=TRIALS, help="trial directory (results are cached per factor set)")
     a = ap.parse_args(argv)
     with ThreadPoolExecutor(a.jobs) as pool:
-        for r in pool.map(trial, a.factors):
+        for r in pool.map(lambda f: trial(f, root=a.root.resolve()), a.factors):
             h = r["headline"]
             print(f"{label(r['factors']):18s} lt5 car {h['car']['lt5Pct']:5.1f}  raw {h['raw']['lt5Pct']:5.1f}  "
                   f"median {h['car']['medianGeh']:6.2f}  vol {h['raw']['volumeRatio']:.3f}  "
