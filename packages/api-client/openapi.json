@@ -454,7 +454,7 @@
         "type": "object"
       },
       "ClosureUpdate": {
-        "description": "Partial update of a draft. `revision` must match the stored one (optimistic locking).",
+        "description": "Partial update of a draft. `revision` (or the If-Match header) must match the stored one.",
         "properties": {
           "date_from": {
             "anyOf": [
@@ -537,8 +537,15 @@
             "title": "Hour To"
           },
           "revision": {
-            "title": "Revision",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
           },
           "title": {
             "anyOf": [
@@ -554,9 +561,6 @@
             "title": "Title"
           }
         },
-        "required": [
-          "revision"
-        ],
         "title": "ClosureUpdate",
         "type": "object"
       },
@@ -2053,6 +2057,7 @@
             }
           },
           {
+            "description": "repeat or comma-separate: draft, pending, approved, rejected, withdrawn",
             "in": "query",
             "name": "status",
             "required": false,
@@ -2060,13 +2065,6 @@
               "anyOf": [
                 {
                   "items": {
-                    "enum": [
-                      "draft",
-                      "pending",
-                      "approved",
-                      "rejected",
-                      "withdrawn"
-                    ],
                     "type": "string"
                   },
                   "type": "array"
@@ -2075,6 +2073,7 @@
                   "type": "null"
                 }
               ],
+              "description": "repeat or comma-separate: draft, pending, approved, rejected, withdrawn",
               "title": "Status"
             }
           },
@@ -2098,6 +2097,25 @@
               "description": "only closures assigned to my organisation as reviewer",
               "title": "Review",
               "type": "boolean"
+            }
+          },
+          {
+            "description": "reviewer=me is the same as review=true",
+            "in": "query",
+            "name": "reviewer",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "me",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "reviewer=me is the same as review=true",
+              "title": "Reviewer"
             }
           }
         ],
@@ -2322,6 +2340,24 @@
             "schema": {
               "title": "Closure Id",
               "type": "integer"
+            }
+          },
+          {
+            "description": "revision, alternative to body.revision",
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "revision, alternative to body.revision",
+              "title": "If-Match"
             }
           }
         ],

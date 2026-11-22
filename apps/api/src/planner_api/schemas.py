@@ -83,9 +83,9 @@ class ClosureCreate(Schedule):
 
 
 class ClosureUpdate(BaseModel):
-    """Partial update of a draft. `revision` must match the stored one (optimistic locking)."""
+    """Partial update of a draft. `revision` (or the If-Match header) must match the stored one."""
 
-    revision: int
+    revision: int | None = None
     title: str | None = Field(default=None, min_length=1, max_length=200)
     edges: list[str] | None = Field(default=None, min_length=1, max_length=500)
     date_from: date | None = None
