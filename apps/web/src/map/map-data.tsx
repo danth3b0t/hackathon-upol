@@ -8,6 +8,14 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { createContext, type ReactNode, useContext, useMemo, useSyncExternalStore } from "react";
 import { apiGet } from "#lib/api";
+import { dayType } from "#lib/dates";
+import { useAppSearch } from "#lib/search";
+
+const BASE_FILE = {
+  weekday: "base-wd.json",
+  saturday: "base-sat.json",
+  sunday: "base-sun.json",
+} as const;
 
 interface MapData {
   network: Network | null;
@@ -23,12 +31,15 @@ const Ctx = createContext<MapData>({ network: null, index: null, base: null, bas
 export function MapDataProvider({ children }: { children: ReactNode }) {
   const [network] = useNetwork();
   const index = useMemo(() => (network ? indexNetwork(network) : null), [network]);
-  // One base run for now; day-type runs (weekday/saturday/sunday) replace it when sim-calib publishes them.
+  // Base run of the selected date's day type (holidays = Sunday); the previous one stays while the next loads.
+  const { date } = useAppSearch();
+  const file = BASE_FILE[dayType(date)];
   const base = useQuery({
-    queryKey: ["static", "traffic/base.json"],
+    queryKey: ["static", "traffic", file],
     queryFn: ({ signal }) =>
-      apiGet<HourlyTraffic>(import.meta.env.BASE_URL + "data/traffic/base.json", signal),
+      apiGet<HourlyTraffic>(import.meta.env.BASE_URL + "data/traffic/" + file, signal),
     staleTime: Infinity,
+    placeholderData: (prev) => prev,
   });
   const value = useMemo(
     () => ({ network, index, base: base.data ?? null, baseError: base.isError }),
